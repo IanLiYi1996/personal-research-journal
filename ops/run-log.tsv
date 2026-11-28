@@ -326,3 +326,5 @@ ts_utc	task	phase	detail
 2026-11-28 08:27	tech-blogs	done	W48f: merged 104, new 74 = 42 Cohere relastmod + 11 undated + 1 residual + 20 real; qbit 10/10 depth 26.2h >24h, 0 lost; EleutherAI 404 x4; deep-dive METR attribution; dir tb20
 2026-11-28 09:03	aws	start	manual slash
 2026-11-28 09:03	aws	done	3+1B, thanksgiving 11-26=1
+2026-11-28 17:41	hf	start	hf-pm 17:41 second run
+2026-11-28 17:45	hf	done	nov28b: A=0 B=70 13 papers ingested, deep dive unmask-author, verify 5/5 pass
