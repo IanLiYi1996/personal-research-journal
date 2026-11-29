@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-11-29-hf-daily-papers-nov25-29" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-11-29-hf-daily-papers-nov29b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -82,8 +82,8 @@ Datasets, tools, frameworks, and reference materials.
 | Date | Type | Title |
 |------|------|-------|
 | 2026-11-29 | Note | [怎样「禁止 RSI」：三种写法和一条配套规定](/research-notes/2026-11-29-blog-how-to-ban-rsi) |
+| 2026-11-29 | Note | [HF Daily Papers：11/29 当日第二跑（残留清空）](/research-notes/2026-11-29-hf-daily-papers-nov29b) |
 | 2026-11-29 | Note | [HF Daily Papers：11/25 ~ 11/29（周日首跑，残留扫尾）](/research-notes/2026-11-29-hf-daily-papers-nov25-29) |
 | 2026-11-28 | Note | [「Anthropic 的加速有多少来自 AI」：METR 那份报告的归因被拆开，以及谁有权看全本](/research-notes/2026-11-28-blog-metr-acceleration-attribution) |
 | 2026-11-28 | Note | [HF Daily Papers：11/28 当日第二跑（nov28b）](/research-notes/2026-11-28-hf-daily-papers-nov28b) |
-| 2026-11-28 | Note | [HF Daily Papers：11/27 隔夜回填 + 11/28（nov27-28）](/research-notes/2026-11-28-hf-daily-papers-nov27-28) |
 <!-- AUTO:RECENT:END -->

@@ -131,3 +131,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF Daily Papers：11/28 当日第二跑（nov28b）](/research-notes/2026-11-28-hf-daily-papers-nov28b.md)
 - [怎样「禁止 RSI」：三种写法和一条配套规定](/research-notes/2026-11-29-blog-how-to-ban-rsi.md)
 - [HF Daily Papers：11/25 ~ 11/29（周日首跑，残留扫尾）](/research-notes/2026-11-29-hf-daily-papers-nov25-29.md)
+- [HF Daily Papers：11/29 当日第二跑（残留清空）](/research-notes/2026-11-29-hf-daily-papers-nov29b.md)
