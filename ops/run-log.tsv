@@ -328,3 +328,5 @@ ts_utc	task	phase	detail
 2026-11-28 09:03	aws	done	3+1B, thanksgiving 11-26=1
 2026-11-28 17:41	hf	start	hf-pm 17:41 second run
 2026-11-28 17:45	hf	done	nov28b: A=0 B=70 13 papers ingested, deep dive unmask-author, verify 5/5 pass
+2026-11-29 07:57	hf	start	
+2026-11-29 08:02	hf	done	nov25-29 first run; A=0 B=38 B-A=38; 16 papers 2 deep dives (Real2SimLab/VenusOCR2.0); ingest 16/16 2768->2784; verify 5/5
