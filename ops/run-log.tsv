@@ -332,3 +332,5 @@ ts_utc	task	phase	detail
 2026-11-29 08:02	hf	done	nov25-29 first run; A=0 B=38 B-A=38; 16 papers 2 deep dives (Real2SimLab/VenusOCR2.0); ingest 16/16 2768->2784; verify 5/5
 2026-11-29 08:13	reddit	start	probe-first (RSS 404 since 11-25)
 2026-11-29 08:14	reddit	done	FAILED: RSS www 404 (Atom Not Found) / old.reddit 302 login; probe-only, no fetch, no digest (day 5)
+2026-11-29 08:22	tech-blogs	start	
+2026-11-29 08:28	tech-blogs	done	W48h: 79 merged / 18 A + 2 qbit homepage; Cohere cluster excluded; qbit 10/10 17.9h<24h; deep dive ban-RSI
