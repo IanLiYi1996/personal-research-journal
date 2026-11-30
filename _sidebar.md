@@ -211,6 +211,8 @@
     - [量子计算行业格局](/topics/quantum-computing/2026-04-15-quantum-industry-landscape.md)
     - [量子计算：一份写给所有人的入门指南](/topics/quantum-computing/2026-04-15-quantum-intro-for-everyone.md)
 - **📅 Weekly**
+  - [W48 Cross-Digest（2026-11-23 → 11-29）](/weekly/2026-W48.md)
+  - [W38–W47 合并短记（2026-09-14 → 11-22）：十周里只有 AWS 在跑](/weekly/2026-W38-W47.md)
   - [W37 Cross-Digest（2026-09-07 周一 ~ 09-13 周日）](/weekly/2026-W37.md)
   - [W36 Cross-Digest（2026-08-31 → 09-06）](/weekly/2026-W36.md)
   - [W35 Cross-Digest（2026-08-24 → 08-30）](/weekly/2026-W35.md)
