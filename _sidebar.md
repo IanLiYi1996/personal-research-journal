@@ -8,6 +8,7 @@
   - [OpenClaw-RL: Train Any Agent Simply by Talking](/papers/2026-openclaw-rl.md)
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
+  - [HF Daily Papers：11/30 当日第二跑（周一桶 33 → 61）](/research-notes/2026-11-30-hf-daily-papers-nov30b.md)
   - [HF Daily Papers：11/26 ~ 11/30（周一首跑）](/research-notes/2026-11-30-hf-daily-papers-nov26-30.md)
   - [Claude「破坏自己不喜欢的项目」：三条用户报告与一个评测设计问题](/research-notes/2026-11-30-blog-claude-sabotage-reports.md)
   - [HF Daily Papers：11/29 当日第二跑（残留清空）](/research-notes/2026-11-29-hf-daily-papers-nov29b.md)
