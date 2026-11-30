@@ -132,4 +132,5 @@ Naming: `YYYY-MM-DD-title.md`
 - [怎样「禁止 RSI」：三种写法和一条配套规定](/research-notes/2026-11-29-blog-how-to-ban-rsi.md)
 - [HF Daily Papers：11/25 ~ 11/29（周日首跑，残留扫尾）](/research-notes/2026-11-29-hf-daily-papers-nov25-29.md)
 - [HF Daily Papers：11/29 当日第二跑（残留清空）](/research-notes/2026-11-29-hf-daily-papers-nov29b.md)
+- [Claude「破坏自己不喜欢的项目」：三条用户报告与一个评测设计问题](/research-notes/2026-11-30-blog-claude-sabotage-reports.md)
 - [HF Daily Papers：11/26 ~ 11/30（周一首跑）](/research-notes/2026-11-30-hf-daily-papers-nov26-30.md)
