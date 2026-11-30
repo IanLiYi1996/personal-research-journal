@@ -1310,6 +1310,7 @@ curl -s -G "https://aws.amazon.com/api/dirs/items/search" \
   - ⚠️ **2026-11-27 第三天同形**（单子版探测：www 404 Atom Not Found / old.reddit 302 `/login/?reason=lor2`）⟹ 未产出、未抓 12 子版。⚠️ **cron prompt 仍写「上一份 09-15 W38、空缺十周、rd18」已过时，应改成「先探一次、失败即退出」**；需要用户提供 OAuth 凭证或登录态会话才能恢复。
   - ⚠️ **2026-11-28 第四天**：www `top/.rss` 仍 404（Atom Not Found）；⚠️ **old.reddit 从 302 → login 变成直接 403** ⟹ 未产出、未抓 12 子版。
   - ⚠️ **2026-11-29 第五天**：www 404（Atom Not Found）· old.reddit 又回到 302 → `/login/?reason=lor2`（11-28 那次 403 是单点）⟹ 未产出、未抓 12 子版。⚠️ **top-of-week 只兜 7 天：09-15 之后到 11-22 的榜单已永久不可测，此后每多失败一天再丢一天。**
+  - ⚠️ **2026-11-30 第六天（周一）**：www 404（Atom Not Found）· old.reddit 302 → `/login/?reason=lor2` ⟹ 未产出、未抓 12 子版。形态已连续六天稳定 ⟹ 不是限流，恢复只能靠 OAuth 凭证或登录态会话。
 - **若日后拿到 OAuth 凭证**：凭证存 `~/.reddit/.env`（模板 `~/.reddit/.env.example`），把脚本切回 OAuth 路径即可恢复 score/评论数与跨子版数字排序。
 
 ### Workflow
