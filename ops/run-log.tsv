@@ -338,3 +338,5 @@ ts_utc	task	phase	detail
 2026-11-29 09:04	aws	done	0 items; sunday; span 206.5 blind
 2026-11-29 17:41	hf	start	pm run
 2026-11-29 17:47	hf	done	nov29b: A=0 B=22, 22 listed/ingested, 1 deep dive (Escriba-OCR), verify 5/5
+2026-11-30 07:57	hf	start	
+2026-11-30 08:07	hf	done	nov26-30 window115 A=33 B=33 33 listed+ingested 2806->2839; deep: BaseRSI, privileged OPD
