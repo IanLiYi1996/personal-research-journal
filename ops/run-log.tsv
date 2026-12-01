@@ -352,3 +352,5 @@ ts_utc	task	phase	detail
 2026-11-30 17:48	hf	done	nov30b: 11-30 33->61, A=B=28 (cause 1), gone 0, 28 ingested 2839->2867, verify 5/5
 2026-12-01 07:57	hf	start	
 2026-12-01 08:05	hf	done	nov27-dec01: window 145, A=B=62 (cause 1), 34 papers, 2 deep dives (TransHarness, TRA), verify 5/5
+2026-12-01 08:13	reddit	start	W49 probe-first
+2026-12-01 08:14	reddit	done	FAILED upstream: www top/.rss 404 Atom Not Found; old.reddit 302 login lor2; day 7; no digest
