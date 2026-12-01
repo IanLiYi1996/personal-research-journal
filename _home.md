@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-11-30-hf-daily-papers-nov30b" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-01-hf-daily-papers-nov27-dec01" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-01 | Note | [HF Daily Papers：11/27 ~ 12/01（周二首跑）](/research-notes/2026-12-01-hf-daily-papers-nov27-dec01) |
 | 2026-11-30 | Note | [HF Daily Papers：11/30 当日第二跑（周一桶 33 → 61）](/research-notes/2026-11-30-hf-daily-papers-nov30b) |
 | 2026-11-30 | Note | [HF Daily Papers：11/26 ~ 11/30（周一首跑）](/research-notes/2026-11-30-hf-daily-papers-nov26-30) |
 | 2026-11-30 | Note | [Claude「破坏自己不喜欢的项目」：三条用户报告与一个评测设计问题](/research-notes/2026-11-30-blog-claude-sabotage-reports) |
 | 2026-11-29 | Note | [怎样「禁止 RSI」：三种写法和一条配套规定](/research-notes/2026-11-29-blog-how-to-ban-rsi) |
-| 2026-11-29 | Note | [HF Daily Papers：11/29 当日第二跑（残留清空）](/research-notes/2026-11-29-hf-daily-papers-nov29b) |
 <!-- AUTO:RECENT:END -->

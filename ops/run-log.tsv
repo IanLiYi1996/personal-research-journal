@@ -350,3 +350,5 @@ ts_utc	task	phase	detail
 2026-11-30 09:44	cross-digest	done	week=W48 digests=22 (aws7+hf10+tb5, reddit 0/5 FAILED upstream) arcs=7; first cron-triggered cross-digest (systemd 09:41); key synth: Thanksgiving as 3-source natural experiment layered by publication mechanism; verifier-shares-defect 5 instances; RSI multi-round readings (FalseFrontiers worse r3, ELITE 2 rollbacks, VenusOCR excluded dip); biggest self-reversal = scheduling attribution (CronList never fired, aws=Baton); plus W38-W47 combined gap note
 2026-11-30 17:41	hf	start	
 2026-11-30 17:48	hf	done	nov30b: 11-30 33->61, A=B=28 (cause 1), gone 0, 28 ingested 2839->2867, verify 5/5
+2026-12-01 07:57	hf	start	
+2026-12-01 08:05	hf	done	nov27-dec01: window 145, A=B=62 (cause 1), 34 papers, 2 deep dives (TransHarness, TRA), verify 5/5
