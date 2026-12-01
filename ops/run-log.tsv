@@ -356,3 +356,5 @@ ts_utc	task	phase	detail
 2026-12-01 08:14	reddit	done	FAILED upstream: www top/.rss 404 Atom Not Found; old.reddit 302 login lor2; day 7; no digest
 2026-12-01 08:22	tech-blogs	start	
 2026-12-01 08:32	tech-blogs	done	W49b 56 new; lattice papers deep dive (galactic quantum attack on structured lattices, 385 Lean stmts); AI2/Anthropic sitemap relastmod; qbit 0 loss
+2026-12-01 09:03	aws	start	cron 09:0x
+2026-12-01 09:04	aws	done	7 items (4+3B), 1 high

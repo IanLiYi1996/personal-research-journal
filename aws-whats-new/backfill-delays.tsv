@@ -533,3 +533,6 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-11-30 09:03	2026-11-29 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/aws-payments-manager/
 2026-11-30 09:03	2026-11-29 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/
 2026-11-30 09:03	2026-11-29 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/aws-quick-for-industry-verticals-preview/
+2026-12-01 09:03	2026-11-30 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/reintroducing-aws-amplify-for-web-apps/
+2026-12-01 09:03	2026-11-30 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/ebs-trim-command-all-volume-types/
+2026-12-01 09:03	2026-11-30 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/aws-transform-ebs-adaptive-volumes/
