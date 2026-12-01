@@ -136,4 +136,5 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF Daily Papers：11/26 ~ 11/30（周一首跑）](/research-notes/2026-11-30-hf-daily-papers-nov26-30.md)
 - [HF Daily Papers：11/30 当日第二跑（周一桶 33 → 61）](/research-notes/2026-11-30-hf-daily-papers-nov30b.md)
 - [Anthropic 的四篇格密码论文：一个「渐近成立、实际跑不动」的量子攻击，与它的 Lean 证据](/research-notes/2026-12-01-blog-anthropic-lattice-papers.md)
+- [HF Daily Papers：12/01 当日第二跑（周二桶 49 → 85）](/research-notes/2026-12-01-hf-daily-papers-dec01b.md)
 - [HF Daily Papers：11/27 ~ 12/01（周二首跑）](/research-notes/2026-12-01-hf-daily-papers-nov27-dec01.md)
