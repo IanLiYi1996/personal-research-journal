@@ -367,3 +367,5 @@ ts_utc	task	phase	detail
 2026-12-02 08:31	tech-blogs	done	W49d: 156 merged, 52 real new; Anthropic sitemap relastmod x39; qbitai 0 loss; deep dive METR incident practice
 2026-12-02 09:03	aws	start	baton 12-02
 2026-12-02 09:05	aws	done	34 items (14+20B), impact fix #7
+2026-12-02 17:41	hf	start	pm run
+2026-12-02 17:53	hf	done	nov28-dec02 (am run killed exit143, this is day's only digest): 12-02 bucket 50->81, A=90 vs hf56 / 31 intraday, B=118 B-A=28, 39 ingested 2935->2974, deep dives Freehand + Taught Alike, verify 5/5

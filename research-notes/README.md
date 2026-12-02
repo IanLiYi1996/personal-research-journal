@@ -139,3 +139,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF Daily Papers：12/01 当日第二跑（周二桶 49 → 85）](/research-notes/2026-12-01-hf-daily-papers-dec01b.md)
 - [HF Daily Papers：11/27 ~ 12/01（周二首跑）](/research-notes/2026-12-01-hf-daily-papers-nov27-dec01.md)
 - [METR：拿自己的一次越界跑练习事故调查（2026-12-01 研究笔记）](/research-notes/2026-12-02-blog-metr-incident-investigation-practice.md)
+- [HF Daily Papers：11/28 ~ 12/02（周三桶 81 篇；早班被杀，本份是当日唯一一份）](/research-notes/2026-12-02-hf-daily-papers-nov28-dec02.md)
