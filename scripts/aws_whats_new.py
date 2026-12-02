@@ -623,6 +623,12 @@ REGIONAL_KWS = ["now available in", "expands to", "additional regions", "govclou
                 "in the aws ", "new aws region", "local zone"]
 
 
+NON_REGIONAL_RE = re.compile(
+    r"now available in (?:(?:gated|public|limited|private) )?preview"
+    r"|now available in the console|now available in aws partner central"
+    r"|now available in the sagemaker")
+
+
 def impact(title: str, summary: str) -> str:
     t_title = title.lower()
     t = (title + " " + summary).lower()
@@ -647,10 +653,17 @@ def impact(title: str, summary: str) -> str:
     # per-agent IAM role, human approval before consequential actions). Fifth recorded
     # impact failure, same family as #1/#2. Measured 09-30 over the 100-item feed: exactly
     # 1 flip (the target, Low -> High), 0 collateral.
+    # Seventh impact failure (12-02, same family): "Amazon Bedrock Gateway and smart routing
+    # are now available in gated preview" graded Low. The 09-30 exit condition said: when a
+    # further product context shows up, measure a rule instead of adding one more phrase.
+    # Measured over all 1,611 historical digest titles: of 218 regional hits, exactly 8 flip
+    # under NON_REGIONAL_RE (gated/public preview x3, AWS Partner Central x4, the SageMaker
+    # AI Studio x1), all correctly non-regional; the remaining "now available in" titles are
+    # all Regions / GovCloud / Sovereign Cloud / "additional regions".
     regional = (any(kw in t_title for kw in REGIONAL_KWS)
                 and "now available in amazon " not in t_title
                 and "in the aws management console" not in t_title
-                and "now available in preview" not in t_title)
+                and not NON_REGIONAL_RE.search(t_title))
     # Region/partition rollouts are graded Low regardless of the service involved —
     # check this BEFORE the HIGH_HARD promotion, or every "Bedrock now in <region>"
     # and "region expansion of G7e on SageMaker" item claims a Top Highlight slot.

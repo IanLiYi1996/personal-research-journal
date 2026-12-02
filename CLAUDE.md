@@ -1185,6 +1185,10 @@ merge-write 保住的是**生成章节之外的 `## ` 段落**（`GENERATED_SECT
 
 Placement Insights 因正文 S3 落 Storage；历史散在 其他 / Security / Compute / Management / Storage。已加 `gamelift` → Compute（众数、跑在 EC2 上）。feed 1 翻转 0 附带；1135 条历史标题 8 翻转全是 GameLift；守卫 Bedrock / S3 / Config 提及时保主体。
 
+#### ⭐ impact 第七个失效（2026-12-02）：`now available in gated preview` 被区域规则评 Low，改成规则而非再加短语
+
+按 09-30 的退出条件（第四种产品语境出现时量规则）：加 `NON_REGIONAL_RE`（gated/public/limited/private preview · the console · AWS Partner Central · the SageMaker AI Studio）取代单一的 `now available in preview` 排除。全部 1,611 条历史 digest 标题上 218 个区域命中里恰好 8 处翻转、全是产品/发布阶段语境；当日 feed 恰好 1 处翻转（Bedrock Gateway ＋ smart routing，Low → High）。剩余 `now available in` 标题全是 Region / GovCloud / Sovereign Cloud / additional regions。
+
 #### ⭐⭐ 第六例：AWS Deadline Cloud（2026-08-22）—— 第一次在发现的同一分钟内修掉
 
 **Deadline Cloud 无关键词**，于是 feed 里的两条各自漂移：「tracks automatic download status」**只靠 weak 通道的 `compute `** 命中正文 "compute-intensive workloads" 才到 Compute（**与 08-14 的 Billing→Compute 完全同一机制：被正文偶然措辞决定**，只是这次目的地恰好可辩护）；而「Now Supports **EBS** Persistent Volume Cost Tracking」命中 `ebs` **落到 Storage** ⟹ 又一个「同一产品两个类别」。
