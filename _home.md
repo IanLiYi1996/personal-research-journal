@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-01-hf-daily-papers-nov27-dec01" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-02-blog-metr-incident-investigation-practice" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-02 | Note | [METR：拿自己的一次越界跑练习事故调查（2026-12-01 研究笔记）](/research-notes/2026-12-02-blog-metr-incident-investigation-practice) |
 | 2026-12-01 | Note | [HF Daily Papers：12/01 当日第二跑（周二桶 49 → 85）](/research-notes/2026-12-01-hf-daily-papers-dec01b) |
 | 2026-12-01 | Note | [HF Daily Papers：11/27 ~ 12/01（周二首跑）](/research-notes/2026-12-01-hf-daily-papers-nov27-dec01) |
 | 2026-12-01 | Note | [Anthropic 的四篇格密码论文：一个「渐近成立、实际跑不动」的量子攻击，与它的 Lean 证据](/research-notes/2026-12-01-blog-anthropic-lattice-papers) |
 | 2026-11-30 | Note | [HF Daily Papers：11/30 当日第二跑（周一桶 33 → 61）](/research-notes/2026-11-30-hf-daily-papers-nov30b) |
-| 2026-11-30 | Note | [HF Daily Papers：11/26 ~ 11/30（周一首跑）](/research-notes/2026-11-30-hf-daily-papers-nov26-30) |
 <!-- AUTO:RECENT:END -->

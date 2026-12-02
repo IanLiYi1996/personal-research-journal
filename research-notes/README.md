@@ -138,3 +138,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [Anthropic 的四篇格密码论文：一个「渐近成立、实际跑不动」的量子攻击，与它的 Lean 证据](/research-notes/2026-12-01-blog-anthropic-lattice-papers.md)
 - [HF Daily Papers：12/01 当日第二跑（周二桶 49 → 85）](/research-notes/2026-12-01-hf-daily-papers-dec01b.md)
 - [HF Daily Papers：11/27 ~ 12/01（周二首跑）](/research-notes/2026-12-01-hf-daily-papers-nov27-dec01.md)
+- [METR：拿自己的一次越界跑练习事故调查（2026-12-01 研究笔记）](/research-notes/2026-12-02-blog-metr-incident-investigation-practice.md)
