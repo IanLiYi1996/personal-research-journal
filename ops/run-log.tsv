@@ -377,3 +377,5 @@ ts_utc	task	phase	detail
 2026-12-03 08:32	tech-blogs	done	W49f: 182 merged / 56 real-new; deep dive anthropic logic bugs; PQC NSA advisory 5 sources; arXiv cs.AI 403; qbitai 0 loss
 2026-12-03 09:03	aws	start	baton 12-03
 2026-12-03 09:05	aws	done	13 items (3+10ᴮ), 1 high, Ops Agent pin
+2026-12-03 17:41	hf	start	pm run
+2026-12-03 17:49	hf	done	dec03b: 12-03 40->57, A=17 B=110, 26 papers, deep dives GameSWE + Used Is Not READ, verify 5/5

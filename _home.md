@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-03 | Note | [HF Daily Papers：12/03 当日第二跑（周四桶 40 → 57）](/research-notes/2026-12-03-hf-daily-papers-dec03b) |
 | 2026-12-03 | Note | [HF Daily Papers：11/29 ~ 12/03（周四桶首读 40 篇；MemRSI 与 Green CI 两篇深读）](/research-notes/2026-12-03-hf-daily-papers-nov29-dec03) |
 | 2026-12-03 | Note | [Anthropic：没有通用 bug oracle 时怎么找逻辑 bug（Finding logic bugs without general-purpose bug oracles）](/research-notes/2026-12-03-blog-anthropic-logic-bugs) |
 | 2026-12-02 | Note | [METR：拿自己的一次越界跑练习事故调查（2026-12-01 研究笔记）](/research-notes/2026-12-02-blog-metr-incident-investigation-practice) |
 | 2026-12-02 | Note | [HF Daily Papers：11/28 ~ 12/02（周三桶 81 篇；早班被杀，本份是当日唯一一份）](/research-notes/2026-12-02-hf-daily-papers-nov28-dec02) |
-| 2026-12-01 | Note | [HF Daily Papers：12/01 当日第二跑（周二桶 49 → 85）](/research-notes/2026-12-01-hf-daily-papers-dec01b) |
 <!-- AUTO:RECENT:END -->
