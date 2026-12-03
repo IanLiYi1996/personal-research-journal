@@ -38,6 +38,13 @@ CATEGORIES = [
                # and by the one placement already on record; Developer Tools is the
                # subject-domain alternative. Measured: exactly 1 flip, the target, 0 collateral.
                "devops agent",
+               # AWS Ops Agent (12-03): seven Ops Agent items in one run filed AI/ML 3 /
+               # Management 3 / Security 1, each by whatever body or object word it named
+               # (Well-Architected, FinOps, "code change risk"). Earlier Ops Agent rows were
+               # 10 of 13 in AI/ML. Pinned with DevOps Agent; \b keeps "devops agent" /
+               # "finops agent" from matching it. Measured: feed 4 flips, 1,525 history
+               # titles 7 flips, all Ops Agent subjects, 0 collateral.
+               "ops agent",
                # AWS Transform (agentic AI migration/modernisation service) had no keyword
                # and its 5 historical items scattered over 4 categories: AI/ML 2 (08-03,
                # 08-28), Database 1 (08-03, "...to Aurora PostgreSQL"), Compute 1 (08-06),

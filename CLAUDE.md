@@ -1188,6 +1188,10 @@ merge-write 保住的是**生成章节之外的 `## ` 段落**（`GENERATED_SECT
 
 Placement Insights 因正文 S3 落 Storage；历史散在 其他 / Security / Compute / Management / Storage。已加 `gamelift` → Compute（众数、跑在 EC2 上）。feed 1 翻转 0 附带；1135 条历史标题 8 翻转全是 GameLift；守卫 Bedrock / S3 / Config 提及时保主体。
 
+#### ⭐ 第三十一例（2026-12-03）：AWS Ops Agent，主体无关键词、一天七条散三类
+
+re:Invent 第二天七条 Ops Agent 公告分到 AI/ML 3 / Management 3 / Security 1（各由 Well-Architected / FinOps / "code change risk" 决定）。已加 `ops agent` → AI/ML（与 `devops agent` 同钉，历史 10/13 在 AI/ML）。feed 4 翻转、1,525 条历史标题 7 翻转，全是目标、0 附带；`\b` 不误配 devops / finops agent。
+
 #### ⭐ impact 第七个失效（2026-12-02）：`now available in gated preview` 被区域规则评 Low，改成规则而非再加短语
 
 按 09-30 的退出条件（第四种产品语境出现时量规则）：加 `NON_REGIONAL_RE`（gated/public/limited/private preview · the console · AWS Partner Central · the SageMaker AI Studio）取代单一的 `now available in preview` 排除。全部 1,611 条历史 digest 标题上 218 个区域命中里恰好 8 处翻转、全是产品/发布阶段语境；当日 feed 恰好 1 处翻转（Bedrock Gateway ＋ smart routing，Low → High）。剩余 `now available in` 标题全是 Region / GovCloud / Sovereign Cloud / additional regions。

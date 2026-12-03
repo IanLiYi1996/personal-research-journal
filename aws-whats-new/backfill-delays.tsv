@@ -556,3 +556,13 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-02 09:03	2026-12-01 08:08	0.9	24.9	https://aws.amazon.com/about-aws/whats-new/2026/12/high-frequency-graviton5-ec2-x9gdz/
 2026-12-02 09:03	2026-12-01 08:19	0.7	24.7	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-continuum-for-agents-gated-preview/
 2026-12-02 09:03	2026-12-01 08:54	0.2	24.2	https://aws.amazon.com/about-aws/whats-new/2026/12/ai-cost-governance/
+2026-12-03 09:03	2026-12-02 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/well-architected-optimization/
+2026-12-03 09:03	2026-12-02 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-constellations/
+2026-12-03 09:03	2026-12-02 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/announcing-database-cluster-groups-amazon-aurora-mysql-preview/
+2026-12-03 09:03	2026-12-02 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-adds-domain-expertise/
+2026-12-03 09:03	2026-12-02 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-directed-mitigation-plans/
+2026-12-03 09:03	2026-12-02 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-aurora-data-groups/
+2026-12-03 09:03	2026-12-02 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-s3-tables-preview/
+2026-12-03 09:03	2026-12-02 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/ai-factories-frontiermodels-on-premises/
+2026-12-03 09:03	2026-12-02 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-global-shared-delivery/
+2026-12-03 09:03	2026-12-02 08:24	0.7	24.7	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/
