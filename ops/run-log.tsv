@@ -373,3 +373,5 @@ ts_utc	task	phase	detail
 2026-12-03 08:15	hf	done	nov29-dec03 window296 A47 B128 33 papers 2 deep dives (MemRSI, Green CI); ingest 33/33 (first pass killed at 25 by bg limit)
 2026-12-03 08:16	reddit	start	probe-first
 2026-12-03 08:16	reddit	done	FAILED upstream RSS: www 404 Atom Not Found / old.reddit 403; day 9; no digest; posts=0
+2026-12-03 08:22	tech-blogs	start	
+2026-12-03 08:32	tech-blogs	done	W49f: 182 merged / 56 real-new; deep dive anthropic logic bugs; PQC NSA advisory 5 sources; arXiv cs.AI 403; qbitai 0 loss
