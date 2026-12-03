@@ -369,3 +369,5 @@ ts_utc	task	phase	detail
 2026-12-02 09:05	aws	done	34 items (14+20B), impact fix #7
 2026-12-02 17:41	hf	start	pm run
 2026-12-02 17:53	hf	done	nov28-dec02 (am run killed exit143, this is day's only digest): 12-02 bucket 50->81, A=90 vs hf56 / 31 intraday, B=118 B-A=28, 39 ingested 2935->2974, deep dives Freehand + Taught Alike, verify 5/5
+2026-12-03 07:57	hf	start	am 07:57 systemd
+2026-12-03 08:15	hf	done	nov29-dec03 window296 A47 B128 33 papers 2 deep dives (MemRSI, Green CI); ingest 33/33 (first pass killed at 25 by bg limit)
