@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-04 | Note | [OpenAI《How we measure alignment》× Anthropic《Containing AI agents with honeytokens》](/research-notes/2026-12-04-blog-alignment-measurement-honeytokens) |
 | 2026-12-04 | Note | [HF Daily Papers：11/30 ~ 12/04（周五首读 45 篇；同一个问题被问了五次：结果从哪里来）](/research-notes/2026-12-04-hf-daily-papers-nov30-dec04) |
 | 2026-12-03 | Note | [HF Daily Papers：12/03 当日第二跑（周四桶 40 → 57）](/research-notes/2026-12-03-hf-daily-papers-dec03b) |
 | 2026-12-03 | Note | [HF Daily Papers：11/29 ~ 12/03（周四桶首读 40 篇；MemRSI 与 Green CI 两篇深读）](/research-notes/2026-12-03-hf-daily-papers-nov29-dec03) |
 | 2026-12-03 | Note | [Anthropic：没有通用 bug oracle 时怎么找逻辑 bug（Finding logic bugs without general-purpose bug oracles）](/research-notes/2026-12-03-blog-anthropic-logic-bugs) |
-| 2026-12-02 | Note | [METR：拿自己的一次越界跑练习事故调查（2026-12-01 研究笔记）](/research-notes/2026-12-02-blog-metr-incident-investigation-practice) |
 <!-- AUTO:RECENT:END -->
