@@ -144,4 +144,5 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF Daily Papers：12/03 当日第二跑（周四桶 40 → 57）](/research-notes/2026-12-03-hf-daily-papers-dec03b.md)
 - [HF Daily Papers：11/29 ~ 12/03（周四桶首读 40 篇；MemRSI 与 Green CI 两篇深读）](/research-notes/2026-12-03-hf-daily-papers-nov29-dec03.md)
 - [OpenAI《How we measure alignment》× Anthropic《Containing AI agents with honeytokens》](/research-notes/2026-12-04-blog-alignment-measurement-honeytokens.md)
+- [HF Daily Papers：12/04 当日第二跑（周五桶 45 → 67）](/research-notes/2026-12-04-hf-daily-papers-dec04b.md)
 - [HF Daily Papers：11/30 ~ 12/04（周五首读 45 篇；同一个问题被问了五次：结果从哪里来）](/research-notes/2026-12-04-hf-daily-papers-nov30-dec04.md)
