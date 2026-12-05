@@ -391,3 +391,5 @@ ts_utc	task	phase	detail
 2026-12-04 17:47	hf	done	dec04b: 12-04 45->67, A=22 B=120, 28 papers, 2 deep dives, verify 5/5 pass
 2026-12-05 07:57	hf	start	manual-trigger
 2026-12-05 08:04	hf	done	dec01-dec05: A=11 B=96, 23 papers, 2 deep dives (TMin, Copanion)
+2026-12-05 08:13	reddit	start	probe-first
+2026-12-05 08:14	reddit	done	FAILED upstream RSS: www 404 Atom Not Found, old 302 login (day 11); posts=0 not fetched
