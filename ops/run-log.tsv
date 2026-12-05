@@ -397,3 +397,5 @@ ts_utc	task	phase	detail
 2026-12-05 08:29	tech-blogs	done	W49j: 46 true-new; deep dive Anthropic loss pacing; LW cap-bound 8.4h; QbitAI RSS stale 2nd day
 2026-12-05 09:03	aws	start	daily
 2026-12-05 09:04	aws	done	1+1B; span 145.1; 12-03 still 0 at day+2
+2026-12-05 17:41	hf	start	17:41 pm run
+2026-12-05 17:48	hf	done	dec05b: A=0 B=73; 20 papers, 20/20 bib; deep dives RoboBuilder, KARD; verify 5/5

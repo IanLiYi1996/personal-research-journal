@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-05-hf-daily-papers-dec01-dec05" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-05-hf-daily-papers-dec05b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-05 | Note | [HF Daily Papers：12/05 当日第二跑（周六下午 A = 0，清 12-01~12-04 残留）](/research-notes/2026-12-05-hf-daily-papers-dec05b) |
 | 2026-12-05 | Note | [HF Daily Papers：12/01 ~ 12/05（周五隔夜回填 + 周六空桶）](/research-notes/2026-12-05-hf-daily-papers-dec01-dec05) |
 | 2026-12-05 | Note | [Anthropic 回应「用预训练 loss 给前沿配速」：公布自家 loss 曲线，并论证 loss 不能单独当闸门](/research-notes/2026-12-05-blog-anthropic-loss-pacing) |
 | 2026-12-04 | Note | [OpenAI《How we measure alignment》× Anthropic《Containing AI agents with honeytokens》](/research-notes/2026-12-04-blog-alignment-measurement-honeytokens) |
 | 2026-12-04 | Note | [HF Daily Papers：12/04 当日第二跑（周五桶 45 → 67）](/research-notes/2026-12-04-hf-daily-papers-dec04b) |
-| 2026-12-04 | Note | [HF Daily Papers：11/30 ~ 12/04（周五首读 45 篇；同一个问题被问了五次：结果从哪里来）](/research-notes/2026-12-04-hf-daily-papers-nov30-dec04) |
 <!-- AUTO:RECENT:END -->
