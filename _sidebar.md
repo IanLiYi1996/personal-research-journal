@@ -8,6 +8,7 @@
   - [OpenClaw-RL: Train Any Agent Simply by Talking](/papers/2026-openclaw-rl.md)
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
+  - [HF Daily Papers：12/06 当日第二跑（A = 0，清掉 12-02~12-04 最后 20 篇残留）](/research-notes/2026-12-06-hf-daily-papers-dec06b.md)
   - [HF Daily Papers：12/02 ~ 12/06（周日首跑，A = 0，清 12-02~12-04 残留）](/research-notes/2026-12-06-hf-daily-papers-dec02-dec06.md)
   - [METR：OpenAI 的 perplexity 有趋势断点而 ECI / MCI 没有——一个两因子解释](/research-notes/2026-12-06-blog-metr-perplexity-trend-break.md)
   - [HF Daily Papers：12/05 当日第二跑（周六下午 A = 0，清 12-01~12-04 残留）](/research-notes/2026-12-05-hf-daily-papers-dec05b.md)
