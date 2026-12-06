@@ -568,3 +568,4 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-03 09:03	2026-12-02 08:24	0.7	24.7	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-ops-agent-finops/
 2026-12-04 09:03	2026-12-02 20:00	13.1	37.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/
 2026-12-05 09:03	2026-12-02 08:00	49.1	73.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-codedeploy-agent-now-supports-macos/
+2026-12-06 09:03	2026-12-04 21:43	11.3	35.3	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/
