@@ -1345,6 +1345,7 @@ curl -s -G "https://aws.amazon.com/api/dirs/items/search" \
   - ⚠️ **2026-12-03 第九天（周四）**：www 404（Atom Not Found）· old.reddit 403（第二次 403，11-28 之后）⟹ 未产出、未抓 12 子版。
   - ⚠️ **2026-12-04 第十天（周五）**：www 404（Atom Not Found）· old.reddit 302 → `/login/?reason=lor2` ⟹ 未产出、未抓 12 子版。
   - ⚠️ **2026-12-05 第十一天（周六）**：www 404（Atom Not Found）· old.reddit 302 → `/login/?reason=lor2` ⟹ 未产出、未抓 12 子版。
+  - ⚠️ **2026-12-06 第十二天（周日）**：www 404（Atom Not Found）· old.reddit 302 → `/login/?reason=lor2` ⟹ 未产出、未抓 12 子版。
 - **若日后拿到 OAuth 凭证**：凭证存 `~/.reddit/.env`（模板 `~/.reddit/.env.example`），把脚本切回 OAuth 路径即可恢复 score/评论数与跨子版数字排序。
 
 ### Workflow
