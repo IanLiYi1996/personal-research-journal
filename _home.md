@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-06-hf-daily-papers-dec02-dec06" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-06-hf-daily-papers-dec06b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -82,8 +82,8 @@ Datasets, tools, frameworks, and reference materials.
 | Date | Type | Title |
 |------|------|-------|
 | 2026-12-06 | Note | [METR：OpenAI 的 perplexity 有趋势断点而 ECI / MCI 没有——一个两因子解释](/research-notes/2026-12-06-blog-metr-perplexity-trend-break) |
+| 2026-12-06 | Note | [HF Daily Papers：12/06 当日第二跑（A = 0，清掉 12-02~12-04 最后 20 篇残留）](/research-notes/2026-12-06-hf-daily-papers-dec06b) |
 | 2026-12-06 | Note | [HF Daily Papers：12/02 ~ 12/06（周日首跑，A = 0，清 12-02~12-04 残留）](/research-notes/2026-12-06-hf-daily-papers-dec02-dec06) |
 | 2026-12-05 | Note | [HF Daily Papers：12/05 当日第二跑（周六下午 A = 0，清 12-01~12-04 残留）](/research-notes/2026-12-05-hf-daily-papers-dec05b) |
 | 2026-12-05 | Note | [HF Daily Papers：12/01 ~ 12/05（周五隔夜回填 + 周六空桶）](/research-notes/2026-12-05-hf-daily-papers-dec01-dec05) |
-| 2026-12-05 | Note | [Anthropic 回应「用预训练 loss 给前沿配速」：公布自家 loss 曲线，并论证 loss 不能单独当闸门](/research-notes/2026-12-05-blog-anthropic-loss-pacing) |
 <!-- AUTO:RECENT:END -->
