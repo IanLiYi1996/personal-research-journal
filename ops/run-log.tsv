@@ -407,3 +407,5 @@ ts_utc	task	phase	detail
 2026-12-06 08:29	tech-blogs	done	W49l: 19 true new; deep-dive METR perplexity trend break; LW cap-bound 12.4h; qbit 0 loss
 2026-12-06 09:03	aws	start	baton daily
 2026-12-06 09:04	aws	done	0 new + 1 backfill (GLM 5.4); span 169.1 blind
+2026-12-06 17:42	hf	start	17:4x second run
+2026-12-06 17:51	hf	done	dec06b A=0 B=20 20 ingested 3183; RoadState/GRAVITY
