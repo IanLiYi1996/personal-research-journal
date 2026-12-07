@@ -417,3 +417,5 @@ ts_utc	task	phase	detail
 2026-12-07 08:32	tech-blogs	done	W50: 19 true new; deep-dive reverse eval awareness (LW x2, jina); LW cap-bound 8.6h; qbit 0 loss
 2026-12-07 09:03	aws	start	baton daily
 2026-12-07 09:04	aws	done	0 items; mon 4/17; 12-03 still 0 at day+4
+2026-12-07 09:41	cross-digest	start	
+2026-12-07 09:45	cross-digest	done	week=W49 digests=27 (aws7+hf13+tb7, reddit 0/7 FAILED upstream) arcs=7; first week all 36 slots on time; found runlog check blind to hf 12-02 am kill (pm done masks it) and reddit done-FAILED; key synth: 3 own checkers fixed for same upstream-selection-sets-denominator error
