@@ -152,4 +152,5 @@ Naming: `YYYY-MM-DD-title.md`
 - [METR：OpenAI 的 perplexity 有趋势断点而 ECI / MCI 没有——一个两因子解释](/research-notes/2026-12-06-blog-metr-perplexity-trend-break.md)
 - [HF Daily Papers：12/02 ~ 12/06（周日首跑，A = 0，清 12-02~12-04 残留）](/research-notes/2026-12-06-hf-daily-papers-dec02-dec06.md)
 - [HF Daily Papers：12/06 当日第二跑（A = 0，清掉 12-02~12-04 最后 20 篇残留）](/research-notes/2026-12-06-hf-daily-papers-dec06b.md)
+- [「被测时反而更差」：反向评测意识，与 2026 年中失配为何突然变坏](/research-notes/2026-12-07-blog-reverse-eval-awareness.md)
 - [HF Daily Papers：12/03 ~ 12/07（周一首跑，A = B = 27，周末积压的策展批）](/research-notes/2026-12-07-hf-daily-papers-dec03-dec07.md)

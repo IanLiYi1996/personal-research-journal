@@ -1,6 +1,6 @@
 # 文献库索引
 
-> 共 **3210** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3211** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
@@ -16,7 +16,7 @@
 - [高效训练 / 推理](#-) （859）
 - [综述 / Survey](#-survey) （166）
 - [检索增强 / RAG](#-rag) （230）
-- 未分类（251）
+- 未分类（252）
 
 ## 大语言模型 (LLM)
 
@@ -7321,6 +7321,7 @@
 - **2026** [Agents' Last Exam](http://arxiv.org/abs/2606.05405) — Yiyou Sun et al. · arXiv:2606.05405 `{Sun2026Agents}`
 - **2026** [SWE-Touch: Benchmarking Coding Agents When Users Touch the Code](http://arxiv.org/abs/2608.02499) — Yuqiao Tan et al. · arXiv:2608.02499 `{Tan2026Swe}`
 - **2026** [CW-BASS v2: Saturation-Aware Pseudo-Label Selection for Semi-Supervised Segmentation under Foundation-Model Teachers](http://arxiv.org/abs/2608.12773) — Ebenezer Tarubinga et al. · arXiv:2608.12773 `{Tarubinga2026Cw}`
+- **2026** [The Obfuscation Atlas: Mapping Where Honesty Emerges in RLVR with Deception Probes](http://arxiv.org/abs/2602.15515) — Mohammad Taufeeque et al. · arXiv:2602.15515 `{Taufeeque2026Obfuscation}`
 - **2026** [NCP-ArchPreview Technical Report: Moving towards Latent Space Language Models through Next Concept Prediction](http://arxiv.org/abs/2609.10715) — The Intern-NCP Team et al. · arXiv:2609.10715 `{Team2026Ncp}`
 - **2026** [EvalOpt: Evolving Evaluators for Open-Ended Tasks with Human Feedback](http://arxiv.org/abs/2612.02431) — Muzhao Tian et al. · arXiv:2612.02431 `{Tian2026Evalopt}`
 - **2026** [A Theory of Contrastive Learning with Natural Images](http://arxiv.org/abs/2607.07470) — Antonio Torralba et al. · arXiv:2607.07470 `{Torralba2026Theory}`
