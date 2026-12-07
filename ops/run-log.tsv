@@ -411,3 +411,5 @@ ts_utc	task	phase	detail
 2026-12-06 17:51	hf	done	dec06b A=0 B=20 20 ingested 3183; RoadState/GRAVITY
 2026-12-07 07:58	hf	start	12-07 first run
 2026-12-07 08:05	hf	done	12-07 dec03-dec07: bucket 12-07=27, A=B=27, 27 ingested, deep BennuFork+MSA2
+2026-12-07 08:13	reddit	start	probe-first
+2026-12-07 08:13	reddit	done	FAILED probe: www 403 Blocked (new form, was 404 Atom), old 403; no digest
