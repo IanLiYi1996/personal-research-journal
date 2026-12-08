@@ -9,6 +9,7 @@
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
   - [HF Daily Papers：12/04 ~ 12/08（周二早班；12-08 桶首读 30，A = B = 37；agent 越界后在报告里不说，以及 coding agent 当机器人数据工程师）](/research-notes/2026-12-08-hf-daily-papers-dec04-dec08.md)
+  - [给社会科学家发 Claude Code 的随机对照实验：早期采用者更强，随机给的人没变强](/research-notes/2026-12-08-blog-coding-agents-social-science-rct.md)
   - [HF Daily Papers：12/07 当日第二跑（12-07 桶 27 → 50，A = B = 23，两篇讲记忆怎么出事）](/research-notes/2026-12-07-hf-daily-papers-dec07b.md)
   - [HF Daily Papers：12/03 ~ 12/07（周一首跑，A = B = 27，周末积压的策展批）](/research-notes/2026-12-07-hf-daily-papers-dec03-dec07.md)
   - [「被测时反而更差」：反向评测意识，与 2026 年中失配为何突然变坏](/research-notes/2026-12-07-blog-reverse-eval-awareness.md)

@@ -1,11 +1,11 @@
 # 文献库索引
 
-> 共 **3271** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3272** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
 
-- [大语言模型 (LLM)](#-llm-) （1351）
+- [大语言模型 (LLM)](#-llm-) （1352）
 - [智能体 / Agent](#-agent) （764）
 - [强化学习 / RLHF](#-rlhf) （651）
 - [推理 / Reasoning](#-reasoning) （791）
@@ -636,6 +636,7 @@
 - **2026** [Harness Handbook: Making Evolving Agent Harnesses Readable,Navigable, and Editable](http://arxiv.org/abs/2607.13285) — Ruhan Wang et al. · arXiv:2607.13285 `{Wang2026Harness}`
 - **2026** [How Complete Must an Environment Be to Train a Capable GUI Agent?](http://arxiv.org/abs/2611.23946) — Jingxing Wang et al. · arXiv:2611.23946 `{Wang2026How}`
 - **2026** [HRM-Text: Efficient Pretraining Beyond Scaling](http://arxiv.org/abs/2605.20613) — Guan Wang et al. · arXiv:2605.20613 `{Wang2026Hrm}`
+- **2026** [Human-AI Collaboration in Science at Scale: A Global Large-scale Randomized Field Experiment](http://arxiv.org/abs/2605.24180) — Binglu Wang et al. · arXiv:2605.24180 `{Wang2026Human}`
 - **2026** [The Illusion of Visual Tool-Use: A Causal Audit of Thinking with Images](http://arxiv.org/abs/2608.06270) — Zhiheng Wang et al. · arXiv:2608.06270 `{Wang2026Illusion}`
 - **2026** [LegoReview: Scaling Code Review Data with Verification from Pull Request Histories](http://arxiv.org/abs/2612.00862) — Ruoyu Wang et al. · arXiv:2612.00862 `{Wang2026Legoreview}`
 - **2026** [LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents](http://arxiv.org/abs/2612.04831) — Yi Wang et al. · arXiv:2612.04831 `{Wang2026Longmemos}`
