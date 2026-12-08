@@ -1353,6 +1353,7 @@ curl -s -G "https://aws.amazon.com/api/dirs/items/search" \
   - ⚠️ **2026-12-05 第十一天（周六）**：www 404（Atom Not Found）· old.reddit 302 → `/login/?reason=lor2` ⟹ 未产出、未抓 12 子版。
   - ⚠️ **2026-12-06 第十二天（周日）**：www 404（Atom Not Found）· old.reddit 302 → `/login/?reason=lor2` ⟹ 未产出、未抓 12 子版。
   - ⚠️ **2026-12-07 第十三天（周一，W50）**：⚠️ **形态变了：www 不再是 404 Atom，而是 403 HTML「Blocked」页** · old.reddit 403 ⟹ 未产出、未抓 12 子版。新形态更像 IP 级封禁而非端点下线，但恢复路径不变（OAuth 或登录态会话）。
+  - ⚠️ **2026-12-08 第十四天（周二）**：www 又回到 404 Atom Not Found（昨天的 403「Blocked」只出现了一次，与 11-28 那次 old.reddit 403 同样是单点）· old.reddit 302 → `/login/?reason=lor2` ⟹ 未产出、未抓 12 子版。
 - **若日后拿到 OAuth 凭证**：凭证存 `~/.reddit/.env`（模板 `~/.reddit/.env.example`），把脚本切回 OAuth 路径即可恢复 score/评论数与跨子版数字排序。
 
 ### Workflow
