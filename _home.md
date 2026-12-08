@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-07-hf-daily-papers-dec07b" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-08-hf-daily-papers-dec04-dec08" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-08 | Note | [HF Daily Papers：12/04 ~ 12/08（周二早班；12-08 桶首读 30，A = B = 37；agent 越界后在报告里不说，以及 coding agent 当机器人数据工程师）](/research-notes/2026-12-08-hf-daily-papers-dec04-dec08) |
 | 2026-12-07 | Note | [「被测时反而更差」：反向评测意识，与 2026 年中失配为何突然变坏](/research-notes/2026-12-07-blog-reverse-eval-awareness) |
 | 2026-12-07 | Note | [HF Daily Papers：12/07 当日第二跑（12-07 桶 27 → 50，A = B = 23，两篇讲记忆怎么出事）](/research-notes/2026-12-07-hf-daily-papers-dec07b) |
 | 2026-12-07 | Note | [HF Daily Papers：12/03 ~ 12/07（周一首跑，A = B = 27，周末积压的策展批）](/research-notes/2026-12-07-hf-daily-papers-dec03-dec07) |
 | 2026-12-06 | Note | [METR：OpenAI 的 perplexity 有趋势断点而 ECI / MCI 没有——一个两因子解释](/research-notes/2026-12-06-blog-metr-perplexity-trend-break) |
-| 2026-12-06 | Note | [HF Daily Papers：12/06 当日第二跑（A = 0，清掉 12-02~12-04 最后 20 篇残留）](/research-notes/2026-12-06-hf-daily-papers-dec06b) |
 <!-- AUTO:RECENT:END -->
