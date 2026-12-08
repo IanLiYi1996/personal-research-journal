@@ -569,3 +569,9 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-04 09:03	2026-12-02 20:00	13.1	37.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cloud-wan-policy-dry-run/
 2026-12-05 09:03	2026-12-02 08:00	49.1	73.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-codedeploy-agent-now-supports-macos/
 2026-12-06 09:03	2026-12-04 21:43	11.3	35.3	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-glm-5-4/
+2026-12-08 09:03	2026-12-07 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/connect-customer-multilingual-analytics/
+2026-12-08 09:03	2026-12-07 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/connect-real-time-analytics-self-service/
+2026-12-08 09:03	2026-12-07 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/free-tier-credits-amplify-dynamodb/
+2026-12-08 09:03	2026-12-07 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-custom-domain-credentials/
+2026-12-08 09:03	2026-12-07 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-u7i-instances-new-zealand/
+2026-12-08 09:03	2026-12-07 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/claude-sonnet-5-5-japan-cris/
