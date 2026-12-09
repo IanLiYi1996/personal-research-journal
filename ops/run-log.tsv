@@ -435,3 +435,5 @@ ts_utc	task	phase	detail
 2026-12-09 08:07	hf	done	dec05-dec09 A=B=53 37 入库 2 deep dives (ZGCM/HarnessTax)
 2026-12-09 08:13	reddit	start	probe-first
 2026-12-09 08:14	reddit	done	FAILED probe www=404-atom old=302-login; no digest; day15
+2026-12-09 08:22	tech-blogs	start	daily W50
+2026-12-09 08:32	tech-blogs	done	W50d A=54 +1 out-of-feed; LW 10/10 8.7h loss; deep dive OpenAI update-aware reasoning
