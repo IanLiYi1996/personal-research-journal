@@ -433,3 +433,5 @@ ts_utc	task	phase	detail
 2026-12-08 17:47	hf	done	dec08b: 12-08 30->63, A=B=34, 34 added, 2 deep dives
 2026-12-09 07:57	hf	start	dec09 07:57 timer
 2026-12-09 08:07	hf	done	dec05-dec09 A=B=53 37 入库 2 deep dives (ZGCM/HarnessTax)
+2026-12-09 08:13	reddit	start	probe-first
+2026-12-09 08:14	reddit	done	FAILED probe www=404-atom old=302-login; no digest; day15
