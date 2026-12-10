@@ -579,3 +579,8 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-09 09:04	2026-12-08 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/sts-oidc-federation-controls/
 2026-12-09 09:04	2026-12-08 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/healthomics-flexible-accelerator-selection/
 2026-12-09 09:04	2026-12-08 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/s3-tables-cloudwatch-metrics/
+2026-12-10 09:04	2026-12-08 21:40	11.4	35.4	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ecs-console-quick-search/
+2026-12-10 09:04	2026-12-09 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-workload-credentials-provider-failover/
+2026-12-10 09:04	2026-12-09 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/
+2026-12-10 09:04	2026-12-09 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/rds-sql-server-byom-and-developer-edition-enhancements/
+2026-12-10 09:04	2026-12-09 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/eks-cluster-insights-ca-rotation-status/
