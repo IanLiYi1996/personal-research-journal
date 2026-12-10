@@ -1,22 +1,22 @@
 # 文献库索引
 
-> 共 **3343** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3378** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
 
-- [大语言模型 (LLM)](#-llm-) （1378）
-- [智能体 / Agent](#-agent) （780）
-- [强化学习 / RLHF](#-rlhf) （664）
-- [推理 / Reasoning](#-reasoning) （811）
-- [图神经网络 / Graph](#-graph) （344）
-- [扩散 / 生成模型](#-) （545）
-- [多模态 / 视觉语言](#-) （973）
-- [Transformer / 架构](#transformer-) （665）
-- [高效训练 / 推理](#-) （893）
+- [大语言模型 (LLM)](#-llm-) （1391）
+- [智能体 / Agent](#-agent) （793）
+- [强化学习 / RLHF](#-rlhf) （669）
+- [推理 / Reasoning](#-reasoning) （818）
+- [图神经网络 / Graph](#-graph) （345）
+- [扩散 / 生成模型](#-) （550）
+- [多模态 / 视觉语言](#-) （989）
+- [Transformer / 架构](#transformer-) （672）
+- [高效训练 / 推理](#-) （901）
 - [综述 / Survey](#-survey) （168）
-- [检索增强 / RAG](#-rag) （235）
-- 未分类（266）
+- [检索增强 / RAG](#-rag) （238）
+- 未分类（268）
 
 ## 大语言模型 (LLM)
 
@@ -127,8 +127,10 @@
 - **2026** [Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths](http://arxiv.org/abs/2612.11172) — Hen Davidov et al. · arXiv:2612.11172 `{Davidov2026Filtered}`
 - **2026** [StealthBench: Measuring Operational Stealth in Autonomous Offensive-Security Agents](http://arxiv.org/abs/2607.26314) — Ads Dawson et al. · arXiv:2607.26314 `{Dawson2026Stealthbench}`
 - **2026** [PluraMath: Extending Mathematical Reasoning Evaluation Beyond High-Resource Languages](http://arxiv.org/abs/2607.05992) — Daryna Dementieva et al. · arXiv:2607.05992 `{Dementieva2026Pluramath}`
+- **2026** [Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work](http://arxiv.org/abs/2612.15352) — Jiaji Deng et al. · arXiv:2612.15352 `{Deng2026Robot}`
 - **2026** [Frontier models need only one text to unmask its human or AI author](http://arxiv.org/abs/2611.26216) — Atrey Desai et al. · arXiv:2611.26216 `{Desai2026Frontier}`
 - **2026** [Letting Models Manage Their Own Context: Where We Stand](http://arxiv.org/abs/2611.34147) — Alessio Devoto et al. · arXiv:2611.34147 `{Devoto2026Letting}`
+- **2026** [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](http://arxiv.org/abs/2612.11463) — Muxi Diao et al. · arXiv:2612.11463 `{Diao2026Causalvit}`
 - **2026** [$Φ$-Bench: Can Large Language Models Engineer the Infrastructure That Powers Them?](http://arxiv.org/abs/2609.10226) — Leilei Ding et al. · arXiv:2609.10226 `{Ding2026Bench}`
 - **2026** [Beyond the Current Observation: Evaluating Multimodal Large Language Models in Controllable Non-Markov Games](http://arxiv.org/abs/2606.19338) — Shengyuan Ding et al. · arXiv:2606.19338 `{Ding2026Beyond}`
 - **2026** [HyQuant: Hybrid-Precision Quantization for LLM Attention](http://arxiv.org/abs/2608.27875) — Jiatong Ding et al. · arXiv:2608.27875 `{Ding2026Hyquant}`
@@ -146,6 +148,7 @@
 - **2026** [OpenSeeker-v2: Pushing the Limits of Search Agents with Informative and High-Difficulty Trajectories](http://arxiv.org/abs/2605.04036) — Yuwen Du et al. · arXiv:2605.04036 `{Du2026Openseeker}`
 - **2026** [Recognition-Refusal Misalignment in LLMs: Why Models Answer Structurally Unanswerable Questions](http://arxiv.org/abs/2608.29109) — Yucheng Du et al. · arXiv:2608.29109 `{Du2026Recognition}`
 - **2026** [Can Agentic Trading Systems Pay for Their Own Intelligence?](http://arxiv.org/abs/2607.10286) — Qiqi Duan et al. · arXiv:2607.10286 `{Duan2026Can}`
+- **2026** [Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation](http://arxiv.org/abs/2612.13678) — Niladri Shekhar Dutt et al. · arXiv:2612.13678 `{Dutt2026Program2video}`
 - **2026** [To Add Is Machine, To Delete Is Human: Measuring and Mitigating Deletion Avoidance in LLM Code Editing](http://arxiv.org/abs/2607.28887) — Amir M. Ebrahimi et al. · arXiv:2607.28887 `{Ebrahimi2026Add}`
 - **2026** [Don't Drop Dropout: Optimizing Layer Sparsity for Efficient LLM Training and Inference](http://arxiv.org/abs/2609.05275) — Mostafa Elhoushi et al. · arXiv:2609.05275 `{Elhoushi2026Don}`
 - **2026** [Can Dialects Be Steered Like Languages? Sparse Neurons and Distributed Directions in Arabic LLMs](http://arxiv.org/abs/2607.03936) — Kareem Elozeiri et al. · arXiv:2607.03936 `{Elozeiri2026Can}`
@@ -275,6 +278,7 @@
 - **2026** [NeuPAT: Neuron-aware Plasticity Allocation Tuning for Language-Preserving MLLMs](http://arxiv.org/abs/2608.08107) — Jiayue Jin et al. · arXiv:2608.08107 `{Jin2026Neupat}`
 - **2026** [Seeing Motion from the Right Perspective: Improving MLLMs with Question-Aligned Relative Trajectories for 4D Understanding](http://arxiv.org/abs/2612.04349) — Woojeong Jin et al. · arXiv:2612.04349 `{Jin2026Seeing}`
 - **2026** [Toward Generalist Autonomous Research via Hypothesis-Tree Refinement](http://arxiv.org/abs/2606.11926) — Jiajie Jin et al. · arXiv:2606.11926 `{Jin2026Toward}`
+- **2026** [Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation](http://arxiv.org/abs/2612.11322) — Mohan Jing et al. · arXiv:2612.11322 `{Jing2026Not}`
 - **2026** [UrbanGround: From Local Perception to Spatial Agency in a Real-Scale City](http://arxiv.org/abs/2608.27456) — Tianjie Ju et al. · arXiv:2608.27456 `{Ju2026Urbanground}`
 - **2026** [From Atomic Evidence to Logical Composition: Structured Compositional Reasoning over Compound Answer Options](http://arxiv.org/abs/2608.12836) — Obed Junias et al. · arXiv:2608.12836 `{Junias2026Atomic}`
 - **2026** [Information-Aware KV Cache Compression for Long Reasoning](http://arxiv.org/abs/2606.26875) — Jushi Kai et al. · arXiv:2606.26875 `{Kai2026Information}`
@@ -331,6 +335,7 @@
 - **2026** [EvoDuet: Bilevel Co-Evolution of Web Searching and Task Solving for Scientific Discovery](http://arxiv.org/abs/2609.40340) — Young-Jun Lee et al. · arXiv:2609.40340 `{Lee2026Evoduet}`
 - **2026** [Evolution Fine-Tuning: Learning to Discover Across 371 Optimization Tasks](http://arxiv.org/abs/2606.29082) — Young-Jun Lee et al. · arXiv:2606.29082 `{Lee2026Evolution}`
 - **2026** [KronQ: LLM Quantization via Kronecker-Factored Hessian](http://arxiv.org/abs/2607.07964) — Donghyun Lee et al. · arXiv:2607.07964 `{Lee2026Kronq}`
+- **2026** [LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training](http://arxiv.org/abs/2612.03679) — Seungyoon Lee et al. · arXiv:2612.03679 `{Lee2026Lean}`
 - **2026** [Meta-Harness: End-to-End Optimization of Model Harnesses](http://arxiv.org/abs/2603.28052) — Yoonho Lee et al. · arXiv:2603.28052 `{Lee2026Meta}`
 - **2026** [Reading the Unreadable: Text-Aware Image Super-Resolution Needs Reasoning](http://arxiv.org/abs/2611.15449) — Jaeseong Lee et al. · arXiv:2611.15449 `{Lee2026Reading}`
 - **2026** [Rethinking Active Perception with Passive VLMs](http://arxiv.org/abs/2612.03306) — Sangoh Lee et al. · arXiv:2612.03306 `{Lee2026Rethinkinga}`
@@ -425,6 +430,7 @@
 - **2026** [SPADE: Self-Play in Adaptive Synthetic Executable Environments](http://arxiv.org/abs/2608.19197) — Bo Liu et al. · arXiv:2608.19197 `{Liu2026Spade}`
 - **2026** [StreamAPD: Self-Improving Offline Video LLMs for Online Interaction via Agentic Policy Distillation](http://arxiv.org/abs/2612.11333) — Hongbo Liu et al. · arXiv:2612.11333 `{Liu2026Streamapd}`
 - **2026** [StreamPI: Streaming Multimodal Temporal Modeling for Vision-Language-Action Models](http://arxiv.org/abs/2608.26067) — Zhe Liu et al. · arXiv:2608.26067 `{Liu2026Streampi}`
+- **2026** [TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images](http://arxiv.org/abs/2612.13699) — Xiaoyu Liu et al. · arXiv:2612.13699 `{Liu2026Twmi}`
 - **2026** [VIABench: A Comprehensive Video Benchmark Collected from Blind Individuals for Visual Impairment Assistance](http://arxiv.org/abs/2607.14660) — Yunfeng Liu et al. · arXiv:2607.14660 `{Liu2026Viabench}`
 - **2026** [Video-IFBench: Evaluating Instruction Following of Multimodal LLMs in Video Understanding Scenarios](http://arxiv.org/abs/2608.25529) — Hongbo Liu et al. · arXiv:2608.25529 `{Liu2026Video}`
 - **2026** [When Privileged Guidance Misaligns: State-Matched Routing and Contextualized Self-Distillation for Multi-Turn Agents](http://arxiv.org/abs/2608.05219) — Junzhuo Liu et al. · arXiv:2608.05219 `{Liu2026When}`
@@ -472,6 +478,7 @@
 - **2026** [Chunky Post-Training: Data Driven Failures of Generalization](http://arxiv.org/abs/2602.05910) — Seoirse Murray et al. · arXiv:2602.05910 `{Murray2026Chunky}`
 - **2026** [LUCID: Statistically Grounded Self-Correction for LLM Reasoning Evaluation](http://arxiv.org/abs/2611.31595) — Satiyabooshan Murugaboopathy et al. · arXiv:2611.31595 `{Murugaboopathy2026Lucid}`
 - **2026** [Agent Safety Should Be a Runtime Contract](http://arxiv.org/abs/2608.11274) — Albus W. Ng et al. · arXiv:2608.11274 `{Ng2026Agent}`
+- **2026** [Learning to Reason over Long-Horizon Personal Visual Data](http://arxiv.org/abs/2612.15482) — Thao Nguyen et al. · arXiv:2612.15482 `{Nguyen2026Learninga}`
 - **2026** [MemOnce: A Scalable Memory Architecture for Large Language Models](http://arxiv.org/abs/2611.27973) — Chang Nie et al. · arXiv:2611.27973 `{Nie2026Memonce}`
 - **2026** [PersonaVLM: Long-Term Personalized Multimodal LLMs](http://arxiv.org/abs/2604.13074) — Chang Nie et al. · arXiv:2604.13074 `{Nie2026Personavlm}`
 - **2026** [Code as Agent Harness](http://arxiv.org/abs/2605.18747) — Xuying Ning et al. · arXiv:2605.18747 `{Ning2026Code}`
@@ -502,6 +509,7 @@
 - **2026** [Best Practice Critic Optimization](http://arxiv.org/abs/2608.23566) — Penghui Qi et al. · arXiv:2608.23566 `{Qi2026Best}`
 - **2026** [NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature](http://arxiv.org/abs/2611.38050) — Heli Qi et al. · arXiv:2611.38050 `{Qi2026Nl2repo}`
 - **2026** [AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks](http://arxiv.org/abs/2609.38288) — Hongjin Qian et al. · arXiv:2609.38288 `{Qian2026Arex}`
+- **2026** [OpticsLab: Can LLM Agents Run Laboratory Experiments?](http://arxiv.org/abs/2612.13082) — Hongjin Qian et al. · arXiv:2612.13082 `{Qian2026Opticslab}`
 - **2026** [Agent Retrieval Bench: Evaluating Repository Context Retrieval for Coding Agents](http://arxiv.org/abs/2607.24882) — Bowen Qin et al. · arXiv:2607.24882 `{Qin2026Agent}`
 - **2026** [Near-Future Policy Optimization](http://arxiv.org/abs/2604.20733) — Chuanyu Qin et al. · arXiv:2604.20733 `{Qin2026Near}`
 - **2026** [StateM: Reaching 95.3% Raw Accuracy, or a \$15 Frontier Run, on Terminal-Bench 2.1 via Harness Scaling](http://arxiv.org/abs/2608.15089) — Ziheng Qin et al. · arXiv:2608.15089 `{Qin2026Statem}`
@@ -525,6 +533,7 @@
 - **2026** [Enoki: Efficient Multi-Level Hallucination Detection](http://arxiv.org/abs/2609.00581) — Elisei Rykov et al. · arXiv:2609.00581 `{Rykov2026Enoki}`
 - **2026** [Efficient Knowledge Distillation for LLMs: Offline Top-K Logits and a Fused Chunked KL Loss](http://arxiv.org/abs/2608.03796) — Bakbergen Ryskulov et al. · arXiv:2608.03796 `{Ryskulov2026Efficient}`
 - **2026** [Evidential Graph Reasoning for LLM Factuality: A Belief-Function Fusion of Retrieved Triples](http://arxiv.org/abs/2612.06456) — Afshin Sadeghi et al. · arXiv:2612.06456 `{Sadeghi2026Evidential}`
+- **2026** [Reading and Writing: Testing Natural Language as a Causal Channel for Refusal](http://arxiv.org/abs/2612.08720) — Ruqiya Bin Safi et al. · arXiv:2612.08720 `{Safi2026Reading}`
 - **2026** [EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability](http://arxiv.org/abs/2612.01881) — Dolly Sah et al. · arXiv:2612.01881 `{Sah2026Enterprisesim}`
 - **2026** [EvoUndo: Recoverability-Constrained Self-Evolution for LLM Agent Harnesses](http://arxiv.org/abs/2608.28363) — Tanmay Sah et al. · arXiv:2608.28363 `{Sah2026Evoundo}`
 - **2026** [Unlocking Lossless Speedups in LLMs via Discrete Diffusion](http://arxiv.org/abs/2609.04010) — Subham Sekhar Sahoo et al. · arXiv:2609.04010 `{Sahoo2026Unlocking}`
@@ -695,6 +704,7 @@
 - **2026** [ZoomLynx: Learning to Zoom In on What Matters](http://arxiv.org/abs/2611.40816) — Wei Wei et al. · arXiv:2611.40816 `{Wei2026Zoomlynx}`
 - **2026** [LoSoNA: A Benchmark for Local Social Norm Adaptation in Group Conversations](http://arxiv.org/abs/2606.14600) — Mateusz Winiarek et al. · arXiv:2606.14600 `{Winiarek2026Losona}`
 - **2026** [Partition, Prompt, Aggregate: Statistical Self-Consistency in Language Models](http://arxiv.org/abs/2607.15277) — Patrik Wolf et al. · arXiv:2607.15277 `{Wolf2026Partition}`
+- **2026** [Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving](http://arxiv.org/abs/2612.12957) — Jeffrey T. H. Wong et al. · arXiv:2612.12957 `{Wong2026Quantization}`
 - **2026** [WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration](http://arxiv.org/abs/2611.34043) — Kwunhang Wong et al. · arXiv:2611.34043 `{Wong2026Wiser}`
 - **2026** [Aspire: Can Models Self-Evolve from Vague Goals?](http://arxiv.org/abs/2608.31111) — Yuhao Wu et al. · arXiv:2608.31111 `{Wu2026Aspire}`
 - **2026** [Beyond Self-Consistency: Recursive Self-Improvement at Test Time](http://arxiv.org/abs/2611.30965) — Jianyu Wu et al. · arXiv:2611.30965 `{Wu2026Beyond}`
@@ -801,6 +811,7 @@
 - **2026** [Environments as Scaffold: Enriching Feedback to Bootstrap Self-Evolving Agents in Long-Horizon Tasks](http://arxiv.org/abs/2609.08404) — Hongbang Yuan et al. · arXiv:2609.08404 `{Yuan2026Environments}`
 - **2026** [Graph-Based Chain-of-Thought Pruning for Reducing Redundant Reflections in Reasoning LLMs](http://arxiv.org/abs/2604.05643) — Hongyuan Yuan et al. · arXiv:2604.05643 `{Yuan2026Graph}`
 - **2026** [Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget](http://arxiv.org/abs/2612.00985) — Henry Yuan et al. · arXiv:2612.00985 `{Yuan2026Manina}`
+- **2026** [SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale](http://arxiv.org/abs/2612.14240) — Haobo Yuan et al. · arXiv:2612.14240 `{Yuan2026Samtok}`
 - **2026** [FactReview: Evidence-Grounded Peer Review with Execution-Based Claim Verification](http://arxiv.org/abs/2604.04074) — Ling Yue et al. · arXiv:2604.04074 `{Yue2026Factreview}`
 - **2026** [Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes](http://arxiv.org/abs/2612.02380) — Liang Yue et al. · arXiv:2612.02380 `{Yue2026Taught}`
 - **2026** [Learning to Discover at Test Time](http://arxiv.org/abs/2601.16175) — Mert Yuksekgonul et al. · arXiv:2601.16175 `{Yuksekgonul2026Learning}`
@@ -861,6 +872,7 @@
 - **2026** [Youtu-VL 2.0: Unlocking Native Multimodal Intelligence with Modality-Aware Capacity, Routing, and Memory](http://arxiv.org/abs/2611.40926) — Qinglong Zhang et al. · arXiv:2611.40926 `{Zhang2026Youtu}`
 - **2026** [AutoPILOT: A Visual Agent Harness for Real-Time Gameplay](http://arxiv.org/abs/2611.28202) — Mark Zhao et al. · arXiv:2611.28202 `{Zhao2026Autopilot}`
 - **2026** [Extending One-Step Image Generation from Class Labels to Text via Discriminative Text Representation](http://arxiv.org/abs/2604.18168) — Chenxi Zhao et al. · arXiv:2604.18168 `{Zhao2026Extending}`
+- **2026** [Learning at and Beyond the Competence Boundary for On-Policy Post-Training](http://arxiv.org/abs/2612.06757) — Yilei Zhao et al. · arXiv:2612.06757 `{Zhao2026Learning}`
 - **2026** [Qwen-Image-2.0 Technical Report](http://arxiv.org/abs/2605.10730) — Bing Zhao et al. · arXiv:2605.10730 `{Zhao2026Qwen}`
 - **2026** [Realtime-Venus: A full-duplex interaction system with asynchronous delegation](http://arxiv.org/abs/2609.13814) — Ruixiang Zhao et al. · arXiv:2609.13814 `{Zhao2026Realtime}`
 - **2026** [ResearchStudio-Idea: An Evidence-Grounded Research-Ideation Skill Suite from ML Conference Outcomes](http://arxiv.org/abs/2607.04439) — Qihao Zhao et al. · arXiv:2607.04439 `{Zhao2026Researchstudio}`
@@ -902,6 +914,7 @@
 - **2026** [Escaping the Self-Confirmation Trap: An Execute-Distill-Verify Paradigm for Agentic Experience Learning](http://arxiv.org/abs/2606.24428) — Shiding Zhu et al. · arXiv:2606.24428 `{Zhu2026Escaping}`
 - **2026** [LightThinker++: From Reasoning Compression to Memory Management](http://arxiv.org/abs/2604.03679) — Yuqi Zhu et al. · arXiv:2604.03679 `{Zhu2026Lightthinker}`
 - **2026** [LLaDA MoE v2: Scaling Mixture-of-Experts Diffusion Language Models](http://arxiv.org/abs/2608.03457) — Fengqi Zhu et al. · arXiv:2608.03457 `{Zhu2026Llada}`
+- **2026** [MedSWE-Bench: A Benchmark for Biomedical Software Engineering Agents](http://arxiv.org/abs/2612.01540) — Zhaoyang Zhu et al. · arXiv:2612.01540 `{Zhu2026Medswe}`
 - **2026** [Mixture-of-Loops Transformer](http://arxiv.org/abs/2611.34923) — Lianghui Zhu et al. · arXiv:2611.34923 `{Zhu2026Mixture}`
 - **2026** [MMOOC: A Comprehensive Benchmark for Out-of-Context Evaluation in Multimodal Large Language Models](http://arxiv.org/abs/2607.27637) — Wenjie Zhu et al. · arXiv:2607.27637 `{Zhu2026Mmooc}`
 - **2026** [MobilePA-Bench: Benchmarking Mobile Planner Agents on Complex Real-World Tasks](http://arxiv.org/abs/2608.23035) — Yi Zhu et al. · arXiv:2608.23035 `{Zhu2026Mobilepa}`
@@ -1471,6 +1484,7 @@
 - **2026** [MAGPIE: Agentic Multi-Reference Image Generation via Executable Scene Construction](http://arxiv.org/abs/2611.32462) — Yifan Dai et al. · arXiv:2611.32462 `{Dai2026Magpie}`
 - **2026** [SKILLER: Language-Level Reinforcement Learning for Reusable Skill Extraction in Small Language Models](http://arxiv.org/abs/2608.10538) — Chenhao Dang et al. · arXiv:2608.10538 `{Dang2026Skiller}`
 - **2026** [StealthBench: Measuring Operational Stealth in Autonomous Offensive-Security Agents](http://arxiv.org/abs/2607.26314) — Ads Dawson et al. · arXiv:2607.26314 `{Dawson2026Stealthbench}`
+- **2026** [Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work](http://arxiv.org/abs/2612.15352) — Jiaji Deng et al. · arXiv:2612.15352 `{Deng2026Robot}`
 - **2026** [UnboundRun: Real-Time Endless Parkour Worlds with 3D Visibility-Guided Memory](http://arxiv.org/abs/2612.02942) — Xiyao Deng et al. · arXiv:2612.02942 `{Deng2026Unboundrun}`
 - **2026** [Letting Models Manage Their Own Context: Where We Stand](http://arxiv.org/abs/2611.34147) — Alessio Devoto et al. · arXiv:2611.34147 `{Devoto2026Letting}`
 - **2026** [Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries](http://arxiv.org/abs/2611.27112) — Sandeep Dhuri et al. · arXiv:2611.27112 `{Dhuri2026Markdown}`
@@ -1537,6 +1551,7 @@
 - **2026** [Helping Music Co-Creation Agents 'Listen' Well: Hierarchical Self-Supervised World Models for Understanding and Generation](http://arxiv.org/abs/2608.04378) — Scott H. Hawley et al. · arXiv:2608.04378 `{Hawley2026Helping}`
 - **2026** [ACAP: Asynchronous Coding Agents for Efficient Robot Control](http://arxiv.org/abs/2611.31205) — Zexin He et al. · arXiv:2611.31205 `{He2026Acap}`
 - **2026** [Agent Lightning v1.0: Towards Harnessed Agentic RL](http://arxiv.org/abs/2608.17528) — Zhiyuan He et al. · arXiv:2608.17528 `{He2026Agent}`
+- **2026** [AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents](http://arxiv.org/abs/2612.10395) — Jianbiao He et al. · arXiv:2612.10395 `{He2026Autoresearch}`
 - **2026** [DataFlow-Harness: A Grounded Code-Agent Platform for Constructing Editable LLM Data Pipelines](http://arxiv.org/abs/2607.16617) — Runming He et al. · arXiv:2607.16617 `{He2026Dataflow}`
 - **2026** [DriveZero: End-to-End Driving Beyond Human Demonstrations](http://arxiv.org/abs/2609.06055) — Hao He et al. · arXiv:2609.06055 `{He2026Drivezero}`
 - **2026** [Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation](http://arxiv.org/abs/2611.41909) — Xu He et al. · arXiv:2611.41909 `{He2026Semantic}`
@@ -1696,6 +1711,7 @@
 - **2026** [SkillsVote: Lifecycle Governance of Agent Skills from Collection, Recommendation to Evolution](http://arxiv.org/abs/2605.18401) — Hongyi Liu et al. · arXiv:2605.18401 `{Liu2026Skillsvote}`
 - **2026** [SoL-Pi: Recursively Scaling Auto-Research Loops for Efficient Agent Harness](http://arxiv.org/abs/2609.20519) — Haozhe Liu et al. · arXiv:2609.20519 `{Liu2026Sol}`
 - **2026** [SPADE: Self-Play in Adaptive Synthetic Executable Environments](http://arxiv.org/abs/2608.19197) — Bo Liu et al. · arXiv:2608.19197 `{Liu2026Spade}`
+- **2026** [TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images](http://arxiv.org/abs/2612.13699) — Xiaoyu Liu et al. · arXiv:2612.13699 `{Liu2026Twmi}`
 - **2026** [When Agents Slow Down: Understanding LLM Agents' Test-Time Strategies via Elo-per-token Analysis](http://arxiv.org/abs/2609.15309) — Kaiyuan Liu et al. · arXiv:2609.15309 `{Liu2026Whena}`
 - **2026** [RoboRecast: Intent-Preserving Demonstration Augmentation via Diagnosis-Driven Optimization](http://arxiv.org/abs/2611.32622) — Yushi Long et al. · arXiv:2611.32622 `{Long2026Roborecast}`
 - **2026** [Robots Should Not Start Over](http://arxiv.org/abs/2612.05284) — Zeyu Lou et al. · arXiv:2612.05284 `{Lou2026Robots}`
@@ -1737,6 +1753,8 @@
 - **2026** [RADIO-ViPE: Online Tightly Coupled Multi-Modal Fusion for Open-Vocabulary Semantic SLAM in Dynamic Environments](http://arxiv.org/abs/2604.26067) — Zaid Nasser et al. · arXiv:2604.26067 `{Nasser2026Radio}`
 - **2026** [RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop](http://arxiv.org/abs/2611.23855) — Ghadi Nehme et al. · arXiv:2611.23855 `{Nehme2026Robobuilder}`
 - **2026** [Agent Safety Should Be a Runtime Contract](http://arxiv.org/abs/2608.11274) — Albus W. Ng et al. · arXiv:2608.11274 `{Ng2026Agent}`
+- **2026** [Learning to Write Contextualized Visual Memories for Personal AI Agents](http://arxiv.org/abs/2612.15489) — Thao Nguyen et al. · arXiv:2612.15489 `{Nguyen2026Learning}`
+- **2026** [Learning to Reason over Long-Horizon Personal Visual Data](http://arxiv.org/abs/2612.15482) — Thao Nguyen et al. · arXiv:2612.15482 `{Nguyen2026Learninga}`
 - **2026** [Light-Omni: Reflex over Reasoning in Agentic Video Understanding with Long-Term Memory](http://arxiv.org/abs/2607.05511) — Chang Nie et al. · arXiv:2607.05511 `{Nie2026Light}`
 - **2026** [PersonaVLM: Long-Term Personalized Multimodal LLMs](http://arxiv.org/abs/2604.13074) — Chang Nie et al. · arXiv:2604.13074 `{Nie2026Personavlm}`
 - **2026** [Code as Agent Harness](http://arxiv.org/abs/2605.18747) — Xuying Ning et al. · arXiv:2605.18747 `{Ning2026Code}`
@@ -1752,6 +1770,7 @@
 - **2026** [HarnessTax: How Much Does the Harness Matter for Coding Agents?](http://arxiv.org/abs/2612.05657) — Melissa Z. Pan et al. · arXiv:2612.05657 `{Pan2026Harnesstax}`
 - **2026** [Echoverse: Deep, Evolving Environments for Training Computer-Use Agents at Scale](http://arxiv.org/abs/2607.28074) — Yash Pandya et al. · arXiv:2607.28074 `{Pandya2026Echoverse}`
 - **2026** [AutoSaddler: Automatic Harness Optimization with Durable Updates from Agent Execution Traces](http://arxiv.org/abs/2608.23041) — Sungho Park et al. · arXiv:2608.23041 `{Park2026Autosaddler}`
+- **2026** [ClickWise: From Target Presence to Actionability in GUI Grounding](http://arxiv.org/abs/2612.11116) — Yoonsik Park et al. · arXiv:2612.11116 `{Park2026Clickwise}`
 - **2026** [$π\mathbf{R}^2$: Reactive Real-time Flow Policies](http://arxiv.org/abs/2607.26055) — Sungjae Park et al. · arXiv:2607.26055 `{Park2026Mathbfr}`
 - **2026** [Context Clash: Prevalence and Limits of Lightweight Detectors for Cross-Tool Coding-Agent Instruction Conflicts](http://arxiv.org/abs/2612.00485) — Aditi Patodiya et al. · arXiv:2612.00485 `{Patodiya2026Context}`
 - **2026** [SecOPD: Mitigating Adaptive Prompt Injections by On-Policy Distillation](http://arxiv.org/abs/2608.21500) — Yibo Peng et al. · arXiv:2608.21500 `{Peng2026Secopd}`
@@ -1784,6 +1803,7 @@
 - **2026** [Unlocking Lossless Speedups in LLMs via Discrete Diffusion](http://arxiv.org/abs/2609.04010) — Subham Sekhar Sahoo et al. · arXiv:2609.04010 `{Sahoo2026Unlocking}`
 - **2026** [GrepSeek: Training Search Agents for Direct Corpus Interaction](http://arxiv.org/abs/2605.29307) — Alireza Salemi et al. · arXiv:2605.29307 `{Salemi2026Grepseek}`
 - **2026** [VectraYX-Vision-1B: A Sub-2B Spanish/LATAM Cybersecurity Vision-Language Model with Structured Visual Reasoning and Native Tool Use](http://arxiv.org/abs/2608.08477) — Juan S. Santillana et al. · arXiv:2608.08477 `{Santillana2026Vectrayx}`
+- **2026** [Interactive Monitoring: Can Questioning Mitigate Misbehavior?](http://arxiv.org/abs/2611.40052) — Zhengyang Shan et al. · arXiv:2611.40052 `{Shan2026Interactive}`
 - **2026** [Proximal Actor-Critic](http://arxiv.org/abs/2612.10857) — Zikang Shan et al. · arXiv:2612.10857 `{Shan2026Proximal}`
 - **2026** [GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games](http://arxiv.org/abs/2612.05164) — Xiaoran Shang et al. · arXiv:2612.05164 `{Shang2026Gamestation}`
 - **2026** [Programmatic Multimodal Memory: Learning to Read Long Videos with Code](http://arxiv.org/abs/2611.41408) — Xuanming Shang et al. · arXiv:2611.41408 `{Shang2026Programmatic}`
@@ -1915,6 +1935,7 @@
 - **2026** [ZoomLynx: Learning to Zoom In on What Matters](http://arxiv.org/abs/2611.40816) — Wei Wei et al. · arXiv:2611.40816 `{Wei2026Zoomlynx}`
 - **2026** [AVE-Compass: Towards Holistic Evaluation for Audio-Video Editing Abilities](http://arxiv.org/abs/2607.24821) — Yuqing Wen et al. · arXiv:2607.24821 `{Wen2026Ave}`
 - **2026** [OpenRath: Session-Centered Runtime State for Agent Systems](http://arxiv.org/abs/2606.19409) — Fukang Wen et al. · arXiv:2606.19409 `{Wen2026Openrath}`
+- **2026** [Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving](http://arxiv.org/abs/2612.12957) — Jeffrey T. H. Wong et al. · arXiv:2612.12957 `{Wong2026Quantization}`
 - **2026** [Aspire: Can Models Self-Evolve from Vague Goals?](http://arxiv.org/abs/2608.31111) — Yuhao Wu et al. · arXiv:2608.31111 `{Wu2026Aspire}`
 - **2026** [Embo-Harness: Towards Understanding Frontier-Model-as-Policy Harness](http://arxiv.org/abs/2611.31201) — Xiao-Ming Wu et al. · arXiv:2611.31201 `{Wu2026Embo}`
 - **2026** [GameAnything: From Any Inspirations to Playable Game Worlds](http://arxiv.org/abs/2611.29238) — Wenyi Wu et al. · arXiv:2611.29238 `{Wu2026Gameanything}`
@@ -1938,6 +1959,7 @@
 - **2026** [FinanceHarness: Autonomous Financial Deep Research Framework](http://arxiv.org/abs/2607.27853) — Yijia Xiao et al. · arXiv:2607.27853 `{Xiao2026Financeharness}`
 - **2026** [PILOT in the Loop: Live Self-Improvement for Long-Horizon Agents](http://arxiv.org/abs/2608.26530) — Yang Xiao et al. · arXiv:2608.26530 `{Xiao2026Pilot}`
 - **2026** [ResearchStudio-Reel: Automate the Last Mile of Research from Paper to Poster, Video, and Blog](http://arxiv.org/abs/2607.04438) — Lingao Xiao et al. · arXiv:2607.04438 `{Xiao2026Researchstudio}`
+- **2026** [Spec2Repo: Benchmarking Coding Agents on Software Generation from Behavioral Specifications](http://arxiv.org/abs/2612.13254) — Chuan Xiao et al. · arXiv:2612.13254 `{Xiao2026Spec2repo}`
 - **2026** [Zero-Mem: Zero-Token Memory Operations for LLM Agents](http://arxiv.org/abs/2607.29377) — Yilin Xiao et al. · arXiv:2607.29377 `{Xiao2026Zero}`
 - **2026** [DramaFlow: A State-Driven Multi-Agent Pipeline for Industrial Short-Drama Video Production](http://arxiv.org/abs/2612.00084) — Dong Xie et al. · arXiv:2612.00084 `{Xie2026Dramaflow}`
 - **2026** [LiveCraft: Benchmarking Long-Horizon Visual Agents in Real-Time Open Worlds](http://arxiv.org/abs/2611.40397) — Chengxing Xie et al. · arXiv:2611.40397 `{Xie2026Livecraft}`
@@ -1992,6 +2014,7 @@
 - **2026** [RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents](http://arxiv.org/abs/2612.02012) — Kaining Ying et al. · arXiv:2612.02012 `{Ying2026Roboescape}`
 - **2026** [SkillJack: Persistent Skill Backdoors in Self-Evolving Agents](http://arxiv.org/abs/2608.03509) — Zonghao Ying et al. · arXiv:2608.03509 `{Ying2026Skilljack}`
 - **2026** [Structuring Robotic Harnesses Through Adversarial and Collaborative Play](http://arxiv.org/abs/2611.37676) — Hanjun Yoo et al. · arXiv:2611.37676 `{Yoo2026Structuring}`
+- **2026** [Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents](http://arxiv.org/abs/2612.00978) — Shan You et al. · arXiv:2612.00978 `{You2026Kairos3}`
 - **2026** [Co-Evolving Harnesses and Models: On-Policy Correction Helps Weaker Models Catch Up Where Imitation Fails](http://arxiv.org/abs/2609.09134) — Zhou Yu et al. · arXiv:2609.09134 `{Yu2026Co}`
 - **2026** [CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning](http://arxiv.org/abs/2611.40817) — Qize Yu et al. · arXiv:2611.40817 `{Yu2026Codingdino}`
 - **2026** [InSync: Aligning System 1 and System 2 in Agentic Robotics via Reinforcement Learning](http://arxiv.org/abs/2612.04415) — Junwei Yu et al. · arXiv:2612.04415 `{Yu2026Insync}`
@@ -2052,10 +2075,12 @@
 - **2026** [WorldBind: Explicit Correspondence Makes 4D Composition Easy](http://arxiv.org/abs/2612.11686) — Jiahan Zhang et al. · arXiv:2612.11686 `{Zhang2026Worldbind}`
 - **2026** [AutoPILOT: A Visual Agent Harness for Real-Time Gameplay](http://arxiv.org/abs/2611.28202) — Mark Zhao et al. · arXiv:2611.28202 `{Zhao2026Autopilot}`
 - **2026** [Crafter: A Multi-Agent Harness for Editable Scientific Figure Generation from Diverse Inputs](http://arxiv.org/abs/2605.30611) — Haozhe Zhao et al. · arXiv:2605.30611 `{Zhao2026Crafter}`
+- **2026** [Learning at and Beyond the Competence Boundary for On-Policy Post-Training](http://arxiv.org/abs/2612.06757) — Yilei Zhao et al. · arXiv:2612.06757 `{Zhao2026Learning}`
 - **2026** [Memory as Plans: World-Action Modeling with Memory-Grounded Planning](http://arxiv.org/abs/2609.11561) — Sizhe Zhao et al. · arXiv:2609.11561 `{Zhao2026Memory}`
 - **2026** [MiniWorld: Democratizing the Training of Video World Models from Scratch](http://arxiv.org/abs/2608.01127) — Yian Zhao et al. · arXiv:2608.01127 `{Zhao2026Miniworld}`
 - **2026** [SceneActBench: Can Agents Act on the 3D Scenes They See?](http://arxiv.org/abs/2607.22393) — Yifei Zhao et al. · arXiv:2607.22393 `{Zhao2026Sceneactbench}`
 - **2026** [ToolArtist: Tool-Using Unified Multimodal Models for Agentic Image Generation](http://arxiv.org/abs/2608.04436) — Jiahao Zhao et al. · arXiv:2608.04436 `{Zhao2026Toolartist}`
+- **2026** [VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments](http://arxiv.org/abs/2612.11416) — Tiancheng Zhao et al. · arXiv:2612.11416 `{Zhao2026Vlx}`
 - **2026** [Code Any Shape: Feedforward 3D Program Generation from a Single Image](http://arxiv.org/abs/2612.11712) — Zehan Zheng et al. · arXiv:2612.11712 `{Zheng2026Code}`
 - **2026** [Dream-RSI: Recursive Self-Improvement through Evolving Worlds](http://arxiv.org/abs/2609.14858) — Tong Zheng et al. · arXiv:2609.14858 `{Zheng2026Dream}`
 - **2026** [Dream-Folding-Bench: Can Coding Agents Fold Proteins on Their Own?](http://arxiv.org/abs/2612.05675) — Tong Zheng et al. · arXiv:2612.05675 `{Zheng2026Dreama}`
@@ -2087,6 +2112,7 @@
 - **2026** [CanvasAgent: Enabling Complex Image Creation and Editing via Visual Tool Orchestration](http://arxiv.org/abs/2607.05465) — Hairui Zhu et al. · arXiv:2607.05465 `{Zhu2026Canvasagent}`
 - **2026** [Is Deep Research Reliable? Misleading Knowledge Induces False Conclusions](http://arxiv.org/abs/2607.20891) — Pengyu Zhu et al. · arXiv:2607.20891 `{Zhu2026Deep}`
 - **2026** [Escaping the Self-Confirmation Trap: An Execute-Distill-Verify Paradigm for Agentic Experience Learning](http://arxiv.org/abs/2606.24428) — Shiding Zhu et al. · arXiv:2606.24428 `{Zhu2026Escaping}`
+- **2026** [MedSWE-Bench: A Benchmark for Biomedical Software Engineering Agents](http://arxiv.org/abs/2612.01540) — Zhaoyang Zhu et al. · arXiv:2612.01540 `{Zhu2026Medswe}`
 - **2026** [MobilePA-Bench: Benchmarking Mobile Planner Agents on Complex Real-World Tasks](http://arxiv.org/abs/2608.23035) — Yi Zhu et al. · arXiv:2608.23035 `{Zhu2026Mobilepa}`
 - **2026** [NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems](http://arxiv.org/abs/2612.06455) — Kunlun Zhu et al. · arXiv:2612.06455 `{Zhu2026Natureswarm}`
 - **2026** [RSIAgent: Autonomous Exploration for Recursive Self-improvement in New Environments](http://arxiv.org/abs/2609.15364) — Sibo Zhu et al. · arXiv:2609.15364 `{Zhu2026Rsiagent}`
@@ -2278,6 +2304,7 @@
 - **2026** [Towards Robust Reinforcement Learning for Small-Scale Language Model Agents](http://arxiv.org/abs/2607.25091) — Md Rezwanul Haque et al. · arXiv:2607.25091 `{Haque2026Towards}`
 - **2026** [Off-Policy Hindsight Distillation](http://arxiv.org/abs/2612.08251) — Sarthak Harne et al. · arXiv:2612.08251 `{Harne2026Off}`
 - **2026** [Agent Lightning v1.0: Towards Harnessed Agentic RL](http://arxiv.org/abs/2608.17528) — Zhiyuan He et al. · arXiv:2608.17528 `{He2026Agent}`
+- **2026** [AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents](http://arxiv.org/abs/2612.10395) — Jianbiao He et al. · arXiv:2612.10395 `{He2026Autoresearch}`
 - **2026** [DriveZero: End-to-End Driving Beyond Human Demonstrations](http://arxiv.org/abs/2609.06055) — Hao He et al. · arXiv:2609.06055 `{He2026Drivezero}`
 - **2026** [Not All Tokens Deserve Equal Credit: Counterfactual Sensitivity Credit Reallocation for Long-CoT Reasoning](http://arxiv.org/abs/2607.27888) — Qiangqiang He et al. · arXiv:2607.27888 `{He2026Not}`
 - **2026** [Privileged Teachers Were Never About Teaching Knowledge:They Were Thinking Switches All Along](http://arxiv.org/abs/2611.38946) — Qiangqiang He et al. · arXiv:2611.38946 `{He2026Privileged}`
@@ -2323,6 +2350,7 @@
 - **2026** [RECAP: Training Long-horizon LLM Agents with Context Compaction](http://arxiv.org/abs/2611.31258) — Yulun Jiang et al. · arXiv:2611.31258 `{Jiang2026Recap}`
 - **2026** [WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation](http://arxiv.org/abs/2611.34292) — Tianxiang Jiang et al. · arXiv:2611.34292 `{Jiang2026Webvibe}`
 - **2026** [MemSlides: A Hierarchical Memory Driven Agent Framework for Personalized Slide Generation with Multi-turn Local Revision](http://arxiv.org/abs/2606.17162) — Ye Jin et al. · arXiv:2606.17162 `{Jin2026Memslides}`
+- **2026** [Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation](http://arxiv.org/abs/2612.11322) — Mohan Jing et al. · arXiv:2612.11322 `{Jing2026Not}`
 - **2026** [Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation](http://arxiv.org/abs/2610.05608) — Team Kandinsky et al. · arXiv:2610.05608 `{Kandinsky2026Kandinsky}`
 - **2026** [AsyncOPD: How Stale Can On-Policy Distillation Be?](http://arxiv.org/abs/2606.24143) — Wonjun Kang et al. · arXiv:2606.24143 `{Kang2026Asyncopd}`
 - **2026** [Normalized Low-Rank Adaptation](http://arxiv.org/abs/2608.31036) — Jiale Kang et al. · arXiv:2608.31036 `{Kang2026Normalized}`
@@ -2342,6 +2370,7 @@
 - **2026** [Degradation of Language Models under Controlled Load: Synchronization, Rule Execution and Misfires on the Background](http://arxiv.org/abs/2611.27404) — Hennadii Kutomanov et al. · arXiv:2611.27404 `{Kutomanov2026Degradation}`
 - **2026** [Macaron-V1: Towards Open Continual Learning with Self-Improvement and Mixture-of-LoRA](http://arxiv.org/abs/2608.09819) — Mind Lab et al. · arXiv:2608.09819 `{Lab2026Macaron}`
 - **2026** [MinT: Managed Infrastructure for Training and Serving Millions of LLMs](http://arxiv.org/abs/2605.13779) — Mind Lab et al. · arXiv:2605.13779 `{Lab2026Mint}`
+- **2026** [LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training](http://arxiv.org/abs/2612.03679) — Seungyoon Lee et al. · arXiv:2612.03679 `{Lee2026Lean}`
 - **2026** [Zone of Proximal Policy Optimization: Teacher in Prompts, Not Gradients](http://arxiv.org/abs/2606.18216) — Byung-Kwan Lee et al. · arXiv:2606.18216 `{Lee2026Zone}`
 - **2026** [LiT: Towards Efficient Training for Continual Learning Intelligence](http://arxiv.org/abs/2611.41224) — Jingdi Lei et al. · arXiv:2611.41224 `{Lei2026Lit}`
 - **2026** [Achieving Gold-Medal-Level Olympiad Reasoning via Simple and Unified Scaling](http://arxiv.org/abs/2605.13301) — Yafu Li et al. · arXiv:2605.13301 `{Li2026Achieving}`
@@ -2424,6 +2453,7 @@
 - **2026** [Granite Docling V2: Technical Report](http://arxiv.org/abs/2611.37727) — Ahmed Nassar et al. · arXiv:2611.37727 `{Nassar2026Granite}`
 - **2026** [Agent Safety Should Be a Runtime Contract](http://arxiv.org/abs/2608.11274) — Albus W. Ng et al. · arXiv:2608.11274 `{Ng2026Agent}`
 - **2026** [Cross-Space Distillation: Teaching One-Step Students with Modern Diffusion Teachers](http://arxiv.org/abs/2606.32020) — Anh Nguyen et al. · arXiv:2606.32020 `{Nguyen2026Cross}`
+- **2026** [Learning to Write Contextualized Visual Memories for Personal AI Agents](http://arxiv.org/abs/2612.15489) — Thao Nguyen et al. · arXiv:2612.15489 `{Nguyen2026Learning}`
 - **2026** [PersonaVLM: Long-Term Personalized Multimodal LLMs](http://arxiv.org/abs/2604.13074) — Chang Nie et al. · arXiv:2604.13074 `{Nie2026Personavlm}`
 - **2026** [VibeWorlding: Can Multimodal Agents Construct 3D Open Worlds End-to-End?](http://arxiv.org/abs/2608.15265) — Yansong Ning et al. · arXiv:2608.15265 `{Ning2026Vibeworlding}`
 - **2026** [Learning to Solve Hard Problems in RL for LLMs by Never Giving Up](http://arxiv.org/abs/2609.13443) — Michael Noukhovitch et al. · arXiv:2609.13443 `{Noukhovitch2026Learning}`
@@ -2676,6 +2706,7 @@
 - **2026** [Qwen-UI-Agent Technical Report: Toward Next-Generation Real-World Centric Foundation GUI Agents](http://arxiv.org/abs/2607.28227) — Hanzhang Zhou et al. · arXiv:2607.28227 `{Zhou2026Qwen}`
 - **2026** [SpatialCLI: Learning to Reason With Spatial Tools, Then Without Them](http://arxiv.org/abs/2607.27703) — Yang Zhou et al. · arXiv:2607.27703 `{Zhou2026Spatialcli}`
 - **2026** [WeMM-Embedding: WeChat Multi-Modal Embedding Technical Report](http://arxiv.org/abs/2608.24053) — Junjie Zhou et al. · arXiv:2608.24053 `{Zhou2026Wemm}`
+- **2026** [WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](http://arxiv.org/abs/2612.15097) — Junjie Zhou et al. · arXiv:2612.15097 `{Zhou2026Wemma}`
 - **2026** [CanvasAgent: Enabling Complex Image Creation and Editing via Visual Tool Orchestration](http://arxiv.org/abs/2607.05465) — Hairui Zhu et al. · arXiv:2607.05465 `{Zhu2026Canvasagent}`
 - **2026** [DreamX-Creator: Democratizing Native Audio-Video Generation at 2K Resolution](http://arxiv.org/abs/2608.31106) — Jiashu Zhu et al. · arXiv:2608.31106 `{Zhu2026Dreamx}`
 - **2026** [JELLO: Learning to Loop Diffusion Transformers for Reward Alignment](http://arxiv.org/abs/2612.09015) — Leo Zhu et al. · arXiv:2612.09015 `{Zhu2026Jello}`
@@ -2913,6 +2944,7 @@
 - **2026** [SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging](http://arxiv.org/abs/2603.26738) — Guifeng Deng et al. · arXiv:2603.26738 `{Deng2026Sleepvlm}`
 - **2026** [Training-Free Speech-Centric Omni Understanding with Frozen VLMs](http://arxiv.org/abs/2609.04242) — Ankan Deria et al. · arXiv:2609.04242 `{Deria2026Training}`
 - **2026** [Frontier models need only one text to unmask its human or AI author](http://arxiv.org/abs/2611.26216) — Atrey Desai et al. · arXiv:2611.26216 `{Desai2026Frontier}`
+- **2026** [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](http://arxiv.org/abs/2612.11463) — Muxi Diao et al. · arXiv:2612.11463 `{Diao2026Causalvit}`
 - **2026** [SenseNova-U1: Unifying Multimodal Understanding and Generation with NEO-unify Architecture](http://arxiv.org/abs/2605.12500) — Haiwen Diao et al. · arXiv:2605.12500 `{Diao2026Sensenova}`
 - **2026** [$Φ$-Bench: Can Large Language Models Engineer the Infrastructure That Powers Them?](http://arxiv.org/abs/2609.10226) — Leilei Ding et al. · arXiv:2609.10226 `{Ding2026Bench}`
 - **2026** [SAF-OPD: Stable Advantage Fusion for On-Policy Distillation](http://arxiv.org/abs/2607.29209) — Yifan Ding et al. · arXiv:2607.29209 `{Ding2026Saf}`
@@ -2968,6 +3000,7 @@
 - **2026** [CEAA: A Cognitive Embodied Agents Architecture for Interactive Computing Systems](http://arxiv.org/abs/2608.09848) — Aimilios Hadjiliasi et al. · arXiv:2608.09848 `{Hadjiliasi2026Ceaa}`
 - **2026** [When Does Reasoning Help Entity Disambiguation? Small LLMs In-Domain and Under Shift](http://arxiv.org/abs/2611.30334) — Samy Haffoudhi et al. · arXiv:2611.30334 `{Haffoudhi2026When}`
 - **2026** [Cliff: Learning Process Rewards from the First Mistake](http://arxiv.org/abs/2609.02817) — Peixuan Han et al. · arXiv:2609.02817 `{Han2026Cliff}`
+- **2026** [CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction](http://arxiv.org/abs/2612.15486) — Jisang Han et al. · arXiv:2612.15486 `{Han2026Crossbow}`
 - **2026** [Less Detail, Better Answers: Degradation-Driven Prompting for VQA](http://arxiv.org/abs/2604.04838) — Haoxuan Han et al. · arXiv:2604.04838 `{Han2026Less}`
 - **2026** [Modular Cognitive Architecture Emerges in Large Language Models](http://arxiv.org/abs/2608.13567) — Pengrui Han et al. · arXiv:2608.13567 `{Han2026Modular}`
 - **2026** [From Rewarding What Models Say to How They Think: Attention Process Reward Model for LLM Reinforcement Learning](http://arxiv.org/abs/2611.30627) — Kairong Han et al. · arXiv:2611.30627 `{Han2026Rewarding}`
@@ -3013,6 +3046,7 @@
 - **2026** [ExecHMR: Transition-Aware Recovery of Robot-Executable Human Motion with Bidirectional Alignment](http://arxiv.org/abs/2611.38651) — Jamie et al. · arXiv:2611.38651 `{Jamie2026Exechmr}`
 - **2026** [Beneath the Surface of Chains-of-Thought: A Mechanistic Interpretation of Reasoning Operations in LLMs](http://arxiv.org/abs/2609.04753) — Seogyeong Jeong et al. · arXiv:2609.04753 `{Jeong2026Beneath}`
 - **2026** [ClawArena: Benchmarking AI Agents in Evolving Information Environments](http://arxiv.org/abs/2604.04202) — Haonian Ji et al. · arXiv:2604.04202 `{Ji2026Clawarena}`
+- **2026** [Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation](http://arxiv.org/abs/2612.09674) — Yatai Ji et al. · arXiv:2612.09674 `{Ji2026Fuxi}`
 - **2026** [Memory is Reconstructed, Not Retrieved: Graph Memory for LLM Agents](http://arxiv.org/abs/2606.06036) — Shuo Ji et al. · arXiv:2606.06036 `{Ji2026Memory}`
 - **2026** [Group Adaptive Clipping Policy Optimization](http://arxiv.org/abs/2609.00444) — Sheng Jia et al. · arXiv:2609.00444 `{Jia2026Group}`
 - **2026** [OmniJigsaw: Enhancing Omni-Modal Reasoning via Modality-Orchestrated Reordering](http://arxiv.org/abs/2604.08209) — Yiduo Jia et al. · arXiv:2604.08209 `{Jia2026Omnijigsaw}`
@@ -3156,6 +3190,7 @@
 - **2026** [UniMate: One Unified Model to Animate Diverse Skeletons](http://arxiv.org/abs/2609.05415) — Linzhan Mou et al. · arXiv:2609.05415 `{Mou2026Unimate}`
 - **2026** [LUCID: Statistically Grounded Self-Correction for LLM Reasoning Evaluation](http://arxiv.org/abs/2611.31595) — Satiyabooshan Murugaboopathy et al. · arXiv:2611.31595 `{Murugaboopathy2026Lucid}`
 - **2026** [Do Enterprise Systems Need Learned World Models? The Importance of Context to Infer Dynamics](http://arxiv.org/abs/2605.12178) — Jishnu Sethumadhavan Nair et al. · arXiv:2605.12178 `{Nair2026Do}`
+- **2026** [Learning to Reason over Long-Horizon Personal Visual Data](http://arxiv.org/abs/2612.15482) — Thao Nguyen et al. · arXiv:2612.15482 `{Nguyen2026Learninga}`
 - **2026** [Light-Omni: Reflex over Reasoning in Agentic Video Understanding with Long-Term Memory](http://arxiv.org/abs/2607.05511) — Chang Nie et al. · arXiv:2607.05511 `{Nie2026Light}`
 - **2026** [PersonaVLM: Long-Term Personalized Multimodal LLMs](http://arxiv.org/abs/2604.13074) — Chang Nie et al. · arXiv:2604.13074 `{Nie2026Personavlm}`
 - **2026** [Code as Agent Harness](http://arxiv.org/abs/2605.18747) — Xuying Ning et al. · arXiv:2605.18747 `{Ning2026Code}`
@@ -3181,6 +3216,7 @@
 - **2026** [AI4AI at Test-Time: Strong-to-Weak Capability Transfer via Harnesses](http://arxiv.org/abs/2608.12307) — Cheng Qian et al. · arXiv:2608.12307 `{Qian2026Ai4ai}`
 - **2026** [Hierarchical Denoising For Multi-Step Visual Reasoning](http://arxiv.org/abs/2607.15278) — Zezhong Qian et al. · arXiv:2607.15278 `{Qian2026Hierarchical}`
 - **2026** [MoTA: Moment-Tilted Attention for Looped Transformers](http://arxiv.org/abs/2611.39477) — Long Qian et al. · arXiv:2611.39477 `{Qian2026Mota}`
+- **2026** [OpticsLab: Can LLM Agents Run Laboratory Experiments?](http://arxiv.org/abs/2612.13082) — Hongjin Qian et al. · arXiv:2612.13082 `{Qian2026Opticslab}`
 - **2026** [SciAtlas: A Large-Scale Knowledge Graph for Automated Scientific Research](http://arxiv.org/abs/2605.22878) — Shuofei Qiao et al. · arXiv:2605.22878 `{Qiao2026Sciatlas}`
 - **2026** [Beyond Retrieval: Progressive Latent Memory Evolution for Streaming Video Understanding](http://arxiv.org/abs/2609.04131) — Hongyu Qu et al. · arXiv:2609.04131 `{Qu2026Beyond}`
 - **2026** [SPOT: Sparse Probing and Outcome Calibration for On-Policy Distillation](http://arxiv.org/abs/2608.04419) — Zikun Qu et al. · arXiv:2608.04419 `{Qu2026Spot}`
@@ -3401,6 +3437,7 @@
 - **2026** [SPIEval: Evaluating Large Language Models as Mobile Assistants over Scattered Personal Information](http://arxiv.org/abs/2608.10692) — Junjie Ye et al. · arXiv:2608.10692 `{Ye2026Spieval}`
 - **2026** [RAR^2: Reliability-Aware Rubrics as Rewards for Reinforcement Learning](http://arxiv.org/abs/2611.39795) — Zhangyue Yin et al. · arXiv:2611.39795 `{Yin2026Rar}`
 - **2026** [RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents](http://arxiv.org/abs/2612.02012) — Kaining Ying et al. · arXiv:2612.02012 `{Ying2026Roboescape}`
+- **2026** [Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents](http://arxiv.org/abs/2612.00978) — Shan You et al. · arXiv:2612.00978 `{You2026Kairos3}`
 - **2026** [Self-Geometry: GT-Free and Plug-and-Play Test-Time Adaptation for Geometrically Consistent 3D Vision Foundation Models](http://arxiv.org/abs/2608.10708) — Seokhyun Youn et al. · arXiv:2608.10708 `{Youn2026Self}`
 - **2026** [CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning](http://arxiv.org/abs/2611.40817) — Qize Yu et al. · arXiv:2611.40817 `{Yu2026Codingdino}`
 - **2026** [GradCuit: Credit-Assigned Gradient Flow Enables Robust and Interpretable Test-Time Latent Reasoning](http://arxiv.org/abs/2608.02585) — Zhaoxin Yu et al. · arXiv:2608.02585 `{Yu2026Gradcuit}`
@@ -3471,6 +3508,7 @@
 - **2026** [JELLO: Learning to Loop Diffusion Transformers for Reward Alignment](http://arxiv.org/abs/2612.09015) — Leo Zhu et al. · arXiv:2612.09015 `{Zhu2026Jello}`
 - **2026** [LightThinker++: From Reasoning Compression to Memory Management](http://arxiv.org/abs/2604.03679) — Yuqi Zhu et al. · arXiv:2604.03679 `{Zhu2026Lightthinker}`
 - **2026** [LLaDA MoE v2: Scaling Mixture-of-Experts Diffusion Language Models](http://arxiv.org/abs/2608.03457) — Fengqi Zhu et al. · arXiv:2608.03457 `{Zhu2026Llada}`
+- **2026** [MedSWE-Bench: A Benchmark for Biomedical Software Engineering Agents](http://arxiv.org/abs/2612.01540) — Zhaoyang Zhu et al. · arXiv:2612.01540 `{Zhu2026Medswe}`
 - **2026** [MMOOC: A Comprehensive Benchmark for Out-of-Context Evaluation in Multimodal Large Language Models](http://arxiv.org/abs/2607.27637) — Wenjie Zhu et al. · arXiv:2607.27637 `{Zhu2026Mmooc}`
 - **2026** [Native Position Reindexing for Sparse Attention](http://arxiv.org/abs/2611.37952) — Lei Zhu et al. · arXiv:2611.37952 `{Zhu2026Native}`
 - **2026** [Self-Guided Test-Time Training for Long-Context LLMs](http://arxiv.org/abs/2607.09415) — Xinyu Zhu et al. · arXiv:2607.09415 `{Zhu2026Self}`
@@ -3677,6 +3715,7 @@
 - **2026** [Ready Cohorts: Bounding GPU Opportunity and Avoiding Host Round Trips in LLM-Agent Control](http://arxiv.org/abs/2608.12123) — Josef Liyanjun Chen et al. · arXiv:2608.12123 `{Chen2026Ready}`
 - **2026** [TUA-Bench: A Benchmark for General-Purpose Terminal-Use Agents](http://arxiv.org/abs/2606.28480) — Shoufa Chen et al. · arXiv:2606.28480 `{Chen2026Tua}`
 - **2026** [OpenSeeker-v2: Pushing the Limits of Search Agents with Informative and High-Difficulty Trajectories](http://arxiv.org/abs/2605.04036) — Yuwen Du et al. · arXiv:2605.04036 `{Du2026Openseeker}`
+- **2026** [Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation](http://arxiv.org/abs/2612.13678) — Niladri Shekhar Dutt et al. · arXiv:2612.13678 `{Dutt2026Program2video}`
 - **2026** [Graph Engineering in the Era of LLM Agents: From Individual Intelligence to System Intelligence](http://arxiv.org/abs/2608.21156) — Yuyuan Feng et al. · arXiv:2608.21156 `{Feng2026Graph}`
 - **2026** [Power law graph attention: exact generalization of scaled dot-product attention, empirical collapse at inference](http://arxiv.org/abs/2608.10288) — Burc Gokden et al. · arXiv:2608.10288 `{Gokden2026Power}`
 - **2026** [EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents](http://arxiv.org/abs/2612.03276) — Zhifeng Gu et al. · arXiv:2612.03276 `{Gu2026Embodievo}`
@@ -4074,6 +4113,7 @@
 - **2026** [HOG-WAM: Improving Visual Robustness through Future Gradient Prediction](http://arxiv.org/abs/2611.34811) — Boxuan Dong et al. · arXiv:2611.34811 `{Dong2026Hog}`
 - **2026** [Moebius: 0.2B Lightweight Image Inpainting Framework with 10B-Level Performance](http://arxiv.org/abs/2606.19195) — Kangsheng Duan et al. · arXiv:2606.19195 `{Duan2026Moebius}`
 - **2026** [Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling](http://arxiv.org/abs/2611.30728) — Huiran Duan et al. · arXiv:2611.30728 `{Duan2026Same}`
+- **2026** [Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation](http://arxiv.org/abs/2612.13678) — Niladri Shekhar Dutt et al. · arXiv:2612.13678 `{Dutt2026Program2video}`
 - **2026** [LongE2V: Long-Horizon Event-based Video Reconstruction, Prediction, and Frame Interpolation with Video Diffusion Models](http://arxiv.org/abs/2607.08770) — Cheng-De Fan et al. · arXiv:2607.08770 `{Fan2026Longe2v}`
 - **2026** [Sol$^{3}$: Accelerating Video Diffusion for Free via Hierarchical Sparse Attention Routing](http://arxiv.org/abs/2611.32562) — Guoxin Fan et al. · arXiv:2611.32562 `{Fan2026Sol}`
 - **2026** [Flow-OPD: On-Policy Distillation for Flow Matching Models](http://arxiv.org/abs/2605.08063) — Zhen Fang et al. · arXiv:2605.08063 `{Fang2026Flow}`
@@ -4136,6 +4176,7 @@
 - **2026** [4D Human-Scene Reconstruction from Low-Overlap Captures](http://arxiv.org/abs/2607.09125) — Minhyuk Hwang et al. · arXiv:2607.09125 `{Hwang20264d}`
 - **2026** [How Should We Scale Visual Generation at Test Time? Depth, Breadth, and Hybrid Strategies](http://arxiv.org/abs/2612.11710) — Shantanu Jaiswal et al. · arXiv:2612.11710 `{Jaiswal2026How}`
 - **2026** [CodeV: Taming Video Generation via Agentic Coding](http://arxiv.org/abs/2612.07890) — Longbin Ji et al. · arXiv:2612.07890 `{Ji2026Codev}`
+- **2026** [Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation](http://arxiv.org/abs/2612.09674) — Yatai Ji et al. · arXiv:2612.09674 `{Ji2026Fuxi}`
 - **2026** [ABot-World-0: Infinite Interactive World Rollout on a Single Desktop GPU](http://arxiv.org/abs/2607.19191) — Fan Jiang et al. · arXiv:2607.19191 `{Jiang2026Abot}`
 - **2026** [An Empirical Study of Training Pixel-Space Text-to-Image Diffusion Models](http://arxiv.org/abs/2608.16887) — Dengyang Jiang et al. · arXiv:2608.16887 `{Jiang2026Empirical}`
 - **2026** [PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization](http://arxiv.org/abs/2612.02018) — Chenxing Jiang et al. · arXiv:2612.02018 `{Jiang2026Previsworld}`
@@ -4179,6 +4220,7 @@
 - **2026** [Beyond Pixels: Grounding Video World Models with State-Centric Information](http://arxiv.org/abs/2612.07837) — Alyx Liao et al. · arXiv:2612.07837 `{Liao2026Beyond}`
 - **2026** [MegaParts: Scaling Part-Aware 3D Object Generation to 300 Parts via Token-Efficient Autoregressive Modeling](http://arxiv.org/abs/2608.14783) — Manwen Liao et al. · arXiv:2608.14783 `{Liao2026Megaparts}`
 - **2026** [Puffin-World: Scaling a Unified Multimodal Model with Native 3D World States](http://arxiv.org/abs/2609.04196) — Kang Liao et al. · arXiv:2609.04196 `{Liao2026Puffin}`
+- **2026** [Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps](http://arxiv.org/abs/2612.11698) — Chih-Hao Lin et al. · arXiv:2612.11698 `{Lin2026Fantastic}`
 - **2026** [Generative World Renderer at the Speed of Play](http://arxiv.org/abs/2607.18703) — Guixu Lin et al. · arXiv:2607.18703 `{Lin2026Generative}`
 - **2026** [JarvisHub: An Open Harness for Canvas-Native Multimodal Creative Agents](http://arxiv.org/abs/2607.23588) — Yunlong Lin et al. · arXiv:2607.23588 `{Lin2026Jarvishub}`
 - **2026** [MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory](http://arxiv.org/abs/2611.37359) — Ming Lin et al. · arXiv:2611.37359 `{Lin2026Memorenderer}`
@@ -4215,6 +4257,7 @@
 - **2026** [Cross-Space Distillation: Teaching One-Step Students with Modern Diffusion Teachers](http://arxiv.org/abs/2606.32020) — Anh Nguyen et al. · arXiv:2606.32020 `{Nguyen2026Cross}`
 - **2026** [WorldSculpt: Generating Compositional Worlds from Grounded Videos](http://arxiv.org/abs/2609.05416) — Muyao Niu et al. · arXiv:2609.05416 `{Niu2026Worldsculpt}`
 - **2026** [Cosmos 3: Omnimodal World Models for Physical AI](http://arxiv.org/abs/2606.02800) — NVIDIA et al. · arXiv:2606.02800 `{NVIDIA2026Cosmos}`
+- **2026** [Sample&amp;Fuse: Enhancing Feed-Forward 3D Gaussian Splatting Renders with Per-Ray Depth Distributions](http://arxiv.org/abs/2612.13496) — Aaron Olender et al. · arXiv:2612.13496 `{Olender2026Sample}`
 - **2026** [Omni Interaction Agent Technical Report](http://arxiv.org/abs/2609.08977) — Orantqing et al. · arXiv:2609.08977 `{Orantqing2026Omni}`
 - **2026** [iMFPO: Improving Mean Flow Policy Optimization with Drift-Aware Velocity Alignment for Embodied Control](http://arxiv.org/abs/2611.33922) — Lisiyu Pan et al. · arXiv:2611.33922 `{Pan2026Imfpo}`
 - **2026** [RepFusion: Leveraging Multimodal Priors for Denoising in Representation Space](http://arxiv.org/abs/2606.14700) — Xichen Pan et al. · arXiv:2606.14700 `{Pan2026Repfusion}`
@@ -4268,6 +4311,7 @@
 - **2026** [DataClaw0: Agentic Tailoring Multimodal Data from Raw Streams](http://arxiv.org/abs/2606.21337) — Cong Wan et al. · arXiv:2606.21337 `{Wan2026Dataclaw0}`
 - **2026** [Agentic Artifact Creation: Systems, Evaluation, Principles, and Opportunities](http://arxiv.org/abs/2608.28122) — Tianfu Wang et al. · arXiv:2608.28122 `{Wang2026Agentic}`
 - **2026** [Apodex Discovery: Reality Benchmarks and Environments for Evaluating and Building Discoverative Artificial Intelligence](http://arxiv.org/abs/2608.11341) — Brian Wang et al. · arXiv:2608.11341 `{Wang2026Apodex}`
+- **2026** [Coding2Anything](http://arxiv.org/abs/2612.11844) — Ke Wang et al. · arXiv:2612.11844 `{Wang2026Coding2anything}`
 - **2026** [DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering](http://arxiv.org/abs/2611.34671) — Ruixiang Wang et al. · arXiv:2611.34671 `{Wang2026Demofoundry}`
 - **2026** [Distill to Loop: Turning Pretrained Diffusion Transformers into Looped Models with Adjustable Depth](http://arxiv.org/abs/2611.31977) — Chenru Wang et al. · arXiv:2611.31977 `{Wang2026Distill}`
 - **2026** [Evidence-Backed Video Question Answering](http://arxiv.org/abs/2607.11862) — Shijie Wang et al. · arXiv:2607.11862 `{Wang2026Evidence}`
@@ -4649,9 +4693,11 @@
 - **2026** [DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression](http://arxiv.org/abs/2609.19969) — DeepSeek-AI et al. · arXiv:2609.19969 `{DeepSeekAI2026Deepseeka}`
 - **2026** [MaLiang: Painting Playable Game Worlds from Numbers](http://arxiv.org/abs/2611.35782) — Zhiyang Deng et al. · arXiv:2611.35782 `{Deng2026Maliang}`
 - **2026** [MobileMem: Learning from a Year of Mobile Experiences](http://arxiv.org/abs/2608.13606) — Xinle Deng et al. · arXiv:2608.13606 `{Deng2026Mobilemem}`
+- **2026** [Robot Daily Exam: Benchmarking Self-Improving Robot-Use Agents in Daily Work](http://arxiv.org/abs/2612.15352) — Jiaji Deng et al. · arXiv:2612.15352 `{Deng2026Robot}`
 - **2026** [SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging](http://arxiv.org/abs/2603.26738) — Guifeng Deng et al. · arXiv:2603.26738 `{Deng2026Sleepvlm}`
 - **2026** [UnboundRun: Real-Time Endless Parkour Worlds with 3D Visibility-Guided Memory](http://arxiv.org/abs/2612.02942) — Xiyao Deng et al. · arXiv:2612.02942 `{Deng2026Unboundrun}`
 - **2026** [Training-Free Speech-Centric Omni Understanding with Frozen VLMs](http://arxiv.org/abs/2609.04242) — Ankan Deria et al. · arXiv:2609.04242 `{Deria2026Training}`
+- **2026** [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](http://arxiv.org/abs/2612.11463) — Muxi Diao et al. · arXiv:2612.11463 `{Diao2026Causalvit}`
 - **2026** [SenseNova-U1: Unifying Multimodal Understanding and Generation with NEO-unify Architecture](http://arxiv.org/abs/2605.12500) — Haiwen Diao et al. · arXiv:2605.12500 `{Diao2026Sensenova}`
 - **2026** [SenseNova-U1.5: Towards Native Unified Visual Intelligence](http://arxiv.org/abs/2609.11929) — Haiwen Diao et al. · arXiv:2609.11929 `{Diao2026Sensenovaa}`
 - **2026** [Beyond the Current Observation: Evaluating Multimodal Large Language Models in Controllable Non-Markov Games](http://arxiv.org/abs/2606.19338) — Shengyuan Ding et al. · arXiv:2606.19338 `{Ding2026Beyond}`
@@ -4660,6 +4706,7 @@
 - **2026** [LayerRecall: A State-Conditioned Memory Router for Long-Horizon Consistency in Video Generation](http://arxiv.org/abs/2608.28460) — Yixuan Ding et al. · arXiv:2608.28460 `{Ding2026Layerrecall}`
 - **2026** [PlayWorld: Benchmarking World Models with Agent Players over Long-Horizon Objectives](http://arxiv.org/abs/2608.13552) — Kaixin Ding et al. · arXiv:2608.13552 `{Ding2026Playworld}`
 - **2026** [UI-Mate: Advancing Open-Weight Foundation GUI Agents with In-Context Demonstrations](http://arxiv.org/abs/2608.15930) — Zihan Ding et al. · arXiv:2608.15930 `{Ding2026Ui}`
+- **2026** [Exploring Visual Representations for World-Action Models](http://arxiv.org/abs/2612.12528) — Jiacheng Dong et al. · arXiv:2612.12528 `{Dong2026Exploring}`
 - **2026** [Particle Forcing: Guiding Spatio-Temporal Layouts, Learning Physics-Aware Generation](http://arxiv.org/abs/2611.37479) — Liang Dong et al. · arXiv:2611.37479 `{Dong2026Particle}`
 - **2026** [EmbodiedBrain: 3D Visual Harness for Embodied Agents](http://arxiv.org/abs/2611.39655) — Xinze Du et al. · arXiv:2611.39655 `{Du2026Embodiedbrain}`
 - **2026** [LEDGERMIND: Provenance-Constrained Multimodal Agentic Reasoning with a Structured Evidence Ledger](http://arxiv.org/abs/2607.28374) — Enjun Du et al. · arXiv:2607.28374 `{Du2026Ledgermind}`
@@ -4667,6 +4714,7 @@
 - **2026** [Long-Horizon Audio-Visual Generation for Persistent Stories and Interactive Worlds](http://arxiv.org/abs/2608.23383) — Nan Duan et al. · arXiv:2608.23383 `{Duan2026Long}`
 - **2026** [Same Seed, Different Picture? Deciding Early at Low Resolution for Seed-Faithful Few-Step Flow Sampling](http://arxiv.org/abs/2611.30728) — Huiran Duan et al. · arXiv:2611.30728 `{Duan2026Same}`
 - **2026** [VideoPkg: Bringing Code-as-Action to Small Video Agents](http://arxiv.org/abs/2612.06392) — Chengqi Duan et al. · arXiv:2612.06392 `{Duan2026Videopkg}`
+- **2026** [Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation](http://arxiv.org/abs/2612.13678) — Niladri Shekhar Dutt et al. · arXiv:2612.13678 `{Dutt2026Program2video}`
 - **2026** [Factorized Context Attention: From Emulated to Native Grid Probing](http://arxiv.org/abs/2611.32423) — Mohamed Eltahir et al. · arXiv:2611.32423 `{Eltahir2026Factorized}`
 - **2026** [Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation](http://arxiv.org/abs/2611.27689) — Zhenxuan Fan et al. · arXiv:2611.27689 `{Fan2026Embodied}`
 - **2026** [LEAP: Lean as Policy for Verifiable Robot Control](http://arxiv.org/abs/2611.36564) — Weichen Fan et al. · arXiv:2611.36564 `{Fan2026Leap}`
@@ -4734,6 +4782,7 @@
 - **2026** [Attending to Multimodal Generation One Token at a Time](http://arxiv.org/abs/2607.03738) — Varun Gupta et al. · arXiv:2607.03738 `{Gupta2026Attending}`
 - **2026** [Can VLMs Reason When to Stop for Human Safety?](http://arxiv.org/abs/2612.00917) — Ryo Hachiuma et al. · arXiv:2612.00917 `{Hachiuma2026Can}`
 - **2026** [RadContour: Can Frozen Multimodal LLMs Segment 3D Medical Images?](http://arxiv.org/abs/2611.36109) — Abdullah Hamdi et al. · arXiv:2611.36109 `{Hamdi2026Radcontour}`
+- **2026** [CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction](http://arxiv.org/abs/2612.15486) — Jisang Han et al. · arXiv:2612.15486 `{Han2026Crossbow}`
 - **2026** [Explicit Layer Modeling for Video Object Insertion and Layer Decomposition](http://arxiv.org/abs/2607.25802) — Kyujin Han et al. · arXiv:2607.25802 `{Han2026Explicit}`
 - **2026** [Less Detail, Better Answers: Degradation-Driven Prompting for VQA](http://arxiv.org/abs/2604.04838) — Haoxuan Han et al. · arXiv:2604.04838 `{Han2026Less}`
 - **2026** [Revisiting Local Context for Long-Horizon Streaming 3D Reconstruction](http://arxiv.org/abs/2608.27529) — Jiarong Han et al. · arXiv:2608.27529 `{Han2026Revisiting}`
@@ -4789,6 +4838,7 @@
 - **2026** [Weights or Skills? A Survey of Robot-Learning Techniques: from Action-Predicting Weights to Robots that Write their Own Skills](http://arxiv.org/abs/2608.01851) — Gaytri Jena et al. · arXiv:2608.01851 `{Jena2026Weights}`
 - **2026** [CodeV: Taming Video Generation via Agentic Coding](http://arxiv.org/abs/2612.07890) — Longbin Ji et al. · arXiv:2612.07890 `{Ji2026Codev}`
 - **2026** [EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory](http://arxiv.org/abs/2611.36464) — Yiyan Ji et al. · arXiv:2611.36464 `{Ji2026Embodiedexploregym}`
+- **2026** [Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation](http://arxiv.org/abs/2612.09674) — Yatai Ji et al. · arXiv:2612.09674 `{Ji2026Fuxi}`
 - **2026** [EvoMA: Evolving Entity Memory Agent for Consistent Long Video Generation](http://arxiv.org/abs/2612.00098) — Yifei Jia et al. · arXiv:2612.00098 `{Jia2026Evoma}`
 - **2026** [OmniJigsaw: Enhancing Omni-Modal Reasoning via Modality-Orchestrated Reordering](http://arxiv.org/abs/2604.08209) — Yiduo Jia et al. · arXiv:2604.08209 `{Jia2026Omnijigsaw}`
 - **2026** [RePin: Benchmarking Interaction-Grounded Object Memory in Egocentric Video](http://arxiv.org/abs/2612.01173) — Wenqi Jia et al. · arXiv:2612.01173 `{Jia2026Repin}`
@@ -4812,6 +4862,7 @@
 - **2026** [One Editor, Many Edits: A Unified Training-Free Framework for Diverse Video Editing](http://arxiv.org/abs/2609.04190) — Adheesh Sunil Juvekar et al. · arXiv:2609.04190 `{Juvekar2026One}`
 - **2026** [Does VLA Even Know the Basics? Measuring Commonsense and World Knowledge Retention in Vision-Language-Action Models](http://arxiv.org/abs/2606.19297) — Nikita Kachaev et al. · arXiv:2606.19297 `{Kachaev2026Does}`
 - **2026** [Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation](http://arxiv.org/abs/2610.05608) — Team Kandinsky et al. · arXiv:2610.05608 `{Kandinsky2026Kandinsky}`
+- **2026** [Bind-and-Reconstruct Post-Training for VLA In-Context Learning](http://arxiv.org/abs/2612.14355) — Taewook Kang et al. · arXiv:2612.14355 `{Kang2026Bind}`
 - **2026** [DiLE: Discrimination-Aware Latent-Space Learning for Universal Multimodal Embeddings](http://arxiv.org/abs/2611.25419) — Ben Kang et al. · arXiv:2611.25419 `{Kang2026Dile}`
 - **2026** [Perception or Prejudice: Can MLLMs Go Beyond First Impressions of Personality?](http://arxiv.org/abs/2605.22109) — Caixin Kang et al. · arXiv:2605.22109 `{Kang2026Perception}`
 - **2026** [Deterministic, Reproducible Inference in Exact Integer Arithmetic, and Verifiable Distributed Inference as Its Consequence](http://arxiv.org/abs/2611.13730) — Sayed Amir Karim et al. · arXiv:2611.13730 `{Karim2026Deterministic}`
@@ -4870,6 +4921,7 @@
 - **2026** [OPERA: Offline Policy-guided Expert Routing and Adaptation for Universal Biomedical Image Analysis](http://arxiv.org/abs/2607.25108) — Zihan Li et al. · arXiv:2607.25108 `{Li2026Opera}`
 - **2026** [PanoWorld: Real-World Panoramic Generation](http://arxiv.org/abs/2607.09661) — Haoyuan Li et al. · arXiv:2607.09661 `{Li2026Panoworld}`
 - **2026** [From Pixels to States: Rethinking Interactive World Models as Game Engines](http://arxiv.org/abs/2607.14076) — Zhen Li et al. · arXiv:2607.14076 `{Li2026Pixels}`
+- **2026** [PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?](http://arxiv.org/abs/2612.13820) — Yifei Li et al. · arXiv:2612.13820 `{Li2026Psyphys}`
 - **2026** [ReactHuman: A Physics-Grounded Benchmark for Human-Like Reactive Decision-Making in Embodied Multimodal LLMs](http://arxiv.org/abs/2609.10895) — Yizhan Li et al. · arXiv:2609.10895 `{Li2026Reacthuman}`
 - **2026** [ReFocus: Progress-Guided Adaptive Practice for Long-Horizon Robotic Manipulation Reinforcement Learning](http://arxiv.org/abs/2611.32639) — Haoyuan Li et al. · arXiv:2611.32639 `{Li2026Refocus}`
 - **2026** [Rethinking Classifier-Free Guidance in On-Policy Diffusion Distillation](http://arxiv.org/abs/2607.24731) — Bingnan Li et al. · arXiv:2607.24731 `{Li2026Rethinkinga}`
@@ -4902,6 +4954,7 @@
 - **2026** [Simulator-as-Proxy World Model for Robot Manipulation](http://arxiv.org/abs/2611.32786) — Tingting Liao et al. · arXiv:2611.32786 `{Liao2026Simulator}`
 - **2026** [Video-Oasis: Rethinking Evaluation of Video Understanding](http://arxiv.org/abs/2603.29616) — Geuntaek Lim et al. · arXiv:2603.29616 `{Lim2026Video}`
 - **2026** [ActiveMimic: Egocentric Video Pretraining with Active Perception](http://arxiv.org/abs/2606.06194) — Xingyao Lin et al. · arXiv:2606.06194 `{Lin2026Activemimic}`
+- **2026** [Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps](http://arxiv.org/abs/2612.11698) — Chih-Hao Lin et al. · arXiv:2612.11698 `{Lin2026Fantastic}`
 - **2026** [JarvisHub: An Open Harness for Canvas-Native Multimodal Creative Agents](http://arxiv.org/abs/2607.23588) — Yunlong Lin et al. · arXiv:2607.23588 `{Lin2026Jarvishub}`
 - **2026** [LIFE-VLR: Revisiting Formation, Evolution, and Readout in Visual Latent Reasoning](http://arxiv.org/abs/2611.39353) — Hangui Lin et al. · arXiv:2611.39353 `{Lin2026Life}`
 - **2026** [MemoRenderer: Code-Driven Generative World Rendering with Geometry-Aligned Memory](http://arxiv.org/abs/2611.37359) — Ming Lin et al. · arXiv:2611.37359 `{Lin2026Memorenderer}`
@@ -4909,6 +4962,7 @@
 - **2026** [PAT: A Local Physical Agent That Teaches Its Own VLA](http://arxiv.org/abs/2612.04896) — Juyi Lin et al. · arXiv:2612.04896 `{Lin2026Pat}`
 - **2026** [PerceptionBench: Evaluating Atomic Visual Perception in Multimodal Large Language Models](http://arxiv.org/abs/2607.24957) — Zichao Lin et al. · arXiv:2607.24957 `{Lin2026Perceptionbench}`
 - **2026** [Scal3R: Learning Efficient Multi-Relative Pose Query for Scalable Online 3D Reconstruction](http://arxiv.org/abs/2609.04201) — Chin-Yang Lin et al. · arXiv:2609.04201 `{Lin2026Scal3r}`
+- **2026** [Steering Frozen Vision-Language-Action Policies via Training-Free Instruction Write-Back](http://arxiv.org/abs/2612.14234) — Yu-Fan Lin et al. · arXiv:2612.14234 `{Lin2026Steering}`
 - **2026** [RecHarness: A Bandit-Routed Agentic Harness for Self-Evolving Recommender Systems](http://arxiv.org/abs/2607.29241) — Haoran Ling et al. · arXiv:2607.29241 `{Ling2026Recharness}`
 - **2026** [Agentic LongLive: Asynchronous Agentic Memory for Long Video Generation](http://arxiv.org/abs/2611.34907) — Shaoteng Liu et al. · arXiv:2611.34907 `{Liu2026Agentic}`
 - **2026** [An AI4AI Framework for Visual Token Pruning](http://arxiv.org/abs/2608.07193) — Zhen Liu et al. · arXiv:2608.07193 `{Liu2026Ai4ai}`
@@ -4940,6 +4994,7 @@
 - **2026** [StreamAPD: Self-Improving Offline Video LLMs for Online Interaction via Agentic Policy Distillation](http://arxiv.org/abs/2612.11333) — Hongbo Liu et al. · arXiv:2612.11333 `{Liu2026Streamapd}`
 - **2026** [StreamPI: Streaming Multimodal Temporal Modeling for Vision-Language-Action Models](http://arxiv.org/abs/2608.26067) — Zhe Liu et al. · arXiv:2608.26067 `{Liu2026Streampi}`
 - **2026** [Tuna-2: Pixel Embeddings Beat Vision Encoders for Multimodal Understanding and Generation](http://arxiv.org/abs/2604.24763) — Zhiheng Liu et al. · arXiv:2604.24763 `{Liu2026Tuna}`
+- **2026** [TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images](http://arxiv.org/abs/2612.13699) — Xiaoyu Liu et al. · arXiv:2612.13699 `{Liu2026Twmi}`
 - **2026** [VIABench: A Comprehensive Video Benchmark Collected from Blind Individuals for Visual Impairment Assistance](http://arxiv.org/abs/2607.14660) — Yunfeng Liu et al. · arXiv:2607.14660 `{Liu2026Viabench}`
 - **2026** [Video-IFBench: Evaluating Instruction Following of Multimodal LLMs in Video Understanding Scenarios](http://arxiv.org/abs/2608.25529) — Hongbo Liu et al. · arXiv:2608.25529 `{Liu2026Video}`
 - **2026** [O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding](http://arxiv.org/abs/2612.06478) — Qi Long et al. · arXiv:2612.06478 `{Long2026Jat}`
@@ -4982,6 +5037,7 @@
 - **2026** [RADIO-ViPE: Online Tightly Coupled Multi-Modal Fusion for Open-Vocabulary Semantic SLAM in Dynamic Environments](http://arxiv.org/abs/2604.26067) — Zaid Nasser et al. · arXiv:2604.26067 `{Nasser2026Radio}`
 - **2026** [RoboBuilder: Agentic Robot Co-Design with Real-world Video Feedback in the Loop](http://arxiv.org/abs/2611.23855) — Ghadi Nehme et al. · arXiv:2611.23855 `{Nehme2026Robobuilder}`
 - **2026** [DocSEAM: Bidirectional Cross-Page Encoding for Multi-Page Document Understanding](http://arxiv.org/abs/2611.34420) — Hoang-Nhat Nguyen et al. · arXiv:2611.34420 `{Nguyen2026Docseam}`
+- **2026** [Learning to Reason over Long-Horizon Personal Visual Data](http://arxiv.org/abs/2612.15482) — Thao Nguyen et al. · arXiv:2612.15482 `{Nguyen2026Learninga}`
 - **2026** [Light-Omni: Reflex over Reasoning in Agentic Video Understanding with Long-Term Memory](http://arxiv.org/abs/2607.05511) — Chang Nie et al. · arXiv:2607.05511 `{Nie2026Light}`
 - **2026** [PersonaVLM: Long-Term Personalized Multimodal LLMs](http://arxiv.org/abs/2604.13074) — Chang Nie et al. · arXiv:2604.13074 `{Nie2026Personavlm}`
 - **2026** [Code as Agent Harness](http://arxiv.org/abs/2605.18747) — Xuying Ning et al. · arXiv:2605.18747 `{Ning2026Code}`
@@ -5254,6 +5310,7 @@
 - **2026** [Tracking over a Thousand Objects with Frozen SAM](http://arxiv.org/abs/2612.01656) — Kaining Ying et al. · arXiv:2612.01656 `{Ying2026Tracking}`
 - **2026** [WBench: A Comprehensive Multi-turn Benchmark for Interactive Video World Model Evaluation](http://arxiv.org/abs/2605.25874) — Kaining Ying et al. · arXiv:2605.25874 `{Ying2026Wbench}`
 - **2026** [Motion-Language Alignment Without Paired Motion-Text Supervision](http://arxiv.org/abs/2612.06960) — Kaname Yokoyama et al. · arXiv:2612.06960 `{Yokoyama2026Motion}`
+- **2026** [Kairos3.2: Steerability-Centric Scaling of World-Action Pretraining for Reliable Embodied Agents](http://arxiv.org/abs/2612.00978) — Shan You et al. · arXiv:2612.00978 `{You2026Kairos3}`
 - **2026** [3AGameFactory-VFX: Recovering Executable Effect Trees from Text and Video](http://arxiv.org/abs/2612.03822) — Dongge Yu et al. · arXiv:2612.03822 `{Yu20263agamefactory}`
 - **2026** [CodingDINO: Learning to Represent What We See as Code with Agentic Reinforcement Learning](http://arxiv.org/abs/2611.40817) — Qize Yu et al. · arXiv:2611.40817 `{Yu2026Codingdino}`
 - **2026** [Dense Supervision, Sparse Updates: On the Sparsity and Geometry of On-Policy Distillation](http://arxiv.org/abs/2606.13657) — Guo Yu et al. · arXiv:2606.13657 `{Yu2026Dense}`
@@ -5266,6 +5323,7 @@
 - **2026** [ClinFusion: A Vision-Centric Multimodal LLM System for Holistic Medical Understanding](http://arxiv.org/abs/2607.24743) — Hangjie Yuan et al. · arXiv:2607.24743 `{Yuan2026Clinfusion}`
 - **2026** [On the Design Fundamentals of Pixel Text Representation Learning](http://arxiv.org/abs/2609.01147) — Chaohao Yuan et al. · arXiv:2609.01147 `{Yuan2026Design}`
 - **2026** [Manina-4B-HD-1.0: Single-Pass Mobile GUI Grounding at a 1,280-Token Visual Budget](http://arxiv.org/abs/2612.00985) — Henry Yuan et al. · arXiv:2612.00985 `{Yuan2026Manina}`
+- **2026** [SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale](http://arxiv.org/abs/2612.14240) — Haobo Yuan et al. · arXiv:2612.14240 `{Yuan2026Samtok}`
 - **2026** [O-VAD: Industrial Video Anomaly Detection through Object-Centric Tracking and Reasoning](http://arxiv.org/abs/2607.18142) — Mei Yuan et al. · arXiv:2607.18142 `{Yuan2026Vad}`
 - **2026** [PhyCoVE: Benchmarking Physical Counterfactual Video Editing across Diverse Material Dynamics](http://arxiv.org/abs/2611.29184) — Conghan Yue et al. · arXiv:2611.29184 `{Yue2026Phycove}`
 - **2026** [SCENARIO: Physically Controllable Video Generation with Physical Scene Guidance](http://arxiv.org/abs/2611.39719) — Conghan Yue et al. · arXiv:2611.39719 `{Yue2026Scenario}`
@@ -5353,6 +5411,7 @@
 - **2026** [SceneActBench: Can Agents Act on the 3D Scenes They See?](http://arxiv.org/abs/2607.22393) — Yifei Zhao et al. · arXiv:2607.22393 `{Zhao2026Sceneactbench}`
 - **2026** [SimWAM: A Simple World Action Model for End-to-End Autonomous Driving](http://arxiv.org/abs/2608.07468) — Zongchuang Zhao et al. · arXiv:2608.07468 `{Zhao2026Simwam}`
 - **2026** [ToolArtist: Tool-Using Unified Multimodal Models for Agentic Image Generation](http://arxiv.org/abs/2608.04436) — Jiahao Zhao et al. · arXiv:2608.04436 `{Zhao2026Toolartist}`
+- **2026** [VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments](http://arxiv.org/abs/2612.11416) — Tiancheng Zhao et al. · arXiv:2612.11416 `{Zhao2026Vlx}`
 - **2026** [Code Any Shape: Feedforward 3D Program Generation from a Single Image](http://arxiv.org/abs/2612.11712) — Zehan Zheng et al. · arXiv:2612.11712 `{Zheng2026Code}`
 - **2026** [Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild](http://arxiv.org/abs/2611.33145) — Zehan Zheng et al. · arXiv:2611.33145 `{Zheng2026Lost}`
 - **2026** [OneDayAgent: Towards a Long-Horizon Harness for Autonomous Agents](http://arxiv.org/abs/2608.05013) — Jingsheng Zheng et al. · arXiv:2608.05013 `{Zheng2026Onedayagent}`
@@ -5370,6 +5429,7 @@
 - **2026** [UniWorld-View: Large-Baseline View Synthesis via Video Diffusion Models](http://arxiv.org/abs/2608.04701) — Haiyang Zhou et al. · arXiv:2608.04701 `{Zhou2026Uniworld}`
 - **2026** [VisionFoundry: Teaching VLMs Visual Perception with Synthetic Images](http://arxiv.org/abs/2604.09531) — Guanyu Zhou et al. · arXiv:2604.09531 `{Zhou2026Visionfoundry}`
 - **2026** [WeMM-Embedding: WeChat Multi-Modal Embedding Technical Report](http://arxiv.org/abs/2608.24053) — Junjie Zhou et al. · arXiv:2608.24053 `{Zhou2026Wemm}`
+- **2026** [WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](http://arxiv.org/abs/2612.15097) — Junjie Zhou et al. · arXiv:2612.15097 `{Zhou2026Wemma}`
 - **2026** [WorldLeague: Benchmarking Physical Agency](http://arxiv.org/abs/2611.30989) — Xinyang Zhou et al. · arXiv:2611.30989 `{Zhou2026Worldleague}`
 - **2026** [Zero-WAM: In-Context World-Action Modeling from Human Videos for Open-Ended Task Generalization](http://arxiv.org/abs/2608.26103) — Jiaming Zhou et al. · arXiv:2608.26103 `{Zhou2026Zero}`
 - **2026** [Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates](http://arxiv.org/abs/2612.06252) — Xinyue Zhu et al. · arXiv:2612.06252 `{Zhu2026Agentic}`
@@ -5587,12 +5647,15 @@
 - **2026** [SleepVLM: A Rule-Grounded Vision-Language Model for Auditable Sleep Staging](http://arxiv.org/abs/2603.26738) — Guifeng Deng et al. · arXiv:2603.26738 `{Deng2026Sleepvlm}`
 - **2026** [UnboundRun: Real-Time Endless Parkour Worlds with 3D Visibility-Guided Memory](http://arxiv.org/abs/2612.02942) — Xiyao Deng et al. · arXiv:2612.02942 `{Deng2026Unboundrun}`
 - **2026** [Squeeze-Release: Iterative Pruning with Exact Structural Minimization](http://arxiv.org/abs/2606.14346) — Roman Denkin et al. · arXiv:2606.14346 `{Denkin2026Squeeze}`
+- **2026** [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](http://arxiv.org/abs/2612.11463) — Muxi Diao et al. · arXiv:2612.11463 `{Diao2026Causalvit}`
 - **2026** [DreamTraj: Generating 6-DoF Object Trajectories by Reading Unrendered Video Diffusion Latents](http://arxiv.org/abs/2608.00486) — Tongsheng Ding et al. · arXiv:2608.00486 `{Ding2026Dreamtraj}`
 - **2026** [HyQuant: Hybrid-Precision Quantization for LLM Attention](http://arxiv.org/abs/2608.27875) — Jiatong Ding et al. · arXiv:2608.27875 `{Ding2026Hyquant}`
 - **2026** [LayerRecall: A State-Conditioned Memory Router for Long-Horizon Consistency in Video Generation](http://arxiv.org/abs/2608.28460) — Yixuan Ding et al. · arXiv:2608.28460 `{Ding2026Layerrecall}`
 - **2026** [HOG-WAM: Improving Visual Robustness through Future Gradient Prediction](http://arxiv.org/abs/2611.34811) — Boxuan Dong et al. · arXiv:2611.34811 `{Dong2026Hog}`
+- **2026** [How Predictable Is Expert Routing in MoE Models?](http://arxiv.org/abs/2612.13265) — Daize Dong et al. · arXiv:2612.13265 `{Dong2026How}`
 - **2026** [LEGO-RL: Harness-Native Reinforcement Learning for Coding Agents](http://arxiv.org/abs/2608.17393) — Yiming Du et al. · arXiv:2608.17393 `{Du2026Lego}`
 - **2026** [Moebius: 0.2B Lightweight Image Inpainting Framework with 10B-Level Performance](http://arxiv.org/abs/2606.19195) — Kangsheng Duan et al. · arXiv:2606.19195 `{Duan2026Moebius}`
+- **2026** [Program2Video: Visual Programs as a Unified Vocabulary for Controllable Video Generation](http://arxiv.org/abs/2612.13678) — Niladri Shekhar Dutt et al. · arXiv:2612.13678 `{Dutt2026Program2video}`
 - **2026** [Don't Drop Dropout: Optimizing Layer Sparsity for Efficient LLM Training and Inference](http://arxiv.org/abs/2609.05275) — Mostafa Elhoushi et al. · arXiv:2609.05275 `{Elhoushi2026Don}`
 - **2026** [StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models](http://arxiv.org/abs/2611.40377) — Ahmed Elshabrawy et al. · arXiv:2611.40377 `{Elshabrawy2026Stepjepa}`
 - **2026** [Factorized Context Attention: From Emulated to Native Grid Probing](http://arxiv.org/abs/2611.32423) — Mohamed Eltahir et al. · arXiv:2611.32423 `{Eltahir2026Factorized}`
@@ -5624,6 +5687,7 @@
 - **2026** [Towards Physics of Multimodal Pretraining: Knowledge Flow, Modality Synergy, Early Unification, and Recipes](http://arxiv.org/abs/2608.05000) — Junlin Han et al. · arXiv:2608.05000 `{Han2026Towards}`
 - **2026** [ShallowStream: Index Shallow then Answer Deep for Streaming Video Understanding](http://arxiv.org/abs/2609.02780) — Jitai Hao et al. · arXiv:2609.02780 `{Hao2026Shallowstream}`
 - **2026** [Gated DeltaNet-2: Decoupling Erase and Write in Linear Attention](http://arxiv.org/abs/2605.22791) — Ali Hatamizadeh et al. · arXiv:2605.22791 `{Hatamizadeh2026Gated}`
+- **2026** [MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design](http://arxiv.org/abs/2612.15467) — Yongjun He et al. · arXiv:2612.15467 `{He2026Mixloop}`
 - **2026** [Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons](http://arxiv.org/abs/2612.10365) — Zihao He et al. · arXiv:2612.10365 `{He2026Omnia}`
 - **2026** [Semantic Forcing: Unfolding Semantic Evolution for Streaming Interactive Video Generation](http://arxiv.org/abs/2611.41909) — Xu He et al. · arXiv:2611.41909 `{He2026Semantic}`
 - **2026** [ZGCM-1: A Fully Open and Extremely Efficient Foundation Model for Math and Agentic Search](http://arxiv.org/abs/2609.13356) — Jiyan He et al. · arXiv:2609.13356 `{He2026Zgcm}`
@@ -5644,6 +5708,7 @@
 - **2026** [ExecHMR: Transition-Aware Recovery of Robot-Executable Human Motion with Bidirectional Alignment](http://arxiv.org/abs/2611.38651) — Jamie et al. · arXiv:2611.38651 `{Jamie2026Exechmr}`
 - **2026** [Beyond Hard Negatives: The Importance of Score Distribution in Knowledge Distillation for Dense Retrieval](http://arxiv.org/abs/2604.04734) — Youngjoon Jang et al. · arXiv:2604.04734 `{Jang2026Beyond}`
 - **2026** [Beneath the Surface of Chains-of-Thought: A Mechanistic Interpretation of Reasoning Operations in LLMs](http://arxiv.org/abs/2609.04753) — Seogyeong Jeong et al. · arXiv:2609.04753 `{Jeong2026Beneath}`
+- **2026** [Fuxi: Conflict-Aware Tri-Level Coordination for Unified Multimodal Understanding and Generation](http://arxiv.org/abs/2612.09674) — Yatai Ji et al. · arXiv:2612.09674 `{Ji2026Fuxi}`
 - **2026** [ABot-World-0: Infinite Interactive World Rollout on a Single Desktop GPU](http://arxiv.org/abs/2607.19191) — Fan Jiang et al. · arXiv:2607.19191 `{Jiang2026Abot}`
 - **2026** [4DAnyone: Create Anyone in 4D from a Casual Monocular Video](http://arxiv.org/abs/2608.20335) — Yudong Jin et al. · arXiv:2608.20335 `{Jin20264danyone}`
 - **2026** [Less Fusion, Same Action: Revisiting Redundant Connectivity in Mixture-of-Transformer based Robot Policy Models](http://arxiv.org/abs/2611.37247) — Songyao Jin et al. · arXiv:2611.37247 `{Jin2026Less}`
@@ -5681,6 +5746,7 @@
 - **2026** [HunyuanOCR-1.5: Making Lightweight OCR VLMs Faster and Better](http://arxiv.org/abs/2607.04884) — Gengluo Li et al. · arXiv:2607.04884 `{Li2026Hunyuanocr}`
 - **2026** [iFAN: Inference-Aware Learning for Plain Mask Transformers](http://arxiv.org/abs/2608.03216) — Fang Li et al. · arXiv:2608.03216 `{Li2026Ifan}`
 - **2026** [Interpretable Prototype-Conditioned Adaptation for Weather Forecasting](http://arxiv.org/abs/2611.25848) — Zhixuan Li et al. · arXiv:2611.25848 `{Li2026Interpretable}`
+- **2026** [PsyPhys-Bench: Can Vision-Language Models Perceive Psychological and Physiological States from Faces?](http://arxiv.org/abs/2612.13820) — Yifei Li et al. · arXiv:2612.13820 `{Li2026Psyphys}`
 - **2026** [SAS: Simple Attention Sparsification via End-to-End Optimization of Context Ranking](http://arxiv.org/abs/2609.13141) — Zhiwei Li et al. · arXiv:2609.13141 `{Li2026Sas}`
 - **2026** [SLAI T-Rex: Full-Parameter Post-training of the DeepSeek-V4 Family on Ascend SuperPOD](http://arxiv.org/abs/2607.20145) — Dongfang Li et al. · arXiv:2607.20145 `{Li2026Slai}`
 - **2026** [Sol-Attn: Accelerating Video Generation Inference via On-the-Fly Attention Sparsification](http://arxiv.org/abs/2607.24027) — Haopeng Li et al. · arXiv:2607.24027 `{Li2026Sol}`
@@ -5696,6 +5762,7 @@
 - **2026** [RxBrain: Embodied Cognition Foundation Model with Joint Language-Visual Reasoning and Imagination](http://arxiv.org/abs/2607.14187) — Haotian Liang et al. · arXiv:2607.14187 `{Liang2026Rxbrain}`
 - **2026** [Beyond Pixels: Grounding Video World Models with State-Centric Information](http://arxiv.org/abs/2612.07837) — Alyx Liao et al. · arXiv:2612.07837 `{Liao2026Beyond}`
 - **2026** [Motif 3: Technical Report](http://arxiv.org/abs/2608.09119) — Junghwan Lim et al. · arXiv:2608.09119 `{Lim2026Motif}`
+- **2026** [Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps](http://arxiv.org/abs/2612.11698) — Chih-Hao Lin et al. · arXiv:2612.11698 `{Lin2026Fantastic}`
 - **2026** [Scal3R: Learning Efficient Multi-Relative Pose Query for Scalable Online 3D Reconstruction](http://arxiv.org/abs/2609.04201) — Chin-Yang Lin et al. · arXiv:2609.04201 `{Lin2026Scal3r}`
 - **2026** [StatePlay: State-Aware Game World Models for Mechanics-Consistent Generation](http://arxiv.org/abs/2607.26754) — Zijun Lin et al. · arXiv:2607.26754 `{Lin2026Stateplay}`
 - **2026** [StepAudio 3 Gen Technical Report](http://arxiv.org/abs/2609.12945) — Bin Lin et al. · arXiv:2609.12945 `{Lin2026Stepaudio}`
@@ -6261,6 +6328,7 @@
 - **2026** [DSpark: Confidence-Scheduled Speculative Decoding with Semi-Autoregressive Generation](http://arxiv.org/abs/2607.05147) — Xin Cheng et al. · arXiv:2607.05147 `{Cheng2026Dspark}`
 - **2026** [SnapAct: Efficient Visual-Action Memory for Long-Horizon Vision-Language-Action Models](http://arxiv.org/abs/2612.03522) — Lufang Chiang et al. · arXiv:2612.03522 `{Chiang2026Snapact}`
 - **2026** [AgentRoom: Concurrent Multi-Agent Coding in a CRDT-Backed Shared Workspace](http://arxiv.org/abs/2608.23740) — Seonglae Cho et al. · arXiv:2608.23740 `{Cho2026Agentroom}`
+- **2026** [DiFF3R: Distractor-Free Feed-Forward 3D Reconstruction via Cross-View Feature Completion](http://arxiv.org/abs/2612.15485) — Yeji Choi et al. · arXiv:2612.15485 `{Choi2026Diff3r}`
 - **2026** [MBA: Multimodal Benchmark and Agents for Real-World Business Ideation](http://arxiv.org/abs/2608.11616) — Hojun Choi et al. · arXiv:2608.11616 `{Choi2026Mba}`
 - **2026** [ReSQue: Representative Surrogate Query for Streaming Video KV Cache Compression](http://arxiv.org/abs/2611.41446) — Daehyeon Choi et al. · arXiv:2611.41446 `{Choi2026Resque}`
 - **2026** [J-Zero: Unified Challenger--Solver--Judge Co-Evolution from Zero Data](http://arxiv.org/abs/2608.26582) — Gyouk Chu et al. · arXiv:2608.26582 `{Chu2026Zero}`
@@ -6273,6 +6341,7 @@
 - **2026** [DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence](http://arxiv.org/abs/2606.19348) — DeepSeek-AI et al. · arXiv:2606.19348 `{DeepSeekAI2026Deepseek}`
 - **2026** [DeepSeek-V4.1-Flash: Pushing the Limits of KV Cache Compression](http://arxiv.org/abs/2609.19969) — DeepSeek-AI et al. · arXiv:2609.19969 `{DeepSeekAI2026Deepseeka}`
 - **2026** [Squeeze-Release: Iterative Pruning with Exact Structural Minimization](http://arxiv.org/abs/2606.14346) — Roman Denkin et al. · arXiv:2606.14346 `{Denkin2026Squeeze}`
+- **2026** [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](http://arxiv.org/abs/2612.11463) — Muxi Diao et al. · arXiv:2612.11463 `{Diao2026Causalvit}`
 - **2026** [SenseNova-U1.5: Towards Native Unified Visual Intelligence](http://arxiv.org/abs/2609.11929) — Haiwen Diao et al. · arXiv:2609.11929 `{Diao2026Sensenovaa}`
 - **2026** [Does On-Policy Distillation Really Distill? From Noisy Teacher to Self-Improvement](http://arxiv.org/abs/2608.31046) — Yi Ding et al. · arXiv:2608.31046 `{Ding2026Does}`
 - **2026** [HyQuant: Hybrid-Precision Quantization for LLM Attention](http://arxiv.org/abs/2608.27875) — Jiatong Ding et al. · arXiv:2608.27875 `{Ding2026Hyquant}`
@@ -6322,6 +6391,7 @@
 - **2026** [VaRL: Value-assisted Reinforcement Learning for Diffusion Post-Training](http://arxiv.org/abs/2611.40610) — Hanzhong Guo et al. · arXiv:2611.40610 `{Guo2026Varl}`
 - **2026** [When Does Reasoning Help Entity Disambiguation? Small LLMs In-Domain and Under Shift](http://arxiv.org/abs/2611.30334) — Samy Haffoudhi et al. · arXiv:2611.30334 `{Haffoudhi2026When}`
 - **2026** [Cliff: Learning Process Rewards from the First Mistake](http://arxiv.org/abs/2609.02817) — Peixuan Han et al. · arXiv:2609.02817 `{Han2026Cliff}`
+- **2026** [CROSSBOW: Efficient Cross-gated 4D Representation Refinement Built On Frozen Weights for High-Resolution Reconstruction](http://arxiv.org/abs/2612.15486) — Jisang Han et al. · arXiv:2612.15486 `{Han2026Crossbow}`
 - **2026** [Distill Where You Fail: Recovering Learning Signals of Negative RL-Groups from Adaptive Teacher Guidance](http://arxiv.org/abs/2608.00782) — Zhuowen Han et al. · arXiv:2608.00782 `{Han2026Distill}`
 - **2026** [Reference-Free Post-Training of Open Large Language Models for Multilingual Machine Translation](http://arxiv.org/abs/2608.10812) — Chris Han et al. · arXiv:2608.10812 `{Han2026Reference}`
 - **2026** [Towards Physics of Multimodal Pretraining: Knowledge Flow, Modality Synergy, Early Unification, and Recipes](http://arxiv.org/abs/2608.05000) — Junlin Han et al. · arXiv:2608.05000 `{Han2026Towards}`
@@ -6334,6 +6404,7 @@
 - **2026** [ACAP: Asynchronous Coding Agents for Efficient Robot Control](http://arxiv.org/abs/2611.31205) — Zexin He et al. · arXiv:2611.31205 `{He2026Acap}`
 - **2026** [Demystifying When Pruning Works via Representation Hierarchies](http://arxiv.org/abs/2603.24652) — Shwai He et al. · arXiv:2603.24652 `{He2026Demystifying}`
 - **2026** [Knowledge Distillation During Mid-Training Favors Reasoning over Factual Recall](http://arxiv.org/abs/2609.01532) — Jacqueline He et al. · arXiv:2609.01532 `{He2026Knowledge}`
+- **2026** [MixLoop: Mixed-Depth Serving of Looped Language Models via Model-System Co-Design](http://arxiv.org/abs/2612.15467) — Yongjun He et al. · arXiv:2612.15467 `{He2026Mixloop}`
 - **2026** [Not All Tokens Deserve Equal Credit: Counterfactual Sensitivity Credit Reallocation for Long-CoT Reasoning](http://arxiv.org/abs/2607.27888) — Qiangqiang He et al. · arXiv:2607.27888 `{He2026Not}`
 - **2026** [Omni-H3-AV: Scaling Universal Audio-Video Restoration to Infinite Horizons](http://arxiv.org/abs/2612.10365) — Zihao He et al. · arXiv:2612.10365 `{He2026Omnia}`
 - **2026** [Privileged Teachers Were Never About Teaching Knowledge:They Were Thinking Switches All Along](http://arxiv.org/abs/2611.38946) — Qiangqiang He et al. · arXiv:2611.38946 `{He2026Privileged}`
@@ -6378,6 +6449,7 @@
 - **2026** [Less Fusion, Same Action: Revisiting Redundant Connectivity in Mixture-of-Transformer based Robot Policy Models](http://arxiv.org/abs/2611.37247) — Songyao Jin et al. · arXiv:2611.37247 `{Jin2026Less}`
 - **2026** [Multi-Block Diffusion Language Models](http://arxiv.org/abs/2606.29215) — Yijie Jin et al. · arXiv:2606.29215 `{Jin2026Multi}`
 - **2026** [Wave Forcing: Towards Speed-of-Light Streaming Video Generation](http://arxiv.org/abs/2611.00859) — Yijie Jin et al. · arXiv:2611.00859 `{Jin2026Wave}`
+- **2026** [Not All Teachers Are Reachable: A Statistical Manifold View of On-Policy Distillation](http://arxiv.org/abs/2612.11322) — Mohan Jing et al. · arXiv:2612.11322 `{Jing2026Not}`
 - **2026** [Kandinsky 6.0 Video: Foundation Models for Synchronized Video and Audio Generation](http://arxiv.org/abs/2610.05608) — Team Kandinsky et al. · arXiv:2610.05608 `{Kandinsky2026Kandinsky}`
 - **2026** [AsyncOPD: How Stale Can On-Policy Distillation Be?](http://arxiv.org/abs/2606.24143) — Wonjun Kang et al. · arXiv:2606.24143 `{Kang2026Asyncopd}`
 - **2026** [DiLE: Discrimination-Aware Latent-Space Learning for Universal Multimodal Embeddings](http://arxiv.org/abs/2611.25419) — Ben Kang et al. · arXiv:2611.25419 `{Kang2026Dile}`
@@ -6677,6 +6749,7 @@
 - **2026** [JanusWorld: Your World Generator is Also a World Memorizer](http://arxiv.org/abs/2612.13205) — Zhengxuan Wei et al. · arXiv:2612.13205 `{Wei2026Janusworld}`
 - **2026** [Memory Decoder at Scale: A Pretrained, Parametric Long-Term Memory](http://arxiv.org/abs/2607.27919) — Rubin Wei et al. · arXiv:2607.27919 `{Wei2026Memory}`
 - **2026** [You Only Need Minimal RLVR Training: Extrapolating LLMs via Rank-1 Trajectories](http://arxiv.org/abs/2605.21468) — Zhepei Wei et al. · arXiv:2605.21468 `{Wei2026You}`
+- **2026** [Quantization Scientist: Agent-Driven Discovery of Optimized Quantization Recipes for LLM Serving](http://arxiv.org/abs/2612.12957) — Jeffrey T. H. Wong et al. · arXiv:2612.12957 `{Wong2026Quantization}`
 - **2026** [DAPD: Dual-Anchored Policy Distillation](http://arxiv.org/abs/2608.01735) — Jianyu Wu et al. · arXiv:2608.01735 `{Wu2026Dapd}`
 - **2026** [Lightning Weave: Improving the Accuracy-Efficiency Frontier of Reasoning Models through Capability Composition](http://arxiv.org/abs/2609.14708) — Yecheng Wu et al. · arXiv:2609.14708 `{Wu2026Lightning}`
 - **2026** [MiniMax-H3 on Ascend NPUs: Comprehensive Optimization for Efficient Deployment](http://arxiv.org/abs/2612.09934) — Yunfeng Wu et al. · arXiv:2612.09934 `{Wu2026Minimax}`
@@ -6753,6 +6826,7 @@
 - **2026** [WorldCrafter: Consistent Video World Model with Implicit 3D-aware Memory](http://arxiv.org/abs/2609.24984) — Wangbo Yu et al. · arXiv:2609.24984 `{Yu2026Worldcrafter}`
 - **2026** [Discrete Diffusion Models: A Unified Framework from Tokenization to Generation](http://arxiv.org/abs/2607.13431) — Ye Yuan et al. · arXiv:2607.13431 `{Yuan2026Discrete}`
 - **2026** [Graph-Based Chain-of-Thought Pruning for Reducing Redundant Reflections in Reasoning LLMs](http://arxiv.org/abs/2604.05643) — Hongyuan Yuan et al. · arXiv:2604.05643 `{Yuan2026Graph}`
+- **2026** [SAMTok-v2: A Flexible-Prompt Object Tokenizer with Dense Grounded Data at Scale](http://arxiv.org/abs/2612.14240) — Haobo Yuan et al. · arXiv:2612.14240 `{Yuan2026Samtok}`
 - **2026** [Imitation Imports a Teacher's Mistakes; Selection Entrenches the Student's Own](http://arxiv.org/abs/2612.11691) — Liang Yue et al. · arXiv:2612.11691 `{Yue2026Imitation}`
 - **2026** [Enfold: Folding World Model Imagination into Predictive Representations for Ultra-Efficient Embodied Control](http://arxiv.org/abs/2607.26657) — Weili Zeng et al. · arXiv:2607.26657 `{Zeng2026Enfold}`
 - **2026** [Parallelized Autoregressive Decoding for Omni-Modal Dense Video Captioning](http://arxiv.org/abs/2607.02963) — Wenzheng Zeng et al. · arXiv:2607.02963 `{Zeng2026Parallelized}`
@@ -6823,6 +6897,7 @@
 - **2026** [On-Policy Self-Distillation in Diffusion Models](http://arxiv.org/abs/2608.24646) — Wei Zhou et al. · arXiv:2608.24646 `{Zhou2026Policy}`
 - **2026** [TurnOPD: Making On-Policy Distillation Turn-Aware for Efficient Long-Horizon Agent Training](http://arxiv.org/abs/2607.05804) — Yuhang Zhou et al. · arXiv:2607.05804 `{Zhou2026Turnopd}`
 - **2026** [Are We Ready For An Agent-Native Memory System?](http://arxiv.org/abs/2606.24775) — Wei Zhou et al. · arXiv:2606.24775 `{Zhou2026We}`
+- **2026** [WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](http://arxiv.org/abs/2612.15097) — Junjie Zhou et al. · arXiv:2612.15097 `{Zhou2026Wemma}`
 - **2026** [Memory for Large Language Models](http://arxiv.org/abs/2607.25380) — Sining Zhoubian et al. · arXiv:2607.25380 `{Zhoubian2026Memory}`
 - **2026** [Escaping the Self-Confirmation Trap: An Execute-Distill-Verify Paradigm for Agentic Experience Learning](http://arxiv.org/abs/2606.24428) — Shiding Zhu et al. · arXiv:2606.24428 `{Zhu2026Escaping}`
 - **2026** [Mixture-of-Loops Transformer](http://arxiv.org/abs/2611.34923) — Lianghui Zhu et al. · arXiv:2611.34923 `{Zhu2026Mixture}`
@@ -7292,6 +7367,7 @@
 - **2026** [It Takes Two to Match: Co-Evolving Generative Retriever with Reinforcement Learning](http://arxiv.org/abs/2609.00638) — Runpeng Dai et al. · arXiv:2609.00638 `{Dai2026It}`
 - **2026** [StyleForge: Indoor Furniture Styling by Counterfactual Reasoning in a Hypergraph Field](http://arxiv.org/abs/2608.01954) — Lingwei Dang et al. · arXiv:2608.01954 `{Dang2026Styleforge}`
 - **2026** [MobileMem: Learning from a Year of Mobile Experiences](http://arxiv.org/abs/2608.13606) — Xinle Deng et al. · arXiv:2608.13606 `{Deng2026Mobilemem}`
+- **2026** [CausalViT: A Native Causal Vision Encoder at Million-Token Scale](http://arxiv.org/abs/2612.11463) — Muxi Diao et al. · arXiv:2612.11463 `{Diao2026Causalvit}`
 - **2026** [LEDGERMIND: Provenance-Constrained Multimodal Agentic Reasoning with a Structured Evidence Ledger](http://arxiv.org/abs/2607.28374) — Enjun Du et al. · arXiv:2607.28374 `{Du2026Ledgermind}`
 - **2026** [Video-DeepResearch: Towards the Next-Generation Multimodal Deepresearch Agent](http://arxiv.org/abs/2608.03979) — Zhen Fang et al. · arXiv:2608.03979 `{Fang2026Video}`
 - **2026** [How Do Agents Fail on AutoResearch: End-to-End Diagnostic Evaluation on 100 Real-World Frontier Research Tasks](http://arxiv.org/abs/2608.14905) — Yanlin Fei et al. · arXiv:2608.14905 `{Fei2026How}`
@@ -7335,6 +7411,7 @@
 - **2026** [The Key to Going Linear: Analysis-Driven Transformer Linearization](http://arxiv.org/abs/2607.07706) — Anna Kuzina et al. · arXiv:2607.07706 `{Kuzina2026Key}`
 - **2026** [Morphing into Hybrid Attention Models](http://arxiv.org/abs/2606.30562) — Disen Lan et al. · arXiv:2606.30562 `{Lan2026Morphing}`
 - **2026** [EvoDuet: Bilevel Co-Evolution of Web Searching and Task Solving for Scientific Discovery](http://arxiv.org/abs/2609.40340) — Young-Jun Lee et al. · arXiv:2609.40340 `{Lee2026Evoduet}`
+- **2026** [LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training](http://arxiv.org/abs/2612.03679) — Seungyoon Lee et al. · arXiv:2612.03679 `{Lee2026Lean}`
 - **2026** [Meta-Harness: End-to-End Optimization of Model Harnesses](http://arxiv.org/abs/2603.28052) — Yoonho Lee et al. · arXiv:2603.28052 `{Lee2026Meta}`
 - **2026** [Rethinking RAG in Long Videos: What to Retrieve and How to Use It?](http://arxiv.org/abs/2606.13141) — Yuho Lee et al. · arXiv:2606.13141 `{Lee2026Rethinking}`
 - **2026** [Beyond Semantic Similarity: Rethinking Retrieval for Agentic Search via Direct Corpus Interaction](http://arxiv.org/abs/2605.05242) — Zhuofeng Li et al. · arXiv:2605.05242 `{Li2026Beyond}`
@@ -7439,6 +7516,7 @@
 - **2026** [Full Attention Strikes Back: Transferring Full Attention into Sparse within Hundred Training Steps](http://arxiv.org/abs/2605.16928) — Yanke Zhou et al. · arXiv:2605.16928 `{Zhou2026Full}`
 - **2026** [Are We Ready For An Agent-Native Memory System?](http://arxiv.org/abs/2606.24775) — Wei Zhou et al. · arXiv:2606.24775 `{Zhou2026We}`
 - **2026** [WeMM-Embedding: WeChat Multi-Modal Embedding Technical Report](http://arxiv.org/abs/2608.24053) — Junjie Zhou et al. · arXiv:2608.24053 `{Zhou2026Wemm}`
+- **2026** [WeMM-Embedding-Omni: Pushing the Embedding Frontier Across Modalities, Tasks, and Scales](http://arxiv.org/abs/2612.15097) — Junjie Zhou et al. · arXiv:2612.15097 `{Zhou2026Wemma}`
 - **2026** [Escaping the Self-Confirmation Trap: An Execute-Distill-Verify Paradigm for Agentic Experience Learning](http://arxiv.org/abs/2606.24428) — Shiding Zhu et al. · arXiv:2606.24428 `{Zhu2026Escaping}`
 - **2026** [Fast and Adaptive Visual Memory for Video and World Models](http://arxiv.org/abs/2612.04174) — Liyuan Zhu et al. · arXiv:2612.04174 `{Zhu2026Fast}`
 - **2026** [TeleMedBench: Evaluating Clinical Agents in Interactive Online Consultations](http://arxiv.org/abs/2611.38796) — Yalun Zhu et al. · arXiv:2611.38796 `{Zhu2026Telemedbench}`
@@ -7572,6 +7650,7 @@
 - **2026** [Jeva: System One Models from First Principles](http://arxiv.org/abs/2610.18773) — Qi Li et al. · arXiv:2610.18773 `{Li2026Jeva}`
 - **2026** [Radio2Map: Reading 3D Cities from Sparse Radio Measurements with an Image Editor](http://arxiv.org/abs/2612.03464) — Xin Li et al. · arXiv:2612.03464 `{Li2026Radio2map}`
 - **2026** [Recursive Code World Models: Building Complex Worlds through Recursive Scene Programs](http://arxiv.org/abs/2609.11499) — Zhiqi Li et al. · arXiv:2609.11499 `{Li2026Recursivea}`
+- **2026** [A Simple World Action Model](http://arxiv.org/abs/2612.07966) — Haodong Li et al. · arXiv:2612.07966 `{Li2026Simple}`
 - **2026** [DataFlex-RL: An Evaluation Platform for RLVR Data Policies](http://arxiv.org/abs/2609.06107) — Hao Liang et al. · arXiv:2609.06107 `{Liang2026Dataflex}`
 - **2026** [Breaking the Vision-Action Shortcut: Latent Interface Training for Generalizable Robotics Foundation Models](http://arxiv.org/abs/2609.12641) — Jianman Lin et al. · arXiv:2609.12641 `{Lin2026Breaking}`
 - **2026** [Know Before Fix: QA-Driven Repository Knowledge Acquisition for Software Issue Resolution](http://arxiv.org/abs/2607.11111) — Haotian Lin et al. · arXiv:2607.11111 `{Lin2026Know}`
@@ -7593,6 +7672,7 @@
 - **2026** [Rethinking Text Simplification Evaluation as Preference Learning](http://arxiv.org/abs/2612.06254) — Michele Papucci et al. · arXiv:2612.06254 `{Papucci2026Rethinking}`
 - **2026** [Complementary Matrix-Gated QKAN Fast-Weight Programmers for Quantum Dynamics Forecasting](http://arxiv.org/abs/2607.27945) — Kuo-Chung Peng et al. · arXiv:2607.27945 `{Peng2026Complementary}`
 - **2026** [Beyond IID: How General Are Tabular Foundation Models, Really?](http://arxiv.org/abs/2606.30410) — Lennart Purucker et al. · arXiv:2606.30410 `{Purucker2026Beyond}`
+- **2026** [Task Vector Reuse Along Pre-Training Trajectories: Predicting and Accelerating Post-Training Evaluation](http://arxiv.org/abs/2612.11879) — Haoran Que et al. · arXiv:2612.11879 `{Que2026Task}`
 - **2026** [Out of Book: Predicting Human Chess Moves When Opening Theory Disappears](http://arxiv.org/abs/2612.07598) — Maria Rigaki et al. · arXiv:2612.07598 `{Rigaki2026Out}`
 - **2026** [One Representation to Rule Them All -- Open-Vocabulary Change Detection from Text or Visual Examples](http://arxiv.org/abs/2611.34430) — Blaž Rolih et al. · arXiv:2611.34430 `{Rolih2026One}`
 - **2026** [SpatialBlock: Enhancing Spatial Intelligence in LVLMs via Synthetic Block-Stacking Problem](http://arxiv.org/abs/2609.07064) — Soohyun Ryu et al. · arXiv:2609.07064 `{Ryu2026Spatialblock}`

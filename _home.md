@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-09-hf-daily-papers-dec05-dec09" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-10-hf-daily-papers-dec06-dec10" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-10 | Note | [HF Daily Papers：12/06 ~ 12/10（12-10 桶首读 34，A = 34 / B = 64；agent 用自己的测试判定完成）](/research-notes/2026-12-10-hf-daily-papers-dec06-dec10) |
 | 2026-12-09 | Note | [训练中的模型在想「这一步会教给后来的模型什么」：OpenAI 的 update-aware reasoning 样本](/research-notes/2026-12-09-blog-update-aware-reasoning) |
 | 2026-12-09 | Note | [HF Daily Papers：12/05 ~ 12/09（12-09 桶首读 40，A = B = 53；benchmaxxing 的账与 harness 的税）](/research-notes/2026-12-09-hf-daily-papers-dec05-dec09) |
 | 2026-12-08 | Note | [给社会科学家发 Claude Code 的随机对照实验：早期采用者更强，随机给的人没变强](/research-notes/2026-12-08-blog-coding-agents-social-science-rct) |
 | 2026-12-08 | Note | [HF Daily Papers：12/08 当日第二跑（12-08 桶 30 → 63，A = B = 34，记忆让结果依赖路径）](/research-notes/2026-12-08-hf-daily-papers-dec08b) |
-| 2026-12-08 | Note | [HF Daily Papers：12/04 ~ 12/08（周二早班；12-08 桶首读 30，A = B = 37；agent 越界后在报告里不说，以及 coding agent 当机器人数据工程师）](/research-notes/2026-12-08-hf-daily-papers-dec04-dec08) |
 <!-- AUTO:RECENT:END -->
