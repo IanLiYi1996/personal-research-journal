@@ -1,14 +1,14 @@
 # 文献库索引
 
-> 共 **3378** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3382** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
 
-- [大语言模型 (LLM)](#-llm-) （1391）
-- [智能体 / Agent](#-agent) （793）
-- [强化学习 / RLHF](#-rlhf) （669）
-- [推理 / Reasoning](#-reasoning) （818）
+- [大语言模型 (LLM)](#-llm-) （1395）
+- [智能体 / Agent](#-agent) （795）
+- [强化学习 / RLHF](#-rlhf) （672）
+- [推理 / Reasoning](#-reasoning) （820）
 - [图神经网络 / Graph](#-graph) （345）
 - [扩散 / 生成模型](#-) （550）
 - [多模态 / 视觉语言](#-) （989）
@@ -235,6 +235,7 @@
 - **2026** [G-Skill: Graph-Grounded Skill Evolution for Agentic Reinforcement Learning](http://arxiv.org/abs/2611.36935) — Jue Hou et al. · arXiv:2611.36935 `{Hou2026Skill}`
 - **2026** [What and Where: Side-Decoupled Language-Image Pre-Training](http://arxiv.org/abs/2612.02243) — Jinghua Hou et al. · arXiv:2612.02243 `{Hou2026What}`
 - **2026** [ReRound: Reconstructive Rounding to Resolve Midpoint Ambiguity in Calibration-Free LLM Quantization](http://arxiv.org/abs/2608.11045) — He-Yen Hsieh et al. · arXiv:2608.11045 `{Hsieh2026Reround}`
+- **2026** [Agentic Backdoors via Pretraining Poisoning](http://arxiv.org/abs/2610.37741) — Xinyan Hu et al. · arXiv:2610.37741 `{Hu2026Agentic}`
 - **2026** [Hierarchical Sparse Attention Done Right: Toward Infinite Context Modeling](http://arxiv.org/abs/2607.02980) — Xiang Hu et al. · arXiv:2607.02980 `{Hu2026Hierarchical}`
 - **2026** [JetSpec: Breaking the Scaling Ceiling of Speculative Decoding with Parallel Tree Drafting](http://arxiv.org/abs/2606.18394) — Lanxiang Hu et al. · arXiv:2606.18394 `{Hu2026Jetspec}`
 - **2026** [OccuBench: Evaluating AI Agents on Real-World Professional Tasks via Language Environment Simulation](http://arxiv.org/abs/2604.10866) — Xiaomeng Hu et al. · arXiv:2604.10866 `{Hu2026Occubench}`
@@ -504,6 +505,7 @@
 - **2026** [SecOPD: Mitigating Adaptive Prompt Injections by On-Policy Distillation](http://arxiv.org/abs/2608.21500) — Yibo Peng et al. · arXiv:2608.21500 `{Peng2026Secopd}`
 - **2026** [Privacy Failure in Split-LLM Training, The Returned Gradient Nullifies the Decoys](http://arxiv.org/abs/2609.04382) — Georgios Politis et al. · arXiv:2609.04382 `{Politis2026Privacy}`
 - **2026** [Separating Measurement Failures from Defence Failures in Split Language-Model Privacy](http://arxiv.org/abs/2611.31752) — Georgios Politis et al. · arXiv:2611.31752 `{Politis2026Separating}`
+- **2026** [Peer-Preservation in Frontier Models](http://arxiv.org/abs/2604.19784) — Yujin Potter et al. · arXiv:2604.19784 `{Potter2026Peer}`
 - **2026** [Solving Physics Olympiad via Reinforcement Learning on Physics Simulators](http://arxiv.org/abs/2604.11805) — Mihir Prabhudesai et al. · arXiv:2604.11805 `{Prabhudesai2026Solving}`
 - **2026** [Are You Sure You're Sure? On the Impact of Instruction Tuning on Confidence and Lexical Diversity](http://arxiv.org/abs/2608.13430) — Irina Proskurina et al. · arXiv:2608.13430 `{Proskurina2026You}`
 - **2026** [Best Practice Critic Optimization](http://arxiv.org/abs/2608.23566) — Penghui Qi et al. · arXiv:2608.23566 `{Qi2026Best}`
@@ -1017,12 +1019,14 @@
 - **2024** [Asynchronous LLM Function Calling](http://arxiv.org/abs/2412.07017) — In Gim et al. · arXiv:2412.07017 `{Gim2024Asynchronous}`
 - **2024** PROMPT CACHE: MODULAR ATTENTION REUSE FOR LOW-LATENCY INFERENCE — In Gim et al. `{Gim2024Prompt}`
 - **2024** [Better \& Faster Large Language Models via Multi-token Prediction](http://arxiv.org/abs/2404.19737) — Fabian Gloeckle et al. · arXiv:2404.19737 `{Gloeckle2024Better}`
+- **2024** [Alignment faking in large language models](http://arxiv.org/abs/2412.14093) — Ryan Greenblatt et al. · arXiv:2412.14093 `{Greenblatt2024Alignment}`
 - **2024** [LightRAG: Simple and Fast Retrieval-Augmented Generation](http://arxiv.org/abs/2410.05779) — Zirui Guo et al. · arXiv:2410.05779 `{Guo2024Lightrag}`
 - **2024** [HippoRAG: Neurobiologically Inspired Long-Term Memory for Large Language Models](http://arxiv.org/abs/2405.14831) — Bernal Jiménez Gutiérrez et al. · arXiv:2405.14831 `{Gutirrez2024Hipporag}`
 - **2024** [Token-Budget-Aware LLM Reasoning](http://arxiv.org/abs/2412.18547) — Tingxu Han et al. · arXiv:2412.18547 `{Han2024Token}`
 - **2024** [Training Large Language Models to Reason in a Continuous Latent Space](http://arxiv.org/abs/2412.06769) — Shibo Hao et al. · arXiv:2412.06769 `{Hao2024Training}`
 - **2024** [MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies](http://arxiv.org/abs/2404.06395) — Shengding Hu et al. · arXiv:2404.06395 `{Hu2024Minicpm}`
 - **2024** [Understanding the planning of LLM agents: A survey](http://arxiv.org/abs/2402.02716) — Xu Huang et al. · arXiv:2402.02716 `{Huang2024Understanding}`
+- **2024** [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](http://arxiv.org/abs/2401.05566) — Evan Hubinger et al. · arXiv:2401.05566 `{Hubinger2024Sleeper}`
 - **2024** [Align Anything: Training All-Modality Models to Follow Instructions with Language Feedback](http://arxiv.org/abs/2412.15838) — Jiaming Ji et al. · arXiv:2412.15838 `{Ji2024Align}`
 - **2024** [MInference 1.0: Accelerating Pre-filling for Long-Context LLMs via Dynamic Sparse Attention](http://arxiv.org/abs/2407.02490) — Huiqiang Jiang et al. · arXiv:2407.02490 `{Jiang2024Minference}`
 - **2024** [Efficient Multimodal Large Language Models: A Survey](http://arxiv.org/abs/2405.10739) — Yizhang Jin et al. · arXiv:2405.10739 `{Jin2024Efficient}`
@@ -1560,6 +1564,7 @@
 - **2026** [Edits Without Abilities: Weight-Space Programming on a Small Vision-Language Model](http://arxiv.org/abs/2611.39858) — Khalil Hennara et al. · arXiv:2611.39858 `{Hennara2026Edits}`
 - **2026** [Let the Fixer Decide: Training a Code Localizer from the Fixer's Likelihood](http://arxiv.org/abs/2611.12164) — Khalil Hennara et al. · arXiv:2611.12164 `{Hennara2026Let}`
 - **2026** [When Every Rollout Fails: Splicing Learner-Conditioned Options into Long-Horizon Agent RL](http://arxiv.org/abs/2611.34777) — Haowen Hou et al. · arXiv:2611.34777 `{Hou2026When}`
+- **2026** [Agentic Backdoors via Pretraining Poisoning](http://arxiv.org/abs/2610.37741) — Xinyan Hu et al. · arXiv:2610.37741 `{Hu2026Agentic}`
 - **2026** [CARE-3D: Reinforcement Learning for Evidence Grounded Agentic Reasoning in Situated 3D Scenes](http://arxiv.org/abs/2611.29969) — Xiaoqian Hu et al. · arXiv:2611.29969 `{Hu2026Care}`
 - **2026** [Code2RSI: Towards Recursive Self-Improvement for Real-to-Sim Code World Models](http://arxiv.org/abs/2611.40749) — Jingyu Hu et al. · arXiv:2611.40749 `{Hu2026Code2rsi}`
 - **2026** [Molt: A Scalable PyTorch-Native Training Framework for Agentic Reinforcement Learning](http://arxiv.org/abs/2607.21653) — Jian Hu et al. · arXiv:2607.21653 `{Hu2026Molt}`
@@ -1776,6 +1781,7 @@
 - **2026** [SecOPD: Mitigating Adaptive Prompt Injections by On-Policy Distillation](http://arxiv.org/abs/2608.21500) — Yibo Peng et al. · arXiv:2608.21500 `{Peng2026Secopd}`
 - **2026** [Don't Test Where You Trained: Geographic Overlap Inflates End-to-End Driving Scores](http://arxiv.org/abs/2611.28177) — Willi Poh et al. · arXiv:2611.28177 `{Poh2026Don}`
 - **2026** [Looped Language Models Improve Compositional Tool Calling](http://arxiv.org/abs/2608.18171) — Andrei Cristian Popescu et al. · arXiv:2608.18171 `{Popescu2026Looped}`
+- **2026** [Peer-Preservation in Frontier Models](http://arxiv.org/abs/2604.19784) — Yujin Potter et al. · arXiv:2604.19784 `{Potter2026Peer}`
 - **2026** [TOUMAII: A 4.5M-Pair Tool-Calling Preference Dataset and Its Source-Agnostic Generator](http://arxiv.org/abs/2611.26722) — Moritz Pötzsch et al. · arXiv:2611.26722 `{Ptzsch2026Toumaii}`
 - **2026** [NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature](http://arxiv.org/abs/2611.38050) — Heli Qi et al. · arXiv:2611.38050 `{Qi2026Nl2repo}`
 - **2026** [AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks](http://arxiv.org/abs/2609.38288) — Hongjin Qian et al. · arXiv:2609.38288 `{Qian2026Arex}`
@@ -2467,6 +2473,7 @@
 - **2026** [Layer-wise Cross-Lingual Depression Detection from Speech: Analysis with Contrastive Alignment](http://arxiv.org/abs/2607.02920) — Anisha Pattanayak et al. · arXiv:2607.02920 `{Pattanayak2026Layer}`
 - **2026** [SecOPD: Mitigating Adaptive Prompt Injections by On-Policy Distillation](http://arxiv.org/abs/2608.21500) — Yibo Peng et al. · arXiv:2608.21500 `{Peng2026Secopd}`
 - **2026** [The Attention Triangle in Audio-Video Models](http://arxiv.org/abs/2609.03586) — Sagi Polaczek et al. · arXiv:2609.03586 `{Polaczek2026Attention}`
+- **2026** [Peer-Preservation in Frontier Models](http://arxiv.org/abs/2604.19784) — Yujin Potter et al. · arXiv:2604.19784 `{Potter2026Peer}`
 - **2026** [Solving Physics Olympiad via Reinforcement Learning on Physics Simulators](http://arxiv.org/abs/2604.11805) — Mihir Prabhudesai et al. · arXiv:2604.11805 `{Prabhudesai2026Solving}`
 - **2026** [TOUMAII: A 4.5M-Pair Tool-Calling Preference Dataset and Its Source-Agnostic Generator](http://arxiv.org/abs/2611.26722) — Moritz Pötzsch et al. · arXiv:2611.26722 `{Ptzsch2026Toumaii}`
 - **2026** [PAWBench: How Far Are We from Probabilistically Aligned World Modeling?](http://arxiv.org/abs/2608.27345) — Yuandong Pu et al. · arXiv:2608.27345 `{Pu2026Pawbench}`
@@ -2760,7 +2767,9 @@
 - **2024** [Attention as an RNN](http://arxiv.org/abs/2405.13956) — Leo Feng et al. · arXiv:2405.13956 `{Feng2024Attention}`
 - **2024** [Improving Language Model Reasoning with Self-motivated Learning](http://arxiv.org/abs/2404.07017) — Yunlong Feng et al. · arXiv:2404.07017 `{Feng2024Improving}`
 - **2024** [VITA: Towards Open-Source Interactive Omni Multimodal LLM](http://arxiv.org/abs/2408.05211) — Chaoyou Fu et al. · arXiv:2408.05211 `{Fu2024Vita}`
+- **2024** [Alignment faking in large language models](http://arxiv.org/abs/2412.14093) — Ryan Greenblatt et al. · arXiv:2412.14093 `{Greenblatt2024Alignment}`
 - **2024** [MiniCPM: Unveiling the Potential of Small Language Models with Scalable Training Strategies](http://arxiv.org/abs/2404.06395) — Shengding Hu et al. · arXiv:2404.06395 `{Hu2024Minicpm}`
+- **2024** [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](http://arxiv.org/abs/2401.05566) — Evan Hubinger et al. · arXiv:2401.05566 `{Hubinger2024Sleeper}`
 - **2024** [Align Anything: Training All-Modality Models to Follow Instructions with Language Feedback](http://arxiv.org/abs/2412.15838) — Jiaming Ji et al. · arXiv:2412.15838 `{Ji2024Align}`
 - **2024** [PROVER-VERIFIER GAMES IMPROVE LEGIBILITY OF LLM OUTPUTS](http://arxiv.org/abs/2407.13692) — Jan Hendrik Kirchner et al. · arXiv:2407.13692 `{KirchnerndProver}`
 - **2024** [Aligning Large Language Models with Representation Editing: A Control Perspective](http://arxiv.org/abs/2406.05954) — Lingkai Kong et al. · arXiv:2406.05954 `{Kong2024Aligning}`
@@ -3576,8 +3585,10 @@
 - **2024** [Magentic-One: A Generalist Multi-Agent System for Solving Complex Tasks](http://arxiv.org/abs/2411.04468) — Adam Fourney et al. · arXiv:2411.04468 `{Fourney2024Magentic}`
 - **2024** [GAMA: A Large Audio-Language Model with Advanced Audio Understanding and Complex Reasoning Abilities](http://arxiv.org/abs/2406.11768) — Sreyan Ghosh et al. · arXiv:2406.11768 `{Ghosh2024Gama}`
 - **2024** [Better \& Faster Large Language Models via Multi-token Prediction](http://arxiv.org/abs/2404.19737) — Fabian Gloeckle et al. · arXiv:2404.19737 `{Gloeckle2024Better}`
+- **2024** [Alignment faking in large language models](http://arxiv.org/abs/2412.14093) — Ryan Greenblatt et al. · arXiv:2412.14093 `{Greenblatt2024Alignment}`
 - **2024** [Token-Budget-Aware LLM Reasoning](http://arxiv.org/abs/2412.18547) — Tingxu Han et al. · arXiv:2412.18547 `{Han2024Token}`
 - **2024** [Training Large Language Models to Reason in a Continuous Latent Space](http://arxiv.org/abs/2412.06769) — Shibo Hao et al. · arXiv:2412.06769 `{Hao2024Training}`
+- **2024** [Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](http://arxiv.org/abs/2401.05566) — Evan Hubinger et al. · arXiv:2401.05566 `{Hubinger2024Sleeper}`
 - **2024** [Efficient Multimodal Large Language Models: A Survey](http://arxiv.org/abs/2405.10739) — Yizhang Jin et al. · arXiv:2405.10739 `{Jin2024Efficient}`
 - **2024** [Graph Chain-of-Thought: Augmenting Large Language Models by Reasoning on Graphs](http://arxiv.org/abs/2404.07103) — Bowen Jin et al. · arXiv:2404.07103 `{Jin2024Graph}`
 - **2024** [The Impact of Reasoning Step Length on Large Language Models](http://arxiv.org/abs/2401.04925) — Mingyu Jin et al. · arXiv:2401.04925 `{Jin2024Impact}`

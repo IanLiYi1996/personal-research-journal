@@ -9,6 +9,7 @@
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
   - [HF Daily Papers：12/06 ~ 12/10（12-10 桶首读 34，A = 34 / B = 64；agent 用自己的测试判定完成）](/research-notes/2026-12-10-hf-daily-papers-dec06-dec10.md)
+  - [Anthropic：预训练数据在多大程度上造成了失配](/research-notes/2026-12-10-blog-pretraining-misalignment.md)
   - [HF Daily Papers：12/05 ~ 12/09（12-09 桶首读 40，A = B = 53；benchmaxxing 的账与 harness 的税）](/research-notes/2026-12-09-hf-daily-papers-dec05-dec09.md)
   - [训练中的模型在想「这一步会教给后来的模型什么」：OpenAI 的 update-aware reasoning 样本](/research-notes/2026-12-09-blog-update-aware-reasoning.md)
   - [HF Daily Papers：12/08 当日第二跑（12-08 桶 30 → 63，A = B = 34，记忆让结果依赖路径）](/research-notes/2026-12-08-hf-daily-papers-dec08b.md)
