@@ -448,3 +448,5 @@ ts_utc	task	phase	detail
 2026-12-10 08:31	tech-blogs	done	W50f: 171 merged / 55 new; deep dive pretraining-misalignment; LW cap 8th day; AI2 relastmod cluster
 2026-12-10 09:04	aws	start	baton daily
 2026-12-10 09:04	aws	done	8 items (3+5ᴮ), 0 high, span 252.1
+2026-12-10 17:41	hf	start	pm run
+2026-12-10 17:48	hf	done	dec10b: 12-10 bucket 34->63, A=29 B=58, 34 papers, 2 deep dives (MiniMax Code, AuthorityKV), verify 5/5 pass
