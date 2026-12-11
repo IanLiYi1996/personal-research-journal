@@ -454,3 +454,5 @@ ts_utc	task	phase	detail
 2026-12-11 08:07	hf	done	dec07-dec11 A=41 B=65 ingest 41/41 verify 5/5
 2026-12-11 08:13	reddit	start	probe-first
 2026-12-11 08:14	reddit	done	FAILED probe: www 404 Atom / old 302 login (day 17); no digest
+2026-12-11 08:22	tech-blogs	start	daily
+2026-12-11 08:31	tech-blogs	done	W50h: 60 new, deep dive Anthropic R&D threshold; LW cap-bound loss day 9
