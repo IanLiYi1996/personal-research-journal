@@ -452,3 +452,5 @@ ts_utc	task	phase	detail
 2026-12-10 17:48	hf	done	dec10b: 12-10 bucket 34->63, A=29 B=58, 34 papers, 2 deep dives (MiniMax Code, AuthorityKV), verify 5/5 pass
 2026-12-11 07:57	hf	start	hf-am 07:57
 2026-12-11 08:07	hf	done	dec07-dec11 A=41 B=65 ingest 41/41 verify 5/5
+2026-12-11 08:13	reddit	start	probe-first
+2026-12-11 08:14	reddit	done	FAILED probe: www 404 Atom / old 302 login (day 17); no digest
