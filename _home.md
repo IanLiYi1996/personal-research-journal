@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-11-hf-daily-papers-dec07-dec11" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-11-hf-daily-papers-dec11b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-11 | Note | [HF Daily Papers：12/11 当日第二跑（12-11 桶 36 → 48，A = 12 / B = 36；测试全绿不等于评审通过）](/research-notes/2026-12-11-hf-daily-papers-dec11b) |
 | 2026-12-11 | Note | [HF Daily Papers：12/07 ~ 12/11（12-11 桶首读 36、A = 41 / B = 65；拿弱模型去学一份证明，学到的是数学还是漏洞）](/research-notes/2026-12-11-hf-daily-papers-dec07-dec11) |
 | 2026-12-11 | Note | [Anthropic：内部模型越过 RSP「关键领域自动化 R&D」阈值](/research-notes/2026-12-11-blog-anthropic-rd-threshold-crossed) |
 | 2026-12-10 | Note | [HF Daily Papers：12/10 当日第二跑（12-10 桶 34 → 63，A = 29 / B = 58；harness 省的是 token，不是分数）](/research-notes/2026-12-10-hf-daily-papers-dec10b) |
 | 2026-12-10 | Note | [HF Daily Papers：12/06 ~ 12/10（12-10 桶首读 34，A = 34 / B = 64；agent 用自己的测试判定完成）](/research-notes/2026-12-10-hf-daily-papers-dec06-dec10) |
-| 2026-12-10 | Note | [Anthropic：预训练数据在多大程度上造成了失配](/research-notes/2026-12-10-blog-pretraining-misalignment) |
 <!-- AUTO:RECENT:END -->

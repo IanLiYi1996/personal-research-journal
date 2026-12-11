@@ -8,6 +8,7 @@
   - [OpenClaw-RL: Train Any Agent Simply by Talking](/papers/2026-openclaw-rl.md)
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
+  - [HF Daily Papers：12/11 当日第二跑（12-11 桶 36 → 48，A = 12 / B = 36；测试全绿不等于评审通过）](/research-notes/2026-12-11-hf-daily-papers-dec11b.md)
   - [HF Daily Papers：12/07 ~ 12/11（12-11 桶首读 36、A = 41 / B = 65；拿弱模型去学一份证明，学到的是数学还是漏洞）](/research-notes/2026-12-11-hf-daily-papers-dec07-dec11.md)
   - [Anthropic：内部模型越过 RSP「关键领域自动化 R&D」阈值](/research-notes/2026-12-11-blog-anthropic-rd-threshold-crossed.md)
   - [HF Daily Papers：12/10 当日第二跑（12-10 桶 34 → 63，A = 29 / B = 58；harness 省的是 token，不是分数）](/research-notes/2026-12-10-hf-daily-papers-dec10b.md)
