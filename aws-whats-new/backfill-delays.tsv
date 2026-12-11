@@ -584,3 +584,8 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-10 09:04	2026-12-09 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/direct-connect-maintenance-bgp/
 2026-12-10 09:04	2026-12-09 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/rds-sql-server-byom-and-developer-edition-enhancements/
 2026-12-10 09:04	2026-12-09 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/eks-cluster-insights-ca-rotation-status/
+2026-12-11 09:04	2026-12-10 05:30	3.6	27.6	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-cloudfront-vpc-origins-nlb-tls/
+2026-12-11 09:04	2026-12-10 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-autonomous-replies/
+2026-12-11 09:04	2026-12-10 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-point-in-time-recovery/
+2026-12-11 09:04	2026-12-10 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/route-53-resolver-outpost-gen-2/
+2026-12-11 09:04	2026-12-10 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/aws-marketplace-colombia-tax-collection/
