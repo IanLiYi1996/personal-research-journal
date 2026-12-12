@@ -166,4 +166,5 @@ Naming: `YYYY-MM-DD-title.md`
 - [Anthropic：内部模型越过 RSP「关键领域自动化 R&D」阈值](/research-notes/2026-12-11-blog-anthropic-rd-threshold-crossed.md)
 - [HF Daily Papers：12/07 ~ 12/11（12-11 桶首读 36、A = 41 / B = 65；拿弱模型去学一份证明，学到的是数学还是漏洞）](/research-notes/2026-12-11-hf-daily-papers-dec07-dec11.md)
 - [HF Daily Papers：12/11 当日第二跑（12-11 桶 36 → 48，A = 12 / B = 36；测试全绿不等于评审通过）](/research-notes/2026-12-11-hf-daily-papers-dec11b.md)
+- [METR：agent 面对人类与 AI 对手时的行为（三个玩具案例）](/research-notes/2026-12-12-blog-metr-agents-vs-adversaries.md)
 - [HF Daily Papers：12/08 ~ 12/12（周六早班；12-11 隔夜 +2、12-12 桶为空，A = 2 / B = 22；摘要选的那个指标与被省略的那个指标）](/research-notes/2026-12-12-hf-daily-papers-dec08-dec12.md)
