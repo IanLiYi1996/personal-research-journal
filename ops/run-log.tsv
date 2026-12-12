@@ -462,3 +462,5 @@ ts_utc	task	phase	detail
 2026-12-11 17:56	hf	done	dec11b: 12-11 36->48, A=12 B=36, 15 papers, 2 deep dives
 2026-12-12 07:58	hf	start	
 2026-12-12 08:04	hf	done	dec08-dec12 Sat am; 12-11 48->50 12-12 []; A=2 B=22; 22 ingested; dd EffiMem/UpBeat; verify 5/5 pass
+2026-12-12 08:14	reddit	start	probe-only (RSS down since 11-25)
+2026-12-12 08:14	reddit	done	FAILED probe www=403-Blocked old=403; posts=0 A=na A_prime=na interval=na
