@@ -589,3 +589,9 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-11 09:04	2026-12-10 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-point-in-time-recovery/
 2026-12-11 09:04	2026-12-10 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/route-53-resolver-outpost-gen-2/
 2026-12-11 09:04	2026-12-10 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/11/aws-marketplace-colombia-tax-collection/
+2026-12-12 09:03	2026-12-09 19:53	37.2	61.2	https://aws.amazon.com/about-aws/whats-new/2026/11/cloudformation-registry-org-sharing/
+2026-12-12 09:03	2026-12-10 08:00	25.1	49.1	https://aws.amazon.com/about-aws/whats-new/2026/12/healthomics-g7-g7e-instances/
+2026-12-12 09:03	2026-12-10 15:07	17.9	41.9	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-location-service-api-default-quota-increase/
+2026-12-12 09:03	2026-12-11 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/
+2026-12-12 09:03	2026-12-11 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-sign-in-vpc-govcloud-us/
+2026-12-12 09:03	2026-12-11 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer/
