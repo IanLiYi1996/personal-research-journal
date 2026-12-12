@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-12-hf-daily-papers-dec08-dec12" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-12-hf-daily-papers-dec12b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -82,8 +82,8 @@ Datasets, tools, frameworks, and reference materials.
 | Date | Type | Title |
 |------|------|-------|
 | 2026-12-12 | Note | [METR：agent 面对人类与 AI 对手时的行为（三个玩具案例）](/research-notes/2026-12-12-blog-metr-agents-vs-adversaries) |
+| 2026-12-12 | Note | [HF Daily Papers：12/12 当日第二跑（周六下午 A = 0、B = 0，窗口已全量引用）](/research-notes/2026-12-12-hf-daily-papers-dec12b) |
 | 2026-12-12 | Note | [HF Daily Papers：12/08 ~ 12/12（周六早班；12-11 隔夜 +2、12-12 桶为空，A = 2 / B = 22；摘要选的那个指标与被省略的那个指标）](/research-notes/2026-12-12-hf-daily-papers-dec08-dec12) |
 | 2026-12-11 | Note | [HF Daily Papers：12/11 当日第二跑（12-11 桶 36 → 48，A = 12 / B = 36；测试全绿不等于评审通过）](/research-notes/2026-12-11-hf-daily-papers-dec11b) |
 | 2026-12-11 | Note | [HF Daily Papers：12/07 ~ 12/11（12-11 桶首读 36、A = 41 / B = 65；拿弱模型去学一份证明，学到的是数学还是漏洞）](/research-notes/2026-12-11-hf-daily-papers-dec07-dec11) |
-| 2026-12-11 | Note | [Anthropic：内部模型越过 RSP「关键领域自动化 R&D」阈值](/research-notes/2026-12-11-blog-anthropic-rd-threshold-crossed) |
 <!-- AUTO:RECENT:END -->
