@@ -8,6 +8,7 @@
   - [OpenClaw-RL: Train Any Agent Simply by Talking](/papers/2026-openclaw-rl.md)
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
+  - [HF Daily Papers：12/09 ~ 12/13 当日第二跑（周日晚班，A = 0、B = 0）](/research-notes/2026-12-13-hf-daily-papers-dec13b.md)
   - [HF Daily Papers：12/09 ~ 12/13（周日早班，A = 0、B = 0，窗口已全量引用）](/research-notes/2026-12-13-hf-daily-papers-dec09-dec13.md)
   - [OpenAI 12-12 数学批次：扩展黎曼猜想、Schanuel 猜想与 abc，及其独立 Lean 复核](/research-notes/2026-12-13-blog-openai-math-dec12.md)
   - [HF Daily Papers：12/12 当日第二跑（周六下午 A = 0、B = 0，窗口已全量引用）](/research-notes/2026-12-12-hf-daily-papers-dec12b.md)

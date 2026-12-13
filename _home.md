@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-13-hf-daily-papers-dec09-dec13" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-13-hf-daily-papers-dec13b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -83,7 +83,7 @@ Datasets, tools, frameworks, and reference materials.
 |------|------|-------|
 | 2026-12-13 | Note | [OpenAI 12-12 数学批次：扩展黎曼猜想、Schanuel 猜想与 abc，及其独立 Lean 复核](/research-notes/2026-12-13-blog-openai-math-dec12) |
 | 2026-12-13 | Note | [HF Daily Papers：12/09 ~ 12/13（周日早班，A = 0、B = 0，窗口已全量引用）](/research-notes/2026-12-13-hf-daily-papers-dec09-dec13) |
+| 2026-12-13 | Note | [HF Daily Papers：12/09 ~ 12/13 当日第二跑（周日晚班，A = 0、B = 0）](/research-notes/2026-12-13-hf-daily-papers-dec13b) |
 | 2026-12-12 | Note | [METR：agent 面对人类与 AI 对手时的行为（三个玩具案例）](/research-notes/2026-12-12-blog-metr-agents-vs-adversaries) |
 | 2026-12-12 | Note | [HF Daily Papers：12/12 当日第二跑（周六下午 A = 0、B = 0，窗口已全量引用）](/research-notes/2026-12-12-hf-daily-papers-dec12b) |
-| 2026-12-12 | Note | [HF Daily Papers：12/08 ~ 12/12（周六早班；12-11 隔夜 +2、12-12 桶为空，A = 2 / B = 22；摘要选的那个指标与被省略的那个指标）](/research-notes/2026-12-12-hf-daily-papers-dec08-dec12) |
 <!-- AUTO:RECENT:END -->
