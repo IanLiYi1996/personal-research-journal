@@ -472,3 +472,5 @@ ts_utc	task	phase	detail
 2026-12-12 17:43	hf	done	dec12b: A=0 B=0, no papers (Sat pm), verify ok
 2026-12-13 07:57	hf	start	am
 2026-12-13 07:58	hf	done	dec09-dec13 A=0 B=0 no papers; 5 checks pass
+2026-12-13 08:13	reddit	start	probe-first
+2026-12-13 08:13	reddit	done	FAILED probe: www 404 Atom / old 302 login (day 19); no fetch
