@@ -474,3 +474,5 @@ ts_utc	task	phase	detail
 2026-12-13 07:58	hf	done	dec09-dec13 A=0 B=0 no papers; 5 checks pass
 2026-12-13 08:13	reddit	start	probe-first
 2026-12-13 08:13	reddit	done	FAILED probe: www 404 Atom / old 302 login (day 19); no fetch
+2026-12-13 08:22	tech-blogs	start	
+2026-12-13 08:29	tech-blogs	done	W50l 106 merged / 11 new + 5 qbitai homepage; LW cap-bound day 11; main: OpenAI 12-12 math batch (ERH Lean checked by Sutherland/Rubinstein)
