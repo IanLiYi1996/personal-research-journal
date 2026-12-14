@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-14-hf-daily-papers-dec10-dec14" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-14-hf-daily-papers-dec14b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -82,8 +82,8 @@ Datasets, tools, frameworks, and reference materials.
 | Date | Type | Title |
 |------|------|-------|
 | 2026-12-14 | Note | [用开放权重模型当锚点，比较两家实验室的私有预训练分数](/research-notes/2026-12-14-blog-pretraining-anchor-models) |
+| 2026-12-14 | Note | [HF Daily Papers：12/14 当日第二跑（A = B = 18，周一下午 +18）](/research-notes/2026-12-14-hf-daily-papers-dec14b) |
 | 2026-12-14 | Note | [HF Daily Papers：12/10 ~ 12/14（周一首跑，A = B = 24，周末积压的策展批）](/research-notes/2026-12-14-hf-daily-papers-dec10-dec14) |
 | 2026-12-13 | Note | [OpenAI 12-12 数学批次：扩展黎曼猜想、Schanuel 猜想与 abc，及其独立 Lean 复核](/research-notes/2026-12-13-blog-openai-math-dec12) |
 | 2026-12-13 | Note | [HF Daily Papers：12/09 ~ 12/13（周日早班，A = 0、B = 0，窗口已全量引用）](/research-notes/2026-12-13-hf-daily-papers-dec09-dec13) |
-| 2026-12-13 | Note | [HF Daily Papers：12/09 ~ 12/13 当日第二跑（周日晚班，A = 0、B = 0）](/research-notes/2026-12-13-hf-daily-papers-dec13b) |
 <!-- AUTO:RECENT:END -->
