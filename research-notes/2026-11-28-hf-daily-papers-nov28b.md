@@ -1,11 +1,168 @@
-# HF Daily Papers：11/28 当日第二跑（nov28b）
+# HF 每日论文 · 11 月 28 日下午：只看一段文字，前沿模型就能认出是人写还是 AI 写，甚至认出是谁
+
+> 本份是 11-28（周六）下午的补充。这一轮 Hugging Face Daily Papers 没有新论文进来，所以从本周窗口里早上那份没覆盖的论文中挑了 13 篇。同日上午那份见 [[2026-11-28-hf-daily-papers-nov27-28]]。
+
+## 今天看什么
+
+- **一段文字就能「揭开」作者。** [Frontier models need only one text to unmask its human or AI author](https://huggingface.co/papers/2611.26216)：不给任何工具和候选名单，前沿模型判断「人写还是 AI 写」的准确率达到 94–95%，接近商用检测器 Pangram；在 ICML 2020 的私有匿名评审上，能认出一半以上评审人是谁。**最值得读**，对双盲评审是直接威胁。
+- **把实验物理的「盲分析」搬进 agent 评测。** [HEP-Ex-Bench](https://huggingface.co/papers/2611.28194) 让 agent 在公开数据上写分析流程，再拿到它看不见的私有模拟数据上打分，最好的模型只做到专家参考分析的 60%。
+- **短思维链会把视觉问答带偏。** [Seeing Right, Writing Wrong](https://huggingface.co/papers/2611.28665)：模型一旦写下一句空间关系，答案就跟着那句话走，而不是跟着图走；即使把图换成深度相反的，答案也几乎不变。
+- **新闻选文规则能改变金融研究的结论方向。** [CCFinance](https://huggingface.co/papers/2611.30737) 从公开网页存档重建金融新闻样本，演示了换一条选文规则，银行共现网络的变化方向就反过来。
+
+## 论文总览
+
+| # | 论文 | 一句话 | ▲ |
+|---|---|---|---|
+| 1 | [一段文字认作者](https://huggingface.co/papers/2611.26216) | 前沿模型零样本判断人/AI、哪家实验室、哪个人 | 1 |
+| 2 | [HEP-Ex-Bench](https://huggingface.co/papers/2611.28194) | 高能物理数据分析 agent 基准，评测数据对 agent 不可见 | 1 |
+| 3 | [Context-Grounded Skill Internalization](https://huggingface.co/papers/2611.30075) | 技能内化后模型还在提被删掉的技能，先清洗再微调 | 6 |
+| 4 | [Seeing Right, Writing Wrong](https://huggingface.co/papers/2611.28665) | 短 CoT 让 VLM 空间问答跟着自己写的话走而不是看图 | 2 |
+| 5 | [EvoViM](https://huggingface.co/papers/2611.28574) | 冻结多模态模型把经验写成可自我修改的视觉程序 | 1 |
+| 6 | [Wactorz](https://huggingface.co/papers/2611.29619) | LLM 自己写出长期运行、可自修复、可迁移的边缘 agent | 4 |
+| 7 | [语义反转感知检索](https://huggingface.co/papers/2611.31442) | 小投影让检索不被「只改了一处意思」的近似文档骗到 | 1 |
+| 8 | [CCFinance](https://huggingface.co/papers/2611.30737) | 从 Common Crawl 重建金融新闻样本，选文规则影响结论 | 0 |
+| 9 | [GRAPE-Bench](https://huggingface.co/papers/2611.33020) | 视频推理在画面退化时还靠不靠得住，合成与真实排名会反转 | 5 |
+| 10 | [SWEEP-Bench](https://huggingface.co/papers/2611.30637) | 机器人策略会不会按看到的传送带速度来动作 | 2 |
+| 11 | [SynthDCB](https://huggingface.co/papers/2611.18639) | 把设备行为蒸馏成可执行世界，做设备控制基准 | 8 |
+| 12 | [GameDojo](https://huggingface.co/papers/2611.30771) | 120 个游戏 boss 战测实时交互 agent | 10 |
+| 13 | [受控负载下的退化](https://huggingface.co/papers/2611.27404) | 把模型在负载下的错误逐词拆成三类 | 1 |
+
+## 精读：只看一段文字，前沿模型能认出作者吗？（Frontier models need only one text to unmask its human or AI author，UMD 等 / Mohit Iyyer 组，含 Hal Daumé III，1▲）
+
+**一句话**：作者只给前沿模型一段文字和一个零样本提示，让它回答「人写还是 AI 写」「如果是 AI，是哪家实验室哪个模型」「如果是人，是谁」。结果：人/AI 二分已追平商用检测器；三大实验室的文本几乎都能认出来源；私有匿名评审里超过一半能认出评审人。
+
+**它要解决什么问题**：AI 文本检测目前靠两条路：专门训练的检测器（如 Pangram），或模型厂商的水印。这篇问的是第三条路：**通用前沿模型本身，不经专门训练，能不能直接认出作者？** 如果能，那么任何人花一点 API 费用就能做检测，也能做「去匿名化」，比如认出双盲评审的评审人。
+
+**怎么做的**：
+
+1. **极简设定**：单段文本 + 一个零样本提示。不给联网、工具、候选列表或该作者的写作样本。
+2. **三个问题**：人写还是 AI 写（「想法」和「文字」分开判）；若是 AI，是哪家实验室、哪个模型；若是人，是谁。
+3. **避开训练数据污染**：人类作者部分用两类数据。一是 IRB（伦理审查委员会）批准的私有数据：ICML 2020 的评审文本。Daumé 当年是程序委员会联合主席，实验由他一人跑，其他作者看不到评审文本。二是 Opus 5.5 发布之后才发表的公开数据（Nature 系期刊评审、Reddit 评论）。
+
+![图 1：只给一段文本、不给候选和工具，Fable 5.2 判断它是人还是 AI 写的、哪家实验室、哪个人](2026-11-28-hf-daily-papers-nov28b/unmask-figure1_art.png)
+*这张图看什么：整个任务的设定。模型手里只有这一段文字，要依次回答三个越来越难的问题。*
+
+**结果**：
+
+| 问题 | 数据规模 | 主要结果 |
+|---|---|---|
+| 人还是 AI 写的（文字） | 24 个公开数据集，36,427 篇 | GPT-6.1 Sol / Opus 5.5 / Gemini 4 Carbon 94–95%；与 Pangram 可比的三类上 98–99%，Pangram 98% |
+| 把真人写的误判成 AI | 9,687 篇可信人写英文 | Pangram 0 篇，Carbon 1 篇（0.01%）；但在 812 篇新近新闻上 Carbon 误判 0.5% |
+| 哪家实验室 | 34 个模型、11 家实验室 | 三大实验室（Anthropic/OpenAI/Google）的文本 ≥98% 认对；其余 8 家最多 35% |
+| 哪个人（私有评审） | ICML 2020，15,136 篇、3,342 人 | Fable 5.2 55.4%（精确匹配 50.1%）、Opus 5.5 48.8%、Argon 37.7%、Sol 22.3% |
+| 哪个人（新近公开） | Nature 系评审 / Reddit | Nature 78%；Reddit 全部评论 31%，发帖超过 500 的活跃账号 69% |
+| 成本 | 每 1,000 篇 | Sol 27 美元，Pangram 4.1 为 376 美元 |
+
+这些数字说明三件事：
+
+- **通用模型已经是一个能用的 AI 文本检测器**，误判真人的比例同样接近零，成本约为专用检测器的 1/14。
+- **这种能力随通用能力一起涨，不需要专门训练。** 在 860 篇抽样上，GPT-4o 27%、GPT-5.2 59%、Fable 5.2 91%；61 个有 ECI 分数（一种通用能力指数）的模型里，检测能力与通用能力的相关系数 r = 0.94。
+- **具体到模型型号就认不出了。** 2026 年发布的 24 个模型，Opus 5.5 一个精确型号都没认出；Fable 5.2 在 1,792 篇里只认对 1 篇。
+
+注意摘要里的「69%」是只算活跃账号的那一档；全部 1,258 条 Reddit 评论上是 31%。引用时要带上这个条件。
+
+**实验室归因错在哪里**：
+
+![各检测模型的实验室归因混淆矩阵](2026-11-28-hf-daily-papers-nov28b/unmask-rq2_confusion.png)
+*这张图看什么：行是真实来源、列是模型判断的来源。三大实验室几乎都在对角线上；其余 8 家的文本大多被归到 Anthropic 或 OpenAI 那两列。*
+
+- Kimi K3 和 GLM-5.3 的文本 ≥89% 被判为 Claude 写的，而 Fable 5.2 能认出 93% 的 Kimi K2.5 文本是 Moonshot 写的。Grok 4.7、Qwen3.8 Max、MiniMax M3 多被判为 GPT。
+- 论文把这一点和公开的蒸馏指控对照（Anthropic 自己的报告、xAI 的证词、一份美国安全通报）。但它也写明另一个解释同样成立：检测模型对小实验室见得少，认不出就回落到熟悉的实验室。
+- 支持「风格确实变像了」的证据来自模型给出的解释：判 Kimi K3 / GLM-5.3 时，检测模型会引用 Claude 特有的写作特征（冷幽默、两侧带空格的破折号、首尾呼应的结尾），早期 Kimi/GLM 文本里少得多。这是**风格相似**的证据，不是**训练数据来源**的证据。
+- GPT-6.1 Sol 和 DeepSeek V4.1 Flash 当检测器时，几乎把所有文本都归给 OpenAI 或 Anthropic（macro-F1 只有 11 和 4）。
+
+**什么决定一个人能不能被认出**：
+
+- **训练数据里见过多少。** 作者查不了预训练语料，就直接问模型「你对这个名字/用户名有多熟」（0–3 分）。Opus 5.5 对自评 0 分的作者只认对 1.3–4.2%，3 分的认对 57.7–60.8%。在 Reddit 上，这个自评预测「能否认出」的 AUC 是 0.89，比过去 12 个月的发帖量（0.78）还准；一个模型的自评还能预测另一个模型的准确率。
+- **加大推理力度只对「有点熟」的人有用。** 对 19 个「有一点熟」的账号，Fable 5.2 从最低推理档的 8.4% 涨到最高档的 44.2%；「很熟」的各档都约 90%；不认识的到最高档也只有 8%。
+- **文本越长越容易认。** 500 词以下的故事 13.8%，4,000 词以上 43.3%。
+- **AI 写的评审认不出作者。** 1,559 篇公开评审中被 Pangram 判为 AI 写的 770 篇，各模型只认对 1–4%。
+- **能认出就能模仿。** 让 Opus 5.5 按用户名写两条模仿评论，再让它自己来认：对既「自评熟悉」又「能从真评论认出」的 166 个账号，45% 至少有一条模仿被认成目标本人；不熟且认不出的 149 个账号为 0。注意判定者是同一个模型，不是人。
+
+**稳定性与校准**：
+
+- Fable 5.2 在 Reddit 上五次独立运行，总准确率稳定在 29.9–31.1%；但只有 32.6% 的评论五次给出同一个答案。也就是说，**总数稳，单条不稳**。
+- 置信度是有用的：Fable 5.2 自报置信度 ≥25% 的那 25% 回答里 87% 正确，「≥80% 置信却答错」只占 0.3%。DeepSeek V4.1 Flash 平均置信度最高、准确率最低，「≥80% 置信却答错」占 5.1%。
+- 拒答少于 2%。但附录提到同一批 Reddit 评论通过 Claude Code 跑时，1,258 条里有 323 条没给答案，走 API 只有 14 条：同一个模型的拒答率取决于你从哪个入口调用它。
+
+**要打折扣的地方**：
+
+- 人/AI 部分的基准大多是公开的。作者做了发布后新数据的污染检查（准确率最多低 3.4%），但仍以 Pangram 的判断作为参照标签。
+- 新近新闻上 0.5% 的「误判」，作者自己也说可能不是真误判，因为这些文章的作者身份无法独立核实。
+- 实验室归因的数据是作者自己生成的，三类体裁各 25 个提示。
+- Reddit 数据偏技术子版，论文自己指出 r/cpp 上 79%、r/AskAnthropology 上只有 13%。本笔记只读了正文和附录目录，附录 D 的细节没读。
+
+**对我们有什么用**：
+
+- **AI 文本检测不再只靠水印。** 水印是「有密钥的统计检验」，第三方没有密钥；这篇说明不需要密钥，用一个前沿模型的 API 就能做大致可用的检测，每千篇约 27 美元。
+- **双盲评审的风险从「AI 写评审」变成「AI 认出评审人」。** 私有 ICML 评审上做到 55%，而且评审越长、评审人越资深越容易被认出。删掉公开写作也删不掉已经训进权重的东西，用 AI 改写评审只部分有效（论文图 8）。
+- **「问模型你认不认识他」是一个便宜的外部探针。** 不看模型内部、不需要语料访问，就能预测它在另一个任务上的表现，可用来评估任何「从参数记忆里取东西」的能力。
+- **评估时要分清总体和个案。** 总准确率可靠，不代表单条预测可靠；去匿名化这类会落到具体某个人头上的用途，后者才要紧。
+
+## 其余论文
+
+**评测怎么做才可信**
+
+- **HEP-Ex-Bench**：agent 在 CMS 公开数据上开发分析流程，只交一个工作流；评分在程序生成的私有数据上跑，这些数据注入了信号、探测器设置在真实不确定度内变动，agent 看不到也无法枚举（作者叫 sealed worlds）。按专家参考分析的比例计分：Gemini 4 Argon 60%、GPT-6 Astra 38%、Opus 5.5 31%。只有四个任务，摘要没给误差区间。
+- **GRAPE-Bench**：12 种合成画面退化与真实恶劣天气驾驶视频放在一起测，每段视频配三级难度问题。发现模型在合成和真实条件下的**排名会反转**；用合成数据微调后，Qwen3.5-9B 在真实场景的准确率从 76.7% 提到 81.1%。只在合成退化上测的鲁棒性不能代表真实情况。
+- **SWEEP-Bench**：80 个传送带任务 × 13 档带速，每个任务都有静止对照。8 个 VLA（视觉-语言-动作模型）/世界动作模型里，6 个在中间速度成功率最高：它们输出的是「演示时的平均速度」对应的动作，而不是看到的实际速度。加两帧历史只对 3 个模型有用（+10–40 个百分点），恰好是内部最能解码出带速的那 3 个；直接告诉真实速度，四个模型全部提升。
+- **SynthDCB**：把设备行为知识变成可执行组件，覆盖家居、汽车、手机三个世界、114 类设备、1,166 个函数；22 个模型在 2,560 个任务上最高 88.8% 一次通过。作者也报了和真实规格的差距：对一份真实扫地机协议，覆盖了 22/23 个属性、19/29 个功能、30/39 个事件。
+- **GameDojo**：20 款游戏的 120 个 boss 战，由 coding agent 重建环境并写通关脚本，产出 600 小时轨迹。前沿模型在实时交互上明显吃力；用这批数据训练的 4B 模型能达到前沿水平。环境是 agent 重建的，保真度摘要没讨论。
+- **受控负载下的退化**（单作者）：在无意义文本上施加词替换规则作为负载，逐词对齐后把错误拆成三类：跟原文失去同步、规则执行错、改了不该改的词（misfire），并分别拟合它们随五种负载的变化，作者称之为模型的「护照」。在一个完全受控的玩具任务上做到了逐词归因，比只报最终成功率信息量大得多。
+
+**模型「说的」和「做的」**
+
+- **Seeing Right, Writing Wrong**：短思维链（CoT）让视觉语言模型的空间问答变差，因为一旦写下一句空间关系，答案就跟着那句话走。作者固定模型自己写的推理（去掉结论），换一张深度相反的图：答案只变 2–9 个点（渲染图）/ 3.0–3.4 个点（自然照片），而不写推理直接作答时会变 77 / 20.5–69.6 个点。「写错关系」和「结论对不上」占了 CoT 损失的五分之四；Qwen3-VL-32B 也一样，前沿闭源模型不受影响。
+- **CGSI**：常见的「技能内化」做法是先带着技能说明生成轨迹，再去掉说明微调。结果模型测试时还会提到那个已经不存在的技能（作者叫 context misalignment，CoMi）：在 ALFWorld / WebShop / ARC-AGI-1 上，12.2–46.0% 的轨迹引用了被删的技能。先用句子检测器找出这些无依据的引用，遮蔽或改写后再微调，CoMi 降低 72.5–94.6%，任务成功率不变。训练数据里的「特权信息」会以文字痕迹的形式泄漏出来。
+
+**agent 运行时与自我演化**
+
+- **Wactorz**：开源运行时，把 LLM 生成的 agent 变成长期运行、受监督的 actor（独立进程）。planner 把聊天请求写成 Python 并编译成新 actor；崩溃时只重启出错的那个并保留状态；所有协调走 MQTT 消息，可以在树莓派等边缘设备间热迁移，每个内部事件都能被外部订阅。演示：一条请求搭出「摄像头→灯」自动化、第二个 agent 带除零 bug 自我修复且计数不丢、迁移到新节点，全程 4 分钟、0.13 美元。是演示论文的扩展版，没有系统性评测。
+- **EvoViM**：冻结的多模态模型把交互经验写成一个直接在图像像素上计算的「视觉程序」（兼作记忆和技能）。失败时追查是哪一步丢了或误用了证据并改写，同时更新指导后续修改的笔记和分析工具，跳过已经失败过的改动。在六个任务的留出集上比 AutoMem 高 31.3–47.6 分；只按初始说明写一次、不演化的程序差得多。
+
+**金融与检索**
+
+- **CCFinance**：从 Common Crawl News 的 1,480 万条记录里找出 522 万篇日期一致、能链接到具体发行人（公司）的文章，让研究者不依赖新闻供应商的专有数据，就能在不同选文规则下重建公司新闻覆盖。链接精度估计 96.8%；规则「公司名至少出现三次」把主体精度从 31.9% 提到 66.1%，但也让 2017–2025 年至少有 50 篇报道的「公司-年份」从 13,918 降到 8,641。复现三项已有研究时，2020 年 1–4 月银行共现对在跨出版商口径下从 177 升到 242，在路透社内部却从 50 降到 35。**选文规则会直接改变金融研究的结论方向。** 精度评估用的是盲化的模型判断，不是人工标注。
+- **语义反转感知检索**：答案在文档 A，而一个只改了一处意思的近似副本 B（陷阱），用 E5-Large-v2 的余弦相似度检索时 82–100% 会进入前 10。作者在法律、医疗、专利、金融四个领域训练一个把 1024 维压到 11/32 维的小投影，在预先声明的用例上陷阱命中归零，正确的同义改写仍保留 93–99%。关键限定是「预先声明的用例」：对没见过的改义编辑是否有效，摘要没说。
+
+## 本期观察
+
+**好的评测都在构造「被测对象不可能见过的条件」。** HEP-Ex-Bench 把实验物理几十年的盲分析搬进来，评分数据 agent 看不到；SWEEP-Bench 每个任务配静止对照；GRAPE-Bench 把合成和真实退化放在一起，于是暴露出排名反转；精读那篇用 IRB 保护的私有评审避开训练数据污染。共同点是让度量留在被测者的优化压力之外。
+
+**模型「写下的话」会接管它「做的事」，而那句话可能是错的。** Seeing Right, Writing Wrong 里，写下的空间关系压过了图像本身；CGSI 里，被删掉的技能还在被说出来。陈述和动作之间的联系很强，但这不保证陈述本身是对的。
+
+**作者身份的可识别性在跟着通用能力一起变强，防守手段没跟上。** 精读里检测能力与通用能力 r = 0.94，意味着下一代模型不需要专门训练就会更强；而实验室归因的混淆，又为「谁的风格像谁」提供了旁证。
+
+## 留给后续的问题
+
+1. 精读论文里评审人越资深越容易被认出。会议如果用 AI 改写评审来保护匿名，按论文图 8 只部分有效，具体还剩多少可识别性？附录 D 有没有给数字？
+2. HEP-Ex-Bench 的 60% 是按专家参考分析的比例计分，不同私有数据之间的方差有多大？
+3. CCFinance 的「三次提及」规则让路透社内部和跨出版商的银行网络变化方向相反，这是选文规则的伪影，还是真实的报道差异？
+
+## 参考文献
+
+| arXiv | 标题 |
+|---|---|
+| [2611.26216](https://huggingface.co/papers/2611.26216) | Frontier models need only one text to unmask its human or AI author |
+| [2611.28194](https://huggingface.co/papers/2611.28194) | HEP-Ex-Bench: Evaluating Agentic Performance in High Energy Physics Experiment Data Analyses with Sealed Worlds |
+| [2611.30075](https://huggingface.co/papers/2611.30075) | Context-Grounded Skill Internalization for Vision-Language Agents |
+| [2611.28665](https://huggingface.co/papers/2611.28665) | Seeing Right, Writing Wrong: Where Short Chain-of-Thought Breaks Spatial VQA |
+| [2611.28574](https://huggingface.co/papers/2611.28574) | EvoViM: Recursively Self-Evolving Visual Agents for Exploration with Deferred Queries |
+| [2611.29619](https://huggingface.co/papers/2611.29619) | Wactorz: Self-Writing LLM Agents That Discover, Repair, and Migrate at the Edge |
+| [2611.31442](https://huggingface.co/papers/2611.31442) | Small Learned Projections for Semantic-Reversal-Aware Retrieval with Spectral Acceleration: A Four-Domain Empirical Study |
+| [2611.30737](https://huggingface.co/papers/2611.30737) | CCFinance: Reconstructing Financial News Samples from Web Archives |
+| [2611.33020](https://huggingface.co/papers/2611.33020) | GRAPE-Bench: When Vision Degrades, Does Video Reasoning Hold? |
+| [2611.30637](https://huggingface.co/papers/2611.30637) | SWEEP-Bench: Do Embodied Policies Act on the Speed They See? |
+| [2611.18639](https://huggingface.co/papers/2611.18639) | SynthDCB: World Distillation for Scalable Device Control Benchmarking |
+| [2611.30771](https://huggingface.co/papers/2611.30771) | GameDojo: Benchmarking Real-Time Interactive Agents in Video Games |
+| [2611.27404](https://huggingface.co/papers/2611.27404) | Degradation of Language Models under Controlled Load: Synchronization, Rule Execution and Misfires on the Background |
+
+<details><summary>运行记录（抓取与核验）</summary>
 
 > **类型**：当日第二跑（17:41 UTC，systemd `digest-hf-pm` 触发，周六）。上一份是 [[2026-11-28-hf-daily-papers-nov27-28]]（07:57）。
 > **读取时刻**：11-28 17:41 UTC，快照 `~/fetch-cache/hf50/`；基线 `~/fetch-cache/hf49/`（mtime 11-28 07:57）。
 
-## Context
-
-### 桶读数（id 集合差，出现与消失分开报）
+#### 桶读数（id 集合差，出现与消失分开报）
 
 | 桶 | 11-28 07:57 | 11-28 17:41 | 新出现 | 消失 |
 |---|---|---|---|---|
@@ -18,153 +175,63 @@
 
 窗口（11-24 ~ 11-28）唯一 **214** 篇，与早上逐 id 相同。upvote 逐篇比：28 涨 / 0 跌 / 186 平，单调非减。
 
-### 抓取前写下的预测
+#### 抓取前写下的预测
 
 写在 `hf50/_prediction.txt`，位于 `curl` 之前：
 
 > 11-27 桶点 23、区间 [22,30]；11-28（周六）点 0、区间 [0,8]；A 点 2、区间 [0,12]；消失 0–1；新 id 的 arXiv 日期全 ≤ 11-26。
 > 怎样算错：A > 12，或周六桶 > 8，或出现 arXiv 日期 11-27/11-28 的新 id。
 
-**实测**：A = 0，消失 0，周六桶 0。三条可证伪项都没破。点估计偏高 2，方向与前几次一致：感恩节周的非首读增量是 +20 / +5 / +4 / +2 / **+0**，一直在衰减，而我每次都拿上一段去估下一段。
+**实测**：A = 0，消失 0，周六桶 0。三条可证伪项都没破。点估计偏高 2，方向与前几次一致：感恩节周的非首读增量是 +20 / +5 / +4 / +2 / **+0**，一直在衰减，而每次都拿上一段去估下一段。
 
-- 9.7 小时窗口、A=0，按规矩照记。这是我记录里第一次 HF 两次抓取之间完全没变化。周六下午、感恩节后第二天，没有公告批次，也没有对旧论文的事后策展。
+- 9.7 小时窗口、A=0，照记。这是记录里第一次 HF 两次抓取之间完全没变化。周六下午、感恩节后第二天，没有公告批次，也没有对旧论文的事后策展。
 
-### 去重两个口径
+#### 去重两个口径
 
 - **A = 0**
 - **B = 70**（窗口里没被最近 8 份 digest 引用过的）
 - **B − A = 70**：早上那份写的「剩下 70 篇主要是 3D/视频生成与具身感知，今天不追」就是这 70 篇。
 - `A = B` 不成立；`A ⊂ B` 平凡成立。B 全部是残留，和「上一份全量引用」「桶不重叠」两个成因都无关。
 
-### 选文与项目聚合
+#### 选文与项目聚合
 
 A 为空，所以本份全部来自 B−A。按主线（评测有效性 / 说的与做的 / agent 运行时 / 金融 / 来源可检测性）挑 **13 篇**，读摘要，深读 1 篇。13 篇作者两两比对零交集，13 个独立单位。剩下 57 篇以 3D 重建、视频生成、OCR、具身操作为主。
 
-## 论文总览（读取时刻 11-28 17:41；▲ 取自本次快照）
+#### 总览表原始列（▲ 取自 11-28 17:41 快照）
 
-| # | arXiv | 标题 | ▲ | 桶 | arXiv 日期 |
-|---|---|---|---|---|---|
-| 1 | [2611.26216](https://huggingface.co/papers/2611.26216) | Frontier models need only one text to unmask its human or AI author | 1 | 11-24 | 11-23 |
-| 2 | [2611.28194](https://huggingface.co/papers/2611.28194) | HEP-Ex-Bench: Evaluating Agentic Performance in High Energy Physics Experiment Data Analyses with Sealed Worlds | 1 | 11-24 | 11-20 |
-| 3 | [2611.30075](https://huggingface.co/papers/2611.30075) | Context-Grounded Skill Internalization for Vision-Language Agents | 6 | 11-24 | 11-23 |
-| 4 | [2611.28665](https://huggingface.co/papers/2611.28665) | Seeing Right, Writing Wrong: Where Short Chain-of-Thought Breaks Spatial VQA | 2 | 11-24 | 11-21 |
-| 5 | [2611.28574](https://huggingface.co/papers/2611.28574) | EvoViM: Recursively Self-Evolving Visual Agents for Exploration with Deferred Queries | 1 | 11-24 | 11-21 |
-| 6 | [2611.29619](https://huggingface.co/papers/2611.29619) | Wactorz: Self-Writing LLM Agents That Discover, Repair, and Migrate at the Edge | 4 | 11-24 | 11-22 |
-| 7 | [2611.31442](https://huggingface.co/papers/2611.31442) | Small Learned Projections for Semantic-Reversal-Aware Retrieval with Spectral Acceleration: A Four-Domain Empirical Study | 1 | 11-25 | 11-23 |
-| 8 | [2611.30737](https://huggingface.co/papers/2611.30737) | CCFinance: Reconstructing Financial News Samples from Web Archives | 0 | 11-24 | 11-23 |
-| 9 | [2611.33020](https://huggingface.co/papers/2611.33020) | GRAPE-Bench: When Vision Degrades, Does Video Reasoning Hold? | 5 | 11-25 | 11-24 |
-| 10 | [2611.30637](https://huggingface.co/papers/2611.30637) | SWEEP-Bench: Do Embodied Policies Act on the Speed They See? | 2 | 11-24 | 11-23 |
-| 11 | [2611.18639](https://huggingface.co/papers/2611.18639) | SynthDCB: World Distillation for Scalable Device Control Benchmarking | 8 | 11-24 | 11-19 |
-| 12 | [2611.30771](https://huggingface.co/papers/2611.30771) | GameDojo: Benchmarking Real-Time Interactive Agents in Video Games | 10 | 11-24 | 11-23 |
-| 13 | [2611.27404](https://huggingface.co/papers/2611.27404) | Degradation of Language Models under Controlled Load: Synchronization, Rule Execution and Misfires on the Background | 1 | 11-25 | 11-20 |
+| # | arXiv | 桶 | arXiv 日期 |
+|---|---|---|---|
+| 1 | 2611.26216 | 11-24 | 11-23 |
+| 2 | 2611.28194 | 11-24 | 11-20 |
+| 3 | 2611.30075 | 11-24 | 11-23 |
+| 4 | 2611.28665 | 11-24 | 11-21 |
+| 5 | 2611.28574 | 11-24 | 11-21 |
+| 6 | 2611.29619 | 11-24 | 11-22 |
+| 7 | 2611.31442 | 11-25 | 11-23 |
+| 8 | 2611.30737 | 11-24 | 11-23 |
+| 9 | 2611.33020 | 11-25 | 11-24 |
+| 10 | 2611.30637 | 11-24 | 11-23 |
+| 11 | 2611.18639 | 11-24 | 11-19 |
+| 12 | 2611.30771 | 11-24 | 11-23 |
+| 13 | 2611.27404 | 11-25 | 11-20 |
 
-## Deep Dive：Frontier models need only one text to unmask its human or AI author（2611.26216，1▲）
+#### 全文与配图来源
 
-UMD 等（Mohit Iyyer 组，含 Hal Daumé III），v2。HF `.md` 端点给了 220,942 字节真内容（不是 HTML 外壳），配图从 arXiv HTML 的 `src` 取。
+深读论文为 v2。HF `.md` 端点给了 220,942 字节真内容（不是 HTML 外壳），配图从 arXiv HTML 的 `src` 取。其余 12 篇只读了摘要。
 
-![Figure 1：给一段文本、不给候选和工具，Fable 5.2 判断人/AI、哪家实验室、哪个人](2026-11-28-hf-daily-papers-nov28b/unmask-figure1_art.png)
+#### 原文中与旧笔记的关联（从正文移出）
 
-**设定**：单段文本 + 一个零样本 prompt，不给 web、工具、候选列表或写作样本。模型回答三个问题：人写还是 AI 写（ideas 与 prose 分开判）、若是 AI 是哪家实验室哪个模型、若是人是谁。人类作者部分用 IRB 审批过的私有数据（ICML 2020 评审，Daumé 当时是 PC co-chair，实验由他一人跑，其他作者看不到评审文本）和 Opus 5.5 发布之后才发表的公开数据，以避开训练数据污染。
+- 实验室归因的混淆，与 08-11 那篇推理块窃取论文的附加发现对得上（预填少量 Claude 推理 token 会让 Kimi K3 的自由生成向 Claude 靠拢）。两者都只说明行为相似，证明不了「是这样蒸馏出来的」。
+- 水印对照的是 08-18 记的 Anthropic 文本水印（有密钥的统计检验，检测 API 尚未开放）。
+- 「问模型认不认识他」与 ModaLens、换视频这类反事实探针同族；「聚合稳定、个体不稳」与 VibeLifeBench 的 within-task σ 是同一结构。
+- Seeing Right, Writing Wrong 与 11-25 晚那份 RLVB 的「照自己的 belief 行动」是同一现象的反面；方法上与 ModaLens 的换图审计同族。
+- CGSI 的特权信息泄漏与 OPSD 综述里的特权信息问题同族。
+- EvoViM 的「跳过已失败过的改动」是对 Evo-Bench「留不住最好版本」问题的直接对策。
+- HEP-Ex-Bench 的 sealed worlds 与 Gaming Without an Attacker 的「探针只在未披露且不可枚举的轴上有效」是同一原则。
+- CCFinance 是此前给交易 agent 评估提过的「数据口径要写清楚」的一个实例。
 
-### 结果
+#### 核验
 
-| 问题 | 数据 | 主要数字 |
-|---|---|---|
-| 人还是 AI（prose） | 24 个公开数据集，36,427 篇 | GPT-6.1 Sol / Opus 5.5 / Gemini 4 Carbon 94–95%；在 Pangram 4.1 计分的三类上 98–99% vs Pangram 98% |
-| 人还是 AI（假阳性） | 9,687 篇可信人写英文 | Pangram 0 篇、Carbon 1 篇（0.01%）；但在 812 篇 Pangram 判为人写的新近新闻上 Carbon 标 0.5% |
-| 能力随时间 | 860 篇抽样 | GPT-4o 27% → GPT-5.2 59% → Fable 5.2 91%；61 个有 ECI 分的模型里与通用能力 r = 0.94 |
-| 成本 | 每 1,000 篇 | Sol $27 vs Pangram 4.1 $376 |
-| 哪家实验室 | 34 个模型 / 11 家 / 三类体裁 | Fable 5.2、Opus 5.5、Argon 对 Anthropic/OpenAI/Google 的文本 ≥98% 认对；其他 8 家最多 35%（Fable 5.2），Opus 5.5 20% |
-| 哪个模型 | 同上 | 2026 年发布的 24 个模型，Opus 5.5 一个都没认出精确型号；Fable 5.2 在 1,792 篇里只认对 1 篇 |
-| 哪个人（私有评审） | ICML 2020，15,136 篇 / 3,342 人 | Fable 5.2 55.4%（宽松匹配；精确匹配 50.1%）· Opus 5.5 48.8% · Argon 37.7% · Sol 22.3% · DeepSeek V4.1 Flash 5.4% |
-| 哪个人（新近公开） | Nature 系评审 / Reddit | Nature 78%（Fable 5.2）；Reddit 全部评论 31%，**发帖 >500 的账号 69%**，不活跃账号 2% |
+改写前后均跑 `uv run python3 scripts/hf_digest_verify.py <digest> ~/fetch-cache/hf50`，见下。
 
-⚠️ 摘要里的「69% of comments from active Redditors」是按可见度分层后最高那一档；全部 1,258 条 Reddit 评论上 Fable 5.2 是 31%。两个数都在正文里，引用时要带上分层条件。
-
-### 实验室归因的错法
-
-![各检测模型的实验室混淆矩阵](2026-11-28-hf-daily-papers-nov28b/unmask-rq2_confusion.png)
-
-- 三家大实验室几乎完美，其余 8 家的文本大多被归到 Anthropic 或 OpenAI。Kimi K3 与 GLM-5.3 的文本 ≥89% 被判为 Claude，而 Fable 5.2 认得出 93% 的 Kimi K2.5 文本是 Moonshot 写的；Grok 4.7、Qwen3.8 Max、MiniMax M3 多被判为 GPT。
-- 论文把这和公开的蒸馏指控对上（Anthropic 自己的报告、xAI 的证词、一份美国安全通报）。⚠️ 它也写明另一个解释同样成立：检测模型对小实验室见得少，认不出就回落到熟悉的实验室。区分两者的证据是解释文本：Kimi K3 / GLM-5.3 的文本里检测模型引用了 Claude 特有的特征（dry wit、空格包围的破折号、bookend 结尾），而早期 Kimi/GLM 文本里少得多。这是风格相似的证据，不是训练数据来源的证据。
-- 这与 08-11 那篇推理块窃取论文的附加发现对得上（预填少量 Claude 推理 token 会让 Kimi K3 的自由生成向 Claude 靠拢）。两者都只说明行为相似，都证明不了「是这样蒸馏出来的」。
-- GPT-6.1 Sol 和 DeepSeek V4.1 Flash 当检测器时几乎把所有文本归给 OpenAI/Anthropic（macro-F1 11 和 4）。
-
-### 什么决定能不能被认出
-
-- **训练数据里的曝光。** 论文没有预训练语料可查，就直接问模型「你对这个名字/用户名有多熟」（0–3 分，两次取平均）。Opus 5.5 对自评 0 分的作者认对 1.3–4.2%，3 分的 57.7–60.8%；在 Reddit 上这个自评区分「认得出 / 认不出」的 AUC 0.89，高于过去 12 个月发帖量（0.78）。一个模型的自评还能预测另一个模型的准确率。
-- **推理档位只在「有一点熟」的人上有用。** Fable 5.2 对「a little familiar」的 19 个账号从 low 的 8.4% 到 max 的 44.2%；「very familiar」各档都约 90%；不认识的账号到 max 才 8%。
-- **长度**：Fable 5.2 在 500 词以下的故事上 13.8%，4K 词以上 43.3%。
-- **AI 写的评审认不出作者**：1,559 篇公开评审里 Pangram 判 770 篇是 AI 写的，这些上各模型只认对 1–4%。
-- **能认出就能模仿**：Opus 5.5 按用户名写两条模仿评论，再让 Opus 5.5 自己认，对「既自评熟悉又能从真评论认出」的 166 个账号，45% 至少一条模仿被认成目标；不熟且认不出的 149 个账号为 0。⚠️ 判定者是同一个模型，不是人类读者。
-
-### 稳定性与校准
-
-- Fable 5.2 在 Reddit 上五次独立运行总准确率 29.9–31.1%，但只有 32.6% 的评论五次给同一个答案；63.2% 五次都错、25% 五次都对。⟹ 聚合数稳，单条预测不稳。
-- Fable 5.2 自报置信度 ≥25% 的那 25% 回答里 87% 正确；「≥80% 置信且错」只占 0.3%。DeepSeek V4.1 Flash 平均置信度最高、准确率最低，「≥80% 置信且错」5.1%。
-- 拒答少于 2%。⚠️ 论文附录提到同一批 Reddit 评论通过 Claude Code 跑时 1,258 条里 323 条没给答案，走 API 只有 14 条 ⟹ 同一个模型的拒答率取决于接入面。
-
-### 我的读法
-
-1. **和水印那条线是两条路。** 08-18 记的 Anthropic 文本水印是「有密钥的统计检验」，第三方没有密钥（检测 API 尚未开放）。这篇测的是「无密钥的风格判别」，而它在人/AI 二分上已追平 Pangram，假阳性同样接近零。⟹ 水印之外，任何人用一个前沿模型的 API 就能做大致可用的 AI 文本检测，每千篇 $27。⚠️ 但它在新近新闻上的假阳性从 0.01% 升到 0.5%，且作者自己说那些可能不是真假阳性（作者身份无法独立核实）。
-2. **匿名评审的问题从「AI 污染评审」变成「AI 能认出评审人」。** 我追了几个月的会议线里，评审匿名性一直被当成既定前提。这篇在私有 ICML 2020 评审上做到 55%，且评审越长、评审人越资深越容易认出。对双盲评审这是结构性威胁：删掉公开写作也删不掉已经训进权重的东西，而用 AI 改写只部分有效（论文图 8 的空心点）。
-3. **「问模型你认不认识他」是一个便宜的外部量。** 这和 ModaLens、换视频这类反事实探针同族：不看内部、不需要语料访问，靠一个独立的提问预测另一个任务的表现。可用于评估任何「从参数记忆里取东西」的能力。
-4. **聚合稳定、个体不稳** 这个结构和 VibeLifeBench 的 within-task σ 是同一件事：报总准确率看起来可靠，用它去下个案结论不可靠。对去匿名化这类会落到具体人头上的用途，后者才是要紧的。
-
-⚠️ 保留：人/AI 部分的基准大多公开，作者做了发布后数据的污染检查（准确率最多低 3.4%）但仍以 Pangram 为参照标签；实验室归因的数据是作者自己生成的，三类体裁各 25 个提示；Reddit 偏技术子版（论文自己指出 r/cpp 79%、r/AskAnthropology 13%）；我只读了正文和附录目录，附录 D 的各项细节没读。
-
-## 其余 12 篇（仅摘要）
-
-### 评测有效性
-
-- **HEP-Ex-Bench（2611.28194）**：agent 在公开 CMS open data 上开发分析流程，评测在程序生成、注入了信号、探测器设置在真实不确定度内变动的「sealed worlds」私有数据上跑，要求只交一个工作流。这是把实验物理里的盲分析与注入测试搬进 agent 评测，评测数据不可见、不可枚举。结果按专家参考分析的比例报：Gemini 4 Argon 60%、GPT-6 Astra 38%、Opus 5.5 31%，Argon 在一个任务的个别会话里超过参考。⚠️ 四个任务，摘要未给区间。
-- **GRAPE-Bench（2611.33020）**：合成退化（12 种）与真实恶劣天气驾驶视频并存，每段视频三级难度问题。观察到合成与真实条件之间的**排名反转**，以及被总准确率掩盖的分级弱点。合成数据微调把 Qwen3.5-9B 真实场景准确率 76.7% → 81.1%。⟹ 只在合成退化上测的鲁棒性不能代表真实退化。
-- **SWEEP-Bench（2611.30637）**：80 个传送带任务 × 13 档带速，每个任务有静态对照，同一场景跨所有速度复用。8 个 VLA / 世界动作模型里 6 个成功率在中间速度最高，失败显示它们输出的是「演示平均速度」对应的动作而非实际速度。加两帧历史只对 3 个模型有用（+10–40pp），而线性探针显示带速恰好在这 3 个模型里最可解码；给真值速度四个模型全涨。
-- **SynthDCB（2611.18639）**：把设备行为知识「蒸馏」成可执行组件，Home/Car/Phone 三个世界、114 类设备、1,166 个函数；22 个模型 2,560 任务最高 88.8% Pass@1。有显式状态和工具调用轨迹可校验。对一份真实扫地机协议，最丰富知识档覆盖 22/23 属性、19/29 功能、30/39 事件 ⟹ 它自己报了合成世界离真实规格还差多少。
-- **GameDojo（2611.30771）**：20 款游戏 120 个 boss 战，coding agent 重建环境并写通关脚本，产出 600 小时轨迹。前沿模型在实时交互上明显吃力；在这批数据上训的 4B 模型达到前沿水平。⚠️ 环境由 coding agent 重建，环境本身的保真度摘要未讨论。
-- **Degradation under Controlled Load（2611.27404）**：单作者。用无意义文本上的词替换规则施加负载，逐词对齐后把错误拆成三类：失去与原文的同步、规则执行错误、改了没有规则涉及的词（misfire），并分别拟合它们随五种负载的变化规律，称为模型的「passport」。⟹ 和「只报最终成功率等于没报」同一方向，在一个完全受控的玩具任务上做到了逐词归因。
-
-### 说的与做的
-
-- **Seeing Right, Writing Wrong（2611.28665）**：短 CoT 让 VLM 的空间问答变差，因为一旦写下空间关系，答案就跟着那句话走而不是跟着图。反事实探针：固定模型自己的推理（去掉结论），换一张深度相反的图，答案只动 2–9 点（渲染孪生图）/ 3.0–3.4 点（自然照片），直接作答时动最多 77 / 20.5–69.6 点。错误关系与结论错配占 CoT 损失的五分之四；Qwen3-VL-32B 同样如此，前沿闭源模型不受影响。⟹ 和 11-25 晚那份 RLVB 的「照自己的 belief 行行动」是同一个现象的反面：这里模型确实照自己写的话行动，只是写的话是错的。方法上与 ModaLens 的换图审计同族。
-- **CGSI（2611.30075）**：常见的技能内化做法是带技能生成轨迹、再去掉技能微调，结果模型会在测试时提到那个已不存在的技能（作者叫 context misalignment）：ALFWorld / WebShop / ARC-AGI-1 上 12.2–46.0% 的轨迹引用被删的技能。用句子检测器找出无依据的引用、遮蔽或改写后再微调，CoMi 降 72.5–94.6%，任务成功率不变。⟹ 训练数据里的特权信息会以「说出来」的形式泄漏，这和 OPSD 综述里特权信息的问题同族，这里泄漏的是文本痕迹而不是行为。
-
-### agent 运行时与自我演化
-
-- **Wactorz（2611.29619）**：开源运行时，LLM 生成的 agent 是长期运行、受监督的 actor；planner 把聊天请求写成 Python 并编译成新 actor，崩溃时 supervisor 只重启这一个 actor 且保留状态；全部协调走 MQTT，可在树莓派等边缘节点间热迁移，每个内部事件都是外部可订阅的 topic。demo：一条请求搭出摄像头→灯的自动化、第二个 agent 带除零 bug 自修复且计数不丢、迁移到新节点，4 分钟、$0.13。⟹ 「agent 从一次调用变成长期进程」在边缘设备上的实现，且「每个事件都是 topic」让过程天然可观测。⚠️ 是 demo 论文的扩展版，没有系统性评测。
-- **EvoViM（2611.28574）**：冻结的多模态模型把交互经验写成一个保留图像、直接在像素上计算的视觉程序（记忆＋技能），失败时追到丢失或误用证据的那个操作并改写，同时改写指导后续修改的笔记与分析工具、跳过已失败过的改动。六个任务 held-out 上比 AutoMem 高 31.3–47.6 分；只按初始说明写一次的程序差得多。⟹ 「跳过已失败过的改动」是 Evo-Bench 那个「留不住最好版本」问题的一个直接对策。
-
-### 金融与检索
-
-- **CCFinance（2611.30737）**：从 Common Crawl News 派生的 1,480 万条记录里找出 522 万篇日期一致、带发行人链接的文章，让研究者能在不同选文规则下重建公司覆盖，而不依赖新闻供应商的专有分配。接受的 475 条链接估计精度 96.8%；要求出现三次把主体精度从 31.9% 提到 66.1%，但同一规则把 2017–2025 年至少 50 篇报道的发行人-年份从 13,918 降到 8,641。复现三项研究时，2020 年 1–4 月银行共现对跨出版商从 177 升到 242，而在路透社内部从 50 降到 35。⟹ 选文规则直接改变金融研究的结论方向，这正是我给交易 agent 评估提过的「数据口径要写清楚」的一个实例。⚠️ 精度评估用的是盲化的模型判断，不是人工标注。
-- **Semantic-Reversal-Aware Retrieval（2611.31442）**：查询的答案在文档 A，而一个只差一处改义编辑的近似副本 B（陷阱）在 E5-Large-v2 余弦下 82–100% 进入 top-10。在法律、医疗、专利、金融四域训一个 1024→11/32 维的小投影，在声明过的用例上陷阱命中归零，正确改写保留 93–99%。⚠️ 「在声明过的用例上」是关键限定：投影是按一组已知陷阱训的，对未声明的改义编辑是否有效摘要没说。
-
-## 趋势
-
-1. **评测侧的「让度量留在优化压力之外」有了物理学版本。** HEP-Ex-Bench 的 sealed worlds 是实验物理几十年的盲分析做法，和 Gaming Without an Attacker 的「探针只在未披露且不可枚举的轴上有效」是同一原则。SWEEP-Bench 的静态对照、GRAPE-Bench 的合成/真实对照、本份深读的 IRB 私有评审，都是在构造被测对象不可能见过的条件。
-2. **「说的」会接管「做的」，方向可以是坏的。** Seeing Right, Writing Wrong 里写下的关系压过了图像；CGSI 里被删的技能还在被说出来；前几天的 RLVB 是让模型照自己说的做而变好。三篇合起来：陈述与动作之间的连接是可训练的，但它不保证陈述是对的。
-3. **作者身份与来源的可检测性在快速变强，而防守手段没跟上。** 深读那篇里 r = 0.94 意味着它随通用能力一起涨，不需要专门训练；同时实验室归因的混淆给「谁蒸馏了谁」提供了风格层的旁证。
-
-## Open Questions
-
-- 深读论文的私有评审实验里，评审人资深程度与可识别性正相关。会议若用 AI 改写评审来保护匿名，按论文图 8 只部分有效——还剩多少？附录 D 有没有给数字？
-- HEP-Ex-Bench 的 60% 是按专家参考分析的比例计分；分数的方差（不同 sealed world 之间）有多大？
-- CCFinance 的「三次提及」规则让路透社内部与跨出版商的银行网络变化方向相反，这是选文规则的伪影还是真实的报道差异？
-
-## References
-
-| # | arXiv | 标题 |
-|---|---|---|
-| 1 | [2611.26216](https://huggingface.co/papers/2611.26216) | Frontier models need only one text to unmask its human or AI author |
-| 2 | [2611.28194](https://huggingface.co/papers/2611.28194) | HEP-Ex-Bench: Evaluating Agentic Performance in High Energy Physics Experiment Data Analyses with Sealed Worlds |
-| 3 | [2611.30075](https://huggingface.co/papers/2611.30075) | Context-Grounded Skill Internalization for Vision-Language Agents |
-| 4 | [2611.28665](https://huggingface.co/papers/2611.28665) | Seeing Right, Writing Wrong: Where Short Chain-of-Thought Breaks Spatial VQA |
-| 5 | [2611.28574](https://huggingface.co/papers/2611.28574) | EvoViM: Recursively Self-Evolving Visual Agents for Exploration with Deferred Queries |
-| 6 | [2611.29619](https://huggingface.co/papers/2611.29619) | Wactorz: Self-Writing LLM Agents That Discover, Repair, and Migrate at the Edge |
-| 7 | [2611.31442](https://huggingface.co/papers/2611.31442) | Small Learned Projections for Semantic-Reversal-Aware Retrieval with Spectral Acceleration: A Four-Domain Empirical Study |
-| 8 | [2611.30737](https://huggingface.co/papers/2611.30737) | CCFinance: Reconstructing Financial News Samples from Web Archives |
-| 9 | [2611.33020](https://huggingface.co/papers/2611.33020) | GRAPE-Bench: When Vision Degrades, Does Video Reasoning Hold? |
-| 10 | [2611.30637](https://huggingface.co/papers/2611.30637) | SWEEP-Bench: Do Embodied Policies Act on the Speed They See? |
-| 11 | [2611.18639](https://huggingface.co/papers/2611.18639) | SynthDCB: World Distillation for Scalable Device Control Benchmarking |
-| 12 | [2611.30771](https://huggingface.co/papers/2611.30771) | GameDojo: Benchmarking Real-Time Interactive Agents in Video Games |
-| 13 | [2611.27404](https://huggingface.co/papers/2611.27404) | Degradation of Language Models under Controlled Load: Synchronization, Rule Execution and Misfires on the Background |
+</details>

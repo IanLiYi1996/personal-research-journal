@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
-| 2026-12-14 | Note | [用开放权重模型当锚点，比较两家实验室的私有预训练分数](/research-notes/2026-12-14-blog-pretraining-anchor-models) |
-| 2026-12-14 | Note | [HF Daily Papers：12/14 当日第二跑（A = B = 18，周一下午 +18）](/research-notes/2026-12-14-hf-daily-papers-dec14b) |
-| 2026-12-14 | Note | [HF Daily Papers：12/10 ~ 12/14（周一首跑，A = B = 24，周末积压的策展批）](/research-notes/2026-12-14-hf-daily-papers-dec10-dec14) |
-| 2026-12-13 | Note | [OpenAI 12-12 数学批次：扩展黎曼猜想、Schanuel 猜想与 abc，及其独立 Lean 复核](/research-notes/2026-12-13-blog-openai-math-dec12) |
-| 2026-12-13 | Note | [HF Daily Papers：12/09 ~ 12/13（周日早班，A = 0、B = 0，窗口已全量引用）](/research-notes/2026-12-13-hf-daily-papers-dec09-dec13) |
+| 2026-12-14 | Note | [不交数据、不交权重，怎么比较两家实验室的预训练水平？用开放权重模型当「换算尺」](/research-notes/2026-12-14-blog-pretraining-anchor-models) |
+| 2026-12-14 | Note | [HF 每日论文 · 12 月 14 日下午：AI 改进 AI，「被考的那题」过了，没考的全坏了](/research-notes/2026-12-14-hf-daily-papers-dec14b) |
+| 2026-12-14 | Note | [HF 每日论文 · 12 月 14 日上午：AI 预测选举时，它说「查够了」的判断几乎不可信](/research-notes/2026-12-14-hf-daily-papers-dec10-dec14) |
+| 2026-12-13 | Note | [OpenAI 12-12 数学批次：12 篇手稿含扩展黎曼猜想，Lean 证明已被两位数学家独立复核，但「陈述是否忠实」没人查](/research-notes/2026-12-13-blog-openai-math-dec12) |
+| 2026-12-13 | Note | [HF 每日论文 · 12 月 13 日：周日没有新论文，本周论文已在前几份写完](/research-notes/2026-12-13-hf-daily-papers-dec09-dec13) |
 <!-- AUTO:RECENT:END -->
