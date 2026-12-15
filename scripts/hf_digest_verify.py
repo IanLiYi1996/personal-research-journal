@@ -44,8 +44,11 @@ def main(md_path, snap):
             papers[p["id"]] = p
     mt = [os.path.getmtime(f) for f in files]
     fmt = lambda t: dt.datetime.utcfromtimestamp(t).strftime("%m-%d %H:%M")
-    stamp = (f"snapshot {snap} ({len(files)} buckets, mtime {fmt(min(mt))}–{fmt(max(mt))} UTC)"
-             if mt else f"snapshot {snap} (EMPTY)")
+    # Print ~/ instead of the absolute home path: this output is pasted into
+    # notes, and the public-repo pre-commit hook rejects local paths.
+    shown = str(snap).replace(os.path.expanduser("~"), "~", 1)
+    stamp = (f"snapshot {shown} ({len(files)} buckets, mtime {fmt(min(mt))}–{fmt(max(mt))} UTC)"
+             if mt else f"snapshot {shown} (EMPTY)")
     now = dt.datetime.utcnow().strftime("%m-%d %H:%M")
     text = open(md_path, encoding="utf-8").read()
 
