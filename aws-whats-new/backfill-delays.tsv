@@ -595,3 +595,9 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-12 09:03	2026-12-11 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/nlb-supports-quic-cid-encryption/
 2026-12-12 09:03	2026-12-11 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-sign-in-vpc-govcloud-us/
 2026-12-12 09:03	2026-12-11 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/iam-extends-no-cost-analyzer/
+2026-12-15 09:03	2026-12-14 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-assistant-without-iam-permissions/
+2026-12-15 09:03	2026-12-14 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-55-uk-london/
+2026-12-15 09:03	2026-12-14 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/quick-edit-analysis/
+2026-12-15 09:03	2026-12-14 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/network-firewall-logical-operators/
+2026-12-15 09:03	2026-12-14 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/s3-express-one-zone-6-additional-regions/
+2026-12-15 09:03	2026-12-14 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-dsql-expands-to-three-regions/
