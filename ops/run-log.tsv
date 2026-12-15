@@ -494,3 +494,5 @@ ts_utc	task	phase	detail
 2026-12-14 17:47	hf	done	dec14b: A=B=18 cause①, 12-14 24→42, 0 gone, prediction held, 18 ingested, 2 deep dives
 2026-12-15 07:57	hf	start	
 2026-12-15 08:13	hf	done	dec15: 33 papers, deep dives OpenPhysics-Bench + SENS, verify 5/5, bib +33
+2026-12-15 08:14	reddit	start	
+2026-12-15 08:14	reddit	done	FAILED: probe r/statistics top RSS -> HTTP 403 (blocked since 2026-11-25); no fetch, no digest
