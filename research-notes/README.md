@@ -177,3 +177,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF 每日论文 · 12 月 14 日下午：AI 改进 AI，「被考的那题」过了，没考的全坏了](/research-notes/2026-12-14-hf-daily-papers-dec14b.md)
 - [AI 让数学论文产量翻了 2.7 倍：数量、写法、质量、内容四个角度的 arXiv 统计](/research-notes/2026-12-15-blog-ai-math-arxiv-output.md)
 - [HF 每日论文 · 12 月 15 日：AI agent 在 41 个物理开放问题上推进了 30 个](/research-notes/2026-12-15-hf-daily-papers-dec15.md)
+- [HF 每日论文 · 12 月 15 日（下午）：训练任务跟着模型一起变难，9B 模型终端任务成绩近乎翻倍](/research-notes/2026-12-15-hf-daily-papers-dec15b.md)

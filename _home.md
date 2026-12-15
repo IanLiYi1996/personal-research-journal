@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-15-hf-daily-papers-dec15" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-15-hf-daily-papers-dec15b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -82,8 +82,8 @@ Datasets, tools, frameworks, and reference materials.
 | Date | Type | Title |
 |------|------|-------|
 | 2026-12-15 | Note | [HF 每日论文 · 12 月 15 日：AI agent 在 41 个物理开放问题上推进了 30 个](/research-notes/2026-12-15-hf-daily-papers-dec15) |
+| 2026-12-15 | Note | [HF 每日论文 · 12 月 15 日（下午）：训练任务跟着模型一起变难，9B 模型终端任务成绩近乎翻倍](/research-notes/2026-12-15-hf-daily-papers-dec15b) |
 | 2026-12-15 | Note | [AI 让数学论文产量翻了 2.7 倍：数量、写法、质量、内容四个角度的 arXiv 统计](/research-notes/2026-12-15-blog-ai-math-arxiv-output) |
 | 2026-12-14 | Note | [不交数据、不交权重，怎么比较两家实验室的预训练水平？用开放权重模型当「换算尺」](/research-notes/2026-12-14-blog-pretraining-anchor-models) |
 | 2026-12-14 | Note | [HF 每日论文 · 12 月 14 日下午：AI 改进 AI，「被考的那题」过了，没考的全坏了](/research-notes/2026-12-14-hf-daily-papers-dec14b) |
-| 2026-12-14 | Note | [HF 每日论文 · 12 月 14 日上午：AI 预测选举时，它说「查够了」的判断几乎不可信](/research-notes/2026-12-14-hf-daily-papers-dec10-dec14) |
 <!-- AUTO:RECENT:END -->

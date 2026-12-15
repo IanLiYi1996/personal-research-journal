@@ -102,6 +102,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-14-hf-daily-papers-dec10-dec14.md` | 12/10–12/14 早班，24 篇；精读 Robota-RSI、SwingState；核验五项全过 |
 | `2026-12-14-hf-daily-papers-dec14b.md` | 12/14 下午 18 篇；精读 Patient World Models、RSI-Compass；核验五项全过（按新规范改写的范例） |
 | `2026-12-15-hf-daily-papers-dec15.md` | 12/14 晚–12/15 早班，33 篇；精读 OpenPhysics-Bench（agent 在 41 个物理开放问题上推进 30 个）、SENS（Qwen3-4B 自出题九轮，数学均分 44%→68%）；核验五项全过 |
+| `2026-12-15-hf-daily-papers-dec15b.md` | 12/15 下午 18 篇；精读 ArtRL（训练中在线改写任务，Qwen3.5-9B 终端任务 22%→40%）、SWE-Quant（量化金融 PR 基准，最强 53.5%，失败 72% 为静默错误）；核验 五项全过 |
 
 **tech-blogs**
 
