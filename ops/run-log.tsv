@@ -492,3 +492,5 @@ ts_utc	task	phase	detail
 2026-12-14 09:45	cross-digest	done	week=W50 digests=27 (aws7+hf13+tb7, reddit 0/7 FAILED) arcs=8; 36/36 on time 2nd week; 12-09 hf pm died, check silent again (2nd instance of W49 Q1); unique arc: self-report varies by channel/timing
 2026-12-14 17:41	hf	start	2nd-run 17:41
 2026-12-14 17:47	hf	done	dec14b: A=B=18 cause①, 12-14 24→42, 0 gone, prediction held, 18 ingested, 2 deep dives
+2026-12-15 07:57	hf	start	
+2026-12-15 08:13	hf	done	dec15: 33 papers, deep dives OpenPhysics-Bench + SENS, verify 5/5, bib +33

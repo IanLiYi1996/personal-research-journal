@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-14-hf-daily-papers-dec14b" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-15-hf-daily-papers-dec15" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-15 | Note | [HF 每日论文 · 12 月 15 日：AI agent 在 41 个物理开放问题上推进了 30 个](/research-notes/2026-12-15-hf-daily-papers-dec15) |
 | 2026-12-14 | Note | [不交数据、不交权重，怎么比较两家实验室的预训练水平？用开放权重模型当「换算尺」](/research-notes/2026-12-14-blog-pretraining-anchor-models) |
 | 2026-12-14 | Note | [HF 每日论文 · 12 月 14 日下午：AI 改进 AI，「被考的那题」过了，没考的全坏了](/research-notes/2026-12-14-hf-daily-papers-dec14b) |
 | 2026-12-14 | Note | [HF 每日论文 · 12 月 14 日上午：AI 预测选举时，它说「查够了」的判断几乎不可信](/research-notes/2026-12-14-hf-daily-papers-dec10-dec14) |
 | 2026-12-13 | Note | [OpenAI 12-12 数学批次：12 篇手稿含扩展黎曼猜想，Lean 证明已被两位数学家独立复核，但「陈述是否忠实」没人查](/research-notes/2026-12-13-blog-openai-math-dec12) |
-| 2026-12-13 | Note | [HF 每日论文 · 12 月 13 日：周日没有新论文，本周论文已在前几份写完](/research-notes/2026-12-13-hf-daily-papers-dec09-dec13) |
 <!-- AUTO:RECENT:END -->

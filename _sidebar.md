@@ -8,6 +8,7 @@
   - [OpenClaw-RL: Train Any Agent Simply by Talking](/papers/2026-openclaw-rl.md)
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
+  - [HF 每日论文 · 12 月 15 日：AI agent 在 41 个物理开放问题上推进了 30 个](/research-notes/2026-12-15-hf-daily-papers-dec15.md)
   - [HF 每日论文 · 12 月 14 日下午：AI 改进 AI，「被考的那题」过了，没考的全坏了](/research-notes/2026-12-14-hf-daily-papers-dec14b.md)
   - [HF 每日论文 · 12 月 14 日上午：AI 预测选举时，它说「查够了」的判断几乎不可信](/research-notes/2026-12-14-hf-daily-papers-dec10-dec14.md)
   - [不交数据、不交权重，怎么比较两家实验室的预训练水平？用开放权重模型当「换算尺」](/research-notes/2026-12-14-blog-pretraining-anchor-models.md)
