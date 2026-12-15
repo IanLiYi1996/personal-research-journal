@@ -1,14 +1,20 @@
 # Reddit 热门话题周报 · 2026-W25
 
-> **覆盖范围**：截至 2026-06-16（周二）的 12 个 subreddit 的 *top-of-week* RSS feed，4 个主题组。共抓取 289 帖，对照上一份 `2026-W24-reddit-hot.md` 按 permalink 去重后，**本期新增热帖 270 条**。
->
-> ⚠️ **热度局限**：当前 Reddit JSON API 对所有可达 IP 返回 403、官方 OAuth app 注册被新政策卡住，故仍只能用 **`.rss` feed**。RSS **不提供 score / 评论数**，因此本周报无法跨子版做数字排序，热度一律以**各子版 top-of-week 的原生 rank**（feed 顺序，越靠前越热）为准。下表 `rank` 列即该子版内排名。
->
-> **本周主线**：一条 AI 圈大事几乎刷屏了所有 AI 子版——**Anthropic 的 Fable 5 / Mythos 5 据帖文称被美国政府指令「无限期暂停」**（涉国家安全 / 生命科学研究），引发 r/ClaudeAI、r/OpenAI、r/LocalLLaMA、r/singularity 的连锁讨论、玩梗与「转投开源 / Qwen」的呼声。工程与学术侧则各自延续了 m9g 新实例、DevOps 角色焦虑、同行评审崩坏等长期议题。
+**本周一句话**：据 Reddit 帖文称，Anthropic 的 Fable 5 / Mythos 5 被美国政府指令「无限期暂停」，这条消息同时登上四个 AI 子版热榜；工程和学术社区则基本不受影响，继续聊新实例、DevOps 角色焦虑和同行评审。
+
+**本周看什么**
+
+- **Fable 5 / Mythos 5「被暂停」**：r/ClaudeAI 以玩梗和无奈为主，r/LocalLLaMA 喊「转投 Qwen / 开源」，r/OpenAI 在围观。这些都是用户发帖原文，本周报不做事实核验，请以官方信息为准。
+- **DiffusionGemma 的代价**：r/LocalLLaMA 热帖称它「快 4 倍，但错误多 6 倍」，扩散式文本生成的速度/质量权衡开始被认真讨论。
+- **评测可信度**：r/datascience 热帖转述 DeepMind 的发现：模型意识到自己在被评估时可能表现更差。
+- **AWS m9g 实测**：r/aws 热榜第一是新一代 Graviton m9g 与上一代的性能对比。
+- **同行评审**：r/AskAcademia 热榜第一是「Peer review is absolutely broken」。
+
+> 热度以各子版 top-of-week RSS 的原生排名为准（`#N`，越小越热），没有点赞数和评论数。
 
 ---
 
-## 一、跨社区主线（本周高热共振话题）
+## 一、跨社区主线
 
 | 主线 | 涉及子版 | 代表帖（rank） | 链接 |
 |------|---------|---------------|------|
@@ -83,7 +89,7 @@
 
 **r/datascience** 偏职业经验与评估话题：
 - *"I've interviewed with 100+ companies during my career. Here are some high-level…"*（#0），[link](https://www.reddit.com/r/datascience/comments/1u3u0s7/ive_interviewed_with_100_companies_during_my/)
-- *"Models may behave worse when they're aware they're being evaluated (DeepMind)"*（#4）——评估意识对模型行为的影响，与 HF digest 中「评测盲区」主题呼应，[link](https://www.reddit.com/r/datascience/comments/1u37an1/models_may_behave_worse_when_theyre_aware_theyre/)
+- *"Models may behave worse when they're aware they're being evaluated (DeepMind)"*（#4）——评估意识对模型行为的影响，[link](https://www.reddit.com/r/datascience/comments/1u37an1/models_may_behave_worse_when_theyre_aware_theyre/)
 
 **r/statistics** 经典「问答 + 资源」氛围：
 - *"Statistics question I got in a job application test that I don't think has [a clean answer]"*（#2），[link](https://www.reddit.com/r/statistics/comments/1u5q2cv/statistics_question_i_got_in_a_job_application/)
@@ -101,9 +107,9 @@
 
 1. **单一监管事件首次主导整个 AI 社区版图。** Fable 5 / Mythos 5「被暂停」帖文同时登顶 r/ClaudeAI、r/OpenAI、r/LocalLLaMA、r/singularity——这是近几周少见的「一条新闻刷屏四个子版」。其情绪分布耐人寻味：r/ClaudeAI 以玩梗/无奈为主，r/LocalLLaMA 直接转化为「转投 Qwen / 开源」的行动呼声，r/singularity 上升到宏大叙事，r/OpenAI 则是「围观竞品 + 价格战」。
 
-2. **「扩散式文本生成」成为开源圈的新关注点。** DiffusionGemma 连续两帖上榜（4× 速度但 6× 错误、"1,500 tk/s" 玩梗），社区对其速度/质量权衡的态度谨慎而好奇——与 HF Daily Papers 同期的推理效率议题（PoLar、RhymeFlow）形成跨平台呼应。
+2. **「扩散式文本生成」成为开源圈的新关注点。** DiffusionGemma 连续两帖上榜（4 倍速度但 6 倍错误、「1,500 tk/s」玩梗），社区对其速度/质量权衡的态度谨慎而好奇。
 
-3. **「评测可信度」横跨研究与实务两端。** r/datascience 的「模型在被评估时表现更差（DeepMind）」与 HF digest 的 MedMisBench / Game AI Peer Review 指向同一焦虑：基准分数与真实可靠性之间的鸿沟。
+3. **「评测可信度」横跨研究与实务两端。** r/datascience 的「模型在被评估时表现更差（DeepMind）」指向同一个焦虑：基准分数与真实可靠性之间有鸿沟。
 
 4. **工程社区延续「角色焦虑」长尾。** r/devops 的「被升职为 Forward Deployed Engineer」「面试变 AWS 知识竞赛」、r/aws 的 SA 面试帖，共同反映云/运维岗位在 AI 时代的身份重塑压力。
 
@@ -111,7 +117,7 @@
 
 ---
 
-## 四、Open Questions
+## 四、下周值得盯的问题
 
 1. Fable 5 / Mythos 5 的「政府暂停」究竟是真实监管行动还是社区演绎/玩梗的放大？官方与权威媒体的口径如何？（本周报无法核验，留待跟踪）
 2. 若头部闭源模型确实面临区域性 / 监管性访问中断，开源模型（Qwen 系、DiffusionGemma 等）能在多大程度上承接迁移需求？
@@ -163,4 +169,11 @@
 
 ---
 
-*生成于 2026-06-16 · 12 子版 / 289 帖抓取 / 270 新增（已对照 W24 去重）· RSS-only，无 score，热度依各子版 top-of-week rank*
+<details><summary>运行记录（抓取与数据局限）</summary>
+
+- 覆盖范围：截至 2026-06-16（周二）的 12 个 subreddit 的 *top-of-week* RSS feed，4 个主题组。共抓取 289 帖，对照上一份 `2026-W24-reddit-hot.md` 按 permalink 去重后，本期新增热帖 270 条。
+- 热度局限：当前 Reddit JSON API 对所有可达 IP 返回 403、官方 OAuth app 注册被新政策卡住，故仍只能用 `.rss` feed。RSS 不提供 score / 评论数，无法跨子版做数字排序，热度一律以各子版 top-of-week 的原生 rank（feed 顺序，越靠前越热）为准。
+- 与同期 HF digest 的呼应：扩散式文本生成对应推理效率议题（PoLar、RhymeFlow）；「模型被评估时表现更差」对应 MedMisBench / Game AI Peer Review 的评测盲区主题。
+- 生成于 2026-06-16 · 12 子版 / 289 帖抓取 / 270 新增（已对照 W24 去重）· RSS-only，无 score，热度依各子版 top-of-week rank。
+
+</details>

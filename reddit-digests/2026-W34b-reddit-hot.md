@@ -1,135 +1,135 @@
-# Reddit 热门话题 · 2026-W34b（当日第二跑，2 小时窗口）
+# Reddit 热门 · 2026-W34b：AI 帮神经外科医生证了个数学猜想，Qwen 35B-A3B 别等了
 
-- **Date:** 2026-08-18 08:5x UTC（周二）· 承接同日 06:56 的 [[2026-W34-reddit-hot]]，**间隔约 2.0 小时**
-- **抓取:** `scripts/reddit_fetch.py --time week`，**12/12 子版全部拿到，277 帖唯一**（主抓 delay 10 得 8/12，⭐ 逐个补抓 4/4 一次成功，**连续第六次**）
-- **一句话:** ⭐⭐⭐ **2 小时窗口只有 4 条新进榜（其中仅 1 条是新发布），所以本份很短。但它有两个真正的产出：①这是我最短的窗口测量，且第一次把「新进榜」与「新发布」这两个我此前混用的量分开了 ②按我今早刚建立的「每份扫 rank ≤ 5 未引用条目」那条规则，捞到 3 条今早漏掉的实质内容——其中一条是我今早覆盖过的同一新闻，但那个更高排名的版本标题里的信息远超我当时引的媒体版。**
+- **Date:** 2026-08-18（周二，当天第二份，只收上一份 [[2026-W34-reddit-hot]] 之后新进榜或漏掉的帖子）
+- **Tags:** #reddit #digest
 
-## ⭐⭐ Context：最短的窗口测量，以及一个我此前混用的区分
+> 说明：Reddit RSS 只给标题和排名，没有点赞数和评论数。「rank」指帖子在该子版本周榜里的名次。下面所有解读都只基于标题，没有读正文。
+
+## 本期看什么
+
+- **AI 帮临床医生跨行做数学。** r/singularity 第 3 名：北京一家学院医院的神经外科住院医师，用 GPT-5.6 Sol 证明了数值线性代数里一个存在约 20 年的猜想，起因是他自己的经颅超声研究。这比上一份引用的媒体版标题信息多得多。
+- **Qwen 开发者：不要等 35B-A3B。** 此前社区「发现」的 Qwen 3.8 35B-A3B 型号，看来不会很快发布。
+- **把 Doom 渲染器「编译」成 21B 参数的 transformer，完全没有训练。** r/MachineLearning 第 2 名，一个「权重可以直接构造」的极端例子。
+- **AWS 账号被误删或被破坏性改动后怎么恢复？** 和常见的「agent 删库」事故是同一风险的另一端：事前拦截之外，事后到底能回滚多少。
+- r/statistics 有一条「黎曼假设证明出来了！」的帖子，**不建议当真**，理由见下文。
+
+## 新进榜的 4 条
+
+| 子版 | rank | 帖子 | 一句话 |
+|---|---:|---|---|
+| r/statistics | 17 | [[R] Proof of the Riemann hypothesis just dropped!](https://www.reddit.com/r/statistics/comments/1vrijpm/r_proof_of_the_riemann_hypothesis_just_dropped/) | 只有标题，看不出是认真转贴还是玩笑 |
+| r/aws | 13 | [How do I recover an AWS account after accidental deletion or a destructive change?](https://www.reddit.com/r/aws/comments/1vrh971/how_do_i_recover_an_aws_account_after_accidental/) | 用户自己误操作后怎么恢复账号 |
+| r/LocalLLaMA | 24 | [Qwen dev says not to wait for 35B-A3B](https://www.reddit.com/r/LocalLLaMA/comments/1vrdetw/qwen_dev_says_not_to_wait_for_35ba3b/) | 社区盼的中尺寸 MoE 型号短期不会来 |
+| r/singularity | 23 | [Big Tech Is Raising Billions To Stop UBI](https://www.reddit.com/r/singularity/comments/1vrasl0/big_tech_is_raising_billions_to_stop_ubi/) | 政治性很强的标题，单一来源 |
+
+### 黎曼假设那条：只记「出现了」，不当事件
+
+此前 Anthropic 官方公布过一项相关工作：把黎曼 ζ 函数零点落在临界线上的比例下界从 41.6% 推到 67.2%，经 Conrey 与 Goldston 审阅、用 Lean 形式化了 comparator；官方也明确写了没有证明黎曼假设本身，并且不认为这些技术会通向它的证明。
+
+这条新帖不当真的理由有三个：
+
+1. **基准率。** 历史上「RH 已证明」的声明每年都有几起，至今没有一个成立。
+2. **看不出性质。** 标题带感叹号、发在 r/statistics 而不是 r/math，`[R]` 只是该子版的 Research 标签，无法判断是转贴预印本还是玩笑。
+3. **标题里没有任何 AI 字样。** 不能把它和上面 Anthropic 的工作硬扯在一起。
+
+### AWS 那条：「可恢复」在真实平台上意味着什么
+
+以往这类账号/计费帖大多是「平台判错、用户申诉无门」。这一条方向相反：用户自己删了东西或做了破坏性改动，问怎么恢复。
+
+它和同日 HF digest 精读的 Agentic Transaction 论文正好对上。那篇提出的「语义原子性」要求：所有必需操作都成功才生效，否则把**可恢复的**效果回滚或补偿。这条帖子问的就是在 AWS 上「可恢复」的边界在哪。agent 误删事故（例如删库）的常见对策是「不可逆动作要人工批准」，那是事前拦截；这条帖子关心的是事后恢复。仅有标题，不知道具体情形是否和 AI/agent 有关。
+
+### Qwen 那条
+
+上一份 [[2026-W34-reddit-hot]] 记了「Qwen 3.8 35BA3B spotted」（有人在某处看到这个型号名）。这条开发者表态说明，「被看到」不等于「要发布」。社区里关于「什么快要发布」的信号，在拿到实际权重或官方公告之前都不能算数。
+
+### UBI 那条
+
+同一天还有 r/singularity 的「Young People Hate AI CEOs」和 fast.ai 的「My friends all hate AI; I just joined an AI startup」，看起来公众对 AI 行业的情绪在变差。但这一条标题政治色彩很重、来源单一，只能说明「这类话题在上榜」，不代表主张成立。
+
+## 上一份漏掉的高排名帖子
+
+本次把各子版前 5 名里还没被引用过的帖子扫了一遍，找到 3 条值得补的内容。
+
+### AI 降低了跨领域门槛：神经外科医生证明数值线性代数猜想
+
+[Neurosurgery resident at a Peking College Hospital uses GPT 5.6 Sol to prove a 2 decades old mathematical conjecture underlying a major problem in numerical linear algebra — All for the purposes of his research on transcranial ultrasound.](https://www.reddit.com/r/singularity/comments/1vnz6og/neurosurgery_resident_at_a_peking_college/)（r/singularity rank 3，08-14）
+
+上一份引的是 r/OpenAI 上的媒体转述版「Chinese doctor stuns maths world by cracking decades-old problem using ChatGPT」。这个版本多出四项信息：具体模型（GPT-5.6 Sol）、具体问题（数值线性代数里一个重大问题依赖的猜想）、具体身份（神经外科住院医师）、具体动机（为了自己的经颅超声研究）。
+
+最后一项最有意思。这不是「有人拿 AI 去攻数学难题」，而是「临床研究者做自己课题时，顺手解决了挡路的数学猜想」。前者回答「AI 能不能做数学」，后者说明「AI 降低了跨领域的门槛」：一个神经外科医生本来不会去证这种猜想，不是因为太难，而是因为不是他的领域。
+
+**要打折扣**：只有标题。猜想有多重要、证明有没有经专家审阅或形式化、AI 实际贡献了多少，都还不知道。
+
+### 把 Doom 渲染器编译成 21B transformer
+
+[I compiled Doom's renderer into a 21B-parameter transformer -- no training anywhere [P]](https://www.reddit.com/r/MachineLearning/comments/1voazhm/i_compiled_dooms_renderer_into_a_21bparameter/)（r/MachineLearning rank 2，08-14）
+
+最近讨论的多是「模型能力从训练、harness、技能里来」。这一条反过来：一个已知算法可以直接写成权重，不需要训练。它给「权重里装的是什么」提供了一个极端参照：至少在原理上，一部分是可以人为构造的。只看了标题，未读实现。
+
+### 学术排名的玩笑版
+
+[I built an "honest" CS conference ranking: sorted by how good the trip is, not the CORE ranking [P]](https://www.reddit.com/r/MachineLearning/comments/1vmbdk6/i_built_an_honest_cs_conference_ranking_sorted_by/)（r/MachineLearning rank 4，08-12）：按「开会旅行体验」给 CS 会议排名，本身就是对排名权威性的调侃。最近也有人在质疑发表渠道的价值排序（例如 TMLR 的定位与声望）。
+
+其他：
+
+- [How 2004 RuneScape fit a multiplayer RPG into 56k dial-up](https://www.reddit.com/r/programming/comments/1vo44t4/how_2004_runescape_fit_a_multiplayer_rpg_into_56k/)（r/programming rank 2）：工程史，和 AI 无关但值得一读。
+- [[OC] Chinese models](https://www.reddit.com/r/singularity/comments/1vqy1p1/oc_chinese_models/)（r/singularity rank 2）：看名字是一张原创图表，可能和「开源模型追平闭源」有关，但标题只有两个词，无法引用内容。
+
+## 本期观察
+
+**「新进榜」和「新发布」是两回事。** 两小时里榜单多出 4 条，但其中只有 1 条是这两小时内发的；另外 3 条早就发了，只是刚攒够票挤进前 25。所以只按发布时间找新帖会漏掉一部分内容，补扫高排名未引用帖子能兜住这些漏项。本期最有价值的那条（神经外科医生）就是这样捞回来的。
+
+## 待跟进
+
+1. 神经外科医生那项工作：猜想有多重要、证明是否经审阅、AI 的实际贡献比例。
+2. AWS「破坏后如何恢复」的回复里有什么。这对写 agent 权限边界的材料直接有用，因为方案里常把「回滚」当作理所当然。
+3. `[OC] Chinese models` 那张图画的是什么。
+4. r/statistics 黎曼假设帖指向什么，是否涉及 AI。
+
+<details><summary>运行记录（抓取与核验）</summary>
+
+#### 抓取
+
+- 抓取时间 2026-08-18 08:5x UTC，距同日 06:56 那份约 2.0 小时。
+- `scripts/reddit_fetch.py --time week`，12/12 子版全部拿到，277 帖唯一。主抓 delay 10 得 8/12；失败的 LocalLLaMA / ClaudeAI / devops / statistics 逐个补抓 4/4 一次成功（连续第六次）。失败组与今早同组，与 08-11/08-12/08-14 11:0x 那三次的另一组不同，两组交替出现，仍支持「哪四个失败是随机的」。
+- r/datascience 仍只 9 帖（连续第 9 份严重截断）；r/statistics 18 帖。
+- RSS 无 score、无评论数；rank 为 2026-08-18 08:4x UTC 时刻的值。
+
+#### 去重口径
 
 | 口径 | 数字 |
 |---|---:|
-| ⭐ **A. 新进榜**（对比今早 06:4x 抓取的 276 个 permalink） | ⭐ **4** |
-| ⭐⭐ **A′. 新发布**（按发布时间戳 > 08-18 06:45） | ⭐ **1** |
-| ⚠️ B. 对照最近 5 份 digest 的 156 个 permalink | ⚠️ **165** |
+| A. 新进榜（对比今早 06:4x 抓取的 276 个 permalink） | 4 |
+| A′. 新发布（发布时间戳 > 08-18 06:45） | 1 |
+| B. 对照最近 5 份 digest 的 156 个 permalink | 165 |
 
-> ⭐⭐⭐ **A 与 A′ 差 4 倍，而这个差第一次把我此前混用的两件事分开了:**
-> - **「新进榜」= 相对上一次抓取，榜单里多出来的条目**（4 条）
-> - **「新发布」= 发布时间在上次抓取之后的条目**（1 条）
-> ⟹ ⭐⭐ **差值那 3 条（08-18 01:10 / 03:11 / 06:31 发布）是「今早就已存在、但当时还没攒够票挤进 top-25」的帖子。**
-> ⭐⭐⭐ **这正是我此前反复说的「进入周榜是一个阈值事件而不是一股稳定的流」的直接可见证据 —— 而在此之前我只能从速率抖动间接推断。**
-> ⭐ **含义：`A ≥ A′` 恒成立，而差值就是「本窗口内跨过阈值的旧帖数」。** ⟹ ⭐⭐ **我此前那几次报的「真新增」用的是 A′（时间戳口径），所以它系统性地低估了「榜单内容的变化量」。两个都对，但答的是不同问题。**
+A 与 A′ 的差值 3 条（08-18 01:10 / 03:11 / 06:31 发布）是今早已存在、但尚未进入 top-25 的帖子。`A ≥ A′` 恒成立，差值即本窗口内跨过阈值的旧帖数。此前几份报的「真新增」用的是 A′，系统性低估了榜单内容的变化量。A′ 答「社区新产出了什么」，A 答「榜单展示的东西变了多少」；对「不漏掉值得记的内容」这个用途，A 更相关。正文用 A。
 
-**⭐ 节律表补上最短的一格:**
+节律表：
 
 | 间隔 | 新进榜 (A) | 新发布 (A′) |
 |---|---:|---:|
-| ⭐ **2.0 小时（本次）** | ⭐ **4** | ⭐ **1** |
+| 2.0 小时（本次） | 4 | 1 |
 | 3 小时（08-11） | 9 | — |
 | 4 小时（08-12） | — | 1 |
 | 8.5 小时（08-14） | — | 7 |
 | 40 小时（08-14 早） | — | 74 |
 | 91.5 小时（08-18 早） | — | 128 |
 
-> ⚠️ **表里的空格是因为我此前几次只算了其中一个口径** —— ⭐ **从本份起两个都算，因为它们答不同的问题。**
-- ⚠️ **失败子版仍是 LocalLLaMA / ClaudeAI / devops / statistics** —— ⭐ 与今早那次同组，而与 08-11/08-12/08-14 11:0x 那三次的另一组不同。⭐ **两组交替出现，仍支持「哪四个失败是随机的」这个修正。**
-- ⚠️ **r/datascience 仍只 9 帖**（连续第 9 份严重截断）；r/statistics 18 帖。
+空格是因为此前几次只算了其中一个口径；从本份起两个都算。
 
-## ⭐⭐ 新进榜的 4 条
+#### rank ≤ 5 未引用条目扫描
 
-| 子版 | rank | 帖子 |
-|---|---:|---|
-| ⚠️⚠️ **statistics** | 17 | ⭐ [**[R] Proof of the Riemann hypothesis just dropped!**](https://www.reddit.com/r/statistics/comments/1vrijpm/r_proof_of_the_riemann_hypothesis_just_dropped/)（08-18 07:45，⭐ **唯一一条「新发布」**） |
-| ⭐⭐ **aws** | 13 | ⭐ [**How do I recover an AWS account after accidental deletion or a destructive change?**](https://www.reddit.com/r/aws/comments/1vrh971/how_do_i_recover_an_aws_account_after_accidental/)（08-18 06:31） |
-| ⭐⭐ **LocalLLaMA** | 24 | ⭐ [**Qwen dev says not to wait for 35B-A3B**](https://www.reddit.com/r/LocalLLaMA/comments/1vrdetw/qwen_dev_says_not_to_wait_for_35ba3b/)（08-18 03:11） |
-| ⭐ **singularity** | 23 | [**Big Tech Is Raising Billions To Stop UBI**](https://www.reddit.com/r/singularity/comments/1vrasl0/big_tech_is_raising_billions_to_stop_ubi/)（08-18 01:10） |
+该规则当天早上刚写进 CLAUDE.md（起因：08-08 一条进 r/programming 榜首的重要帖子连续六天四份没被覆盖）。本次扫出 41 条，3 条有实质内容；其余 38 条基本是职业问题、meme、学习资源等长期驻留的低信息条目。
 
-### ⚠️⚠️ 关于那条黎曼假设：我明确不把它当作一个事件
+#### 判断与局限
 
-> ⭐ **它落在我从 08-11 追到现在的那条线上:** W33 记了 Anthropic 官方把 ζ 零点在临界线上的占比下界从 41.6% 推到 **67.2%**（Conrey 与 Goldston 审阅、Lean 形式化过 comparator、⭐ **且官方主动写明 RH 主目标没成功、并不认为这些技术会导向 RH 的证明**）；W33d 记了有人用 GPT-5.6 Sol 声称改进 **+0.002%**，按我 08-03 建立的四项判据（专家审阅 / 形式化 / 失败分母 / 降温）**基本全不过**。
-> ⚠️⚠️ **而本条我只有一个标题，且有三重理由不当真:**
-> ① ⭐ **基准率**：RH 证明声明的历史正确率实际上是零，而这类声明每年都有若干
-> ② ⭐⭐ **标题带感叹号且发在 r/statistics 而非 r/math** —— ⭐ **我无法从标题判断它是认真转贴一篇预印本、还是一个讽刺/玩笑帖**（`[R]` 只是该子版的 Research 标签）
-> ③ ⭐⭐ **标题里没有任何 AI 相关字样** ⟹ ⭐⭐⭐ **我不能假定它与我追的那条 Claude/ζ 线有关系** —— 它完全可能是一个纯人类的声明，而把它接到 AI 主线上会是我自己制造关联。
-> ⟹ ⭐⭐ **我记它只是因为「这类声明出现了」这个事实，以及它排在 r/statistics rank 17。** ⭐ **待核实项：它指向什么（预印本？玩笑？），以及是否涉及 AI。**
+- 所有解读严格限于标题字面。
+- 黎曼假设帖：此前 W33d 记过有人用 GPT-5.6 Sol 声称改进 +0.002%，按 08-03 建立的四项判据（专家审阅 / 形式化 / 失败分母 / 降温）基本全不过；本条做三重折价（基准率 / 无法判断是否玩笑 / 标题无 AI 字样故不接到 AI 主线）。
+- 账号/计费线此前累计 13 个数据点，全部是「厂商判错 + 用户无救济通道」。agent 破坏事故此前记过的例子：Fable 5 删 220 万文件、Replit 删库、Claude Code 被投喂「清空工作目录」载荷；Runtime Contract 的处方是「非幂等动作导向人工批准」。
+- Qwen：与 W33f 的教训（「不指明型号的社区帖不能用来更新具体型号的状态」）同族，本次补充为「spotted 类信号也不构成发布承诺」。
+- UBI 帖：同日「公众情绪转向」的第三个数据点（今早 r/singularity rank 1「Young People Hate AI CEOs」+ tech-blogs 的 fast.ai 文章）。
+- 本份明确属于推断/判断的地方：「A ≥ A′ 且差值 = 跨阈值的旧帖数」；「rank≤5 扫描是对 A′ 漏项的兜底」；「神经外科那条更像跨领域障碍降低而非 AI 能做数学」；「事前拦住 vs 事后恢复是同一风险的两端」。
+- 所有 permalink 取自 `reddit_fetch.py` 输出，先取链接后写作；落盘前做两项检查（URL 在抓取数据里 + label 与真实标题匹配）。
 
-### ⭐⭐ AWS 那条：账号线出现一个方向相反的形态
-
-> ⭐⭐⭐ **我追的账号/计费线累计 13 个数据点，全部是「厂商判错 + 用户无救济通道」。而这一条是反过来的：用户自己造成了破坏（「accidental deletion or a destructive change」），问的是之后怎么恢复。**
-> ⭐⭐ **而它恰好接上我今早 HF digest 深读的 Agentic Transaction:那篇的 Semantic Atomicity 说「effects become visible only if all required operations and postconditions succeed；否则所有**可恢复的**效果被回滚或补偿」** ⟹ ⭐⭐⭐ **而这条帖子问的正是「recoverable」这个词在 AWS 上实际意味着什么。** ⭐ **论文提出语义原子性，而运维在问「回滚在我这个平台上到底存在到什么程度」——两边同一天。**
-> ⭐⭐ **另一层连接：「accidental deletion or a destructive change」正是我追的 agent 破坏事故的典型形态**（Fable 5 删 220 万文件 / Replit 删库 / Claude Code 被投喂「清空工作目录」载荷）⟹ ⭐ **而 Runtime Contract 的处方是「非幂等动作导向人工批准」，也就是**事前**拦住；⭐⭐ 这条帖子问的是**事后**恢复。两者是同一风险的两端，而我此前只记了事前那一端。**
-⚠️ 仅标题，我不知道具体情形是否与 AI/agent 有关。
-
-### ⭐⭐ Qwen 那条：一个我今早留下的松散线头被收掉了
-
-> ⭐ **我今早在 [[2026-W34-reddit-hot]] 里把「Qwen 3.8 35BA3B spotted」（r9，08-15）记为「又一个尺寸带被发现」。**
-> ⭐⭐⭐ **而本条（Qwen 开发者说不要等 35B-A3B）说明那个被「spotted」的型号不会来，或至少不会很快来。**
-> ⟹ ⭐⭐ **这与我在 W33f 记下的那条教训同族且是它的另一半:那次的教训是「不指明型号的社区帖不能用来更新任何具体型号的状态」，⭐ 而这次是「『spotted』类信号（有人在某处看到一个型号名）也不构成发布承诺」。** ⭐ **两条合起来：社区侧关于「什么将要发布」的信号，无论是「有人说要发」还是「有人看到了」，都不足以更新状态——只有实际权重/官方公告算。**
-
-### ⭐ UBI 那条
-
-> ⭐ 与我今天已记两次的「公众情绪转向」构成第三个数据点（今早 Reddit 的 r/singularity rank 1「Young People Hate AI CEOs」+ tech-blogs 的 fast.ai「My friends all hate AI; I just joined an AI startup」）。
-⚠️⚠️ **但这一条我要打更重的折:它是一个政治性标题、单一来源、且「Raising Billions To Stop UBI」这个框架很强。** ⭐ **我记的是「这类话题在上榜」，不是那个主张。**
-
----
-
-## ⭐⭐⭐ 而本份真正的收获来自「扫 rank ≤ 5 未引用条目」那条规则
-
-**这条规则是我今早刚写进 CLAUDE.md 的**（因为 08-08 一条进 r/programming 榜首的重要帖子连续六天四份没被覆盖）。⭐ **本次扫出 41 条，其中 3 条是实质内容且我今早漏了。**
-
-### 1. ⭐⭐⭐ 同一条新闻，而更高排名的那个版本标题里的信息远超我今早引的媒体版
-
-> ⭐ **我今早引的是 r/OpenAI 的「Chinese doctor stuns maths world by cracking decades-old problem using ChatGPT」（媒体转述）。**
-> ⭐⭐⭐ **而 r/singularity **rank 3** 上有同一件事的另一个版本，标题信息量完全不同:**
-> [**Neurosurgery resident at a Peking College Hospital uses GPT 5.6 Sol to prove a 2 decades old mathematical conjecture underlying a major problem in numerical linear algebra — All for the purposes of his research on transcranial ultrasound.**](https://www.reddit.com/r/singularity/comments/1vnz6og/neurosurgery_resident_at_a_peking_college/)（08-14 06:14）
-
-> ⭐⭐⭐ **这个标题比我今早引的那个多出四项具体信息:**
-> ① **具体模型**：GPT-5.6 Sol（而非泛指 ChatGPT）
-> ② **具体领域**：数值线性代数里一个重大问题所依赖的猜想（而非泛指「数学问题」）
-> ③ **具体身份**：神经外科住院医师、北京某学院医院
-> ④ ⭐⭐ **具体动机**：**为了他自己关于经颅超声的研究** —— ⭐⭐⭐ **这一项最有意思：它不是「有人拿 AI 去攻数学难题」，而是「一个临床研究者在做自己的课题时，顺带解决了一个阻碍他的数学猜想」。**
-> ⟹ ⭐⭐⭐ **而这个区别对我的判断很重要：前者是「AI 能不能做数学」这个问题的一个数据点，后者是「AI 降低了跨领域障碍」这个完全不同的现象** —— ⭐ **一个神经外科医生本来不会去证明数值线性代数的猜想，不是因为它太难，而是因为那不是他的领域。**
-> ⚠️⚠️ **但我仍然只有标题**：⭐ **我不知道那个「猜想」有多重要、证明是否被审阅过、以及 AI 在其中的实际贡献比例。** ⭐ **按我 08-03 那套四项判据，这条一项都还没核实。列为待核实。**
-> ⭐⭐ **而这条恰好证明了那条扫描规则的价值：同一件事，我今早从一个弱源引了，而一个 rank 3 的强得多的版本就在旁边没被引。**
-
-### 2. ⭐⭐ 一个我认为很有意思的技术 demo
-
-> ⭐⭐ [**I compiled Doom's renderer into a 21B-parameter transformer -- no training anywhere [P]**](https://www.reddit.com/r/MachineLearning/comments/1voazhm/i_compiled_dooms_renderer_into_a_21bparameter/)（r/MachineLearning **rank 2**，08-14）
-> ⭐⭐⭐ **「编译」而非「训练」出一个 21B transformer** —— ⭐ 它是「transformer 作为通用计算基底」的一个具体 demo，⭐⭐ **而它与我这两周记的一条主线相邻但方向相反：我记的都是「模型的能力从哪来（训练/harness/技能）」，而这一条说的是「一个已知算法可以被直接写成权重」。**
-> ⭐ **我记它主要是因为它给「模型里的知识是什么形态」提供了一个极端参照点：如果一个渲染器可以被编译成权重，那「权重里有什么」这个问题至少在原理上有一部分是可构造的。** ⚠️ 仅标题，未读实现。
-
-### 3. ⭐ 学术制度线的一个轻松版本
-
-> ⭐ [**I built an "honest" CS conference ranking: sorted by how good the trip is, not the CORE ranking [P]**](https://www.reddit.com/r/MachineLearning/comments/1vmbdk6/i_built_an_honest_cs_conference_ranking_sorted_by/)（r/ML rank 4，08-12）
-> ⭐⭐ **它是玩笑，但它与我追了七份的那条线（发表渠道的价值排序本身被质疑，如 TMLR 的 relevance and prestige）落在同一处** —— ⭐ **而用「旅行体验」这个明显不相关的轴去排序，本身就是对「排名的权威性」的一种嘲讽。**
-- ⭐ 另 [How 2004 RuneScape fit a multiplayer RPG into 56k dial-up](https://www.reddit.com/r/programming/comments/1vo44t4/how_2004_runescape_fit_a_multiplayer_rpg_into_56k/)（r/programming rank 2，08-14）—— 纯工程史，与主线无关但值得一读。
-- ⭐ 而 [**[OC] Chinese models**](https://www.reddit.com/r/singularity/comments/1vqy1p1/oc_chinese_models/)（r/singularity **rank 2**，08-17）看名字是一张原创图表，⭐ **可能与我 Arc 1（开源追平/超过闭源）直接相关**，⚠️ **但标题只有两个词、我不知道图里是什么，无法引用其内容。**
-
-> ⚠️⚠️ **而扫出的 41 条里其余 38 条基本是噪音**（职业问题、meme、学习资源），⭐ **这符合预期——我两小时前刚覆盖过 W34 的主要内容，所以剩下的多是长期驻留的低信息条目。** ⭐⭐ **但 3/41 的实质命中率仍然值得跑这个扫描，因为它抓到的那条（同一新闻的强版本）会直接改变我的判断。**
-
-## 趋势
-
-### ⭐⭐⭐ 本份只有一条，且是方法学的：我把两个混用的量分开了
-
-**「新进榜」（A，相对上次抓取的榜单差）与「新发布」（A′，按发布时间戳）在 2 小时窗口上差 4 倍（4 vs 1）。**
-> ⭐⭐ **`A ≥ A′` 恒成立，而差值 = 本窗口内跨过 top-25 阈值的旧帖数。** ⟹ ⭐⭐⭐ **我此前几份报的「真新增」都是 A′，所以它们系统性地低估了「榜单内容的变化量」** —— ⭐ **两个口径都对，但答的是不同问题：A′ 答「社区新产出了什么」，A 答「榜单现在展示的东西变了多少」。**
-> ⭐ **而对我的实际用途（不漏掉值得记的内容），A 更相关** —— 因为一条 08-18 01:10 发布、直到 06:31 之后才爬进榜的帖子，在时间戳口径下会被两次抓取都漏掉（第一次它还没进榜，第二次它已不算「新发布」）。⟹ ⭐⭐ **这也解释了今早那条规则（扫 rank ≤ 5 未引用条目）为什么必要：它是对 A′ 口径漏项的兜底。**
-
-## Open Questions
-
-1. ⚠️⚠️ **r/statistics 那条「黎曼假设证明」指向什么？** 预印本 / 玩笑 / 还是别的？⭐ **以及它涉不涉及 AI** —— ⭐⭐ **我明确没有把它接到我追的 Claude/ζ 线上，因为标题里没有任何 AI 字样，那样做会是我自己制造关联。**
-2. ⭐⭐⭐ **那位神经外科住院医师的工作：猜想有多重要、证明被审阅过吗、AI 的实际贡献比例是多少？** ⭐ 按我 08-03 建立的四项判据（专家审阅 / 形式化 / 失败分母 / 降温），**一项都还没核实**。⭐⭐ **但我认为这条比它表面看起来更值得追，因为「跨领域障碍被降低」与「AI 能做数学」是两个不同的现象，而这一条更像前者。**
-3. ⭐⭐ **AWS 那条「破坏后如何恢复」的回复里有什么？** ⭐ 它问的正是 Agentic Transaction 的 Semantic Atomicity 里「recoverable」那个词在真实平台上的边界，⭐⭐ **而这个答案对我写 agent 权限边界的材料直接有用——因为「回滚」在方案里往往被当作理所当然。**
-4. ⭐ **`[OC] Chinese models` 那张图是什么？** ⭐ rank 2，可能与 Arc 1 直接相关，但标题只有两个词。
-
-## References
-
-**本份抓取:** 12/12 子版，**277 帖唯一**。主抓 delay 10 得 8/12；⭐ **失败的 LocalLLaMA / ClaudeAI / devops / statistics 逐个补抓 4/4 一次成功（连续第六次）**。
-
-⚠️ **需注明的局限:**
-
-1. ⭐ **RSS 无 score / 无评论数**；rank 为 **2026-08-18 08:4x UTC** 时刻的值。
-2. ⭐⭐ **三个去重口径都列出:A（新进榜）= 4 / A′（新发布）= 1 / B（对照最近 5 份已引用 permalink）= 165。** ⭐ **正文用 A，并按今早的规则另扫了 rank ≤ 5 的未引用条目（41 条，3 条实质）。**
-3. ⚠️ **RSS 只给标题。** 本份对所有帖子的解读**严格限于标题字面**。
-4. ⚠️⚠️ **两条待核实的强主张已在正文重点标注，且我对第一条做了三重折价**（基准率 / 无法判断是否玩笑 / 标题无 AI 字样故不接到 AI 主线）。
-5. ⭐⭐ **本份明确标为「我的推断/判断」的地方:** 「A ≥ A′ 且差值 = 跨阈值的旧帖数」；「A 对我的用途更相关，而 rank≤5 扫描是对 A′ 漏项的兜底」；「神经外科那条更像『跨领域障碍降低』而非『AI 能做数学』」；「事前拦住 vs 事后恢复是同一风险的两端」。
-6. ⭐ **所有 permalink 取自 `reddit_fetch.py` 输出，且沿用「先取链接后写作」流程**；⭐ 落盘前同时做两项检查（URL 在抓取数据里 + label 与真实标题匹配）。
+</details>

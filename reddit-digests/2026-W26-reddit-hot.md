@@ -1,16 +1,22 @@
 # Reddit 热门周报｜2026-W26（截至 2026-06-26）
 
-> **覆盖**：12 个 subreddit 的 `top/week` feed，截至 2026-06-26 01:50 UTC。
-> **数据源**：`scripts/reddit_fetch.py` 的 RSS 抓取（JSON API 仍全 IP 403，OAuth app 注册仍被卡），W25→W26 共 **273 posts 抓取** / **273 新增**（与上份 W25 digest 0 重叠——RSS feed 已完整翻篇）。
-> **🚨 RSS 热度局限**：RSS 不返回 `score` / `num_comments`，无法跨子版做数字排序。本周报排名仅在**子版内部**遵循 Reddit 原生 `top/week` feed rank（rank 越小越靠前），跨子版无可比性。
-> **抓取健壮性**：r/LocalLLaMA / r/ClaudeAI / r/devops / r/statistics 在第一轮 429 失败，单独以 `--delay 30` 补抓后并入。r/datascience 只回 4 帖（Reddit RSS 偶尔会截断）。
-> **子版分组**（4 组）：AI/ML 研究 · AI 产品/应用 · AWS/云/工程 · 数据科学/学术。
+**本周一句话**：DeepSeek 以 600 亿美元估值融资 74 亿美元、AWS Lambda 推出 MicroVMs、Krea 2 开源，这三件事分别占据了开源模型、云和图像生成三个社区的热榜头条。
+
+**本周看什么**
+
+- **DeepSeek 融资**：r/LocalLLaMA 热榜第一，帖文称创始人 Liang Wenfeng 自投 30 亿美元；同版还有「7 家中国公司已出货 H100/H200 量级芯片」。
+- **AWS Lambda MicroVMs**：r/aws 热榜第一。它提供带完整生命周期控制的隔离沙箱，正好对上 agent 需要安全执行用户代码的需求；社区在讨论它能解决哪些难题。
+- **Krea 2 开源**：r/StableDiffusion 前 8 里有 5 条和它有关，其中一条是开源后不到一天就出现的「移除内置安全过滤」节点。
+- **Anthropic 的人才与叙事**：r/singularity 热帖称 AlphaFold 主创、诺奖得主 John Jumper 离开 Google DeepMind 加盟 Anthropic；另有帖子称 NSA 表示 Mythos 攻破了其大多数系统（只是帖文引述，未核实）。
+- **OpenAI 版本号反复**：r/OpenAI 同一周先后出现「GPT-5.5 Instant 推送中」「GPT 5.6 preview 将发布」「GPT 5.6 取消」。
+
+> 排名为各子版 top-of-week RSS 的原生顺序（rank 越小越靠前），没有点赞数和评论数，跨子版不可比。子版分 4 组：AI/ML 研究 · AI 产品/应用 · AWS/云/工程 · 数据科学/学术。
 
 ---
 
 ## 0. 跨社区主线（W26）
 
-> 本周四条主线把全部 12 个子版串起来：**(1) DeepSeek $7.4B 融资** 的余震在 r/LocalLLaMA / r/singularity 双开花；**(2) AWS Lambda MicroVMs** 重塑 sandbox 经济（r/aws 头条 + r/devops 讨论）；**(3) Krea 2 开源** 在 r/StableDiffusion 一周霸榜（4 条 Top-10）；**(4) Anthropic "Mythos" 内部叙事 + John Jumper 跳槽** 在 r/singularity / r/ClaudeAI 形成 AI 安全 + 人才流动话题群。
+> 本周四条主线把全部 12 个子版串起来：**(1) DeepSeek 74 亿美元融资** 同时出现在 r/LocalLLaMA 和 r/singularity；**(2) AWS Lambda MicroVMs** 重塑 sandbox 经济（r/aws 头条 + r/devops 讨论）；**(3) Krea 2 开源** 在 r/StableDiffusion 一周霸榜（前 8 里 5 条）；**(4) Anthropic「Mythos」相关讨论 + John Jumper 跳槽** 在 r/singularity / r/ClaudeAI 形成 AI 安全 + 人才流动话题群。
 
 | 主线 | 关联子版 | 关键帖（permalink） |
 |------|---------|-------------------|
@@ -33,7 +39,7 @@
 | 0 | P | **"Build Your Own LLM" 工作坊 YouTube 全集** —— 教学资源，从数学/ML 基础走到 LLM。社区高赞普及向资源。 | [1uazlnd](https://www.reddit.com/r/MachineLearning/comments/1uazlnd/hi_reddit_i_posted_my_build_your_own_llm_workshop/) |
 | 1 | D | **"PhD 学生没有 top-tier paper 能否毕业？"** 本周 academia 主话题，与 r/AskAcademia 互文。 | [1uazlhg](https://www.reddit.com/r/MachineLearning/comments/1uazlhg/would_you_let_an_ml_phd_student_graduate_without/) |
 | 2 | R | **Time Series Modeling Needs a Dynamical Systems Perspective** —— 反思帖，呼吁回到动力系统理论。 | [1uark0u](https://www.reddit.com/r/MachineLearning/comments/1uark0u/time_series_modeling_needs_a_dynamical_systems/) |
-| 3 | P | **DVD-JEPA**：开源完全可复现的 JEPA world model。和 HF 端 Looped/Qwen-AgentWorld 主线呼应（本周双开花）。 | [1uatlzx](https://www.reddit.com/r/MachineLearning/comments/1uatlzx/dvdjepa_an_opensource_fullyreproducible_jepa/) |
+| 3 | P | **DVD-JEPA**：开源完全可复现的 JEPA world model。 | [1uatlzx](https://www.reddit.com/r/MachineLearning/comments/1uatlzx/dvdjepa_an_opensource_fullyreproducible_jepa/) |
 | 4 | D | **torch.compile() 为什么比 NumPy 还快？** kernel 融合 + 视图消除 + 自动 vectorize。 | [1ua2hwj](https://www.reddit.com/r/MachineLearning/comments/1ua2hwj/how_does_torchcompile_achieve_massive_speedups/) |
 | 5 | P | **Papers with Code 重启更新** —— PWC 仍活跃且在迭代。 | [1ucm508](https://www.reddit.com/r/MachineLearning/comments/1ucm508/some_new_updates_to_papers_with_code_p/) |
 | 6 | R | **DeepSWE benchmark**：新 SWE 评测，frontier 模型实际工程能力。 | [1ue0hlp](https://www.reddit.com/r/MachineLearning/comments/1ue0hlp/deepswe_new_benchmark_looking_at_how_well_todays/) |
@@ -43,11 +49,11 @@
 
 | rank | 标题 / 解读 | permalink |
 |------|------------|-----------|
-| 0 | **DeepSeek 融资 $7.4B（估值 $60B）；Liang Wenfeng 自投 $3B** —— 周冠主话题，本子版/r/singularity 双开。"创始人自投"信号特别强。 | [1ucwyes](https://www.reddit.com/r/LocalLLaMA/comments/1ucwyes/deepseek_raises_74b_usd_at_60b_valuation/) |
+| 0 | **DeepSeek 融资 $7.4B（估值 $60B）；Liang Wenfeng 自投 $3B** —— 周冠主话题，本子版/r/singularity 双开。「创始人自投」是很强的信号。 | [1ucwyes](https://www.reddit.com/r/LocalLLaMA/comments/1ucwyes/deepseek_raises_74b_usd_at_60b_valuation/) |
 | 1 | **Tokenomics** —— 社区 meme，讨论 token 计费 + 商业模式。 | [1ubrcwj](https://www.reddit.com/r/LocalLLaMA/comments/1ubrcwj/tokenomics/) |
-| 2 | **z.AI（开源第二）公开点赞第一（推测指 DeepSeek/Qwen 系）** —— 中文开源圈的礼貌战。 | [1uaxktf](https://www.reddit.com/r/LocalLLaMA/comments/1uaxktf/zai_as_the_number_2_gives_praise_to_the_number_1/) |
-| 3 | **Unlimited-OCR 上 ModelScope** —— 3.3B 多语言 OCR，one-shot parsing。与 HF 端 #56 [Unlimited OCR Works](https://huggingface.co/papers/2606.23050) 论文呼应。 | [1ue51uk](https://www.reddit.com/r/LocalLLaMA/comments/1ue51uk/unlimitedocr_is_now_on_modelscope_a_33b/) |
-| 4 | **Deep Neural Net 把 image → 可玩游戏（本地推理）** —— 与 r/StableDiffusion 的 #4 重复（trending 跨子版）。和 HF #17 GameCraft-Bench 形成"agent 造游戏"主题群。 | [1ub2kmt](https://www.reddit.com/r/LocalLLaMA/comments/1ub2kmt/deep_neural_network_that_can_turn_any_image_into/) |
+| 2 | **z.AI 作为「第二名」公开称赞「第一名」** —— 中国开源模型圈的互动帖。 | [1uaxktf](https://www.reddit.com/r/LocalLLaMA/comments/1uaxktf/zai_as_the_number_2_gives_praise_to_the_number_1/) |
+| 3 | **Unlimited-OCR 上 ModelScope** —— 3.3B 多语言 OCR，one-shot parsing。同期 HF 上有对应论文 [Unlimited OCR Works](https://huggingface.co/papers/2606.23050)。 | [1ue51uk](https://www.reddit.com/r/LocalLLaMA/comments/1ue51uk/unlimitedocr_is_now_on_modelscope_a_33b/) |
+| 4 | **Deep Neural Net 把 image → 可玩游戏（本地推理）** —— 与 r/StableDiffusion 的 #4 重复（trending 跨子版）。 | [1ub2kmt](https://www.reddit.com/r/LocalLLaMA/comments/1ub2kmt/deep_neural_network_that_can_turn_any_image_into/) |
 | 5 | **"Chinese Hackers Latest Masterpiece with NVIDIA"** —— 标题党/讨论 NVIDIA 软硬件被国产破解，待核实细节。 | [1ucokod](https://www.reddit.com/r/LocalLLaMA/comments/1ucokod/chinese_hackers_latest_masterpiece_with_nvidia/) |
 | 6 | **7 家中国公司已出货 H100/H200 量级 AI 芯片，大多近 18 月 IPO** —— 中美芯片地缘格局新一周快照。 | [1udkxde](https://www.reddit.com/r/LocalLLaMA/comments/1udkxde/7_chinese_companies_are_already_shipping/) |
 | 7 | **瑞士联邦最高法院在评估 "Heretic"** —— 监管 LLM 输出的判例线索。 | [1ueeund](https://www.reddit.com/r/LocalLLaMA/comments/1ueeund/the_swiss_federal_supreme_court_is_evaluating/) |
@@ -101,7 +107,7 @@
 |------|------------|-----------|
 | 0 | **LTX-2.3 Water Sim LoRA 把 Joker 楼梯洪水化** —— video2video demo。 | [1ucm5he](https://www.reddit.com/r/StableDiffusion/comments/1ucm5he/ltx23_water_sim_lora_flooding_the_joker_stairs/) |
 | 1 | **KREA 2 开源** —— 本周霸榜话题。 | [1udjzm6](https://www.reddit.com/r/StableDiffusion/comments/1udjzm6/krea_2_opensource_release/) |
-| 2 | **Krea 2 安全过滤移除节点** —— 开源后 24h 内出现的"绕过"工具，社区与厂商博弈。 | [1udhaio](https://www.reddit.com/r/StableDiffusion/comments/1udhaio/this_custom_node_removes_the_builtin_krea_2/) |
+| 2 | **Krea 2 安全过滤移除节点** —— 开源后 24 小时内出现的「绕过」工具，社区与厂商博弈。 | [1udhaio](https://www.reddit.com/r/StableDiffusion/comments/1udhaio/this_custom_node_removes_the_builtin_krea_2/) |
 | 3 | **"运气有时是全部"** —— 出图 meme。 | [1ufkhio](https://www.reddit.com/r/StableDiffusion/comments/1ufkhio/sometimes_luck_is_all_you_need/) |
 | 4 | **Diffusion 把 image → 可玩游戏（本地）** —— 跨子版 trending（也在 r/LocalLLaMA #4）。 | [1uc55ix](https://www.reddit.com/r/StableDiffusion/comments/1uc55ix/diffusion_model_that_can_turn_any_image_into_a/) |
 | 5 | **Krea 2 角色与服饰一致性强** —— 性能讨论。 | [1udb976](https://www.reddit.com/r/StableDiffusion/comments/1udb976/krea_2_is_really_good_at_knowing_and/) |
@@ -143,7 +149,7 @@
 | rank | 标题 / 解读 | permalink |
 |------|------------|-----------|
 | 0 | **"Old Software Was Fast Because It Had No Choice"** —— 经典反思文，性能怀旧。 | [1ua2lxq](https://www.reddit.com/r/programming/comments/1ua2lxq/old_software_was_fast_because_it_had_no_choice/) |
-| 1 | **"In memory of the man who put red squiggles under words"** —— 拼写检查发明者讣告，"小细节深远影响"。 | [1ud8p4p](https://www.reddit.com/r/programming/comments/1ud8p4p/in_memory_of_the_man_who_put_red_squiggles_under/) |
+| 1 | **"In memory of the man who put red squiggles under words"** —— 拼写检查红线发明者的讣告。 | [1ud8p4p](https://www.reddit.com/r/programming/comments/1ud8p4p/in_memory_of_the_man_who_put_red_squiggles_under/) |
 | 2 | **New HTTP QUERY Method** —— RFC 进展，长期争论的 RESTful 查询语义终于落地。 | [1udwfsp](https://www.reddit.com/r/programming/comments/1udwfsp/new_http_query_method/) |
 | 3 | **"4 字节 padding 让 array 清零快 49%"** —— low-level 性能贴。 | [1uck3ll](https://www.reddit.com/r/programming/comments/1uck3ll/how_4_bytes_of_padding_make_array_clearing_49/) |
 | 4 | **"如何写有效的软件设计文档"** —— 教程，文章高赞。 | [1uevttg](https://www.reddit.com/r/programming/comments/1uevttg/how_to_write_an_effective_software_design_document/) |
@@ -155,7 +161,7 @@
 
 ## 4. 数据科学 / 学术
 
-### r/datascience（仅 4 帖；RSS 截断异常）
+### r/datascience（本周只抓到 4 帖）
 
 | rank | 标题 / 解读 | permalink |
 |------|------------|-----------|
@@ -195,55 +201,64 @@
 ## 5. 趋势分析
 
 **(1) Agent infra + sandbox 经济：AWS Lambda MicroVMs 重铸赛道。**
-r/aws 头条 + r/devops 跟进 + r/programming 关于 "old software was fast" 的怀旧文形成奇妙呼应——**当 agent 需要在 sandbox 跑用户代码时**，Lambda MicroVMs（cold-start 极快、完整生命周期 API）几乎是为 agent 平台量身定制。结合本周 HF 端的 AgentCore / OpenRath 主题，**"agent runtime = container + session abstraction"** 已经成为云厂商和论文界的双向共识。
+r/aws 头条，r/devops 跟进。**当 agent 需要在沙箱里跑用户代码时**，Lambda MicroVMs（cold-start 极快、完整生命周期 API）几乎是为 agent 平台量身定制。「agent 运行时 = 容器 + 会话抽象」正在成为云厂商的共识。
 
-**(2) 中国开源 AI 的"硬"信号。**
-DeepSeek $7.4B 融资 + 创始人 $3B 自投（r/LocalLLaMA #0）、7 家中国 H100/H200 量级芯片厂（#6）、z.AI 致敬 #1（#2）、Unlimited-OCR 上 ModelScope（#3）——四件事拼出**"模型 + 芯片 + 应用"全栈自给**的图。社区情绪从"追赶"转向"并行"。
+**(2) 中国开源 AI 的「硬」信号。**
+DeepSeek $7.4B 融资 + 创始人 $3B 自投（r/LocalLLaMA #0）、7 家中国 H100/H200 量级芯片厂（#6）、z.AI 致敬 #1（#2）、Unlimited-OCR 上 ModelScope（#3）——四件事拼出**「模型 + 芯片 + 应用」全栈自给**的图景，社区情绪从「追赶」转向「并行」。
 
 **(3) GPT 版本号的钟摆与社区疲劳。**
-r/OpenAI 同一周内 #5 "GPT-5.5 Instant rollout" → #6 "GPT 5.6 preview" → #7 "GPT 5.6 Cancelled"。社区的 meme + 焦虑反映 OpenAI 的产品节奏开始失序。HF 端则相反——Qwen 一次发布双 size MoE LWM，节奏与命名都更稳。
+r/OpenAI 同一周内先后出现 #5「GPT-5.5 Instant rollout」、#6「GPT 5.6 preview」、#7「GPT 5.6 Cancelled」。社区的 meme 和焦虑反映出对 OpenAI 产品节奏的不满。
 
 **(4) Anthropic 在话题层的扩张。**
-"Mythos" 内部叙事（r/singularity #3/#4）+ John Jumper 加盟（#6）+ Claude Code 文化梗（r/ClaudeAI #0/#3/#4/#5）——Anthropic 不再只是"对标 OpenAI"，而是塑造"叙事 + 人才 + 开发者文化"的三元品牌。r/ClaudeAI 的 Top-10 几乎全部是文化梗而非 bug report，说明用户社群进入"meme 化忠诚"阶段。
+「Mythos」相关帖（r/singularity #3/#4）、John Jumper 加盟（#6）、Claude Code 文化梗（r/ClaudeAI #0/#3/#4/#5）：Anthropic 的话题不再只是「对标 OpenAI」，而是叙事、人才、开发者文化三条线一起出现。r/ClaudeAI 前 8 几乎全是文化梗而不是 bug 报告，用户社群进入「meme 化忠诚」阶段。
 
 **(5) 开源 + 安全过滤 的博弈短周期化。**
-Krea 2 开源（r/StableDiffusion #1）→ 24h 内出现"移除安全过滤"节点（#2）。从 Stable Diffusion 1.5 时代的"几个月内 NSFW 被破"，到本周"模型发布次日"，社区移除安全机制的时间窗在快速缩短。
+Krea 2 开源（r/StableDiffusion #1）后 24 小时内就出现「移除安全过滤」节点（#2）。从 Stable Diffusion 1.5 时代的「几个月内 NSFW 被破」，到本周的「模型发布次日」，社区移除安全机制的时间窗在快速缩短。
 
 **(6) PhD-with-no-paper 与学术心理健康两条暗线。**
-r/MachineLearning #1（PhD 能否无 top-tier paper 毕业）+ r/AskAcademia 多篇心理健康 / 行政伦理帖——AI 高速发展时代，**学术界的"研究节奏"和"心理负荷"被拉到极限**。这条线和 HF 端 #18 NatureBench（"agent 能复现 Nature 但不能发现"）形成相互印证。
+r/MachineLearning #1（PhD 能否无 top-tier paper 毕业）+ r/AskAcademia 多篇心理健康 / 行政伦理帖——AI 高速发展时代，**学术界的研究节奏和心理负荷都被拉到极限**。
 
 **(7) Time-series / dynamical systems 视角回归。**
-r/MachineLearning #2 呼吁回到动力系统，是对当下"什么都套 transformer"的批判。HF 端本周也有 #1 LoopWM（共享参数迭代）做事实回应——递归动力学已经回到 ML 的舞台中央。
+r/MachineLearning #2 呼吁回到动力系统，是对当下「什么都套 transformer」的批判。
 
 ---
 
-## 6. Open Questions
+## 6. 下周值得盯的问题
 
 1. **AWS Lambda MicroVMs 会不会改变 agent sandbox 市场？** 它的定价、cold start、并发上限决定了 Bedrock AgentCore 与第三方（E2B、Daytona、Modal）的竞争格局。
 2. **DeepSeek $60B 估值的合理性。** 创始人 $3B 自投是强信号还是流动性短缺的副作用？
-3. **"Mythos" 究竟是什么？** 是 Anthropic 内部 red-team 模型代号还是 NSA 演练? Reddit 帖只是引文，需要后续核实。
+3. **"Mythos" 究竟是什么？** Reddit 帖只是引文，需要后续核实。
 4. **John Jumper 加盟 Anthropic 是否标志 AI4Sci 从 DeepMind → Anthropic 的人才迁移？** Jumper 是 AlphaFold 的核心，其下一步会决定 Anthropic 的 science 战略。
 5. **Krea 2 + 移除安全过滤的法律责任。** 厂商在 24h 内被破解，开源协议条款下的"reasonable safeguards"是否仍有意义？
 6. **DS 岗位"全变 Gen AI" 是真趋势还是 r/datascience 的偏差感知？** 仅 4 帖样本量太小，需要做几个月的纵向跟踪。
-7. **RSS feed 截断问题（r/datascience 仅 4 帖）。** 是 Reddit RSS 的间歇性 bug 还是 subreddit 设置？需要在 fetch 脚本里加 fallback retry。
 
 ---
 
-## 7. References
+<details><summary>运行记录（抓取、数据局限、与同期 HF 论文的对照）</summary>
 
-### 抓取摘要
+#### 抓取概况
 
-- **第一轮**：`uv run python3 scripts/reddit_fetch.py --time week --delay 7` → 179 posts / 8 子版（LocalLLaMA / ClaudeAI / devops / statistics 因 429 失败）
-- **重试**：`uv run python3 scripts/reddit_fetch.py --time week --subs LocalLLaMA,ClaudeAI,devops,statistics --delay 30` → 94 posts / 4 子版
-- **合计**：**273 unique posts**，全部为新增（与 W25 digest 0 重叠）
+- 覆盖：12 个 subreddit 的 `top/week` feed，截至 2026-06-26 01:50 UTC。
+- 数据源：`scripts/reddit_fetch.py` 的 RSS 抓取（JSON API 仍全 IP 403，OAuth app 注册仍被卡），W25→W26 共 273 posts 抓取 / 273 新增（与上份 W25 digest 0 重叠——RSS feed 已完整翻篇）。
+- RSS 热度局限：RSS 不返回 `score` / `num_comments`，无法跨子版做数字排序。本周报排名仅在子版内部遵循 Reddit 原生 `top/week` feed rank（rank 越小越靠前），跨子版无可比性。
+- 抓取健壮性：r/LocalLLaMA / r/ClaudeAI / r/devops / r/statistics 在第一轮 429 失败，单独以 `--delay 30` 补抓后并入。r/datascience 只回 4 帖（Reddit RSS 偶尔会截断）。
+- 子版分组（4 组）：AI/ML 研究 · AI 产品/应用 · AWS/云/工程 · 数据科学/学术。
+- 待跟进：r/datascience 仅 4 帖，是 Reddit RSS 的间歇性 bug 还是 subreddit 设置？需要在 fetch 脚本里加 fallback retry。
+- 与同期 HF 论文的呼应：DVD-JEPA 对应 Looped/Qwen-AgentWorld 世界模型主线；Unlimited-OCR 是 HF #56；image→可玩游戏对应 HF #17 GameCraft-Bench；Lambda MicroVMs 对应 HF 端 AgentCore / OpenRath 主题；Qwen 一次发布双 size MoE LWM，节奏与命名更稳；学术压力线对应 HF #18 NatureBench（「agent 能复现 Nature 但不能发现」）；动力系统视角对应 HF #1 LoopWM（共享参数迭代）。
 
-### 数据局限说明（重要）
+#### 抓取摘要
 
-- **RSS 不返回 score / num_comments**：本周报排名仅用 Reddit `top/week` feed rank，**子版内部相对热度**有效，**跨子版数字比较不成立**。
-- **OAuth 仍未落地**：Reddit Responsible Builder 政策卡 create-app，凭证 `~/.reddit/.env` 未配置；当 OAuth 可用时，应切回 scoring 版本以恢复 numeric ranking。
-- **r/datascience 仅 4 帖**：Reddit RSS 偶尔截断，需要后续重抓或加 fallback。
+- 第一轮：`uv run python3 scripts/reddit_fetch.py --time week --delay 7` → 179 posts / 8 子版（LocalLLaMA / ClaudeAI / devops / statistics 因 429 失败）
+- 重试：`uv run python3 scripts/reddit_fetch.py --time week --subs LocalLLaMA,ClaudeAI,devops,statistics --delay 30` → 94 posts / 4 子版
+- 合计：273 unique posts，全部为新增（与 W25 digest 0 重叠）
 
-### 跨社区主题归并表
+#### 数据局限说明（重要）
+
+- RSS 不返回 score / num_comments：本周报排名仅用 Reddit `top/week` feed rank，子版内部相对热度有效，跨子版数字比较不成立。
+- OAuth 仍未落地：Reddit Responsible Builder 政策卡 create-app，凭证 `~/.reddit/.env` 未配置；当 OAuth 可用时，应切回 scoring 版本以恢复 numeric ranking。
+- r/datascience 仅 4 帖：Reddit RSS 偶尔截断，需要后续重抓或加 fallback。
+
+#### 跨社区主题归并表
 
 | 主题 | 关联 reddit 帖 | 关联 HF 论文（同周） |
 |------|--------------|--------------------|
@@ -252,3 +267,5 @@ r/MachineLearning #2 呼吁回到动力系统，是对当下"什么都套 transf
 | Image→Playable Game | r/LocalLLaMA #4, r/StableDiffusion #4 | [#17 GameCraft-Bench](https://huggingface.co/papers/2606.17861) |
 | OCR / Long-doc | r/LocalLLaMA #3 Unlimited-OCR | [Unlimited OCR Works (2606.23050)](https://huggingface.co/papers/2606.23050) |
 | Coding agent benchmark | r/MachineLearning #6 DeepSWE | [#18 NatureBench](https://huggingface.co/papers/2606.24530), [#16 Multi-LCB](https://huggingface.co/papers/2606.20517) |
+
+</details>
