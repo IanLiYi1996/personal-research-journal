@@ -2,6 +2,11 @@
 
 每周抓取 `tech-blogs/feeds.yaml` 里所有有 RSS 的博客（个人作者 + 公司研究 + 学术机构三层），过滤过去 N 天的新文，写中文 digest 到 `tech-blogs/YYYY-WXX.md`。**Deep-dive 单独写笔记**到 `research-notes/YYYY-MM-DD-blog-<slug>.md`。
 
+
+> ## ⭐ 写作规范（最高优先级）
+> 正文必须按仓库根目录 `WRITING_GUIDE.md` 写：人话、结论先行、术语解释、数字带含义、精读配原文图、运维内容全部放进文末 `<details>` 折叠。范例：`research-notes/2026-12-14-hf-daily-papers-dec14b.md`。
+> CLAUDE.md 里关于抓取、去重、窗口、核验的大量规则只决定「怎么跑」，**不进正文**。
+
 ## 步骤
 
 1. **抓 feed**（3 路：RSS + sitemap + HTML scraper）：
@@ -30,24 +35,19 @@
 
 2. **对照上一份周报去重**：从 `tech-blogs/` 找最新文件，grep 出已覆盖 link，剔除 `/tmp/tech-blogs.json` 中重复。
 
-3. **三层 + 主题归并**（参考 `tech-blogs/YYYY-WXX.md` 已有模板；首份周报为 `2026-W26.md`）：
-   - **Layer 1 — 个人作者**：每作者本周新文（通常 0-2 篇）。逐篇一句话点评 + permalink。
-   - **Layer 2 — 公司博客**：按主题分组（模型发布 / 工程实践 / 应用 / 政策）。每主题挑信号最强 3-5 条。
-   - **Layer 3 — 学术机构**：按领域分组（NLP / Vision / RL / 安全）。
-   - **跨源主题表**：把同一主题在多家博客出现的（强信号）单列一表。
-   - **深读候选** (≤3 篇)：标记本周值得另写 deep-dive 的文章 → 进 `research-notes/` 单独写。
+3. **写周报**（骨架见 `WRITING_GUIDE.md`「tech-blogs 周报」）：
+   - 标题 + **本期一句话**
+   - **重点文章 3–5 篇**：谁写的 / 讲了什么 / 为什么值得看；有图就配图（存到 `tech-blogs/<周报名>/`）
+   - **按主题的简短列表**：每条一句话 + 真实链接
+   - 文末 `<details>`：抓取诊断（feed 成败、拆账、时间戳可用性、深度、补抓）
+   - **深读候选**（≤1 篇）另写 research-notes 笔记
 
-4. **Deep-dive 笔记**：对每篇深读候选，单独 fetch HTML → 转 markdown → 写到 `research-notes/YYYY-MM-DD-blog-<slug>.md`。结构参考 `research-notes/2026-06-26-lilian-weng-scaling-laws.md`：
-   - TL;DR
-   - 历史脉络 / 核心论点
-   - 关键公式 / 图表（下载到同名子文件夹）
-   - 我的反思 + Open Questions
-   - 引用关系 + 跟进阅读路径
+4. **Deep-dive 笔记**：对每篇深读候选，单独 fetch HTML → 转 markdown → 写到 `research-notes/YYYY-MM-DD-blog-<slug>.md`。结构按 `WRITING_GUIDE.md` 第三节「论文解读」：原文出处 → 一句话 → 要解决什么问题 → 怎么做的（配原文图）→ 结果 → 要打折扣的地方 → 对我们有什么用。
    - 涉及的 arXiv 论文 `uv run python3 scripts/add_paper.py ...` 入库
 
 5. **更新 CLAUDE.md** 的"Tech Blogs Previous Digests"表（首次需新建此节）。
 
-6. **journal.sh index + git commit**（不推送）。
+6. **journal.sh index + git commit + git push**。
 
 ## 边界情况
 

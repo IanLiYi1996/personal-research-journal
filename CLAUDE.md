@@ -6,6 +6,15 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 A personal research journal: markdown notes organized into folders, browsable via Docsify, managed by a shell CLI.
 
+## 🔴 写作规范（2026-12-15 起，优先于本文件其余一切写作习惯）
+
+用户反馈旧笔记「读不懂，不是人话，也不是技术解读」。**所有 digest 与深读必须按 [`WRITING_GUIDE.md`](WRITING_GUIDE.md) 写：人话、结论先行、术语解释、数字带含义、精读配原文图、论文解读按固定结构。**
+
+- 本文件下面关于抓取、去重（A/B）、桶、窗口、span、day+k、cap、核验、心跳的大量规则，**只决定「怎么跑任务」，不进正文**。这些运行记录一律放进笔记文末 `<details><summary>运行记录（抓取与核验）</summary>`。
+- 正文不用 `⟹`、成串 ⭐/🚨/⚠️、「第 N 个实例」自我编号、对旧笔记的连环引用。
+- 范例：`research-notes/2026-12-14-hf-daily-papers-dec14b.md`。
+- 下面各 Previous Digests 表的旧行写得很长，**新行只写一句话**：覆盖范围 + 篇数 + 精读题目 + 核验结果。
+
 ## ⚠️ Recurring Task Cadence（别被 slash command 名字骗了）
 
 三个 digest 的 slash command 名字里带 `weekly`，但**四个都是每天跑**——名字是历史遗留，别按名字猜频率。

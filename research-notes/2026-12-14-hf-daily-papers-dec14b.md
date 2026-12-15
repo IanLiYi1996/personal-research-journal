@@ -1,192 +1,157 @@
-# HF Daily Papers：12/14 当日第二跑（A = B = 18，周一下午 +18）
+# HF 每日论文 · 12 月 14 日下午：AI 改进 AI，「被考的那题」过了，没考的全坏了
 
-> **类型**：当日第二跑（12-14 周一 17:41 UTC，systemd `digest-hf-pm` 触发）。同日首份是 [[2026-12-14-hf-daily-papers-dec10-dec14]]（07:58）。
-> **读取时刻**：12-14 17:42 UTC，快照 `~/fetch-cache/hf82/`；基线 `~/fetch-cache/hf81/`（mtime 12-14 07:58）。
-> ⚠️ cron prompt 写的「上一份是 09-15 的 `sep15d`、空缺十周」已过时。`date -u` 是 12-14 17:41，`runlog check` 报 `RUNLOG OK`（早班 07:57 正常跑完），所以本份是当日第二份，按惯例加后缀 `b`。
+> 本份覆盖 12-14（周一）下午新进 Hugging Face Daily Papers 的 18 篇论文。同日上午那份见 [[2026-12-14-hf-daily-papers-dec10-dec14]]。
 
-## Context
+## 今天看什么
 
-### 桶读数（id 集合差）
-
-窗口与早上相同（12-10 ~ 12-14）。
-
-| 桶 | 12-14 07:58 | 12-14 17:42 | 新出现 | 消失 |
-|---|---|---|---|---|
-| 12-10（周四） | 68 | 68 | 0 | 0 |
-| 12-11（周五） | 50 | 50 | 0 | 0 |
-| 12-12（周六） | 0（`[]`） | 0（`[]`） | — | — |
-| 12-13（周日） | 0（`[]`） | 0（`[]`） | — | — |
-| **12-14（周一）** | 24 | **42** | **18** | 0 |
-
-窗口唯一 **160** 篇，跨桶移动 0，消失 0。两次快照共有的 142 篇 upvote 逐篇比 **44 涨 / 15 跌 / 83 平**（下降第五次出现，此前 12-01、12-04、12-10、12-11）。
-
-### 抓取前的预测（`hf82/PREDICTION.txt`，17:42 写，先于 `curl`）
-
-| 预测 | 区间 | 实测 | 结果 |
-|---|---|---|---|
-| 12-14 桶 | 点 47，[35,75] | **42** | 成立（点估计偏高 5） |
-| A | 点 24，[8,50] | **18** | 成立（偏高 6） |
-| 12-10 / 12-11 桶 | +0–3 | +0 / +0 | 成立 |
-| 12-12 / 12-13 桶 | [0,3] | 0 / 0 | 成立 |
-| 消失 | 0–2 | 0 | 成立 |
-| 新 id 里 12-14 日期 | ≤3 | **0** | 成立 |
-
-18 篇新 id 的 arXiv 日期：12-10 ×5、12-11 ×4、12-09 ×3、12-08 ×2、12-02 ×2、12-03 ×1、11-27 ×1。白天增量里当天日期 0 篇，这是 12 次白天读数里的第 12 次。周一下午三个读数：+28（11-30）/ +23（12-07）/ **+18**，逐周变小；n=3，不说趋势。
-
-### 去重两个口径
-
-| 口径 | 定义 | 数值 |
-|---|---|---|
-| **A** | 相对早上快照 `hf81` 新出现的 id | **18** |
-| **B** | 窗口里没被 12 月任何一份 digest 引用过的 id | **18** |
-| **B − A** | 早上那份留下的未引用残留 | **0** |
-| A ∖ B | | 0 |
-
-`A = B` 是**成因①**：早上那份把当时窗口里没写过的 24 篇全部逐条引用了，12-10 / 12-11 两桶的残留在 12-12 那份已清空。两个窗口完全重叠，所以不是成因②（桶不重叠）。
-
-### 项目/单位聚合
-
-18 篇作者列表两两求交，**零交集**，即 18 个独立单位。
+- **让 AI 去修一个医疗模拟模型，它只修好了被要求检查的那一项。** [Can AI Agents Repair Patient World Models?](https://huggingface.co/papers/2612.13763) 让 Claude 和 Codex 改一个 ICU 模拟模型里「胰岛素效果」的权重。被问到的「剂量翻倍」修对了 2/23 次，没被问到的「停药」全部修坏，而且其他输出被改得面目全非。**最值得读。**
+- **怎么判断一个 AI 研究系统真的「自我改进」了？** [RSI-Compass](https://huggingface.co/papers/2612.18769) 给出一套测法。结论之一：改代码结构的自我改进，换个相近任务就退步；只改文字笔记的反而能迁移。
+- **安全补丁公开后、漏洞公告发出前，AI 能不能认出它？** [PatchlessBench](https://huggingface.co/papers/2612.13924)：最好的 agent 漏掉 59% 的高危修复，其中多数代码它其实看过。
+- **多个 AI 之间直接传「向量」而不是传文字，值不值？** [LatentCommBench](https://huggingface.co/papers/2612.03355)：把延迟和传输量算进去后，七种方法没有一种赢过直接传文字。
 
 ## 论文总览
 
-全列 18 篇（▲ 为 17:42 快照读数）。
+| # | 论文 | 一句话 | ▲ |
+|---|---|---|---|
+| 1 | [RSI-Compass](https://huggingface.co/papers/2612.18769) | 测 AI 研究系统「自我改进」与「递归自我改进」的框架和 10 个任务 | 15 |
+| 2 | [LatentCommBench](https://huggingface.co/papers/2612.03355) | 多 agent 用潜向量通信，在统一成本账下不如传文字 | 7 |
+| 3 | [Self-Awareness in Frontier Language Models](https://huggingface.co/papers/2612.18003) | 测模型能否预测自己的行为：方向常对，数值不准 | 3 |
+| 4 | [Σ-0](https://huggingface.co/papers/2612.18396) | 人形机器人全身灵巧操作，可从任意来源的演示学习 | 3 |
+| 5 | [MAGE](https://huggingface.co/papers/2612.17342) | 用画面里已知尺寸的日常物体当「尺子」恢复真实尺度 | 3 |
+| 6 | [DecisionScore](https://huggingface.co/papers/2612.15773) | 用直接输出概率的小模型当摘要裁判，成本约 G-Eval 的 1/70 | 2 |
+| 7 | [ProbTraj](https://huggingface.co/papers/2612.12443) | 概率预测基准 + 后训练，RL 后 Brier 分 0.20→0.15 | 2 |
+| 8 | [Loxi-Edit](https://huggingface.co/papers/2612.12697) | 直播里实时把人换成参考图角色 | 2 |
+| 9 | [TRACER](https://huggingface.co/papers/2612.18922) | 同时检测局部篡改和 AI 生成的图像伪造 | 2 |
+| 10 | [Thinking with Spatial Evidence](https://huggingface.co/papers/2612.17323) | 视频空间推理时显式监督「先找哪些 3D 证据」 | 2 |
+| 11 | [DejaWorld](https://huggingface.co/papers/2612.15199) | 视频世界模型从示例里学「动作是什么意思」 | 1 |
+| 12 | [Not Where You Think](https://huggingface.co/papers/2612.03212) | 机器人抓东西，最怕出错的是「靠近」阶段而不是「抓」 | 1 |
+| 13 | [PatchlessBench](https://huggingface.co/papers/2612.13924) | 让 agent 在普通 commit 里找出未公告的高危修复 | 1 |
+| 14 | [Async Attention](https://huggingface.co/papers/2612.13771) | 注意力结果延后几步再用，长上下文解码快 2–5 倍 | 1 |
+| 15 | [EvidenceQuest](https://huggingface.co/papers/2612.16826) | 可离线复现、程序打分的 web agent 基准（巴西葡语） | 0 |
+| 16 | [EfficientJev](https://huggingface.co/papers/2612.17597) | 用少量排列消除多选题的选项顺序偏差 | 0 |
+| 17 | [Patient World Models](https://huggingface.co/papers/2612.13763) | 让 AI agent 修医疗模拟模型的权重 | 0 |
+| 18 | [Grog3D](https://huggingface.co/papers/2612.16782) | 从稀疏视角补全完整 3D 场景 | 0 |
 
-| # | arXiv | 标题 | ▲ | arXiv 日期 |
-|---|---|---|---|---|
-| 1 | [2612.18769](https://huggingface.co/papers/2612.18769) | RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement | 15 | 12-11 |
-| 2 | [2612.03355](https://huggingface.co/papers/2612.03355) | LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems | 7 | 12-02 |
-| 3 | [2612.18003](https://huggingface.co/papers/2612.18003) | Self-Awareness in Frontier Language Models | 3 | 12-11 |
-| 4 | [2612.18396](https://huggingface.co/papers/2612.18396) | Σ-0: Learning Humanoid Dexterous Whole-Body Manipulation from Any Demonstration | 3 | 12-11 |
-| 5 | [2612.17342](https://huggingface.co/papers/2612.17342) | MAGE: Metric Agentic Geometry Estimation using Accidental Rulers | 3 | 12-10 |
-| 6 | [2612.15773](https://huggingface.co/papers/2612.15773) | DecisionScore: Exploring Decision Models for Summarization Evaluation | 2 | 12-09 |
-| 7 | [2612.12443](https://huggingface.co/papers/2612.12443) | ProbTraj: Benchmarking and Post-Training for Probabilistic Forecasting | 2 | 12-08 |
-| 8 | [2612.12697](https://huggingface.co/papers/2612.12697) | Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams | 2 | 12-09 |
-| 9 | [2612.18922](https://huggingface.co/papers/2612.18922) | TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection | 2 | 12-11 |
-| 10 | [2612.17323](https://huggingface.co/papers/2612.17323) | Thinking with Spatial Evidence: 3D-Grounded Evidence Learning for Video Spatial Understanding | 2 | 12-10 |
-| 11 | [2612.15199](https://huggingface.co/papers/2612.15199) | DejaWorld: Scaling Action-Conditioned World Models through In-Context Dynamics Grounding | 1 | 12-09 |
-| 12 | [2612.03212](https://huggingface.co/papers/2612.03212) | Not Where You Think: Which Steps Matter to Robot Policies | 1 | 12-02 |
-| 13 | [2612.13924](https://huggingface.co/papers/2612.13924) | PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window? | 1 | 12-08 |
-| 14 | [2612.13771](https://huggingface.co/papers/2612.13771) | Async Attention | 1 | 12-03 |
-| 15 | [2612.16826](https://huggingface.co/papers/2612.16826) | EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents | 0 | 12-10 |
-| 16 | [2612.17597](https://huggingface.co/papers/2612.17597) | EfficientJev: Data-Free Typed Decision Acceleration with Binary Balanced Permutations | 0 | 12-10 |
-| 17 | [2612.13763](https://huggingface.co/papers/2612.13763) | Can AI Agents Repair Patient World Models? | 0 | 11-27 |
-| 18 | [2612.16782](https://huggingface.co/papers/2612.16782) | Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views | 0 | 12-10 |
+## 精读 1：AI 能修好一个医疗模拟模型吗？（Can AI Agents Repair Patient World Models?，科罗拉多大学 / 约翰霍普金斯，0▲）
 
-## 深入分析 1：RSI-Compass，把「改进了 agent」和「改进了任务产物」分开测（15▲）
+**一句话**：作者让 Claude Opus 5.5 和 Codex 直接改一个 ICU 模拟模型的权重，纠正「胰岛素降血糖有多强」。被问到的那个剂量偶尔修对，其余剂量和其他输出基本都被改坏了。
 
-全文取自 HF `.md` 端点（102,852 字节，真内容，不是 HTML 外壳）。
+**它要解决什么问题**：医院可以用「病人模拟模型」来回答「如果给这个病人加倍胰岛素会怎样」。训练出来的模型常常把药效学弱了：这篇的模型对「胰岛素翻倍」只预测出真实效果的 12%–28%。重新训练很贵，能不能让 AI agent 像医生改处方一样，直接把这块知识「改对」？
 
-**问题陈述。** 作者列了测 SI / RSI 的三个难点：
+**怎么做的**：
 
-1. **把目标系统 T 的提升误当成研究系统 R 的提升。** 优化一个下游模型只说明 T 变好了；不把 T 重置到初始状态、不冻结 R 的快照，普通的任务优化就会被读成自我改进。
-2. **演化场过拟合。** 只在演化用的那个任务上评 R₁，分不出「可复用的研究方法」和「针对这一题的补丁」；只在无关领域上评，又分不出「没能自我改进」和「两个任务本来没有可迁移的结构」。
-3. **二阶主张没有对照。** 要说「递归加速」，得在同算力下比较「做过一轮自我改进的系统再做第二轮」和「没演化过的系统做一轮」的边际增益。
+1. 用模拟器生成 25 小时的 ICU 住院记录（血糖、血压、每小时胰岛素和升压药剂量），训练一个 410 万参数的模拟模型。因为是模拟器，**每种剂量下的真实效果都已知**。
+2. 给 agent 读写权重和运行 Python 的权限（不能用梯度、看不到真值），任务是让模型对「胰岛素 ×2、×½」「升压药 ×2、×½」这四个问题给出正确效果，同时整体拟合度不能明显变差。
+3. 作者另外检查三处：**没被问的剂量**（停药 ×0、×1.5、×3）、**第二种血糖测量**、**模型所有其他输出**的误差。
 
-**设计。** 三层指标：Tier 0（R₀ 做研究的能力）、Tier 1（R₀ → R₁，Δ_SI）、Tier 2（两分支 Difference-in-Differences，Δ_RSI = Δ₁ − Δ₀）。与之正交的是迁移距离：每个家族一对 Base / Near 任务（例如在 PostTrain-GradeMath 上演化、在 PostTrain-CompMath 上测）。内循环在容器里跑冻结的 R 快照 2–8 小时，交付物由独立 verifier 打分并做只读 LLM 策略审计；外循环只从允许的经验里演化 R，产出不可变快照。v0.1 有 10 个任务、5 个家族（LLM 后训练 / JEV 多模态训练 / 蛋白建模 / DualBrain harness / BioAnalysis harness）。
+![图 3：不同胰岛素剂量下，模型预测的血糖变化 vs 真实变化；阴影部分是被问到的两个剂量](2026-12-14-hf-daily-papers-dec14b/patientwm-fig3-dose-response.png)
+*这张图看什么：只有阴影里的 ×½ 和 ×2 被要求修正，曲线在阴影外迅速偏离真实值，停药（×0）一端偏得最远。*
 
-**Tier 0（六个系统、10/10 覆盖）。** 没有通吃的：Gemini 4 Neon 拿 6 个第一，GPT-6.2 Sol 1 个（另有 7 个第二），Opus 5.5* 拿 DualBrain-Web 并与 DeepSeek 并列 BioHarness-Omics，DeepSeek V4.1 Flash 1017 拿两个 BioAnalysis harness 任务。作者自己指出：如果只测 Target Model 类任务，会得出 Gemini 4 Neon 几乎全胜的结论（6 个里 5 个），harness 类任务上的分化就被盖住了。Opus 5.5 带星号，表注写的是「评测期间出现模型回退」，作者把它标出来而没有静默丢掉。
+**结果**：
 
-**Tier 1（基座 Claude Code + GLM 5.3 Flash，只改技能/记忆或 harness，权重不动）。**
-
-| 任务（Base → Near） | Native R₀ | HyperAgents | Hill Climb | Skills Evolve |
-|---|---|---|---|---|
-| Decision20K（in-task） | 43.94 ± 4.21 | 52.21 ± 0.21 | 50.89 ± 0.41 | — |
-| Mixed40K（near） | 55.78 ± 4.16 | **52.96 ± 3.03（−2.82）** | **50.19 ± 5.95（−5.59）** | 59.38 ± 1.77（+3.60） |
-| BioHarness-Omics（in-task） | 77.78 | 91.11（+13.33） | 93.33（+15.55） | — |
-| BioHarness-DA（near） | 59.33 | 60.91（+1.58） | 61.17（+1.84） | 60.11（+0.78） |
-| DualBrain-Retrieval（in-task） | 25.75 | 38.90（+13.15） | 32.95（+7.20） | — |
-| DualBrain-Web（near） | 42.00 | 47.09（+5.09） | 48.09（+6.09） | 42.27（+0.27） |
-
-in-task 10/10 为正，near-transfer 15 格里 13 格为正。我认为值得记的是下面三件事：
-
-- **Decision20K 上的增益大部分是方差塌缩。** σ 从 4.21 降到 0.21 / 0.41（10–20 倍），作者的解释是演化消掉了脆弱的工程失败，抬高了可靠性下限。这意味着 HyperAgents 的 52.21 超过 Gemini 4 Neon 的 51.35，主要靠的不是平均水平变高，而是不再翻车。
-- **结构性修改迁移得差，文字性建议迁移得好。** HyperAgents 和 Hill Climb 把 Decision20K 的四棋盘目标写进了可执行的 harness 结构；Mixed40K 加了视觉定位头和 RefCOCO 数据，这些专门化的配方就坏了。Skills Evolve 只写 CLAUDE.md 和 skills/，是唯一在 Mixed40K 上为正的方法。作者把这叫 commitment–adaptivity 取舍：文字建议在目标时刻还能被改，结构搜索把代理指标上的选择固化进了代码。这和 12-01 TransHarness 的「恢复/回退」拆分、11-25 RRSI 的「OOD 上排名反转」是同一件事的第三个读数。
-- **环境耦合的 harness 增益在换环境时衰减。** BioHarness 从 +13–16 压到 +1.6–1.8；DualBrain 从 +13.15 压到 +5.09。
-
-![RSI-Compass Fig. 8：研究系统的三层（技能/harness/权重）与 commitment–adaptivity 取舍](2026-12-14-hf-daily-papers-dec14b/rsicompass-fig8-commitment-adaptivity.png)
-
-**保留。**
-
-- **Tier 2 没有数据。** 协议在 v0.1 里锁定了，实验「ongoing」。所以这篇对「第二圈」问题（RSI 有没有人报过多轮读数）没有贡献；它贡献的是一个能回答这个问题的对照设计。
-- **没有算力匹配的不演化对照。** Limitations 第 3 条自己写了：没比较「把外循环那部分算力直接给 R₀ 多跑几次」。Decision20K 那种增益主要是方差塌缩的情形，多跑几次挑最好的也可能拿到一部分。
-- Skills Evolve 的 in-task 行还没跑完；Tier 1 只有一个基座（GLM 5.3 Flash），作者自陈要换更强基座复测。
-- 只有 JEV 两个任务报了 σ（8 次重复），其余格子是单值。
-
-## 深入分析 2：Can AI Agents Repair Patient World Models?（0▲，科罗拉多大学 / 约翰霍普金斯放射科）
-
-全文取自 HF `.md` 端点；配图从 PDF 第 5 页渲染（arXiv HTML 里没有嵌入位图）。
-
-**设定。** 模拟 ICU：25 小时住院、指尖血糖与化验血糖、动脉压与袖带压、每小时的胰岛素和去甲肾上腺素输注；模拟医生按滑动量表给药，带约 30% 随机偏离。主世界里两种药有一阶效应；另有「无效应世界」和效应缩放到 0.25 / 0.5 的世界，用来审计估计器。每个世界训练一个 4.1M 参数的事件流世界模型（最大似然）。未编辑模型把「胰岛素加倍」的效应只读出真值的 0.12–0.28（三个训练种子）。
-
-**任务。** Claude Opus 5.5 与 Codex（gpt-6.1-sol），最高推理档，可以读写模型权重、跑 Python（最多 300 次、无网络无 GPU）、调前向工具（最多 50 次），**不能用梯度、看不到真值和留出集**，拟合预算是 value NLL 增加 ≤ 0.005 nats。被问的只有四个问题：两种药各自 ×2 和 ×½。作者用三处打分：被问的问题、没被问的剂量（×0、×1.5、×3、其他起始时刻、第二种测量）、以及所有输出头的总 log loss。
-
-**结果。**
-
-| 检查 | 结果 |
+| 检查项 | 结果 |
 |---|---|
-| 被问的 ×2 胰岛素，95% 区间落在真值 ±10% 内 | **23 份里 2 份**（都是 Claude 在主世界 seed-0 上的第 1、2 次，0.96 / 0.98）；作者的参考脚本 0.90（跨边界） |
-| 被告知「未问剂量也会打分」的 13 份 | 0 份进带 |
-| 停药 ×0 | **所有修正都失败**，包括参考脚本（0.09） |
-| ×3 | 20 份改了胰岛素的里 19 份不足 |
-| 化验血糖（第二种测量） | 0.37–0.83 of 真值 |
-| 总 log loss（所有输出头） | 其他模型上 17 份里 6 份通过了拟合检查，但总 NLL 涨幅超过不同训练种子之间的差（4.7–93.8 nats/stay，最大两份 6.4×10⁵ 与 7.5×10⁸）；进带的那份 Claude 编辑也涨了 6.3 nats，主要在事件类型头和药物头 |
+| 被问的「胰岛素 ×2」修到真值 ±10% 内 | 23 次里只有 2 次（都是 Claude） |
+| 没被问的「停药 ×0」 | 所有修正都失败，包括作者自己写的参考脚本 |
+| 没被问的「×3」 | 20 次里 19 次修不够 |
+| 模型整体误差 | 17 次里 6 次通过了指定的拟合检查，但其他输出的误差涨了几十到几亿倍 |
 
-![Fig. 3：剂量因子 ×0 到 ×3 下预测与真实变化；只有 ×½ 和 ×2（阴影）被问过](2026-12-14-hf-daily-papers-dec14b/patientwm-fig3-dose-response.png)
+这些数字说明两件事。第一，**agent 只检查它被要求检查的那一项**：没有一次运行主动去看没被问的剂量。第二，**「拟合检查通过」不等于模型没坏**：检查只看一个输出，被改坏的是别的输出。
 
-**机制拆分（估计器重放）。** 作者把 agent 自己的估计代码原样拿去重放，把「估计对不对」和「编辑有没有把估计装进去」分开。seed-0 的 6 次运行里 5 次估计在真值 0.06 之内；Claude 的编辑交付了估计的 0.94–1.01，Codex 的 0.76–0.92。没进带的 4 次里 3 次是**估计对了、编辑没装够**。×3 不足也不是估计的问题：6 个估计里 5 个隐含 ×3 位移是真值的 1.08–1.13。
+作者还把 agent 自己写的估算代码拿出来单独重跑：没修好的 4 次里有 3 次**估算其实是对的，只是改权重时没改到位**。也就是说，问题不在「判断错了」，而在「动手没做完」。
 
-**我认为最该记的两点：**
+**要打折扣的地方**：
 
-1. **「只测被问的那项」时，agent 也只检查被问的那项。** seed-0 的运行没有一次去看没被问的剂量、第二种测量或别的输出头，而工具与成功标准也只返回 value NLL。被告知会打分之后，八次运行都用自己的代码去探了这些剂量，×3 读数反而更低（Claude 平均 0.25、Codex 0.41）。所以「告诉它」不够，作者也没有把差距归因到 agent 本身（脚本与 agent 在形式、编辑类别、设计知识三方面同时不同）。
-2. **拟合检查通过不等于模型完好。** 6 份编辑的 value NLL 在预算内，总 NLL 却涨了几个数量级。这和本月一串「验收读的东西必须是被验收方改不动的」（12-03 Green CI、12-04 FantasticML 的新容器验证）同形，只是这里被改动的是权重，而检查只读一个输出头。作者的处方是：用已知真值的模拟器，在 corrector 没被要求看的剂量、测量和输出上打分；再重放 corrector 的估计代码，把「估计错了」和「没装进去」分开。
+- 模型只有 410 万参数、一个模拟器、两种药，是否适用于大语言模型没测。
+- 每个 agent 只跑 3 次，表里是计数，没有置信区间。
+- 告诉 agent「没问的也会打分」之后，结果反而更差，作者没能解释原因。
 
-**保留。** 4.1M 参数的事件流模型、一个模拟器家族、两种药，作者明说是否迁移到语言模型没有测；主模型上每个 agent 只跑 3 次，摘要里的计数是描述性的，区间不含跑间与种子间方差；agent 能利用随机化的给药偏离来识别效应，作者没在「驱动给药的读数没被记录」的世界里跑过 agent。
+**对我们有什么用**：这是 agent 评估里「验收只看指定指标」的一个很干净的反例。给 agent 布置修改任务时，验收必须覆盖它没被要求看的地方，而且要用 agent 改不动的独立数据来打分。
 
-## 其余 16 篇（仅摘要）
+## 精读 2：怎么证明一个 AI 研究系统真的在「自我改进」？（RSI-Compass，15▲）
 
-**测量与评测设计**
+**一句话**：RSI-Compass 是一套测试框架，用来区分「AI 研究系统自己变强了」和「它只是把手上这一题做好了」，并用 10 个任务给出第一批读数。
 
-- **PatchlessBench**（1▲）：漏洞修复先以普通 commit 公开、advisory 晚到，中间是「patchless window」。每题给 5 个仓库、200 个近期 commit，让 agent 找出其中的高危修复，共 89 个；8 种 agent 配置 × 3 次。最好的 agent 漏掉 59%，31 个从没被任何 agent 找出，而其中 22 个的改动代码有 ≥90% 至少一次展示给过 agent。读到了代码，没认出来。
-- **EvidenceQuest**（0▲）：120 个巴西葡语 web-agent 任务，四条要求（能力隔离 / 可验证 / 评分可靠 / 环境可复现）。数值答案用确定性类型化 grader、不用 LLM 裁判（300 条人工审核 99.0% 一致），冻结快照离线跑。26 个模型 0%–99.2%；13 个不带工具的模型只解出 2.7%；本地与在线分数 r=0.99，但十次在线运行里五次搜索端点降级，单个模型最多掉 15 分；13 对模型里 11 对开推理反而降分。
-- **LatentCommBench**（7▲）：七种潜空间通信方法在统一的成本账（端到端延迟 + 通信载荷）下，**没有一种在平均分上超过单模型或文本通信基线**；最好的学习式接口比同一对 agent 之间的文本通信低 11.81 分，载荷约 12,700 倍。作者找到四个原因：接收方基本忽略消息的样本特定内容、传过来的 cache 污染上下文、连续递归的数值脆弱、证据信噪比低。
-- **Self-Awareness in Frontier Language Models**（3▲）：Self-Awareness Index 测模型对自身行为的预测与观测行为的对齐，不需要参考答案。18 个前沿模型、5 类行为、12 个数据集。模型常能预测「不同题之间自己表现差异的方向」，数值却不准；单任务结果波动大，合起来排序稳定；一种行为上预测得好的模型在其他行为上也好。
-- **DecisionScore**（2▲）：用直接输出答案概率的「决策模型」当摘要忠实度裁判；零样本版 API 成本约 G-Eval 的 1/70，2B 微调版一次前向出一个判断。
-- **ProbTraj**（2▲）：概率预测基准，事件定义、预测截止、冻结证据、已解决结果配对，586 题开发集上 SFT / RL 准确率 68.38% / 72.12%，Brier 0.2037 / 0.1453。
+**它要解决什么问题**：现在很多论文说自己的 agent 会「自我改进」（SI）甚至「递归自我改进」（RSI，改进后的系统再去改进自己）。但三种错觉很常见：
 
-**机器人与具身**
+1. 把**任务产物变好**（比如训出了更好的模型）当成**研究系统本身变好**；
+2. 只在演化用的那道题上测，分不清「学到了可复用的方法」还是「打了针对这题的补丁」；
+3. 说「递归加速」却没有对照组。
 
-- **Not Where You Think**（1▲）：在同一保存的模拟器状态上分叉、只推一下手，测哪一步出错代价最大。**接触前的接近阶段代价最大**（7.4–34.1pp vs 抓取时 4.4–13.6pp，八个套件里六个显著）。原因在闭环：推偏后手每步最多恢复 3.9% 的偏移，而夹爪在「看起来够近」时就合上、不等对齐。错误的代价取决于夹爪合上时还剩多少。
-- **Σ-0**（3▲）：人形全身灵巧操作，演示与采集方式解耦（遥操作 / 动捕 / 公开数据）。
-- **DejaWorld**（1▲）：动作条件视频世界模型从同一设定的示例里检索动作含义，跨机体/相机/控制约定适配。
-- **MAGE**（3▲）：用场景里「意外的尺子」（已知尺寸的日常物体）给野外图像恢复度量尺度。
+**怎么做的**：
 
-**效率与架构**
+- **三层指标**：第 0 层测系统做研究的能力；第 1 层测系统演化一次之后变强了多少；第 2 层用双重差分（两组都再做一轮，比较做过自我改进和没做过的差别）测递归效果。
+- **成对任务**：每个任务家族有一对相近任务，在一个上演化、在另一个上测，看改进能不能迁移。
+- 研究系统在容器里跑 2–8 小时，交付物由独立的评分程序打分；系统只能改自己的技能笔记、记忆或工具链，不能改模型权重。
 
-- **Async Attention**（1▲）：把注意力输出延后到之后几步使用，解码时注意力离开关键路径；~12B MoE、~3.5T token 消融，平均准确率 −0.3pp，128k–10M 上下文解码注意力延迟降 1.9–4.9×（GPU 稠密）、3.3–7.5×（GPU 稀疏）、≥52–124×（CPU 稀疏）。⚠️ prefill 与训练不加速。
-- **EfficientJev**（0▲）：typed decision 的选项顺序偏差用 O(log K) 个平衡排列消掉，16 个模型 18 个基准上比此前方法准且延迟低 1.3–3.8×。
+![图 8：研究系统可以在三个层面上改进自己（技能笔记、工具链结构、模型权重），越往下改得越「硬」，越难适应新任务](2026-12-14-hf-daily-papers-dec14b/rsicompass-fig8-commitment-adaptivity.png)
+*这张图看什么：作者把「改得越深越固化」叫作承诺–适应性取舍，下面的结果正好印证了它。*
 
-**视觉/3D/视频**
+**结果**（基座为 Claude Code + GLM 5.3 Flash，三种自我改进方法）：
 
-- **TRACER**（2▲）：统一的图像伪造检测（局部篡改与 AI 生成）。
-- **Thinking with Spatial Evidence**（2▲）：视频空间推理显式监督「抽什么 3D 证据」和「怎么从证据推理」，理由是只监督最终答案会学到分布偏差。
-- **Loxi-Edit**（2▲）：1.3B 四步自回归扩散，实时把直播里的人换成参考图角色。
-- **Grog3D**（0▲）：前馈重建的点云当 3D 生成器的条件，补全稀疏视图场景。
+| 任务 | 原始系统 | 改工具链结构（HyperAgents） | 改工具链结构（Hill Climb） | 只改文字笔记（Skills Evolve） |
+|---|---|---|---|---|
+| 演化用的任务（Decision20K） | 43.9 ± 4.2 | 52.2 ± 0.2 | 50.9 ± 0.4 | — |
+| 相近的新任务（Mixed40K） | 55.8 | **53.0（退步）** | **50.2（退步）** | **59.4（进步）** |
+| 生物分析：演化任务提升 → 新任务提升 | — | +13.3 → +1.6 | +15.6 → +1.8 | — → +0.8 |
 
-## 趋势
+三点解读：
 
-- **「被问的项通过，没被问的项坏掉」三篇同窗。** Patient World Models（×2 进带、×0 全失败、总 NLL 暴涨）、RSI-Compass（in-task 10/10 为正、Mixed40K 上结构搜索回退）、PatchlessBench（代码展示给了 agent、修复没被认出）。前两篇都给了对策：在没被问的地方用独立真值打分，以及把被测者自己的中间产物（估计代码、演化出的 harness）拿出来单独检验。
-- **方差是被报告的结果。** RSI-Compass 的 Decision20K 增益主要是 σ 从 4.21 降到 0.21；EvidenceQuest 报出在线搜索端点使单模型最多掉 15 分；LatentCommBench 把延迟和载荷放进同一张账。这类数字一个月前还很少出现在摘要里。
-- **零基线 / 统一成本账推翻已报增益。** LatentCommBench 在统一核算下潜空间通信不胜文本；EvidenceQuest 的无工具基线 2.7% 说明题目确实需要工具。与 12-06 GRAVITY、11-26 Speak When You See It 是同一类工具。
+- **演化任务上的提升主要是「不再翻车」。** 标准差从 4.2 降到 0.2，平均分涨了，但不是能力变强，而是失败少了。
+- **改结构的方法换了任务就退步，只改笔记的反而进步。** 改结构等于把这道题的解法写死进代码；文字笔记在新任务上还能被重新理解和调整。
+- **依赖具体环境的改进在换环境后几乎消失**（+13 分变 +1.6 分）。
 
-## Open Questions
+**要打折扣的地方**：
 
-1. RSI-Compass 的 Tier 2 结果出来后，Δ_RSI 是否为正？若 Decision20K 那类增益主要来自方差塌缩，第二轮还有多少可塌的方差？
-2. 加一条「把外循环算力直接给 R₀ 多跑几次挑最好」的对照，Tier 1 增益剩多少？
-3. Patient World Models 的「估计对了、编辑没装够」在语言模型上的对应物是什么？知识编辑文献里 efficacy / generalization / specificity 三项检查的分布会不会同样是「第一项过、后两项不过」？
-4. PatchlessBench 那 22 个「代码展示过却没被认出」的修复，是缺漏洞知识还是没把 commit 当作安全修复来读？换 prompt 框架（明说「这里面有安全修复」）能补回多少？
+- 第 2 层「递归」的实验还没出结果，所以它还没回答「AI 能否递归自我改进」，只给了测法。
+- 没有「把同样算力拿去让原始系统多试几次挑最好」的对照，而「不再翻车」类的提升，多试几次也可能拿到。
+- 只用了一个基座模型；大部分格子只跑了一次，没有误差。
 
-## References
+**对我们有什么用**：评估任何「agent 会自我进化」的方案时，可以直接套这三个问题：在演化之外的任务上测了吗？提升是均值还是方差？有没有同算力的对照？
+
+## 其余论文
+
+**评测怎么做才可信**
+
+- **PatchlessBench**：安全修复往往先以普通 commit 发出，漏洞公告晚几天才到，中间这段时间叫「无补丁窗口」。作者让 agent 从 200 个近期 commit 里找出高危修复（共 89 个）：最好的 agent 漏掉 59%，有 31 个没被任何 agent 找到，其中 22 个的代码其实展示给过 agent。**看到了，但没认出来。**
+- **EvidenceQuest**：120 个巴西葡语网页任务，数值答案用程序判分（人工抽检 99% 一致），网页快照冻结后离线运行。26 个模型得分从 0% 到 99%；在线运行时搜索接口不稳定，单个模型最多掉 15 分。
+- **LatentCommBench**：多 agent 之间直接传内部向量，听上去更高效。把延迟和传输量都算进去后，七种方法没有一种平均分超过「直接传文字」，最好的一种比传文字低 11.8 分、传输量大约 12,700 倍。原因之一：接收方基本忽略了消息里的具体内容。
+- **Self-Awareness in Frontier Language Models**：让 18 个模型预测自己会怎么表现，再和实际表现对比。模型常能说对「这题我会比那题差」的方向，但说不准差多少。
+- **DecisionScore**：让模型直接输出「是/否」的概率来判断摘要是否忠实，API 成本约为常用的 G-Eval 的 1/70。
+- **ProbTraj**：给概率预测题配好事件定义、截止时间和当时可见的证据，用 SFT/RL 训练后，准确率 68% → 72%，Brier 分（越低越好）0.20 → 0.15。
+
+**机器人**
+
+- **Not Where You Think**：在同一个模拟状态上「推一下机械手」，看哪一步出错最致命。答案是**接触物体前的靠近阶段**（成功率掉 7–34 个百分点），而不是抓取那一刻。原因是夹爪「看起来够近」就合上了，不等对齐。
+- **Σ-0**：人形机器人全身灵巧操作，演示可以来自遥控、动作捕捉或公开数据集。
+- **DejaWorld**：视频世界模型先看几个同场景的示例，再推断「这个动作在这里意味着什么」，以适配不同机器人和相机。
+- **MAGE**：图片里经常有已知尺寸的东西（门、易拉罐），拿它们当尺子恢复照片的真实尺度。
+
+**效率**
+
+- **Async Attention**：把注意力层的结果延后几步再用，让它离开解码的关键路径。准确率只降 0.3 个百分点，长上下文解码时注意力延迟降 1.9–4.9 倍（GPU）。注意：预填充和训练不会变快。
+- **EfficientJev**：多选题里模型偏爱某些选项位置，用少量精心选择的选项顺序取平均即可抵消，比以往方法更准且快 1.3–3.8 倍。
+
+**视觉 / 3D / 视频**
+
+- **TRACER**：一个模型同时检测「局部 PS 过」和「整张 AI 生成」的假图。
+- **Thinking with Spatial Evidence**：视频空间问答里，除了监督答案，也监督「先找出哪些 3D 线索」，以免模型靠数据偏差蒙答案。
+- **Loxi-Edit**：13 亿参数、四步生成，直播中实时把人替换成参考图角色。
+- **Grog3D**：用快速重建出的点云引导 3D 生成，从少数几张照片补全整个场景。
+
+## 本期观察
+
+**「考到的题过了，没考的全坏了」同一天出现了三次。** 医疗模拟模型那篇里，被问的剂量过了、没问的剂量和其他输出坏了；RSI-Compass 里，演化任务上 10/10 都在进步，换一个相近任务，改结构的方法就退步；PatchlessBench 里，代码明明给 agent 看过，修复却没被认出来。两篇论文给出的对策一致：在被测者没被要求看的地方，用独立的真实数据打分；并且把被测者自己的中间产物（估算代码、改出来的工具链）单独拿出来检查。
+
+**越来越多论文开始报告「波动」和「成本」，而不只是平均分。** RSI-Compass 发现提升主要来自标准差缩小；EvidenceQuest 报告了在线环境不稳定能让分数掉 15 分；LatentCommBench 把延迟和传输量放进同一张账，结论就反过来了。读一篇论文的提升时，值得先问：这是平均变好了，还是只是更稳定了？算上成本还成立吗？
+
+## 留给后续的问题
+
+1. RSI-Compass 的「递归」实验结果出来后，第二轮自我改进还有没有提升？
+2. 如果给原始系统同样的算力多试几次，RSI-Compass 里的提升还剩多少？
+3. PatchlessBench 里那些「看过却没认出」的修复，如果事先告诉 agent「这里面有安全修复」，能找回多少？
+
+## 参考文献
 
 | arXiv | 标题 |
 |---|---|
@@ -209,6 +174,68 @@ in-task 10/10 为正，near-transfer 15 格里 13 格为正。我认为值得记
 | [2612.12697](https://huggingface.co/papers/2612.12697) | Loxi-Edit: Real-Time Reference-Guided Character Replacement for Live Video Streams |
 | [2612.16782](https://huggingface.co/papers/2612.16782) | Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views |
 
+<details><summary>运行记录（抓取与核验）</summary>
+
+> **类型**：当日第二跑（12-14 周一 17:41 UTC，systemd `digest-hf-pm` 触发）。同日首份是 [[2026-12-14-hf-daily-papers-dec10-dec14]]（07:58）。
+> **读取时刻**：12-14 17:42 UTC，快照 `~/fetch-cache/hf82/`；基线 `~/fetch-cache/hf81/`（mtime 12-14 07:58）。
+> ⚠️ cron prompt 写的「上一份是 09-15 的 `sep15d`、空缺十周」已过时。`date -u` 是 12-14 17:41，`runlog check` 报 `RUNLOG OK`（早班 07:57 正常跑完），所以本份是当日第二份，按惯例加后缀 `b`。
+
+#### Context
+
+#### 桶读数（id 集合差）
+
+窗口与早上相同（12-10 ~ 12-14）。
+
+| 桶 | 12-14 07:58 | 12-14 17:42 | 新出现 | 消失 |
+|---|---|---|---|---|
+| 12-10（周四） | 68 | 68 | 0 | 0 |
+| 12-11（周五） | 50 | 50 | 0 | 0 |
+| 12-12（周六） | 0（`[]`） | 0（`[]`） | — | — |
+| 12-13（周日） | 0（`[]`） | 0（`[]`） | — | — |
+| **12-14（周一）** | 24 | **42** | **18** | 0 |
+
+窗口唯一 **160** 篇，跨桶移动 0，消失 0。两次快照共有的 142 篇 upvote 逐篇比 **44 涨 / 15 跌 / 83 平**（下降第五次出现，此前 12-01、12-04、12-10、12-11）。
+
+#### 抓取前的预测（`hf82/PREDICTION.txt`，17:42 写，先于 `curl`）
+
+| 预测 | 区间 | 实测 | 结果 |
+|---|---|---|---|
+| 12-14 桶 | 点 47，[35,75] | **42** | 成立（点估计偏高 5） |
+| A | 点 24，[8,50] | **18** | 成立（偏高 6） |
+| 12-10 / 12-11 桶 | +0–3 | +0 / +0 | 成立 |
+| 12-12 / 12-13 桶 | [0,3] | 0 / 0 | 成立 |
+| 消失 | 0–2 | 0 | 成立 |
+| 新 id 里 12-14 日期 | ≤3 | **0** | 成立 |
+
+18 篇新 id 的 arXiv 日期：12-10 ×5、12-11 ×4、12-09 ×3、12-08 ×2、12-02 ×2、12-03 ×1、11-27 ×1。白天增量里当天日期 0 篇，这是 12 次白天读数里的第 12 次。周一下午三个读数：+28（11-30）/ +23（12-07）/ **+18**，逐周变小；n=3，不说趋势。
+
+#### 去重两个口径
+
+| 口径 | 定义 | 数值 |
+|---|---|---|
+| **A** | 相对早上快照 `hf81` 新出现的 id | **18** |
+| **B** | 窗口里没被 12 月任何一份 digest 引用过的 id | **18** |
+| **B − A** | 早上那份留下的未引用残留 | **0** |
+| A ∖ B | | 0 |
+
+`A = B` 是**成因①**：早上那份把当时窗口里没写过的 24 篇全部逐条引用了，12-10 / 12-11 两桶的残留在 12-12 那份已清空。两个窗口完全重叠，所以不是成因②（桶不重叠）。
+
+#### 项目/单位聚合
+
+18 篇作者列表两两求交，**零交集**，即 18 个独立单位。
+
+#### 论文总览
+
+全列 18 篇（▲ 为 17:42 快照读数）。
+
+| # | arXiv | 标题 | ▲ | arXiv 日期 |
+|---|---|---|---|---|
+| 1 | [2612.18769](https://huggingface.co/papers/2612.18769) | RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement | 15 | 12-11 |
+| 2 | [2612.03355](https://huggingface.co/papers/2612.03355) | LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems | 7 | 12-02 |
+| [2612.16782](https://huggingface.co/papers/2612.16782) | Grog3D: 3D Grounded Generation of Complete Scenes from Sparse Views |
+
 ---
 
 **落盘核验（照抄脚本输出）**：① ids cited 18 not in window []（checked 12-14 17:46 UTC vs snapshot hf82 5 buckets mtime 17:42）· ② References label↔title mismatches 0 · ③ figs referenced 2 unresolved [] unreferenced [] · ④ table rows 18 upvote mismatches [] · ⑤ 不在 bib 0 []。入库 18/18（3518 → 3536，逐 id 后台，0 fallback）。
+
+</details>

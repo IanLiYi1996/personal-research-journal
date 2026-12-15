@@ -1,17 +1,24 @@
-先跑心跳：`uv run python3 scripts/runlog.py start hf`，然后跑 /hf-daily-papers-weekly。
+先跑心跳：`uv run python3 scripts/runlog.py start hf`，然后跑 /hf-daily-papers-weekly（当日早班）。
 
-⚠️ 第一件事是 `date -u`，不要按 prompt 的时段假设判断今天是第几份。接着跑 `uv run python3 scripts/runlog.py check`，若报出空缺就当补跑处理、把覆盖拉回上一份的截止点（⚠️ 上一份是 09-15 的 `sep15d`，此后 hf 一次都没跑、已空缺十周；HF 日期桶按日期索引可完整补回，但窗口会很大，按主题聚合、取 Top 25 ＋ 编辑增补；⚠️ 09-15 之前的桶可能已被 HF 自己丢条目，补回的是「今天读到的」而不是「当时的」，要在 digest 里写明读取时刻）。
+## 写作要求（最高优先级，先读 `WRITING_GUIDE.md`）
 
-⚠️ 去重两个口径都要算并报 `B − A`。🚨 `A = B` 有两个成因（①上一份把抓到的全量引用了 ②两个窗口的桶不重叠），隔断时第二种必然出现 ⟹ 必须说清是哪一种。
+正文写给「懂机器学习、但没读过这篇论文、也没读过本仓库任何旧笔记」的人：
+- **结论先行**：标题和开头 3–5 条要点说清今天最值得看什么、为什么。
+- **每篇一句话说清做了什么**：「X 用 Y 方法解决 Z 问题，结果是 W」。术语第一次出现要解释；数字要说明含义（变好了多少、意味着什么）。
+- **精读（1–2 篇）按固定结构**：一句话 → 它要解决什么问题 → 怎么做的（**至少一张原文图**，图下一句「这张图看什么」）→ 结果（≤6 行小表 + 解释）→ 要打折扣的地方 → 对我们有什么用。原文没图就用 matplotlib 把原文数字画成对比图。
+- **正文不出现运维语言**：抓取时刻、桶读数、A/B 去重、预测、快照 mtime、runlog、cap/深度、day+k、span、核验脚本输出、「第 N 个实例」这类自我编号、对旧笔记的连环引用——这些全部放进文末 `<details><summary>运行记录（抓取与核验）</summary> … </details>`。
+- **不用符号代替句子**：不用 `⟹`、成串 ⭐/🚨/⚠️；强调只用一个粗体；一句话不超过约 60 字。
+- 参考范例：`research-notes/2026-12-14-hf-daily-papers-dec14b.md`。
 
-🚨 HF 当日桶按批次到达而非平稳速率 ⟹ 「篇/h」不可外推。🚨 **三条硬约束**：**① 当日桶会「丢」条目，不只是回填** ⟹ 落盘核验 ①「id 在窗口内」的通过/失败是读取时刻的函数 ⟹ **「核验通过」必须带读取时刻与所对照快照的 mtime**；不改更早那份 digest。**② 抓取缓存是核验的证据来源，故它是只读的** —— 不要为修检查器 `curl` 覆盖快照；④ 总览表 upvote 必须对照本次运行自己的快照。**③ 短窗口读数无论 A 是 0 还是 2 都记下来。**
+## 运行要点（这些只影响「怎么跑」，结果写进文末运行记录，不进正文）
 
-🚨 「同窗 N 篇共振」之前必须先按项目/单位聚合（grep 单位与项目页 URL）。
+- 第一件事 `date -u`，然后 `uv run python3 scripts/runlog.py check`。若报出空缺，就把覆盖范围拉回上一份 digest 的截止点（看 CLAUDE.md 的 Previous Digests 表最后一行），当补跑处理。
+- 抓取目录用本次专属序号名（如 `hf83/`），结束后复制到 `~/fetch-cache/`；缓存只读，不要覆盖旧快照。抓取前把预测写进 `PREDICTION.txt`。
+- 去重：A（相对上一次快照新出现的 id）与 B（窗口内没被任何 digest 引用过的 id），两个都算，写进运行记录。
+- 取全文：`https://huggingface.co/papers/{ID}.md`（若恰好 52,630 字节是 HF 页面外壳）→ arXiv HTML（去标签时保留 `alttext`）→ PDF + pymupdf。配图文件名从 HTML 的 `<img src>` 取，不要重复加版本前缀。
+- 入库：`add_paper.py` 超过一个 id 就后台逐个跑，失败退避重试，不要先探再取。
+- 落盘前跑 `uv run python3 scripts/hf_digest_verify.py <digest> ~/fetch-cache/hfNN`，五项都要过；输出照抄进运行记录和 CLAUDE.md Previous 表那一行（那一行也要短：覆盖范围 + 篇数 + 两篇精读各一句话 + 核验结果）。
+- 总览表保留 `▲` 列（核验脚本按它定位）；参考文献表 `| arXiv | 标题 |` 用英文原题。
+- `git add` 用显式路径，别漏图片子目录，不要加 `2>/dev/null`；提交后看 `git show --stat HEAD`。
 
-⭐ 抓取要点：日期上限提示本身滞后且不准 ⟹ 每次都拉、用 `isinstance(d, list)` 兜。全文降级链：`papers/{ID}.md`（**恰好 52,630 字节 ＝ HF 页面外壳**）→ arXiv HTML（**去标签必须保留 `alttext`**）→ PDF + pymupdf。配图常不是 `x{N}.png`，且**不要重复加版本前缀**（7,901 字节错误页）。抓取目录用本次运行专属序号名（`hf43/`），结束时复制到 `~/fetch-cache/`。
-
-⚠️ `add_paper.py` 全有或全无写盘 ⟹ 超过一个 id 就放后台、逐个跑、中间 sleep；wrapper 逐 id 打印明细行。🚨 **不要先探再取：直接取目标 id、失败即退避重试。** 编辑替换 Top-N 成员时必须同步入库列表。
-
-⚠️ 落盘前五项核验：①每个 id 在窗口内（带读取时刻）②id↔标题逐条配对（先判 label 是否就是裸 id、再剥行号；检查器固化进 `scripts/`）③每张图 resolve 且无未引用图 ④总览表 upvote 对照本次快照 ⑤正文引用的每个 arXiv id 都在 `references.bib` 里。🚨 Previous 表那一行照抄核验脚本输出；`git add` 显式路径时图子目录最容易漏；`git add` 上永远不要加 `2>/dev/null`。
-
-其余长期教训见 CLAUDE.md。完成后 `runlog.py done hf --detail "..."` → 跑 `check` → 把 `RUNLOG ANOMALY` 写进回复 → 自动 commit 并 push。
+完成后 `runlog.py done hf --detail "..."` → `check` → 把 `RUNLOG ANOMALY`（若有）写进回复 → `bash journal.sh index` → 自动 commit 并 push。

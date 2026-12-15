@@ -1,15 +1,23 @@
 先跑心跳：`uv run python3 scripts/runlog.py start tech-blogs`，然后跑 /tech-blogs-weekly。
 
-⚠️ 第一件事是 `date -u` 判断 ISO 周与后缀。接着跑 `check`，若报出空缺就当补跑处理（⚠️ tech-blogs 的空缺不可完全补回：上一份是 09-15 的 W38，此后一次都没跑、已空缺十周，间隔远超量子位 22–23h、AWS ML / Databricks 125–128h 的 cap 深度 ⟹ 本次风险集预计有多个源，要按 `kept/total` 逐源指名并写明「这段永久丢失」）。⭐ 抓取目录用本次运行专属序号名（`tb17/`），**结束时复制到 `~/fetch-cache/`**。
+## 写作要求（最高优先级，先读 `WRITING_GUIDE.md`）
 
-⚠️ **每次跑两步诊断，顺序不能颠倒**：**①先判时间戳可用性**（某源 ≥3 条同分钟 ⟹ pubDate ＝ feed 生成时刻；⭐ 这一步也要跑在 sitemap 源上、在小时粒度看连续小时块）**②再用 `kept/total` 判 cap 绑定**。永久丢失要求 cap 绑定 AND 深度 < 运行间隔。
+正文写给「懂机器学习、但没读过这篇论文、也没读过本仓库任何旧笔记」的人：
+- **结论先行**：标题和开头 3–5 条要点说清今天最值得看什么、为什么。
+- **每篇一句话说清做了什么**：「X 用 Y 方法解决 Z 问题，结果是 W」。术语第一次出现要解释；数字要说明含义（变好了多少、意味着什么）。
+- **重点文章 3–5 篇写清「谁写的 / 讲了什么 / 为什么值得看」；深读（≤1 篇，另写 `research-notes/YYYY-MM-DD-blog-<slug>.md`）按固定结构**：一句话 → 它要解决什么问题 → 怎么做的（**至少一张原文图**，图下一句「这张图看什么」）→ 结果（≤6 行小表 + 解释）→ 要打折扣的地方 → 对我们有什么用。原文没图就用 matplotlib 把原文数字画成对比图。
+- **正文不出现运维语言**：抓取时刻、桶读数、A/B 去重、预测、快照 mtime、runlog、cap/深度、day+k、span、核验脚本输出、「第 N 个实例」这类自我编号、对旧笔记的连环引用——这些全部放进文末 `<details><summary>运行记录（抓取与核验）</summary> … </details>`。
+- **不用符号代替句子**：不用 `⟹`、成串 ⭐/🚨/⚠️；强调只用一个粗体；一句话不超过约 60 字。
+- 参考范例：`research-notes/2026-12-14-hf-daily-papers-dec14b.md`。
 
-🚨 **两条硬约束**：**① 小时块判据不够，正确工具是外部检查（看标题是不是我写过的旧文）**，结论只能是「该源本窗口日期整体不可用」而不是「剔掉簇就干净了」。**② cap 绑定的源可能只比间隔高 7–9 小时** ⟹ 风险集每次重算，「本次安全」≠「余量充足」。
+## 运行要点（结果写进文末运行记录，不进正文）
 
-⚠️ 报「新增 N」时把「按设计永不被引用/永不被过滤」的那部分单独扣掉并报出来（无日期源永久候选 · 时间戳不可用的源 · 上次剔除过的批量簇）。
+- 第一件事 `date -u` 判断 ISO 周与后缀，然后 `uv run python3 scripts/runlog.py check`；有空缺就当补跑。
+- 抓取目录用本次专属序号名（如 `tb37/`），结束后复制到 `~/fetch-cache/`。
+- 诊断（只进运行记录）：时间戳不可用的源、sitemap 批量重打日期的簇（用标题外部检查判断是否旧文）、`kept+filtered/total` 判断哪些源可能丢内容；量子位等 RSS 不全的源用首页补回。
+- 「真新增」要扣掉无日期源、时间戳不可用的源、昨天已抓到的条目。
+- 取全文兜底链都试一遍：curl → agent-browser → Xvfb + 非 headless Chromium → `r.jina.ai` → GreaterWrong 镜像 → PDF。
+- 写作前用脚本把要引用条目的真实链接打印出来照抄；落盘前核验每个外部 URL 都在抓取数据里、label 与真实标题对得上。
+- 深读引用的 arXiv 论文用 `add_paper.py` 入库；更新 CLAUDE.md 的 Tech Blogs Previous 表（一行，简短）。
 
-⚠️ 全文兜底链是一份**都要试一遍**的清单：curl/WebFetch → agent-browser（有域名白名单，与「反爬变强」分开诊断）→ Xvfb + 非 headless Chromium（先校验 UA 无 `HeadlessChrome`）→ `r.jina.ai` → GreaterWrong 镜像 → PDF + pymupdf。
-
-⚠️ 落盘前两项核验：①每个外部 URL 在抓取数据里 ②label 与真实标题匹配。🚨 写长尾「其余（各一句）」清单时也必须把 `title → link` 对照表放在眼前。
-
-完成后 `runlog.py done tech-blogs --detail "..."` → 跑 `check` → 把 `RUNLOG ANOMALY` 写进回复 → 自动 commit 并 push。
+完成后 `runlog.py done tech-blogs --detail "..."` → `check` → 把 `RUNLOG ANOMALY`（若有）写进回复 → `bash journal.sh index` → 自动 commit 并 push。
