@@ -2,19 +2,19 @@
 
 **日期**: 2026-07-20
 **Tags**: #research-report #distributed-training #collective-operations #parallelism #tpu #gpu #nccl #topology #moe #zero #systems
-**触发来源**: [Aleksa Gordić — Inside TPU and GPU Clusters](https://www.aleksagordic.com/blog/collective-operations)（2026-07）
-**性质**: 以该博客的"集合通信 × 拓扑"深读为骨架，向上补齐分布式训练必备知识体系（并行策略原理、显存分析、通信-计算重叠、训练框架生态），构成一份自洽的技术研究报告。
+**原文**：Aleksa Gordić，[Inside TPU and GPU Clusters](https://www.aleksagordic.com/blog/collective-operations)，2026-07。本文以这篇博客的「集合通信 × 硬件拓扑」为骨架，向上补齐并行策略原理、显存分析、通信与计算重叠、训练框架生态，整理成一份分布式训练的入门报告。
 
-## TL;DR
+**一句话**：训练大模型时，选哪种并行策略决定了要用哪种集合通信操作，而这个操作怎么实现最快又由硬件拓扑决定；Gordić 的博客用 TPU 环面和 GPU 胖树两种集群讲清了后半段，最重要的提醒是理论加速常常兑现不了（交换机内规约 SHARP 理论约 2 倍，实测只有约 1.3 倍）。
 
-训练/服务大模型本质上是一个**大规模分布式系统问题**：单卡既装不下模型也算不过来，必须沿多个维度切分到成百上千块芯片上，而切分带来的**芯片间数据搬运**往往才是真正的瓶颈。本报告自底向上打通四层：
+## 要点
 
-1. **为什么要并行** —— 显存墙与算力墙、模型状态的显存拆解；
-2. **四种并行维度** —— DP / TP / PP / EP 的原理、切什么、代价，以及 ZeRO/FSDP、序列并行、3D 并行的组合；
-3. **并行→集合通信** —— 每种并行落到哪个集合原语(All-Reduce / All-Gather / Reduce-Scatter / All-to-All)，以及通信-计算重叠；
-4. **集合通信→硬件拓扑** —— 同一算法在 TPU 环面(torus)与 GPU 胖树(fat tree)上的不同最优实现，及 SHARP、rail、消息尺寸等落地陷阱。
+- **为什么要并行**：混合精度 + Adam 训练时，每个参数要占 16 字节显存，70B 模型光这部分就要约 1.1 TB，而一张 H100 只有 80 GB。
+- **四种并行**：数据并行（DP，切数据）、张量并行（TP，切单层权重矩阵）、流水线并行（PP，按层切）、专家并行（EP，把 MoE 的专家放到不同卡）。ZeRO / FSDP 是在数据并行基础上把模型状态也切开。
+- **每种并行对应一种通信**：DP 用 All-Reduce，TP 用 All-Reduce / All-Gather，PP 用点对点收发，EP 用 All-to-All。通信越频繁，越要放在越快的链路上（节点内 NVLink）。
+- **同一个算法，在不同硬件上最优实现不同**：TPU 是无交换机的环面，大约 10 MB 的消息就能跑满带宽；GPU 是交换机组成的胖树，要几 GB 的消息才接近峰值，低于约 100 MB 明显变慢。
+- **永远实测**：理论模型只给上界，真实性能要在自己集群上跑小基准测试。
 
-一句话主线：**并行策略决定用哪个集合原语，集合算法的最优实现由硬件拓扑决定；三者必须一起看，脱离拓扑谈吞吐没有意义。**
+下面分五部分自底向上展开：为什么要分布式、四种并行策略、集合通信原语、通信落到硬件拓扑、训练框架生态。
 
 ## 全景图：一张表串起四层
 
@@ -27,6 +27,7 @@
 | ZeRO/FSDP | 模型状态(参/梯/优化器) | **All-Gather + Reduce-Scatter** | 每层 | 视规模而定 |
 
 ![四种基本并行维度：切什么 × 用什么集合操作](2026-07-20-blog-collective-operations/fig1-parallelism-overview.svg)
+*这张图看什么：四种并行各切的是什么（数据、权重矩阵、层、专家），以及各自依赖哪种集合通信。后面每一节都是在展开这张图里的一格。*
 
 ---
 
@@ -47,6 +48,7 @@
 下图来自序列并行论文(Korthikanti et al. 2022)：蓝色是参数+优化器状态显存(固定)，绿色是激活显存。可见 530B/1T 模型的**激活显存占了大头**，且 baseline 远超单卡 80 GB(红线)——序列并行 + 选择性重计算(present work)把激活压掉约 5×。
 
 ![激活显存 vs 参数/优化器显存(序列并行论文 Fig.1)：模型越大激活占比越高，红线为单卡 80GB](2026-07-20-blog-collective-operations/paper-seqparallel-mem.jpg)
+*这张图看什么：模型越大，绿色的激活显存越占大头，基线方案远远超过单卡 80 GB 的红线；用序列并行加选择性重计算后，激活被压到约五分之一。*
 
 ## 1.2 三条降显存的正交手段
 
@@ -147,7 +149,7 @@ $$\text{总卡数} = \text{DP} \times \text{PP} \times \text{TP}\ (\times\ \text
 
 理解了"每种并行用哪个集合操作"后，本部分把这些集合原语本身讲透——它们是所有并行策略的公共底座。
 
-## 一、四个核心集合操作
+## 3.1 四个核心集合操作
 
 先用抽象定义把四个操作及其相互关系理清:
 
@@ -159,10 +161,11 @@ $$\text{总卡数} = \text{DP} \times \text{PP} \times \text{TP}\ (\times\ \text
 关键洞察:**All-Reduce = Reduce-Scatter → All-Gather**,所以只要理解了后两者,All-Reduce 就是它们的组合。而 Reduce-Scatter 和 All-Gather 互为逆操作(通信模式相同,方向相反),真正需要吃透的其实只有一个。
 
 ![Ring All-Reduce = Reduce-Scatter + All-Gather](2026-07-20-blog-collective-operations/fig2-ring-allreduce.svg)
+*这张图看什么：All-Reduce 分成两步——先 Reduce-Scatter（边传边求和，每卡得到结果的一块），再 All-Gather（把各块拼回去，每卡得到完整结果）。*
 
 **带宽最优性**：Ring All-Reduce 的总传输量 ≈ `2·(N−1)/N · D`，当 N 很大时趋于 `2D`，**与 GPU 数量 N 几乎无关**——这是它成为 DP 梯度同步默认算法的根本原因(Baidu 的 ring-allreduce 是 Horovod/NCCL 的基础)。
 
-### 通信-计算重叠 (overlap)——把通信"藏"起来
+## 3.2 通信-计算重叠 (overlap)——把通信"藏"起来
 
 集合通信在关键路径上就是纯开销，工程上的核心手段是**让它与计算重叠**，从而隐藏延迟：
 
@@ -177,9 +180,9 @@ $$\text{总卡数} = \text{DP} \times \text{PP} \times \text{TP}\ (\times\ \text
 
 # 第四部分：集合通信落到硬件拓扑
 
-以下是本报告的原始骨架（来自 Aleksa Gordić 的博客深读）：同一个集合算法，在 TPU 环面与 GPU 胖树上有完全不同的最优实现。
+这一部分是 Gordić 博客的主体：同一个集合算法，在 TPU 环面与 GPU 胖树上有完全不同的最优实现。
 
-## 二、TPU 集群拓扑:环面 (Torus)
+## 4.1 TPU 集群拓扑:环面 (Torus)
 
 ### 拓扑结构
 
@@ -222,7 +225,7 @@ TPU 采用**近邻直连(nearest-neighbor)**,没有交换机:每个芯片直接�
 
 **延迟 vs 带宽的经验法则**:45 GB/s × 1 μs = **45 KB**。即一条链路在 1 μs 内只能搬 45 KB。当消息尺寸接近这个量级时,通信是**延迟受限(latency-bound)**的,纯带宽近似模型失效。这解释了为什么小张量适合 tree、大张量适合 ring。
 
-## 三、Ring 与 Tree:两种基本算法
+## 4.2 Ring 与 Tree:两种基本算法
 
 ### Ring(环形)—— 大消息首选
 
@@ -276,7 +279,7 @@ TPU 各集合操作在不同环形拓扑下的开销汇总(博客 Fig.24):
 
 ![TPU 集合通信开销汇总表(博客 Fig.24)](2026-07-20-blog-collective-operations/blog-totaltime.png)
 
-## 四、All-to-All:分片转置
+## 4.3 All-to-All:分片转置
 
 All-to-All 是 MoE 专家并行的核心:token 需要按路由结果发到持有对应专家的芯片,再把计算结果发回。它相当于一个**分布式矩阵转置**——每个芯片把自己的第 j 块发给芯片 j。
 
@@ -285,7 +288,7 @@ All-to-All 是 MoE 专家并行的核心:token 需要按路由结果发到持有
 
 ![All-to-All 在双向 1D 环上(博客 Fig.21)：分片转置](2026-07-20-blog-collective-operations/blog-ata1.png)
 
-## 五、NVIDIA GPU 集群拓扑:节点、SU、胖树
+## 4.4 NVIDIA GPU 集群拓扑:节点、SU、胖树
 
 GPU 集群与 TPU 截然不同:不是无交换机的 torus,而是**基于交换机的分层胖树(fat tree)**。以 DGX H100 SuperPod(**1024 GPU**)为例:
 
@@ -296,6 +299,7 @@ GPU 集群与 TPU 截然不同:不是无交换机的 torus,而是**基于交换�
 3. **Spine 交换机**:连接各 SU,构成胖树的树根。
 
 ![DGX H100 SuperPod(1024 GPU)参考架构(博客 Fig.25)：Node → SU → Spine 三级胖树](2026-07-20-blog-collective-operations/blog-gpu_topology.png)
+*这张图看什么：GPU 集群分三层——8 卡一个节点（NVLink 全互联），32 个节点一个 SU（InfiniBand leaf 交换机），SU 之间再由 spine 交换机连起来。越往上带宽越珍贵，所以通信频繁的并行要放在最下层。*
 
 ### 胖树与全对分带宽
 
@@ -314,7 +318,7 @@ GPU 集群与 TPU 截然不同:不是无交换机的 torus,而是**基于交换�
 
 对分带宽由切面两侧**较小的一侧**决定,这是理解胖树容量的关键。
 
-## 六、GPU 节点内集合:Ring、Tree 与 SHARP
+## 4.5 GPU 节点内集合:Ring、Tree 与 SHARP
 
 由于节点内 8 GPU 经 NVSwitch **全互联**,这里的 "ring" 不再是物理路径,而是 **NVSwitch 交换结构上的逻辑排序**——软件在全互联 fabric 上模拟一个环。
 
@@ -336,9 +340,9 @@ GPU 集群与 TPU 截然不同:不是无交换机的 torus,而是**基于交换�
 
 > SHARP 理论上的 ~2× 加速**几乎从不出现**。实践中的加速**仅约 30%(~1.3×)**。
 
-多位贡献者独立复现:在 **32-GPU H100 IB、NCCL 2.29.7、4 GB All-Reduce** 上都测到 ~1.3×,并指出"**这更多是 NCCL 的问题,而非 SHARP 的问题**"——即软件栈尚未榨出硬件的理论上限。这是全文最重要的落地提醒:**理论模型给上界,真实性能要靠 microbenchmark。**
+多位贡献者独立复现:在 **32-GPU H100 IB、NCCL 2.29.7、4 GB All-Reduce** 上都测到 ~1.3×,并指出"**这更多是 NCCL 的问题,而非 SHARP 的问题**"——即软件栈尚未榨出硬件的理论上限。这是全文最重要的落地提醒：**理论模型给上界,真实性能要靠 microbenchmark。**
 
-## 七、GPU 跨节点集合:InfiniBand 上的分层算法
+## 4.6 GPU 跨节点集合:InfiniBand 上的分层算法
 
 跨节点通信要跨越 IB(慢)与节点内 NVLink(快)两个带宽层级。分层算法的核心思想是**把慢的 scale-out(IB)流量与快的本地(NVLink)流量流水线化重叠**。
 
@@ -404,7 +408,7 @@ GPU 各集合操作的开销汇总(博客 Fig.35),与 TPU 的 Fig.24 对照可�
 
 ---
 
-## 八、TPU vs GPU 对比总结
+## TPU vs GPU 对比总结
 
 | 维度 | TPU | NVIDIA GPU |
 |---|---|---|
@@ -421,10 +425,11 @@ GPU 各集合操作的开销汇总(博客 Fig.35),与 TPU 的 Fig.24 对照可�
 FSDP 论文的实测印证了这一点:(a) 分片不均会拉高单次 All-Gather 时延;(b) 随着单次 All-Gather 的元素数从 1073M 降到 4M,**总通信时间反而飙升**——小消息严重掉速,正是"尽量用大 bucket"的经验来源。
 
 ![FSDP 通信时间 vs 消息尺寸(论文 Fig.)：消息越小总通信时间越高](2026-07-20-blog-collective-operations/paper-fsdp-msgsize.jpg)
+*这张图看什么：总数据量不变时，把通信拆成越小的消息，总通信时间越长。这就是「尽量用大 bucket」的实测依据。*
 
 ---
 
-# 全局 Takeaways
+# 总结
 
 **分布式训练的知识栈（自底向上）：**
 
@@ -437,7 +442,17 @@ FSDP 论文的实测印证了这一点:(a) 分片不均会拉高单次 All-Gathe
 
 **一句话**：并行策略决定"用哪个集合原语"，集合算法的最优实现由"硬件拓扑"决定，而端到端吞吐取决于"通信能否被计算藏住"——三层必须一起看。
 
-## Open Questions
+## 要打折扣的地方
+
+- TPU 与 GPU 的带宽、延迟数字来自博客作者整理的公开规格和算例，不同代际、不同集群配置差别很大。
+- SHARP 约 1.3 倍的实测来自博客引用的社区复现（32 卡 H100 IB、NCCL 2.29.7、4 GB All-Reduce），换配置结果可能不同。
+- 第一、二、五部分（并行原理、框架选型）是本报告在博客之外补的背景，选型经验是经验法则，不是测量结论。
+
+## 对我们有什么用
+
+自己做多卡训练或推理时：先按「通信越频繁越贴近快链路」放置并行维度；调通信桶大小时记住 GPU 要大消息才跑得满；任何理论加速（SHARP、拓扑优化）都先用小基准在自己集群上测一遍再相信。
+
+## 还没回答的问题
 
 - NCCL 无法兑现 SHARP 理论加速,究竟卡在软件栈的哪一层?后续版本是否会收敛到理论上界?
 - 稀疏 MoE 的 All-to-All 在 NVL72 上的实际带宽利用率有多低?有哪些拓扑感知的路由/放置优化(expert placement、token dropping、capacity factor)正在被采用?
@@ -474,7 +489,11 @@ FSDP 论文的实测印证了这一点:(a) 分片不均会拉高单次 All-Gathe
 
 **背景**：NCCL 集合通信、NVIDIA SHARP、Baidu ring-allreduce/Horovod、Google TPU ICI/torus 架构、DGX H100 SuperPod 参考架构、JAX GSPMD
 
-> 文献库说明：以上 10 篇经典论文已通过 alphaxiv 核实元数据后写入 `references/references.bib`（arXiv 直连当时被 429 限流，改用 alphaxiv MCP 拿到可验证的作者/标题/年份）。
-
 **相关笔记**
 - [[2026-07-08-blog-harness-engineering]]（分布式系统视角下的 agent harness）
+
+<details><summary>运行记录（入库）</summary>
+
+- 文献库说明：以上 10 篇经典论文已通过 alphaxiv 核实元数据后写入 `references/references.bib`（arXiv 直连当时被 429 限流，改用 alphaxiv MCP 拿到可验证的作者/标题/年份）。
+
+</details>

@@ -1,498 +1,246 @@
-# Hugging Face Daily Papers Digest: 2026-04-14 ~ 04-24
+# HF 每日论文 · 4 月 14–24 日：扩散语言模型统一看图与画图，NVIDIA 把 120B MoE 做到只激活 12B
 
 - **Date:** 2026-04-24
 - **Tags:** #daily-papers #huggingface #diffusion-LLM #MoE #video-generation #agent-training #omni-model #3D-generation #RL-for-LLM #AI-agent-systems
 
-## Context
+> 本期覆盖 4 月 14–24 日，约 300 篇论文。数量太多，只挑高影响力的按主题介绍，精读 2 篇。
 
-本文对 2026 年 4 月 14-24 日 Hugging Face Daily Papers 上榜的论文进行系统梳理。覆盖 **9 个有效日期**（04/18 无论文，04/19 并入 04/20），共计约 **300+ 篇**论文。考虑到规模庞大，本期采用 **精选模式**：按主题归类介绍最高影响力论文，并对 2 篇进行深入分析。
+## 今天看什么
 
-这一周半的论文呈现出五大技术主线：
+- **扩散语言模型第一次在一个框架里把「看懂图」和「生成图」都做到专用模型水平。** [LLaDA2.0-Uni](https://huggingface.co/papers/2604.20796)（inclusionAI，218▲）用离散扩散而不是逐 token 自回归，解码可以并行，速度快。**最值得读。**
+- **NVIDIA 开源 120B 参数、只激活 12.7B 的 MoE 模型。** [Nemotron 3 Super](https://huggingface.co/papers/2604.12374) 准确率和 GPT-OSS-120B、Qwen3.5-122B 持平，吞吐分别高 2.2 倍和 7.5 倍，权重、数据、配方全开源。
+- **视频生成开始带声音。** 字节 [Seedance 2.0](https://huggingface.co/papers/2604.14148)（151▲）直接生成 4–15 秒带音频的视频，可同时参考最多 3 段视频、9 张图、3 段音频。
+- **Agent 训练环境开始「自己长」。** [Agent-World](https://huggingface.co/papers/2604.18292) 从 1978 个真实环境主题自动造出 19822 个可执行工具，训练出的 8B/14B 模型在 23 个 agent 基准上超过强专有模型。
+- **有人把 Claude Code 的公开源码拆了一遍。** [Dive into Claude Code](https://huggingface.co/papers/2604.14228)：核心只是一个「调模型 → 执行工具 → 再调模型」的循环，复杂度都在外围的权限、上下文压缩和扩展机制。
 
-1. **统一多模态模型** — LLaDA2.0-Uni 以 218 票夺冠，扩散 LLM 统一理解与生成成为热门范式；Qwen3.5-Omni 继续推进全模态
-2. **视频与 3D 世界生成** — Seedance 2.0（151 票）、Lyra 2.0（NVIDIA）、HY-World 2.0 代表视频/3D 生成的新高度
-3. **高效 MoE 架构** — Nemotron 3 Super 首创 LatentMoE + Hybrid Mamba-Attention，120B 参数仅 12B 激活
-4. **Agent 系统与训练** — Agent-World、Claude Code 系统分析、AgentSPEX 等构成 Agent 生态的完整拼图
-5. **LLM 训练方法论** — 蒸馏、RL、推理优化方面涌现大量高质量工作
+## 论文总览（Top 20）
 
-## 论文总览
+| # | 论文 | 一句话 | ▲ |
+|---|---|---|---|
+| 1 | [Tstars-Tryon 1.0](https://huggingface.co/papers/2604.19748) | 鲁棒、逼真的虚拟试穿，支持多种服饰 | 242 |
+| 2 | [LLaDA2.0-Uni](https://huggingface.co/papers/2604.20796) | 扩散 LLM 统一多模态理解与生成 | 218 |
+| 3 | [AgentSPEX](https://huggingface.co/papers/2604.13346) | 形式化描述 agent 行为的规范与执行语言 | 153 |
+| 4 | [Seedance 2.0](https://huggingface.co/papers/2604.14148) | 字节新一代音视频联合生成 | 151 |
+| 5 | [ClawGUI](https://huggingface.co/papers/2604.11784) | GUI agent 训练、评测、部署统一框架 | 141 |
+| 6 | [Memory-Enhanced Reward Shaping](https://huggingface.co/papers/2604.11297) | 用记忆做动态奖励塑造 | 137 |
+| 7 | [QuanBench+](https://huggingface.co/papers/2604.08570) | 量子代码生成基准 | 124 |
+| 8 | [GameWorld](https://huggingface.co/papers/2604.07429) | 多模态游戏 agent | 114 |
+| 9 | [HY-World 2.0](https://huggingface.co/papers/2604.14268) | 腾讯 3D 世界重建 / 生成 / 仿真三合一 | 110 |
+| 10 | [RationalRewards](https://huggingface.co/papers/2604.11626) | 推理型奖励模型同时改善视觉生成的训练和推理 | 100 |
+| 11 | [KnowRL](https://huggingface.co/papers/2604.12627) | 用「最小充分知识」引导 RL | 98 |
+| 12 | [OneVL](https://huggingface.co/papers/2604.18486) | 一次前向完成视觉-语言推理与规划 | 83 |
+| 13 | [Extending One-Step Image Gen](https://huggingface.co/papers/2604.18168) | 单步图像生成 | 94 |
+| 14 | [Rethinking On-Policy Distillation](https://huggingface.co/papers/2604.13016) | 系统重审在线策略蒸馏 | 85 |
+| 15 | [CoInteract](https://huggingface.co/papers/2604.19636) | 人物交互视频生成 | 81 |
+| 16 | [Agent-World](https://huggingface.co/papers/2604.18292) | 自进化的 agent 训练环境 | 77 |
+| 17 | [DiPO](https://huggingface.co/papers/2604.13902) | 解耦困惑度的策略优化，细调探索与利用 | 59 |
+| 18 | [Qwen3.5-Omni](https://huggingface.co/papers/2604.15804) | 阿里全模态理解与生成 | 52 |
+| 19 | [Nemotron 3 Super](https://huggingface.co/papers/2604.12374) | LatentMoE + Mamba/注意力混合，120B 激活 12B | 36 |
+| 20 | [Lyra 2.0](https://huggingface.co/papers/2604.13036) | NVIDIA 可长距离探索的生成式 3D 世界 | 38 |
 
-### 按日期统计
-
-| 日期 | 论文数 | 最高票论文 |
-|------|--------|-----------|
-| 04/14 | 49 | Memory-Enhanced Dynamic Reward Shaping (137) |
-| 04/15 | 41 | ClawGUI (141) |
-| 04/16 | 34 | Seedance 2.0 (151) |
-| 04/17 | 27 | HY-World 2.0 (110) |
-| 04/18-19 | 0 | — |
-| 04/20 | 28 | DiPO (72) |
-| 04/21 | 41 | Tstars-Tryon 1.0 (242) / Agent-World (77) |
-| 04/22 | 32 | Tstars-Tryon 1.0 (242) |
-| 04/23 | 28 | LLaDA2.0-Uni (218) |
-| 04/24 | 16 | WorldMark (27) |
-
-### Top 20 精选论文
-
-| # | 论文 | arXiv ID | 票数 | 日期 | 主题 |
-|---|------|----------|------|------|------|
-| 1 | Tstars-Tryon 1.0 | 2604.19748 | 242 | 04/22 | Virtual Try-On |
-| 2 | LLaDA2.0-Uni | 2604.20796 | 218 | 04/23 | 统一扩散 LLM |
-| 3 | AgentSPEX | 2604.13346 | 153 | 04/22 | Agent 规范语言 |
-| 4 | Seedance 2.0 | 2604.14148 | 151 | 04/16 | 多模态视频生成 |
-| 5 | ClawGUI | 2604.11784 | 141 | 04/15 | GUI Agent 框架 |
-| 6 | Memory-Enhanced Reward Shaping | 2604.11297 | 137 | 04/14 | RL 奖励塑造 |
-| 7 | QuanBench+ | 2604.08570 | 124 | 04/14 | 量子代码生成 |
-| 8 | GameWorld | 2604.07429 | 114 | 04/16 | 多模态游戏 Agent |
-| 9 | HY-World 2.0 | 2604.14268 | 110 | 04/17 | 多模态 3D 世界 |
-| 10 | RationalRewards | 2604.11626 | 100 | 04/16 | 推理奖励视觉生成 |
-| 11 | KnowRL | 2604.12627 | 98 | 04/15 | 知识引导 RL |
-| 12 | OneVL | 2604.18486 | 83 | 04/21 | 单步视觉-语言推理 |
-| 13 | Extending One-Step Image Gen | 2604.18168 | 94 | 04/21 | 单步图像生成 |
-| 14 | Rethinking On-Policy Distillation | 2604.13016 | 85 | 04/15 | 蒸馏方法论 |
-| 15 | CoInteract | 2604.19636 | 81 | 04/22 | 人物交互视频 |
-| 16 | Agent-World | 2604.18292 | 77 | 04/21 | Agent 训练环境 |
-| 17 | DiPO | 2604.13902 | 59 (04/20) | 04/20 | 探索-利用权衡 |
-| 18 | Qwen3.5-Omni | 2604.15804 | 52 | 04/20 | 全模态模型 |
-| 19 | Nemotron 3 Super | 2604.12374 | 36 | 04/15 | Hybrid MoE |
-| 20 | Lyra 2.0 | 2604.13036 | 38 | 04/15 | 可探索 3D 世界 |
+各日论文数：04/14 49 篇、04/15 41、04/16 34、04/17 27、04/18–19 0、04/20 28、04/21 41、04/22 32、04/23 28、04/24 16。
 
 ---
 
-## 第一部分：统一多模态模型（4 篇）
+## 精读 1：LLaDA2.0-Uni，用扩散语言模型统一看图和画图（LLaDA2.0-Uni，inclusionAI，218▲）
 
-本期最突出的趋势：用一个模型同时完成多模态理解和生成。扩散 LLM 路线（LLaDA2.0-Uni）与传统自回归路线（Qwen3.5-Omni）各有千秋。
+**一句话**：LLaDA2.0-Uni 把图像变成语义离散 token，和文字一起交给一个 MoE 结构的离散扩散语言模型处理，理解能力追平专用 VLM，同时能高质量生成和编辑图片。
 
-### 1.1 LLaDA2.0-Uni — 扩散 LLM 统一多模态理解与生成 ⭐⭐
+**它要解决什么问题**：统一多模态模型一直有矛盾——自回归 LLM 理解强、但生成图像质量有限且逐 token 慢；扩散模型生成好、但理解弱。目前几条路线：自回归统一（Chameleon、Emu3，把图像也当 token 序列逐个生成）、扩散统一（LLaDA、Transfusion）、分离式（CLIP 编码 + 扩散解码）。作者想证明离散扩散路线可以两头都好。
 
-**arXiv:** 2604.20796 | **票数:** 218 | **机构:** inclusionAI (Inclusion AI)
-**代码:** [GitHub](https://github.com/inclusionAI/LLaDA2.0-Uni)
+**怎么做的**：
 
-**核心论点：** 当前统一模型面临「理解 vs 生成」的架构矛盾——自回归 LLM 擅长理解但生成图像质量有限，扩散模型擅长生成但理解能力弱。LLaDA2.0-Uni 证明了离散扩散 LLM (dLLM) 可以在原生统一框架内同时实现两者。
+1. **语义级离散化（SigLIP-VQ）**：用 SigLIP 编码图像，再做向量量化（VQ，把连续特征映射到有限码本里的编号）。选语义级而不是像素级，是因为 SigLIP 特征本身带高层语义，同一套 token 既能用于生成，也能直接用于理解。
+2. **按块做掩码扩散**：把 token 序列切块，每次遮住 / 还原整块，而不是逐个 token。块数远少于 token 数，扩散步数随之减少，块内也更连贯。
+3. **MoE 骨干**：理解和生成是两种很不同的计算，MoE（混合专家，每个 token 只激活少数专家）让不同专家自然分工。
+4. **扩散解码器 + 加速**：把视觉 token 还原成高清图，解码器做少步蒸馏；骨干做前缀感知优化，减少重复计算。
 
-![LLaDA2.0-Uni 架构](2026-04-24-hf-daily-papers-apr14-24/llada2-fig1.png)
+![图 1：LLaDA2.0-Uni 架构](2026-04-24-hf-daily-papers-apr14-24/llada2-fig1.png)
+*这张图看什么：底部三类任务（编辑、看图问答、文生图）共用中间同一个扩散 MoE 骨干。文字走文本分词器，图像走 SigLIP-VQ；灰色虚线框是被遮住、待模型填出的 token。填完后，文字交给文本解码，图像交给扩散解码器还原成图。*
 
-**架构三大支柱：**
+**结果**：
 
-- **语义离散 Tokenizer (SigLIP-VQ):** 将连续视觉输入通过 SigLIP 编码器 + VQ 量化转为离散 token，使视觉和文本在同一离散空间中处理
-- **MoE-based dLLM 骨干网络:** 采用 block-level masked diffusion 机制同时处理文本和视觉 token，MoE 结构提供高效的计算扩展
-- **扩散解码器:** 将视觉 token 重建为高保真图像，支持 few-step 蒸馏加速
-
-**推理效率优化：**
-- Backbone 的 prefix-aware 优化减少重复计算
-- 解码器 few-step 蒸馏显著降低采样步数
-- 整体推理速度远超逐 token 生成的自回归方法
-
-**关键结果：**
-- 多模态理解：匹配专用 VLM（如 LLaVA 等）的性能水平
-- 图像生成：在 GenEval、DPG-Bench 等基准上表现优异
-- 图像编辑：支持基于指令的图像编辑
-- 交叉生成：原生支持 interleaved text-image generation 和推理
-
-**个人评价：** 这是扩散 LLM 路线在统一多模态方面的一个里程碑。相比自回归统一模型（如 Emu、Chameleon 等），dLLM 路线有天然的并行解码优势。218 票的社区认可也说明了该方向的热度。不过，当前的离散化可能仍会损失一些视觉细节。
-
-### 1.2 Qwen3.5-Omni — 全模态理解与生成
-
-**arXiv:** 2604.15804 | **票数:** 52 | **机构:** Alibaba Qwen Team
-
-**核心创新：** Qwen3.5-Omni 是一个统一的多模态音视频生成模型，支持文本、图像、音频、视频的理解和生成。相比前代，在多模态协同生成方面有显著提升。
-
-![Qwen3.5-Omni 概览](2026-04-24-hf-daily-papers-apr14-24/qwen35-omni-fig1.png)
-
-![Qwen3.5-Omni 架构](2026-04-24-hf-daily-papers-apr14-24/qwen35-omni-fig2.png)
-
-### 1.3 OneVL — 单步潜在推理与规划
-
-**arXiv:** 2604.18486 | **票数:** 83 | **机构:** 多机构
-
-单步视觉-语言模型，将多模态推理和规划压缩到一次前向传播中完成，效率极高。
-
-### 1.4 PersonaVLM — 长期个性化多模态 LLM
-
-**arXiv:** 2604.13074 | **票数:** 45 | **机构:** 多机构
-
-探索如何在多模态模型中引入长期个性化记忆，使模型能够记住用户偏好并个性化响应。
-
----
-
-## 第二部分：视频与 3D 世界生成（5 篇）
-
-视频生成领域本周迎来重量级更新：字节跳动 Seedance 2.0、NVIDIA Lyra 2.0、以及腾讯 HY-World 2.0，三大巨头同台竞技。
-
-### 2.1 Seedance 2.0 — 多模态音视频联合生成 ⭐
-
-**arXiv:** 2604.14148 | **票数:** 151 | **机构:** ByteDance
-**项目页:** [seed.bytedance.com/en/seedance2_0](https://seed.bytedance.com/en/seedance2_0)
-
-**核心论点：** Seedance 2.0 是字节跳动发布的新一代原生多模态音视频联合生成模型。相比 Seedance 1.0/1.5 Pro，采用统一高效大规模架构实现多模态联合生成，支持文本、图像、音频、视频四种输入模态。
-
-**关键能力：**
-- **多模态输入：** 支持最多 3 段视频 + 9 张图片 + 3 段音频作为参考
-- **音视频联合生成：** 直接生成包含音频的视频内容（4-15 秒）
-- **分辨率：** 原生 480p 和 720p 输出
-- **快速版本：** Seedance 2.0 Fast 针对低延迟场景优化
-
-**个人评价：** 音视频联合生成是一个重要的工程突破。此前大多数视频生成模型只输出无声视频，Seedance 2.0 的音视频一体化设计更接近真实场景需求。
-
-### 2.2 Lyra 2.0 — 可探索的生成式 3D 世界 ⭐
-
-**arXiv:** 2604.13036 | **票数:** 38 | **机构:** NVIDIA
-
-**核心论点：** 现有的视频-to-3D 方法在长相机轨迹下面临两大退化：**空间遗忘**（spatial forgetting）和**时间漂移**（temporal drifting）。Lyra 2.0 系统性地解决了这两个问题。
-
-![Lyra 2.0 架构](2026-04-24-hf-daily-papers-apr14-24/lyra2-fig1.png)
-
-**方法论亮点：**
-
-- **空间遗忘的解决方案：** 维护逐帧 3D 几何信息用于信息路由——检索相关历史帧并建立密集对应关系，同时依赖生成先验进行外观合成
-- **时间漂移的解决方案：** 使用 self-augmented histories 训练，让模型暴露于自身过去的生成结果中，学习纠正累积误差
-- **3D 重建：** 基于 feed-forward 3D Gaussian Splatting 实现实时渲染
-
-![Lyra 2.0 方法](2026-04-24-hf-daily-papers-apr14-24/lyra2-fig2.png)
-
-### 2.3 HY-World 2.0 — 多模态 3D 世界重建/生成/仿真
-
-**arXiv:** 2604.14268 | **票数:** 110 | **机构:** 腾讯 HunYuan
-
-腾讯推出的多模态 3D 世界模型，支持重建、生成和仿真三合一。110 票的高认可度说明社区对 3D 世界模型的强烈期待。
-
-### 2.4 RationalRewards — 推理奖励驱动视觉生成
-
-**arXiv:** 2604.11626 | **票数:** 100 | **机构:** 多机构
-
-提出用推理 reward 模型同时提升视觉生成的训练质量和测试时优化，train-time 和 test-time 双重提升。
-
-### 2.5 WorldMark — 交互式视频世界模型基准
-
-**arXiv:** 2604.21686 | **票数:** 27 | **日期:** 04/24
-
-统一的交互式视频世界模型评测基准，为这一快速增长的领域提供标准化测试。
-
----
-
-## 第三部分：高效模型架构（2 篇）
-
-### 3.1 Nemotron 3 Super — LatentMoE + Hybrid Mamba-Attention ⭐⭐
-
-**arXiv:** 2604.12374 | **票数:** 36 | **机构:** NVIDIA
-**代码:** [GitHub](https://github.com/NVIDIA-NeMo/Nemotron)
-
-**核心论点：** 传统 MoE 设计只优化 accuracy per FLOP，忽略了 accuracy per parameter 这一实际部署的关键指标。Nemotron 3 Super 从硬件-软件协同设计视角出发，提出 LatentMoE 架构。
-
-![Nemotron 3 Super 性能](2026-04-24-hf-daily-papers-apr14-24/nemotron3-fig1.png)
-
-**架构创新 — LatentMoE：**
-
-传统 MoE 的瓶颈在于：
-- **低延迟场景：** 推理受制于读取专家权重的内存带宽（$d \times m$）
-- **高吞吐场景：** 推理受制于 all-to-all 路由的通信量（$d \times K$）
-
-LatentMoE 的解决思路：将 token 从 hidden dimension $d$ 投影到更小的 latent dimension $\ell$，在潜空间中进行路由和专家计算。节省的开销用于**同比增加专家总数和激活专家数**（均增加 $d/\ell$ 倍），从而在相似推理成本下提升模型质量。
-
-![LatentMoE 架构](2026-04-24-hf-daily-papers-apr14-24/latentmoe-fig3.png)
-
-**模型规格：**
-- **总参数量:** 120.6B | **激活参数:** 12.7B（仅 ~10.5%）
-- **层数:** 88 层 Hybrid (Mamba-2 + LatentMoE + 少量 Global Attention)
-- **专家数:** 每层 512 个专家，Top-22 激活
-- **Latent MoE 维度:** 1024（vs 隐藏维度 4096，压缩 4 倍）
-- **MTP 层:** 2 层共享权重，支持原生投机解码
-
-**Hybrid Mamba-Attention 设计：**
-- 以 Mamba-2 块为主体（线性时间），大幅降低 KV cache 开销
-- 少量 Attention 层作为 Global Anchor，确保长距离信息路由
-- 支持最长 **1M token** 上下文
-
-**训练亮点：**
-- **NVFP4 全程预训练：** 首个在 NVFP4（4-bit 浮点）精度下稳定训练 25T token 的模型
-- **MTP 投机解码：** 共享权重 MTP 头设计，比独立偏移训练更稳定，SPEED-Bench 上平均接受长度 3.45（超过 DeepSeek-R1 的 2.70）
-- **强化 Agentic 能力：** 大规模 RL 环境训练，专注多步工具使用
-
-**关键结果：**
-- 准确率：与 GPT-OSS-120B 和 Qwen3.5-122B 持平
-- 推理吞吐：比 GPT-OSS-120B 高 **2.2×**，比 Qwen3.5-122B 高 **7.5×**
-- 全部权重、数据、训练配方开源
-
-![Nemotron 3 Super 层结构](2026-04-24-hf-daily-papers-apr14-24/nemotron3-fig2.png)
-
-**个人评价：** Nemotron 3 Super 是目前最前沿的开源 MoE 设计。LatentMoE 的 5 条设计原则非常有洞察力——从第一性原理出发分析了 MoE 在不同推理场景下的真实瓶颈。Mamba + Attention + MoE 三者的有机结合实现了罕见的效率-质量平衡。NVFP4 全程训练也是工程上的重要突破。
-
-### 3.2 Rethinking On-Policy Distillation — 蒸馏方法论
-
-**arXiv:** 2604.13016 | **票数:** 85 | **机构:** 多机构
-
-系统性重新思考 on-policy 蒸馏的现象学、机制和配方。高票数反映了社区对蒸馏这一基础方法论的持续关注。
-
----
-
-## 第四部分：AI Agent 系统与训练（7 篇）
-
-Agent 是本期最密集的方向。从系统设计（Claude Code 分析）、到规范语言（AgentSPEX）、到训练范式（Agent-World）、再到 GUI 操控（ClawGUI），形成了完整的技术栈。
-
-### 4.1 Agent-World — 可扩展真实环境合成的 Agent 训练竞技场 ⭐
-
-**arXiv:** 2604.18292 | **票数:** 77 | **机构:** 多机构
-
-**核心论点：** 训练强大的通用 Agent 受限于缺乏真实环境和持续学习机制。Agent-World 提出一个自进化训练竞技场，通过可扩展环境实现通用 Agent 智能。
-
-![Agent-World 概览](2026-04-24-hf-daily-papers-apr14-24/agent-world-fig1.png)
-
-**两大核心组件：**
-
-1. **Agentic Environment-Task Discovery:**
-   - 从 1978 个真实环境主题（MCP Server 规范、工具文档、工业 PRD）出发
-   - Deep-research Agent 自动从 Web 挖掘主题对齐的数据库
-   - 生成 19822 个可执行工具
-   - 图形化 + 程序化两种任务合成策略
-   - 沙箱执行验证确保任务质量
-
-2. **Continuous Self-Evolving Agent Training:**
-   - 多环境 RL 训练（agent-tool-database 交互链）
-   - 自进化竞技场：自动发现能力缺口 → 动态生成新任务 → 定向学习
-   - Agent 策略与环境协同进化
-
-**关键结果：** Agent-World-8B 和 14B 在 23 个 Agent 基准上持续超越强大的专有模型。
-
-### 4.2 Dive into Claude Code — AI Agent 系统设计空间 ⭐
-
-**arXiv:** 2604.14228 | **票数:** 24 | **机构:** VILA Lab (MBZUAI) / UCL
-
-![Claude Code 架构分析](2026-04-24-hf-daily-papers-apr14-24/claude-code-fig1.png)
-
-**核心贡献：** 通过分析 Claude Code 的公开 TypeScript 源代码，识别出 AI Agent 系统的设计空间：
-
-- **5 个人类价值驱动原则：** 人类决策权威、安全保障、可靠执行、能力放大、情境适应
-- **13 个设计原则** 映射到具体实现
-- **核心架构：** 简单的 while-loop（调用模型 → 执行工具 → 重复），但周边系统复杂：7 模式权限系统 + ML 分类器、5 层 compaction 管道、4 种扩展机制（MCP / plugins / skills / hooks）
-- 对比 OpenClaw 开源系统的设计差异
-
-### 4.3 AgentSPEX — Agent 规范与执行语言
-
-**arXiv:** 2604.13346 | **票数:** 153 | **机构:** 多机构
-
-提出 Agent 规范和执行语言 AgentSPEX，为 Agent 行为提供形式化定义。153 票的超高认可度说明了 Agent 标准化的迫切需求。
-
-### 4.4 ClawGUI — 统一 GUI Agent 框架
-
-**arXiv:** 2604.11784 | **票数:** 141 | **机构:** 多机构
-
-统一了 GUI Agent 的训练、评估和部署流程。
-
-### 4.5 OccuBench — 真实职业任务 AI Agent 评测
-
-**arXiv:** 2604.10866 | **票数:** 63 | **日期:** 04/16
-
-通过语言世界模型评估 AI Agent 在真实专业任务上的表现。
-
-### 4.6 SpatialEvo — 空间智能自进化
-
-**arXiv:** 2604.14144 | **票数:** 62 | **日期:** 04/16
-
-通过确定性几何环境实现空间智能的自进化。
-
-### 4.7 Memory Transfer Learning — 编码 Agent 的记忆迁移
-
-**arXiv:** 2604.14004 | **票数:** 29 | **日期:** 04/16
-
-研究记忆如何在不同领域的编码 Agent 之间迁移。
-
----
-
-## 第五部分：LLM 训练方法论 — RL、蒸馏与推理（8 篇）
-
-### 5.1 RL 训练相关
-
-| 论文 | ID | 票数 | 核心创新 |
-|------|-----|------|----------|
-| Memory-Enhanced Dynamic Reward Shaping | 2604.11297 | 137 | 记忆增强的动态奖励塑造 |
-| KnowRL | 2604.12627 | 98 | 最小充分知识引导的 RL |
-| DiPO | 2604.13902 | 59 | 解耦困惑度策略优化，细粒度探索-利用权衡 |
-| Near-Future Policy Optimization | 2604.20733 | 61 | 近未来策略优化 |
-| RAD-2 | 2604.15308 | 28 | Generator-Discriminator RL 框架 |
-
-### 5.2 蒸馏与推理优化
-
-| 论文 | ID | 票数 | 核心创新 |
-|------|-----|------|----------|
-| Rethinking On-Policy Distillation | 2604.13016 | 85 | On-policy 蒸馏的系统性重思 |
-| SPPO | 2604.08865 | 29 | 序列级 PPO 用于长 horizon 推理 |
-| TEMPO | 2604.19295 | 32 | 测试时训练的大推理模型扩展 |
-| DR-Venus | 2604.19859 | 43 | 仅 10K 开放数据的边缘级 Deep Research Agent |
-
----
-
-## 第六部分：其他亮点论文（5 篇）
-
-### 6.1 Tstars-Tryon 1.0 — 虚拟试穿
-
-**arXiv:** 2604.19748 | **票数:** 242
-
-本期票数最高（242 票），一个鲁棒且逼真的虚拟试穿系统，支持多种时尚单品。
-
-### 6.2 Attention Sink in Transformers — 综述
-
-**arXiv:** 2604.10098 | **票数:** 75 | **日期:** 04/14
-
-系统性综述 Transformer 中的 Attention Sink 现象（首 token 吸引不成比例的注意力），涵盖利用、解释和缓解策略。
-
-### 6.3 Maximal Brain Damage Without Data — 无数据神经网络破坏
-
-**arXiv:** 2502.07408 | **票数:** 53 | **日期:** 04/20
-
-通过符号位翻转实现无需数据和优化的神经网络压缩。
-
-### 6.4 Toward Autonomous Long-Horizon Engineering for ML Research
-
-**arXiv:** 2604.13018 | **票数:** 34 | **日期:** 04/15
-
-探索自主长 horizon 工程在 ML 研究中的应用。
-
-### 6.5 Reward Hacking in the Era of Large Models
-
-**arXiv:** 2604.13602 | **票数:** 20 | **日期:** 04/23
-
-系统性分析大模型时代的奖励黑客现象，涵盖机制、涌现错位和挑战。
-
----
-
-## 深入分析一：LLaDA2.0-Uni — 扩散 LLM 的统一多模态之路
-
-### 背景与动机
-
-统一多模态模型一直是 AI 社区的圣杯。过去一年，几条技术路线并行推进：
-
-1. **自回归统一：** Chameleon、Emu3 等将图像也视为离散 token 序列自回归生成
-2. **扩散统一：** LLaDA、Transfusion 等探索扩散+语言的混合架构
-3. **编码器-解码器：** 传统的分离式设计（CLIP encoder + diffusion decoder）
-
-LLaDA2.0-Uni 属于第二条路线，但相比前作有质的飞跃：它首次在一个**原生离散扩散框架**内同时实现了对标专用模型的理解能力和高质量生成。
-
-### 技术深度剖析
-
-**1. SigLIP-VQ 离散 Tokenizer**
-
-关键设计选择是使用**语义级**离散化（而非像素级 VQ-VAE）。SigLIP encoder 提取的特征本身就编码了高层语义信息，VQ 量化后保留了用于理解的关键信息。这使得同一套离散 token 既可以用于 mask-predict 式的扩散生成，也可以直接输入理解头。
-
-**2. Block-Level Masked Diffusion**
-
-不同于逐 token 的 mask，LLaDA2.0-Uni 采用 block-level masking：将 token 序列分块，每次 mask/unmask 整个块。优势：
-- 减少扩散步数（block 数 << token 数）
-- 保持块内 token 的连贯性
-- 对长序列更友好
-
-**3. MoE 骨干的选择**
-
-使用 MoE 而非 dense Transformer 有深层考量：统一模型需要同时处理理解和生成两种截然不同的计算模式，MoE 的稀疏激活天然适合这种 multi-task 场景——不同专家可以自然分工。
-
-### 与竞品对比
-
-| 维度 | LLaDA2.0-Uni | Chameleon/Emu3 | 分离式 (CLIP+SD) |
+| 维度 | LLaDA2.0-Uni | 自回归统一（Chameleon/Emu3） | 分离式（CLIP+SD） |
 |------|-------------|----------------|------------------|
-| 架构 | 原生统一 dLLM | 自回归统一 | 分离 |
 | 生成质量 | 高 | 中-高 | 高 |
 | 生成速度 | 快（并行解码） | 慢（逐 token） | 中 |
-| 理解能力 | 匹配专用 VLM | 较好 | 依赖 encoder |
-| 交叉生成 | 原生支持 | 原生支持 | 需要额外设计 |
+| 理解能力 | 匹配专用 VLM | 较好 | 依赖编码器 |
+| 图文交错生成 | 原生支持 | 原生支持 | 需额外设计 |
 
-### 启示与展望
+论文报告：理解上匹配 LLaVA 等专用 VLM；GenEval、DPG-Bench 生成基准表现优异；支持按指令编辑图片和图文交错的生成与推理。
 
-LLaDA2.0-Uni 的成功暗示扩散 LLM 可能是统一多模态模型的更优范式。并行解码的速度优势在实际部署中尤为重要。未来的关键挑战：
-- 离散化的信息损失如何进一步降低
-- 如何扩展到视频等更长序列
-- 与 RL/RLHF 的兼容性如何
+**要打折扣的地方**：
 
----
+- 上面对比表是笔者定性归纳，不是论文的统一数值对比；原笔记没有记录具体分数。
+- 离散化可能损失视觉细节。
+- 是否能扩展到视频等更长序列、和 RL/RLHF 是否兼容，都还没答案。
 
-## 深入分析二：Nemotron 3 Super — 重新定义高效 MoE
-
-### 背景与动机
-
-MoE 架构已成为大语言模型的主流趋势（DeepSeek V3、Qwen3 等），但现有设计有一个被忽视的问题：**它们只优化了 accuracy per FLOP，却没有优化 accuracy per parameter**。在实际部署中，内存带宽、通信开销和参数量本身才是真正的瓶颈。
-
-### LatentMoE 的五条设计原则
-
-NVIDIA 从硬件-软件协同设计视角提出了 5 条原则，这是本文最有价值的理论贡献：
-
-1. **低延迟场景受制于专家权重读取的内存带宽（$d \times m$）**
-2. **高吞吐场景受制于 all-to-all 路由通信量（$d \times K$）**
-3. **模型质量取决于有效非线性预算（$K \cdot m$），应保持不变**
-4. **任务特定的有效特征秩 $r_{\text{eff}}$ 对 $d$ 的压缩设定了下界**
-5. **增加专家总数 $N$ 和激活数 $K$ 通过指数级扩展专家组合空间来提升质量**
-
-结论：**hidden dimension $d$ 是最有前景的压缩轴。** 将 $d$ 压缩 $\alpha$ 倍到潜空间 $\ell$，同时将专家数和激活数各增加 $\alpha$ 倍，在相似推理成本下获得更高质量。
-
-### Hybrid Mamba-Attention 的精妙设计
-
-88 层中绝大多数是 Mamba-2 块（线性时间 + 恒定大小状态），只有少量 Attention 层作为 "Global Anchor"。这带来了：
-- **KV cache 开销剧降：** Mamba 块无需 KV cache，仅 Attention 层产生 KV cache
-- **1M token 上下文：** 线性时间复杂度使超长上下文可行
-- **推理吞吐飙升：** 大部分计算在高效 Mamba 块中完成
-
-### NVFP4 训练的工程启示
-
-全程 FP4 训练 25T token 是一个重大工程突破。论文详细分析了训练中的 zero-gradient 问题：NVFP4 量化会导致某些小梯度下溢为零。关键发现：
-- BF16 训练在 10T token 后也会出现类似的 zero-gradient pattern
-- NVFP4 只是加速了这一自然过程（1T FP4 ≈ 10T BF16）
-- 这不影响最终模型质量
-
-### MTP 投机解码的创新
-
-与 DeepSeek V3 的独立 MTP 头不同，Nemotron 3 Super 采用**共享权重 MTP 头**。独立头在训练时只见过固定偏移，自回归草稿时会有分布偏移。共享权重头通过跨偏移正则化缓解了这一问题，使得可以递归应用同一头生成更长草稿。
+**对我们有什么用**：多模态方向。如果扩散路线成立，并行解码带来的速度优势在部署时很实际。
 
 ---
 
-## 趋势分析
+## 精读 2：Nemotron 3 Super，从硬件瓶颈倒推 MoE 设计（Nemotron 3 Super，NVIDIA，36▲）
 
-### 1. 扩散 LLM 正式成为多模态统一的主流路线
+**一句话**：NVIDIA 发现常见 MoE 只优化「每单位计算的准确率」，却忽视实际部署卡在内存带宽和通信上；于是把 token 先压到小维度再路由给专家（LatentMoE），配合 Mamba 为主的混合结构，做出 120.6B 总参、12.7B 激活、吞吐大幅领先的开源模型。
 
-LLaDA2.0-Uni 的 218 票打破了近期的记录。离散扩散 + MoE + 语义 tokenizer 的组合正在成为标准配方。预计短期内会有更多团队跟进。
+**它要解决什么问题**：MoE 已是主流（DeepSeek V3、Qwen3 等），但部署时真正的瓶颈是：低延迟场景下读专家权重的内存带宽，高吞吐场景下专家间 all-to-all 路由的通信量。这两者都和隐藏维度 $d$ 成正比，而现有设计没有针对它们优化。
 
-### 2. MoE 设计进入「第一性原理」时代
+**怎么做的**：
 
-Nemotron 3 Super 的 LatentMoE 标志着 MoE 设计从经验驱动转向原理驱动。从硬件约束出发推导架构选择，而非简单堆参数。这种思维方式值得整个社区学习。
+1. **五条设计原则**（论文最有价值的部分）：
+   - 低延迟受制于读专家权重的带宽（$d \times m$）；
+   - 高吞吐受制于路由通信量（$d \times K$）；
+   - 模型质量取决于有效非线性预算 $K \cdot m$，应保持不变；
+   - 任务所需的有效特征秩 $r_{\text{eff}}$ 给 $d$ 的压缩设了下限；
+   - 增加专家总数 $N$ 和激活数 $K$，专家组合空间指数级变大，质量随之提升。
+   
+   结论是：**隐藏维度 $d$ 最值得压缩**。
+2. **LatentMoE**：把 token 从 $d$ 维投影到更小的 $\ell$ 维，在小空间里路由和计算；省下的开销用来把专家总数和激活数都放大 $d/\ell$ 倍。本模型 $\ell=1024$、$d=4096$（压缩 4 倍），每层 512 个专家、激活 22 个。
+3. **Mamba 为主、注意力为辅**：88 层大部分是 Mamba-2 块（线性时间、状态大小固定、不需要 KV cache），只放少量注意力层做「全局锚点」负责长距离信息。上下文最长 100 万 token。
+4. **训练**：全程用 NVFP4（4 位浮点）预训练 25T token；2 层共享权重的多 token 预测头（MTP），直接支持投机解码；大规模 RL 环境训练多步工具使用。
 
-### 3. Agent 训练从静态走向自进化
+![图 2：LatentMoE 架构](2026-04-24-hf-daily-papers-apr14-24/latentmoe-fig3.png)
+*这张图看什么：token 先经降维投影进入小的潜空间，路由和专家计算都在这里完成，再投影回原维度；因为每个专家变小了，可以放更多专家。*
 
-Agent-World 代表了一个范式转变：不再是「构建环境 → 训练 agent → 评估」的线性流程，而是环境和 agent 协同进化的闭环。这与 self-play 在棋类游戏中的成功如出一辙。
+![图 3：Nemotron 3 Super 层结构](2026-04-24-hf-daily-papers-apr14-24/nemotron3-fig2.png)
+*这张图看什么：88 层里 Mamba-2 和 LatentMoE 交替堆叠，注意力层只零星出现。*
 
-### 4. 视频/3D 生成的「持久世界」追求
+**结果**：
 
-Lyra 2.0 和 HY-World 2.0 的关键词不再是「生成一段视频」，而是「创建一个可探索的持久世界」。这对 3D 一致性、空间记忆和时间连贯性提出了远高于单次生成的要求。
+| 指标 | 数值 | 含义 |
+|---|---|---|
+| 总参 / 激活 | 120.6B / 12.7B | 每个 token 只用约 10.5% 的参数 |
+| 准确率 | 与 GPT-OSS-120B、Qwen3.5-122B 持平 | 没有因省算力而掉点 |
+| 推理吞吐 | 比 GPT-OSS-120B 高 2.2 倍，比 Qwen3.5-122B 高 7.5 倍 | 同等准确率下快得多 |
+| 投机解码平均接受长度 | 3.45（DeepSeek-R1 为 2.70） | 一次草稿平均能被接受更多 token |
 
-### 5. 高效推理的全栈优化
+![图 4：Nemotron 3 Super 性能](2026-04-24-hf-daily-papers-apr14-24/nemotron3-fig1.png)
+*这张图看什么：左边 7 个基准上，绿色（Nemotron）和灰色（GPT-OSS）、蓝色（Qwen3.5）互有高低，整体持平；右边相对吞吐，NVFP4 版本是 GPT-OSS 的 2.2 倍，Qwen3.5 只有 0.3。*
 
-从 NVFP4 训练、LatentMoE 架构、MTP 投机解码、到 Hybrid Mamba-Attention，Nemotron 3 Super 展示了从训练到推理的全栈效率优化。这种系统性工程能力可能比任何单项创新更有价值。
+两个工程细节：
+
+- **4 位训练为什么没崩**：NVFP4 会让一些小梯度下溢成零。但作者发现 BF16 训练到 10T token 后也会出现类似的零梯度模式，FP4 只是让它来得更早（大约 1T FP4 相当于 10T BF16），不影响最终质量。
+- **共享权重的 MTP 头**：DeepSeek V3 每个偏移位置用独立的预测头，训练时只见过固定偏移，自回归起草时会有分布偏移。共享一个头并做跨偏移正则化，可以反复用同一个头起草更长的草稿。
+
+**要打折扣的地方**：
+
+- 吞吐倍数是 NVIDIA 在自家硬件上的测量。
+- 压缩比 $d/\ell$ 是否有通用规律、不同任务是否需要不同压缩比，论文未回答。
+- FP4 训练在更大规模、更复杂任务上是否会累积精度损失，仍未知。
+
+**对我们有什么用**：LLM 工程实践。「先找部署瓶颈，再倒推架构」的思路，比单纯堆参数更值得借鉴；1M 上下文 + 低 KV cache 对长文档 agent 很实用。
 
 ---
 
-## Open Questions
+## 其余论文
 
-1. **扩散 LLM vs 自回归 LLM 的长期路线之争：** LLaDA2.0-Uni 展示了扩散路线的优势，但自回归在 CoT 推理方面有天然优势。两者能否真正统一？
+**统一多模态**
 
-2. **LatentMoE 的通用性：** 潜空间压缩的最优比例 $d/\ell$ 是否有通用规律？不同任务类型是否需要不同的压缩比？
+- **Qwen3.5-Omni**（阿里 Qwen，2604.15804）：统一理解和生成文本、图像、音频、视频的全模态模型，比前代在多模态协同生成上明显提升。
 
-3. **Agent 自进化的收敛性：** Agent-World 的环境-agent 协同进化循环是否总能收敛？会不会出现 mode collapse 或 reward hacking？
+![图 5：Qwen3.5-Omni 概览](2026-04-24-hf-daily-papers-apr14-24/qwen35-omni-fig1.png)
+*这张图看什么：模型支持的输入输出模态总览。*
 
-4. **持久 3D 世界的评测标准：** Lyra 2.0 等系统如何标准化评测？单纯的 FID/FVD 已不足以衡量时空一致性。
+![图 6：Qwen3.5-Omni 架构](2026-04-24-hf-daily-papers-apr14-24/qwen35-omni-fig2.png)
+*这张图看什么：各模态编码器如何接入同一个主干。*
 
-5. **FP4 训练的边界在哪里：** Nemotron 3 Super 证明了 FP4 训练的可行性，但模型规模和任务复杂度增长时，精度损失是否会累积？
+- **OneVL**（2604.18486）：把多模态推理和规划压进一次前向传播，效率很高。
+- **PersonaVLM**（2604.13074，45▲）：给多模态模型加长期个性化记忆，记住用户偏好。
 
----
+**视频与 3D 世界**
 
-## References
+- **Seedance 2.0**（字节，[项目页](https://seed.bytedance.com/en/seedance2_0)）：原生音视频联合生成，接受文本、图像、音频、视频四种输入（最多 3 段视频 + 9 张图 + 3 段音频），输出 4–15 秒、480p/720p 带声视频；另有低延迟的 Seedance 2.0 Fast。此前大多数视频模型只出无声视频。
+- **Lyra 2.0**（NVIDIA）：视频转 3D 在长镜头轨迹下有两种退化——走远了忘掉之前的空间（空间遗忘）、画面越来越偏（时间漂移）。它保存逐帧 3D 几何，用来检索相关历史帧并建立密集对应；训练时让模型看自己过去生成的结果，学会纠正累积误差；最后用前馈 3D 高斯泼溅实时渲染。
 
-1. LLaDA2.0-Uni: Unifying Multimodal Understanding and Generation with Diffusion Large Language Model. arXiv:2604.20796
-2. Seedance 2.0: Advancing Video Generation for World Complexity. arXiv:2604.14148
-3. Nemotron 3 Super: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning. arXiv:2604.12374
-4. Lyra 2.0: Explorable Generative 3D Worlds. arXiv:2604.13036
-5. Agent-World: Scaling Real-World Environment Synthesis for Evolving General Agent Intelligence. arXiv:2604.18292
-6. Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems. arXiv:2604.14228
-7. AgentSPEX: An Agent SPecification and EXecution Language. arXiv:2604.13346
-8. ClawGUI: A Unified Framework for Training, Evaluating, and Deploying GUI Agents. arXiv:2604.11784
-9. Qwen3.5-Omni Technical Report. arXiv:2604.15804
-10. Rethinking On-Policy Distillation of Large Language Models. arXiv:2604.13016
-11. HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds. arXiv:2604.14268
-12. RationalRewards: Reasoning Rewards Scale Visual Generation Both Training and Test Time. arXiv:2604.11626
-13. DiPO: Disentangled Perplexity Policy Optimization. arXiv:2604.13902
-14. Tstars-Tryon 1.0: Robust and Realistic Virtual Try-On. arXiv:2604.19748
-15. The Past Is Not Past: Memory-Enhanced Dynamic Reward Shaping. arXiv:2604.11297
+![图 7：Lyra 2.0 架构](2026-04-24-hf-daily-papers-apr14-24/lyra2-fig1.png)
+*这张图看什么：生成视频的同时维护一份 3D 几何，供后续帧检索历史。*
+
+![图 8：Lyra 2.0 方法](2026-04-24-hf-daily-papers-apr14-24/lyra2-fig2.png)
+*这张图看什么：空间遗忘和时间漂移各自对应的解决模块。*
+
+- **HY-World 2.0**（腾讯混元）：3D 世界重建、生成、仿真三合一。
+- **RationalRewards**（2604.11626）：用会推理的奖励模型，同时改善视觉生成的训练和测试时优化。
+- **WorldMark**（2604.21686，27▲，04/24）：交互式视频世界模型的统一评测基准。
+
+**Agent 系统与训练**
+
+- **Agent-World**：两部分。一是自动发现环境和任务：从 1978 个真实环境主题（MCP Server 规范、工具文档、工业 PRD）出发，用深度研究 agent 从网上挖对应数据库，生成 19822 个可执行工具，用图结构和程序两种方式合成任务，并在沙箱里执行验证。二是持续自进化训练：多环境 RL，自动找出能力缺口、生成新任务、针对性学习，agent 和环境一起进化。
+
+![图 9：Agent-World 概览](2026-04-24-hf-daily-papers-apr14-24/agent-world-fig1.png)
+*这张图看什么：左边是环境与任务的自动合成，右边是根据能力缺口不断补任务的训练闭环。*
+
+- **Dive into Claude Code**（MBZUAI VILA Lab / UCL）：分析 Claude Code 公开的 TypeScript 源码，归纳出 5 条以人为本的价值原则（人类决策权、安全、可靠执行、能力放大、情境适应）和 13 条设计原则。核心是简单 while 循环，外围是 7 种模式的权限系统 + 机器学习分类器、5 层上下文压缩管道、4 种扩展机制（MCP / plugins / skills / hooks），并与开源的 OpenClaw 对比。
+
+![图 10：Claude Code 架构分析](2026-04-24-hf-daily-papers-apr14-24/claude-code-fig1.png)
+*这张图看什么：中心的 agent 循环很简单，周围包着权限、压缩、扩展等子系统。*
+
+- **AgentSPEX**（153▲）：一种描述和执行 agent 行为的形式化语言，高票反映出社区对 agent 标准化的需求。
+- **ClawGUI**：统一 GUI agent 的训练、评测和部署流程。
+- **OccuBench**（2604.10866）：用语言世界模型评估 agent 在真实职业任务上的表现。
+- **SpatialEvo**（2604.14144）：在确定性几何环境里让空间智能自我进化。
+- **Memory Transfer Learning**（2604.14004）：研究编码 agent 的记忆能否跨领域迁移。
+
+**LLM 训练：RL、蒸馏与推理**
+
+| 论文 | ▲ | 做了什么 |
+|------|------|----------|
+| Memory-Enhanced Dynamic Reward Shaping（2604.11297） | 137 | 用记忆做动态奖励塑造 |
+| KnowRL（2604.12627） | 98 | 用最小充分知识引导 RL |
+| Near-Future Policy Optimization（2604.20733） | 61 | 近未来策略优化 |
+| DiPO（2604.13902） | 59 | 解耦困惑度，细粒度平衡探索与利用 |
+| RAD-2（2604.15308） | 28 | 生成器-判别器式 RL 框架 |
+
+| 论文 | ▲ | 做了什么 |
+|------|------|----------|
+| Rethinking On-Policy Distillation（2604.13016） | 85 | 系统梳理在线策略蒸馏的现象、机制和配方 |
+| DR-Venus（2604.19859） | 43 | 只用 1 万条开放数据训练的端侧深度研究 agent |
+| TEMPO（2604.19295） | 32 | 用测试时训练扩展大推理模型 |
+| SPPO（2604.08865） | 29 | 序列级 PPO，用于长程推理 |
+
+**其他**
+
+- **Tstars-Tryon 1.0**（242▲，本期最高）：鲁棒、逼真的虚拟试穿系统，支持多种服饰。
+- **Attention Sink Survey**（2604.10098，75▲）：Transformer 注意力汇聚现象综述（第一个 token 吸走不成比例的注意力），涵盖利用、解释和缓解。
+- **Maximal Brain Damage Without Data**（2502.07408）：只翻转符号位、不用数据也不用优化，就能破坏神经网络。
+- **Toward Autonomous Long-Horizon Engineering for ML Research**（2604.13018）：探索让 AI 自主完成 ML 研究中的长程工程。
+- **Reward Hacking in the Era of Large Models**（2604.13602）：系统分析大模型时代的奖励作弊，包括机制、涌现的目标错位和挑战。
+
+## 本期观察
+
+**扩散路线在统一多模态上站住了一脚。** LLaDA2.0-Uni 的离散扩散 + MoE + 语义 tokenizer 组合拿到 218 票，可能会有更多团队跟进。但自回归在思维链推理上仍有天然优势，两条路线谁胜出还没定。
+
+**MoE 设计开始从硬件约束倒推。** Nemotron 3 Super 先分析低延迟和高吞吐两种场景的真实瓶颈，再决定压缩哪个维度。它把 4 位训练、LatentMoE、投机解码、Mamba 混合放在一起，全栈效率优化可能比任何单项创新都更有价值。
+
+**Agent 训练和 3D 生成都在追「持续」。** Agent-World 让环境和 agent 一起进化，像棋类自对弈；Lyra 2.0、HY-World 2.0 不再只生成一段视频，而是要一个可以反复探索的持久世界。前者要担心是否收敛、是否出现奖励作弊；后者需要新的评测标准，单纯 FID/FVD 衡量不了时空一致性。
+
+## 参考文献
+
+| arXiv | 标题 |
+|---|---|
+| [2604.20796](https://arxiv.org/abs/2604.20796) | LLaDA2.0-Uni: Unifying Multimodal Understanding and Generation with Diffusion Large Language Model |
+| [2604.14148](https://arxiv.org/abs/2604.14148) | Seedance 2.0: Advancing Video Generation for World Complexity |
+| [2604.12374](https://arxiv.org/abs/2604.12374) | Nemotron 3 Super: Open, Efficient Mixture-of-Experts Hybrid Mamba-Transformer Model for Agentic Reasoning |
+| [2604.13036](https://arxiv.org/abs/2604.13036) | Lyra 2.0: Explorable Generative 3D Worlds |
+| [2604.18292](https://arxiv.org/abs/2604.18292) | Agent-World: Scaling Real-World Environment Synthesis for Evolving General Agent Intelligence |
+| [2604.14228](https://arxiv.org/abs/2604.14228) | Dive into Claude Code: The Design Space of Today's and Future AI Agent Systems |
+| [2604.13346](https://arxiv.org/abs/2604.13346) | AgentSPEX: An Agent SPecification and EXecution Language |
+| [2604.11784](https://arxiv.org/abs/2604.11784) | ClawGUI: A Unified Framework for Training, Evaluating, and Deploying GUI Agents |
+| [2604.15804](https://arxiv.org/abs/2604.15804) | Qwen3.5-Omni Technical Report |
+| [2604.13016](https://arxiv.org/abs/2604.13016) | Rethinking On-Policy Distillation of Large Language Models |
+| [2604.14268](https://arxiv.org/abs/2604.14268) | HY-World 2.0: A Multi-Modal World Model for Reconstructing, Generating, and Simulating 3D Worlds |
+| [2604.11626](https://arxiv.org/abs/2604.11626) | RationalRewards: Reasoning Rewards Scale Visual Generation Both Training and Test Time |
+| [2604.13902](https://arxiv.org/abs/2604.13902) | DiPO: Disentangled Perplexity Policy Optimization |
+| [2604.19748](https://arxiv.org/abs/2604.19748) | Tstars-Tryon 1.0: Robust and Realistic Virtual Try-On |
+| [2604.11297](https://arxiv.org/abs/2604.11297) | The Past Is Not Past: Memory-Enhanced Dynamic Reward Shaping |
+
+代码与项目：[LLaDA2.0-Uni](https://github.com/inclusionAI/LLaDA2.0-Uni) · [Nemotron](https://github.com/NVIDIA-NeMo/Nemotron) · [Seedance 2.0](https://seed.bytedance.com/en/seedance2_0)
+
+<details><summary>运行记录（抓取与核验）</summary>
+
+- 覆盖 04-14 ~ 04-24，9 个有效日期（04/18 无论文，04/19 并入 04/20），约 300+ 篇，采用精选模式。
+- 各日最高票：04/14 Memory-Enhanced Dynamic Reward Shaping (137)；04/15 ClawGUI (141)；04/16 Seedance 2.0 (151)；04/17 HY-World 2.0 (110)；04/20 DiPO (72)；04/21 Tstars-Tryon 1.0 (242) / Agent-World (77)；04/22 Tstars-Tryon 1.0 (242)；04/23 LLaDA2.0-Uni (218)；04/24 WorldMark (27)。
+- 原 Top 20 表中 DiPO 记为「59 (04/20)」，与日表 72 不一致，总览按原 Top 20 表取 59；OneVL (83) 与 Extending One-Step Image Gen (94) 的排序沿用原表。日期列：Tstars-Tryon 04/22、LLaDA2.0-Uni 04/23、AgentSPEX 04/22、Seedance 2.0 04/16、ClawGUI 04/15、Memory-Enhanced 04/14、QuanBench+ 04/14、GameWorld 04/16、HY-World 2.0 04/17、RationalRewards 04/16、KnowRL 04/15、OneVL 04/21、Extending One-Step 04/21、Rethinking OPD 04/15、CoInteract 04/22、Agent-World 04/21、DiPO 04/20、Qwen3.5-Omni 04/20、Nemotron 3 Super 04/15、Lyra 2.0 04/15。
+- 早期格式，无 `~/fetch-cache` 快照，未跑 `hf_digest_verify.py`。
+- 改写时补看了 Nemotron 3 Super 两张图与 LLaDA2.0-Uni、LatentMoE 架构图以写图注；其余图注按原文描述写，较概括。
+
+</details>

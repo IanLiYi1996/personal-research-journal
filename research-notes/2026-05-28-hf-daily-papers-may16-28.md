@@ -1,615 +1,343 @@
-# HF Daily Papers Digest · 2026-05-16 ~ 05-28
+# HF 每日论文 · 5 月 16 日–28 日：多模态模型「答对但引错」，开源模型尤其严重
 
 > **Date**: 2026-05-28
 > **Tags**: #digest #huggingface #weekly #agent-harness #rlvr #document-vqa #auto-research
-> **Coverage**: 2026-05-16 ~ 2026-05-28 (覆盖 9 个发布日，去重后共 **394 篇**论文，精选 **25 篇**，4 篇 deep dive)
-> **上一份 digest**: [2026-05-15 (May 8-15)](/research-notes/2026-05-15-hf-daily-papers-may8-15.md)
 
-## Context
-
-这两周的 HF Daily Papers 反映出几个明显的方向收敛：
-
-1. **Agent harness / Skill 体系成为显学**：Anthropic 之前提出的 "Code as Agent Harness" 视角被 UIUC + Meta + Stanford 写成 60+ 页综述（#2，209 upvotes）；Skill 相关论文（SkillOpt #5, SkillsVote #14, MMSkills #15, AI for Auto-Research #34）密集出现，Agent Skill 正在从工程概念走向研究主题。
-2. **RLVR 进入"显微镜阶段"**：DelTA（#3，token 级 credit assignment）、Anti-Self-Distillation（#4，PMI 替代 self-distillation）、Minimal RLVR（#51）、DVAO（#13）等多篇都在拆解 GRPO/DAPO 的内部更新机制，研究"哪些 token 真正在被更新"，而不是单纯堆训练量。
-3. **可信度 / 证据归因成为评测共识**：CiteVQA（#1，269 upvotes，本周第一）首次提出"答对但归因错"是 MLLM 隐藏故障模式；类似的还有 Vision Speaks for Sound（#9，video 模型把视觉特征当声音特征）、Perception or Prejudice（#8，MLLM 对人格判断的偏见）。
-4. **自动科研系统从"线性 pipeline"走向"自我强化"**：AutoResearchClaw（#6，184 upvotes）系统化反思了 AI Scientist v2 的局限，提出多智能体辩论 + 自愈执行 + 跨 run 经验积累。
-
-下文按主题分组，先论文总览表，再分主题详解，最后是 4 篇 deep dive + 趋势分析。
-
----
-
-## 论文总览表（精选 25 篇）
-
-| # | Paper | 主题 | Upvotes | 一句话 |
-|---|------|------|---------|--------|
-| 1 | [CiteVQA](https://huggingface.co/papers/2605.12882) | Doc-VQA / 可信归因 | 269 | 揭示 MLLM 普遍存在 "Attribution Hallucination"：答对但引错；Gemini-3.1-Pro 在 SAA 上仅 76.0 |
-| 2 | [Code as Agent Harness](https://huggingface.co/papers/2605.18747) | Agent / Survey | 209 | 把"代码"统一成 agent 的执行底座，三层框架（接口 / 机制 / 多智能体）+ 100+ 工作梳理 |
-| 3 | [DelTA](https://huggingface.co/papers/2605.21467) | RLVR / Token CA | 204 | 把 RLVR 看成"线性判别器"；剔除高频共享 token 后 Qwen3-8B-Base 上提升 3.26 分 |
-| 4 | [Anti-Self-Distillation](https://huggingface.co/papers/2605.11609) | Reasoning RL | 193 | 用 PMI 取代 on-policy self-distillation，抑制"自我塌缩" |
-| 5 | [SkillOpt](https://huggingface.co/papers/2605.23904) | Agent Skill | 186 | 把 skill 进化做成"深度学习优化器"：metric-driven、可回滚 |
-| 6 | [AutoResearchClaw](https://huggingface.co/papers/2605.20025) | Auto-Research | 184 | 多 agent 辩论 + Pivot/Refine 自愈执行；ARC-Bench 上比 AI Scientist v2 高 54.7% |
-| 7 | [TransitLM](https://huggingface.co/papers/2605.22355) | Routing / Dataset | 175 | 跳过地图基建，让 LLM 直接出公交线路；首个大规模无地图 Transit 数据 |
-| 8 | [Perception or Prejudice](https://huggingface.co/papers/2605.22109) | MLLM / Bias | 169 | MLLM 在性格判断上停留在"刻板印象"层：第一印象偏差 |
-| 9 | [When Vision Speaks for Sound](https://huggingface.co/papers/2605.16403) | Audio-Visual | 149 | Video-MLLM 的"音频理解"其实多是视觉幻觉，新基准 VS4S |
-| 10 | [Video2GUI](https://huggingface.co/papers/2605.14747) | GUI Agent | 144 | 用录屏视频反向合成大规模 GUI 交互轨迹，做通用 GUI agent 预训练 |
-| 11 | [PhysBrain 1.0](https://huggingface.co/papers/2605.15298) | VLA / Robot | 143 | 把视频转成"物理理解"语料，补充 VLA 模型缺乏的物理先验 |
-| 12 | [Mega-ASR](https://huggingface.co/papers/2605.19833) | Speech | 131 | 大规模真实声学仿真，突破 in-the-wild ASR 的"声学鲁棒瓶颈" |
-| 13 | [DVAO](https://huggingface.co/papers/2605.25604) | Multi-reward RL | 128 | 动态方差自适应 advantage：在 GRPO 上做多奖励融合 |
-| 14 | [SkillsVote](https://huggingface.co/papers/2605.18401) | Agent Skill | 126 | 全生命周期 skill 治理（采集 → 推荐 → 演化）：把 skill 当成可治理资源 |
-| 15 | [MMSkills](https://huggingface.co/papers/2605.13527) | Multimodal Skill | 118 | 多模态 skill 体系：不仅是 prompt，而是 prompt + code + 学到的策略 |
-| 16 | [LongLive-2.0](https://huggingface.co/papers/2605.18739) | Video Gen / Infra | 111 | NVFP4 全栈并行 infra，长视频训练 / 推理同时加速且省显存 |
-| 17 | [LocateAnything](https://huggingface.co/papers/2605.27365) | Grounding | 108 | 并行 box 解码替代逐 token 坐标生成，显著加速 grounding |
-| 18 | [π-Bench](https://huggingface.co/papers/2605.14678) | Personal Assistant | 102 | 评估 proactive personal assistant 在长流程任务上的表现 |
-| 19 | [Lens](https://huggingface.co/papers/2605.21573) | T2I 基础模型 | 101 | 3.8B 参数 T2I 在多 benchmark 超过 6B+ 模型，重新讨论训练效率 |
-| 20 | [Full Attention Strikes Back](https://huggingface.co/papers/2605.16928) | Long Context | 93 | 仅用 100 步训练把 full attention 转成 sparse，对长上下文推理几乎无损 |
-| 21 | [HRM-Text](https://huggingface.co/papers/2605.20613) | Pretraining | 88 | 跳出"暴力 scaling"：受生物启发的高效预训练范式 |
-| 22 | [OpenComputer](https://huggingface.co/papers/2605.19769) | Computer-Use | 81 | Verifier-grounded 软件世界，给 computer-use agent 提供可验证训练环境 |
-| 23 | [AI for Auto-Research](https://huggingface.co/papers/2605.18661) | Auto-Research | 67 | 自动科研路线图 + 用户指南：$15 一篇论文不再是科幻 |
-| 24 | [OSCAR](https://huggingface.co/papers/2605.17757) | KV Cache 量化 | 63 | INT2 KV-cache 量化新方法，spectral covariance-aware rotation |
-| 25 | [SciAtlas](https://huggingface.co/papers/2605.22878) | Auto-Research | 55 | 大规模科研知识图谱，给 agentic research 提供结构化背景 |
-
----
-
-## 主题一 · Agent Harness & Skill 体系
-
-这两周关于 agent 的一个明确信号：**社区开始把"agent loop"工程化为一个独立学科**。Anthropic 此前在 blog 里提到的 "harness engineering" 概念被多个团队系统化。
-
-### Code as Agent Harness（#2，UIUC + Meta + Stanford，60+ 页综述）
-
-把 LLM agent 看成 "model + harness" 的二元系统：harness 负责 tool 派发、资源分配、消息路由、状态保持。这篇综述把 **代码** 提到中心位置 —— 不只是 agent 输出的产物，而是 agent **推理 / 行动 / 环境建模** 的统一底座。
-
-三层框架：
-1. **Harness Interface**: code for reasoning（PAL, Chain-of-Code）/ code for acting（Voyager, RoboCodex）/ code for environment modeling（WorldCoder, SWE-bench）。
-2. **Harness Mechanisms**: planning（CodePlan, MapCoder）/ memory（CodeMem, RepoCoder）/ tool use / feedback-driven control。
-3. **Scaling the Harness**: 多 agent 协作（AutoGen, MetaGPT），repository / tests / traces 作为共享底座。
-
-> 详见 deep dive。
-
-### SkillOpt（#5）+ SkillsVote（#14）+ MMSkills（#15）
-
-同一周三篇 "skill" 主题论文，分别从三个角度切入：
-- **SkillOpt** ([2605.23904](https://huggingface.co/papers/2605.23904))：把 skill 进化做成"深度学习优化器"风格的可观测、可回滚过程。当前 skill 大多是手写、一次性生成或松散迭代，没有任何"梯度信号"。SkillOpt 给每个 skill 引入 metric + 受控更新策略。
-- **SkillsVote** ([2605.18401](https://huggingface.co/papers/2605.18401))：从 long-horizon agent trace 中**采集**经验 → **推荐**给新任务 → 通过反馈信号**演化**。把 skill 视为有版本、有质量、有 owner 的可治理资源。
-- **MMSkills** ([2605.13527](https://huggingface.co/papers/2605.13527))：扩展到多模态视觉 agent。强调一个 skill 不只是 prompt 文本，而是 (prompt, code, 学到的视觉策略) 的三元组。
-
-> **观察**：三篇都在显式批评目前 skill 的"prompt + bash"形态过于扁平，开始引入"训练 / 治理 / 评测"三元组。这也回应了 Anthropic Claude Code 的 [SKILL.md](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) 设计：不是要写更多 markdown 文档，而是要把 skill 当成软件工件来管理。
-
-### AI for Auto-Research（#23）
-
-声称当前最便宜的全自动论文生成已降到 **$15/篇**。这篇是路线图 + 实操指南，配合 AutoResearchClaw、SciAtlas 一起读，可以拼出"2026 年中自动科研栈"的样子。
-
----
-
-## 主题二 · RLVR 显微镜：从"堆训练"到"看更新"
-
-RLVR（Reinforcement Learning from Verifiable Rewards）作为 GRPO/DAPO 的统一称呼，本周出现多篇**机制层**论文，研究"RLVR 到底在更新什么"。
-
-### DelTA（#3，RUC + 蚂蚁国际，204 upvotes）
-
-提出"RLVR = 隐式线性判别器"的视角：policy gradient 的更新方向就是在 token-gradient 空间里的一个判别器，决定哪些 token 概率被推高、哪些被压低。
-
-发现的问题：标准 RLVR 通过对正负 advantage response 的 token 梯度做平均，构造正负中心。但**高频共享 token**（如格式化 token "Let's", "##", "Therefore"）在两边都频繁出现 → 把两个中心同时拉向同一方向 → **稀疏的有判别力的方向被淹没**。
-
-DelTA 给每个 token 一个"判别度"系数：在自归一化 RLVR surrogate 上重新加权，让正负中心更对比。
-
-结果（7 个数学 benchmark）：
-- Qwen3-8B-Base: +3.26 平均分
-- Qwen3-14B-Base: +2.62 平均分
-- 在 code generation、out-of-domain 上同样泛化。
-
-> 详见 deep dive。
-
-### Anti-Self-Distillation（#4，193 upvotes）
-
-挑战 "on-policy self-distillation"（OPD）作为 reasoning RL 的主流后训练方法。OPD 让模型向自己的 privileged-context（含 ground-truth）版本对齐，但作者证明这会导致"自我塌缩"：模型学不到新东西，只是把已有 mode 强化。
-
-提出基于 **Pointwise Mutual Information (PMI)** 的替代信号，避免塌缩同时保留长 CoT 的推理结构。
-
-### DVAO（#13）+ Minimal RLVR（#51）+ Learning to Foresee（#39）
-
-- **DVAO**（[2605.25604](https://huggingface.co/papers/2605.25604)）：在多奖励场景下，标准 GRPO advantage 估计方差爆炸。DVAO 做动态方差自适应，让多奖励融合更稳定。
-- **Minimal RLVR**（[2605.21468](https://huggingface.co/papers/2605.21468)）：发现只用 **rank-1 trajectory** 也能训出有效 RLVR，揭示参数空间几何结构出乎意料地低维。
-- **Learning to Foresee**（[2605.11739](https://huggingface.co/papers/2605.11739)）：on-policy distillation 的"提效"不是因为更密的监督信号，而是因为隐式的"前瞻"机制。
-
-> **趋势**：RLVR 论文从"我提一个新 trick"变成"我用显微镜看 GRPO 在做什么"。这个转折让人想起 Adam 出来后那两年关于 second moment estimator 的拆解工作。
-
-### GoLongRL + ACC + Process Rewards（长上下文 RL 三件套）
-
-- **GoLongRL** ([2605.19577](https://huggingface.co/papers/2605.19577))：能力导向的长上下文 RLVR，多任务对齐。
-- **ACC** ([2605.21850](https://huggingface.co/papers/2605.21850))：把 agent trajectory 编译成长上下文训练数据，避开人工长文档策划。
-- **Process Rewards with Learned Reliability** ([2605.15529](https://huggingface.co/papers/2605.15529))：PRM 输出不止 "step 是否正确"，还输出 "这个判断的可信度"，下游可以选择性地相信。
-
----
-
-## 主题三 · 可信归因 & MLLM 故障模式
-
-之前 MLLM 评测主要看"答对率"。这两周三篇高赞论文集体提出：**答对率掩盖了系统性的归因 / 感知错误**。
-
-### CiteVQA（#1，269 upvotes，本周第一）
-
-核心论点：Doc-VQA 评测只看最终答案，掩盖了一种关键失败模式 —— **答对但归因错** ("Attribution Hallucination")。在金融、法律、医疗等高风险领域不可接受。
-
-CiteVQA 强制要求模型同时输出**element-level bounding-box 引用**，并提出 **Strict Attributed Accuracy (SAA)**：只有"答对 + 引对"才得分。
-
-20 个 MLLM 的审计结果令人意外：
-- **Gemini-3.1-Pro-Preview SAA = 76.0**（最强）
-- 最强开源 MLLM (Qwen3-VL-235B-A22B) **SAA = 22.5**
-- 开源小模型 (<10B) SAA 低于 **10.0**
-
-> 详见 deep dive。
-
-### When Vision Speaks for Sound（#9）
-
-提出 video-MLLM 的"音频理解"经常是**视觉假象**：模型不真的听音频，而是从画面推测声音特征。比如看到狗就说"听到吠声"，无论实际音轨内容。
-
-新基准 VS4S 系统验证这一点：模型在保留音频但替换视频的 controlled 设置下表现急剧下降。
-
-### Perception or Prejudice（#8）
-
-测试 MLLM 对人物**性格**的判断：现有 benchmark 只评数值打分。作者构造了开放式生成题，发现 MLLM 输出几乎完全停留在"第一印象 + 刻板印象"：穿西装就是"专业可靠"，纹身就是"叛逆"。模型缺乏"超越视觉表象"的能力。
-
-> **共同信号**：以前我们说 hallucination 是"模型瞎编"。这两周的论文把 hallucination 进一步细分：**归因幻觉**（CiteVQA）、**模态幻觉**（VS4S）、**判断幻觉**（Perception or Prejudice）。每一种都需要新的 benchmark 来揭露。
-
----
-
-## 主题四 · Auto-Research / 自动科研
-
-5 月初 OpenAI、Sakana AI 都在推自动科研，5 月中下旬学界给出了**多篇系统化反思**。
-
-### AutoResearchClaw（#6，184 upvotes）
-
-UNC + UCSC + CMU + 多机构联合。批评 AI Scientist v2 等系统的三个共同短板：
-1. **Hypothesis 生成单一 agent**：自我评估自我假设，缺乏对抗。
-2. **执行失败即终止**：丢失中间产物。
-3. **Run 之间无记忆**：每次从零开始。
-
-AutoResearchClaw 五大机制：
-1. **Multi-agent debate**：Innovator + Pragmatist + Contrarian (假设阶段) / Optimist + Skeptic + Methodologist (结果阶段)。
-2. **Self-healing 执行**：Pivot/Refine 循环，将失败转化为信息。
-3. **Verifiable result reporting**：所有数字必须挂在 numeric registry 上；引用走 4 层验证（DOI → OpenAlex → arXiv → Semantic Scholar）。
-4. **HITL 协作**：7 种干预模式 + SmartPause 不确定性触发。
-5. **Cross-run evolution**：跨 run 的经验积累，半衰期 30 天的时间衰减权重。
-
-ARC-Bench (25 topic) 上比 AI Scientist v2 高 **54.7%**。
-
-> 详见 deep dive。
-
-### SciAtlas（#25）+ Forecasting Scientific Progress（#56）
-
-- **SciAtlas** ([2605.22878](https://huggingface.co/papers/2605.22878))：把分散的论文 / dataset / model 编织成大规模科研知识图谱，给 agentic research 提供结构化背景。
-- **Forecasting Scientific Progress** ([2605.22681](https://huggingface.co/papers/2605.22681))：能否用 AI 预测科学进展？提出时间分组的评估，发现现有模型只能预测短期趋势，长期突破依然不可预测。
-
----
-
-## 主题五 · GUI / Computer-Use Agent
-
-| 论文 | 一句话 |
-|------|--------|
-| **Video2GUI** ([2605.14747](https://huggingface.co/papers/2605.14747)) | 从录屏视频反向合成 GUI 交互轨迹 → 大规模通用 GUI agent 预训练数据 |
-| **OpenComputer** ([2605.19769](https://huggingface.co/papers/2605.19769)) | Verifier-grounded 软件世界，给 computer-use agent 提供可验证 RL 环境 |
-| **MobileGym** ([2605.26114](https://huggingface.co/papers/2605.26114)) | 浏览器内的轻量化 mobile GUI 仿真，可大规模并行 |
-| **π-Bench** ([2605.14678](https://huggingface.co/papers/2605.14678)) | 评估 proactive personal assistant 在长流程任务的表现 |
-| **Macaron-A2UI** ([2605.24830](https://huggingface.co/papers/2605.24830)) | Personal agent 的 generative UI 生成模型 |
-
-> **重要趋势**：Computer-use 训练数据从"人工标注"转向**"录屏 → 合成轨迹 + 可验证仿真器"**。Video2GUI + OpenComputer + MobileGym 这条线很可能是接下来 6 个月 GUI agent 训练的主线 —— 理由是它们解决了**数据量级**和**奖励信号**两个最大瓶颈。
-
----
-
-## 主题六 · 视频生成 & 世界模型
-
-| 论文 | 一句话 |
-|------|--------|
-| **LongLive-2.0** ([2605.18739](https://huggingface.co/papers/2605.18739)) | NVFP4 全栈并行 infra，长视频训练 / 推理同时加速且省显存 |
-| **Gamma-World** ([2605.28816](https://huggingface.co/papers/2605.28816)) | Generative 多 agent 世界建模，超越双玩家场景 |
-| **WBench** ([2605.25874](https://huggingface.co/papers/2605.25874)) | Interactive video world model 的多轮评估 benchmark |
-| **EvalVerse** ([2605.23271](https://huggingface.co/papers/2605.23271)) | 专业级电影视频生成的 pipeline-aware 评测 |
-| **Enhancing Train-Free Infinite-Frame Generation** ([2605.18233](https://huggingface.co/papers/2605.18233)) | 不训练就能让 video model 出连贯长视频 |
-| **WorldKV** ([2605.22718](https://huggingface.co/papers/2605.22718)) | World retrieval + KV 压缩，让 autoregressive video 维持持久世界状态 |
-| **PhysX-Omni** ([2605.21572](https://huggingface.co/papers/2605.21572)) | 统一刚体 / 软体 / 关节体的 simulation-ready 3D 生成 |
-
----
-
-## 主题七 · 长上下文 & 推理效率
-
-| 论文 | 一句话 |
-|------|--------|
-| **Full Attention Strikes Back** ([2605.16928](https://huggingface.co/papers/2605.16928)) | 把 full attention 在 100 训练步内迁移成 sparse，几乎无损 |
-| **OSCAR** ([2605.17757](https://huggingface.co/papers/2605.17757)) | INT2 KV-cache 量化：spectral covariance-aware rotation |
-| **OScaR** ([2605.19660](https://huggingface.co/papers/2605.19660)) | 极致 KV-cache 量化的"奥卡姆剃刀" |
-| **HRM-Text** ([2605.20613](https://huggingface.co/papers/2605.20613)) | 跳出"暴力 scaling"：受生物启发的高效预训练 |
-| **Lens** ([2605.21573](https://huggingface.co/papers/2605.21573)) | 3.8B T2I 在多 benchmark 超过 6B+ 模型 |
-
----
-
-## Deep Dive 1 · CiteVQA：MLLM 的"答对引错"系统性故障
-
-> **Paper**: [2605.12882](https://huggingface.co/papers/2605.12882) (Peking U + Shanghai AI Lab)
-> **代码**: <https://github.com/opendatalab/CiteVQA>
-
-### 问题：Doc-VQA 评测的隐形漏洞
-
-现有 Doc-VQA benchmark（DocVQA, MP-DocVQA, MMLongBench-Doc, SlideVQA, ViDoRe V3）几乎都在做一件事：**只看最终答案对不对**，最多在 page 级别给一个粗粒度引用。
-
-后果：模型可能凭"训练时的背景知识"猜对答案，但 **grounding 在错误的文档区域**。在法律 / 金融 / 医疗等高风险场景，这种"伪忠实"行为不可接受 —— 答错可以查证，引错很难被人工审计发现。
-
-![CiteVQA Overview](2026-05-28-hf-daily-papers-may16-28/2605.12882-fig1.png)
-
-*Figure 1: CiteVQA 设计目标。(a) 任务示例：模型必须同时给出答案 + element-level bounding box，两者都对才算 SAA 通过。(b) 数据集：711 PDF / 平均 40.6 页 / 7 个领域 / 双语。(c) 关键发现：所有模型在 Question Accuracy 上都还行，但 SAA 暴跌 —— 这就是 "Attribution Hallucination"。*
-
-### 数据集构造：自动化 + 专家校验
-
-CiteVQA 包含 **1,897 个问题 / 711 个 PDF / 平均 40.6 页 / 双语 (中英) / 7 个领域**。手工标注完全不可行（41 页 × 1897 题），所以作者设计了 4 阶段自动 pipeline：
-
-![CiteVQA Pipeline](2026-05-28-hf-daily-papers-may16-28/2605.12882-fig2.png)
-
-*Figure 2: CiteVQA 自动标注 pipeline。Multi-doc Linking 做语义聚合 → Evidence Package Extraction 用 agent 把分散的 MinerU 解析结果连成 evidence chain → 真实 QA 蒸馏成模板 → MLLM 验证 + masking ablation 确定 "Crucial Evidence"（即 mask 掉这个区域后模型答不出来）。*
-
-关键 idea：**Evidence Crucialness via Masking Ablation** —— 一个候选证据是否"关键"，通过 mask 它再让 MLLM 重新作答来验证。如果 mask 掉答案就错，这就是 Crucial Evidence。这套 ablation 让自动标注的 ground-truth 比人工选 BBox 更接近"模型实际可用的证据"。
-
-### 评测指标：Strict Attributed Accuracy (SAA)
-
-四个层次的 Traceability Metrics：
-- **Recall (Rec.)**：召回率，模型引用是否覆盖了 ground-truth evidence。
-- **Relevance (Rel.)**：相关度，引用的区域和答案逻辑对齐。
-- **Answer (Ans.)**：纯文本答案正确率（传统 Doc-VQA 指标）。
-- **SAA**：**只有 Answer 正确 AND Citation 正确才得分**。
-
-### 主要结果
-
-20 个 MLLM 的审计揭示了惊人的"答对引错"分裂：
-
-![SAA vs Question Accuracy](2026-05-28-hf-daily-papers-may16-28/2605.12882-fig3.png)
-
-*Figure 3: 详细评测结果。注意大部分模型的 Ans. 列都在 70-87 区间（说话还挺像那么回事），但 SAA 列暴跌到 20-50。开源模型尤其严重：Qwen3.6-Plus Ans=85.9 / SAA=17.5，差距 68.4 分。*
-
-| Model | Overall Ans. | Overall SAA | Gap |
-|-------|--------------|-------------|-----|
-| Gemini-3.1-Pro-Preview | 86.1 | **76.0** | 10.1 |
-| Gemini-3-Flash-Preview | 84.5 | 65.4 | 19.1 |
+> 本份覆盖 2026-05-16 至 05-28 进入 Hugging Face Daily Papers 的论文，精选 25 篇，精读 4 篇：CiteVQA、Code as Agent Harness、DelTA、AutoResearchClaw。
+
+## 今天看什么
+
+- **文档问答只看答案对不对，会掩盖「引用的出处是错的」。** [CiteVQA](https://huggingface.co/papers/2605.12882)（269▲，本期第一）要求模型同时框出证据位置，只有答案和出处都对才得分。最强的 Gemini-3.1-Pro 得 76.0，最强开源模型 Qwen3-VL-235B 只有 22.5，10B 以下开源模型不到 10。**做 RAG 和金融文档的最值得读。**
+- **agent 外面那层「harness」被写成了一门学科。** [Code as Agent Harness](https://huggingface.co/papers/2605.18747)（209▲）把代码当作 agent 推理、行动、记忆和多 agent 协作的共同底座，并指出「agent 自己写出来的临时代码」是最被忽视的一层。
+- **RLVR 的更新其实是一个线性判别器。** [DelTA](https://huggingface.co/papers/2605.21467)（204▲）发现格式词、连接词这类高频共享 token 稀释了训练信号，给 token 重新加权后，Qwen3-8B 数学平均分从 25.14 涨到 28.40。
+- **自动科研系统：人在几个关键点介入最好。** [AutoResearchClaw](https://huggingface.co/papers/2605.20025)（184▲）在自家基准上比 AI Scientist v2 高 54.7%；7 种人机协作模式里，只在 6 个关键点介入的 CoPilot 模式最好。
+- **GUI agent 的训练数据开始不靠人工标注。** Video2GUI（录屏合成轨迹）、OpenComputer（可验证的软件环境）、MobileGym（浏览器里的手机仿真）同期出现。
+
+## 论文总览（精选 25 篇）
+
+| # | 论文 | 一句话 | ▲ |
+|---|---|---|---|
+| 1 | [CiteVQA](https://huggingface.co/papers/2605.12882) | 文档问答「答对但引错」；最强 Gemini-3.1-Pro 严格分 76.0 | 269 |
+| 2 | [Code as Agent Harness](https://huggingface.co/papers/2605.18747) | 把代码当 agent 的执行底座，三层框架梳理 100 多项工作 | 209 |
+| 3 | [DelTA](https://huggingface.co/papers/2605.21467) | RLVR 是隐式线性判别器；压低共享 token 后 Qwen3-8B +3.26 分 | 204 |
+| 4 | [Anti-Self-Distillation](https://huggingface.co/papers/2605.11609) | 用 PMI 信号替代在线自蒸馏，避免「自我塌缩」 | 193 |
+| 5 | [SkillOpt](https://huggingface.co/papers/2605.23904) | 像深度学习优化器那样迭代技能文档，按指标更新、可回滚 | 186 |
+| 6 | [AutoResearchClaw](https://huggingface.co/papers/2605.20025) | 多 agent 辩论 + 失败自愈的自动科研，比 AI Scientist v2 高 54.7% | 184 |
+| 7 | [TransitLM](https://huggingface.co/papers/2605.22355) | 不依赖地图基础设施，让 LLM 直接给出公交线路 | 175 |
+| 8 | [Perception or Prejudice](https://huggingface.co/papers/2605.22109) | 多模态模型判断人物性格时停留在第一印象和刻板印象 | 169 |
+| 9 | [When Vision Speaks for Sound](https://huggingface.co/papers/2605.16403) | 视频大模型的「听懂音频」多半是看画面猜的 | 149 |
+| 10 | [Video2GUI](https://huggingface.co/papers/2605.14747) | 用录屏视频反向合成大规模 GUI 操作轨迹 | 144 |
+| 11 | [PhysBrain 1.0](https://huggingface.co/papers/2605.15298) | 把视频转成物理理解语料，补 VLA 模型的物理先验 | 143 |
+| 12 | [Mega-ASR](https://huggingface.co/papers/2605.19833) | 大规模真实声学仿真，提升真实场景语音识别的鲁棒性 | 131 |
+| 13 | [DVAO](https://huggingface.co/papers/2605.25604) | 多奖励 GRPO 里做动态方差自适应的 advantage | 128 |
+| 14 | [SkillsVote](https://huggingface.co/papers/2605.18401) | 技能的采集、推荐、演化全生命周期治理 | 126 |
+| 15 | [MMSkills](https://huggingface.co/papers/2605.13527) | 多模态技能 = 提示词 + 代码 + 学到的视觉策略 | 118 |
+| 16 | [LongLive-2.0](https://huggingface.co/papers/2605.18739) | NVFP4 全栈并行，长视频训练和推理都更快、更省显存 | 111 |
+| 17 | [LocateAnything](https://huggingface.co/papers/2605.27365) | 并行解码边框，代替逐 token 生成坐标 | 108 |
+| 18 | [π-Bench](https://huggingface.co/papers/2605.14678) | 评测主动型个人助理在长流程任务上的表现 | 102 |
+| 19 | [Lens](https://huggingface.co/papers/2605.21573) | 3.8B 文生图模型在多个基准上超过 6B 以上的模型 | 101 |
+| 20 | [Full Attention Strikes Back](https://huggingface.co/papers/2605.16928) | 约 100 步训练把全注意力转成稀疏注意力，长上下文几乎无损 | 93 |
+| 21 | [HRM-Text](https://huggingface.co/papers/2605.20613) | 受生物启发的高效预训练，不靠堆规模 | 88 |
+| 22 | [OpenComputer](https://huggingface.co/papers/2605.19769) | 带验证器的软件世界，给电脑操作 agent 做可验证训练环境 | 81 |
+| 23 | [AI for Auto-Research](https://huggingface.co/papers/2605.18661) | 自动科研路线图和使用指南，称全自动一篇论文约 15 美元 | 67 |
+| 24 | [OSCAR](https://huggingface.co/papers/2605.17757) | INT2 精度的 KV 缓存量化，按谱协方差做旋转 | 63 |
+| 25 | [SciAtlas](https://huggingface.co/papers/2605.22878) | 大规模科研知识图谱，给研究型 agent 提供结构化背景 | 55 |
+
+## 精读 1：多模态模型「答对但引错」（CiteVQA，北京大学 / 上海人工智能实验室，269▲）
+
+**一句话**：CiteVQA 要求模型回答文档问题时同时框出证据所在的区域，用「答案和引用都对才得分」的严格指标审计了 20 个多模态大模型，发现几乎所有模型都大量「答对但引错」。
+
+**它要解决什么问题**：现有文档问答基准（DocVQA、MP-DocVQA、MMLongBench-Doc、SlideVQA、ViDoRe V3）基本只看最终答案，最多给一个页级的粗略引用。模型可能凭训练时的背景知识猜对答案，但实际依据的是文档里错误的区域。在法律、金融、医疗场景，答错还能被查出来，引错却很难被人工审计发现。作者把这叫做「归因幻觉」（Attribution Hallucination）。代码：<https://github.com/opendatalab/CiteVQA>
+
+![图 1：CiteVQA 的设计](2026-05-28-hf-daily-papers-may16-28/2605.12882-fig1.png)
+*这张图看什么：(a) 任务要求同时给出答案和元素级的边框；(b) 数据集规模：711 份 PDF、平均 40.6 页、7 个领域、中英双语；(c) 所有模型的答案准确率都还可以，但严格分大幅下滑，差距就是归因幻觉（来源：arXiv 2605.12882 Fig. 1）。*
+
+**怎么做的**：
+
+1. **数据集**：1,897 个问题、711 份 PDF（平均 40.6 页）、中英双语、7 个领域。人工给 41 页长文档逐题标边框不现实，所以作者设计了 4 步自动流水线。
+2. **自动标注**：先把多份文档按语义关联起来；再用 agent 把 MinerU 解析出来的零散片段连成证据链；把真实问答提炼成模板；最后用多模态模型验证。
+3. **「关键证据」怎么判定**：把某个候选区域遮掉，让模型重新作答。遮掉后答不出来，它就是关键证据。这比人工选框更接近「模型真正用得上的证据」。
+4. **指标**：召回（引用是否覆盖了真实证据）、相关度（引用区域和答案逻辑是否对得上）、答案准确率（传统指标），以及最终的 **SAA（Strict Attributed Accuracy，严格归因准确率）**：答案对且引用对才得分。
+
+![图 2：自动标注流水线](2026-05-28-hf-daily-papers-may16-28/2605.12882-fig2.png)
+*这张图看什么：从左到右是多文档关联、证据包抽取、问答模板化、遮挡验证四步，最后一步决定哪些区域算「关键证据」（来源：arXiv 2605.12882 Fig. 2）。*
+
+**结果**：
+
+| 模型 | 答案准确率 | 严格分 SAA | 差距 |
+|---|---|---|---|
+| Gemini-3.1-Pro-Preview | 86.1 | 76.0 | 10.1 |
 | GPT-5.4 | 87.1 | 59.0 | 28.1 |
-| Gemini-2.5-Pro | 82.2 | 47.0 | 35.2 |
-| Seed2.0-Pro | 81.3 | 44.1 | 37.2 |
-| Qwen3-VL-235B-A22B | 72.3 | 22.5 | 49.8 |
-| Qwen3-VL-32B | 72.3 | 17.3 | 55.0 |
-| Qwen3.6-Plus | 85.9 | **17.5** | 68.4 |
-| GLM-5V-Turbo | 49.6 | 12.8 | 36.8 |
+| Qwen3-VL-235B-A22B（最强开源） | 72.3 | 22.5 | 49.8 |
+| Qwen3.6-Plus | 85.9 | 17.5 | 68.4 |
 | Gemma-4-26B-A4B | 48.4 | 6.2 | 42.2 |
 
-**几个关键发现**：
+大部分模型答案准确率在 70–87 之间，看起来不错，但严格分掉到 20–50。GPT-5.4 答案准确率最高，严格分却输给 Gemini-3.1-Pro 17 分，Gemini 系列在引用对齐上明显更强。Qwen3.6-Plus 是最极端的例子：答案 85.9 分，严格分只有 17.5。10B 以下的开源模型严格分都不到 10。需要从多处分散证据综合作答的题目，所有模型都更差。
 
-1. **闭源 ≫ 开源**：最强闭源 SAA = 76.0，最强开源 SAA = 22.5，差距巨大。
-2. **GPT vs Gemini**：GPT-5.4 在 Ans. 上最高（87.1），但 SAA 输给 Gemini-3.1（59.0 vs 76.0）。Gemini 系列的 native citation alignment 显著更强。
-3. **小模型不能用**：所有 <10B 开源模型 SAA <10，意味着在金融 / 法律场景几乎不能信任。
-4. **N-Gold 场景最难**：当一个问题需要多个分散证据时（Multi-doc N-Gold），所有模型 SAA 都进一步下降。
+![图 3：20 个模型的详细评测结果](2026-05-28-hf-daily-papers-may16-28/2605.12882-fig3.png)
+*这张图看什么：对比每一行的 Ans. 列和 SAA 列，两列之间的落差就是「答对但引错」的比例（来源：arXiv 2605.12882 Fig. 3）。*
 
-### 启示
+完整结果表里还有 Gemini-3-Flash-Preview（84.5 / 65.4）、Gemini-2.5-Pro（82.2 / 47.0）、Seed2.0-Pro（81.3 / 44.1）、Qwen3-VL-32B（72.3 / 17.3）、GLM-5V-Turbo（49.6 / 12.8）。
 
-- 之前 Anthropic Claude Code 的 [文档检索 Skill 设计](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) 强调"文档引用必须可验证"。CiteVQA 给这个直觉提供了量化证据。
-- RAG 工程师应该把 SAA 加入评测指标。一个 RAG 系统在 Ans. 上 90 分可能在 SAA 上只有 30 分。
-- 对国内开源 MLLM（Qwen-VL, GLM-V）来说，这是一个明确的能力缺口。
+**要打折扣的地方**：
 
----
+- 「关键证据」由多模态模型遮挡验证得出，标注本身依赖模型，可能偏向某些模型的看法。
+- 只覆盖 7 个领域的 PDF，扫描件、手写件等更难的情形没有单独报告。
 
-## Deep Dive 2 · Code as Agent Harness：把 agent loop 写成系统学科
+**对我们有什么用**：做 RAG 和金融文档问答时，应该把「引用是否正确」加进评测。一个 RAG 系统答案准确率 90 分，引用严格分可能只有 30。Anthropic 的 [Agent Skills 文章](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) 强调文档引用必须可验证，CiteVQA 给了这个直觉一个量化证据。对国产开源多模态模型（Qwen-VL、GLM-V）来说，这是很明确的能力缺口。
 
-> **Paper**: [2605.18747](https://huggingface.co/papers/2605.18747) (UIUC + Meta + Stanford，60+ 页 survey)
-> **Github**: <https://github.com/YennNing/Awesome-Code-as-Agent-Harness-Papers>
+## 精读 2：把 agent 外面那层软件写成一门学科（Code as Agent Harness，UIUC / Meta / 斯坦福，209▲）
 
-### 核心论点：从"代码生成"到"代码作为执行底座"
+**一句话**：这篇 60 多页的综述把 LLM agent 看成「模型 + harness」两部分（harness 负责派发工具、分配资源、路由消息、保持状态），并把代码放在中心：代码不只是 agent 的产出，而是它推理、行动、建模环境和多 agent 协作的共同底座。论文列表：<https://github.com/YennNing/Awesome-Code-as-Agent-Harness-Papers>
 
-主流的 LLM × code 研究分两类：
-1. **Code as output**：HumanEval / SWE-bench 这类，把代码当成模型最终产物。
-2. **Code as scaffold**：PAL / Voyager / Code-as-Policies，把代码当成 agent 行动的**载体**。
+**它要解决什么问题**：LLM 和代码的研究过去分两类。一类把代码当输出（HumanEval、SWE-bench）；一类把代码当行动的载体（PAL、Voyager、Code-as-Policies）。作者提出第三个层次：代码是 agent「推理 → 行动 → 保持状态 → 多 agent 协作」的统一底座。同时，各家 agent 框架各说各话，缺少共同词汇。
 
-这篇综述提出第三个层次：**Code as Agent Harness** —— 代码不只是 agent 的输出物或行动接口，而是 agent **推理 → 行动 → 状态保持 → 多 agent 协作** 的统一底座。
+**怎么做的**：三层框架。
 
-![Code as Agent Harness Taxonomy](2026-05-28-hf-daily-papers-may16-28/2605.18747-fig1.png)
+1. **接口层：代码作为接口。** 用于推理（PAL、Chain-of-Code、SatLM：把推理写成程序，交给解释器或符号求解器检查）；用于行动（SayCan、Code-as-Policies、Voyager、RoboCodex：生成的代码就是可执行策略）；用于描述环境（WorldCoder、CWM、Code2World、SWE-bench、AgentBench：用程序状态、代码仓库、执行轨迹表示环境）。
+2. **机制层：代码作为机制。** 规划（CodePlan、MapCoder、CodeTree）；记忆（CodeMem、AutoCoderOver、RepoCoder、MemGovern）；工具使用（ToolCoder、ToolNet）；反馈控制（AgentCoder、AdaCoder、AgentHarness：用静态分析、运行时错误、测试和人类反馈迭代修复）。
+3. **多 agent 编排。** 角色（经理、规划、编码、审查、测试），协作方式（结对编程、修复、辩论、红蓝对抗），拓扑（集中式、分布式、流式，如 AutoGen、MetaGPT、Self-Collaboration）。
 
-*Figure 1: "代码作为 agent harness" 的三层分类。Harness Interface → Harness Mechanisms → Multi-Agent Scaling。每一层都列出 4-8 个研究子方向。*
+![图 4：三层分类法总览](2026-05-28-hf-daily-papers-may16-28/2605.18747-fig1.png)
+*这张图看什么：接口、机制、多 agent 扩展三层，每层下面列出 4–8 个研究方向，全文按这个顺序展开（来源：arXiv 2605.18747 Fig. 1）。*
 
-### 三层框架详解
+![图 5：代码在接口层扮演的三种角色](2026-05-28-hf-daily-papers-may16-28/2605.18747-fig2.png)
+*这张图看什么：左边「代码帮 agent 推理」（交给执行器、求解器检查），中间「代码把意图变成动作」（机器人、GUI、API 调用），右边「代码让环境可检查、可追溯」（仓库、日志、测试轨迹）（来源：arXiv 2605.18747 Fig. 2）。*
 
-#### Layer 1: Harness Interface（代码作为接口）
+**作者最看重的一个区分**：长程 agent 系统由三种东西耦合而成。
 
-- **Code for Reasoning**: PAL, Chain-of-Code, SatLM —— 把推理外化为可执行程序，用解释器 / 符号求解器 / 进程奖励来检查。
-- **Code for Acting**: SayCan, Code-as-Policies, Voyager, RoboCodex —— 生成的代码作为可执行 policy。
-- **Code for Environment**: WorldCoder, CWM, Code2World, SWE-bench, AgentBench —— 用程序状态 / repo / trace 表示环境状态。
+1. 模型自身的能力：推理、感知、规划。
+2. 系统预先提供的 harness 基础设施：工具、API、沙箱、记忆、校验器。这是 OpenAI 和 Anthropic 目前 [harness engineering](https://www.anthropic.com/engineering) 主要研究的对象。
+3. **agent 自己创建的代码产物**：它自己写、执行、观察、修改、保存、共享的代码，比如回归测试、临时工具、DSL 程序、可执行工作流、可复用技能。
 
-![Harness Mechanisms](2026-05-28-hf-daily-papers-may16-28/2605.18747-fig2.png)
+作者认为第 3 类最被忽视、也最重要，Claude Code、Codex 这类系统的威力主要来自这里。
 
-*Figure 2: Harness Mechanisms 的内部组件。Planning + Memory + Tool Use + Feedback Control 四大件支撑长程执行。*
+![图 6：接口层代表工作的时间线](2026-05-28-hf-daily-papers-may16-28/2605.18747-fig3.png)
+*这张图看什么：推理、行动、环境三条线从 2022 年的 PoT、SayCan 一路排到 2026 年的 ReCode、UI-Voyager、Code2World，可以看到这个方向这两年明显加速（来源：arXiv 2605.18747 Fig. 3）。*
 
-#### Layer 2: Harness Mechanisms（代码作为机制）
+![图 7：机制层代表工作的时间线](2026-05-28-hf-daily-papers-may16-28/2605.18747-fig4.png)
+*这张图看什么：规划、记忆、工具、控制、优化五类机制按年份排开；「优化」一行（GEPA、Meta-Harness、AutoHarness）几乎全是 2025–2026 年的新工作，说明自动改进 harness 是最新的方向（来源：arXiv 2605.18747）。*
 
-- **Planning**: CodePlan, MapCoder, CodeTree —— 通过结构化分解 / 搜索 / workflow 编排长程任务。
-- **Memory**: CodeMem, AutoCoderOver, RepoCoder, MemGovern —— 维护工作状态、检索 repo 证据、积累经验。
-- **Tool Use**: ToolCoder, ToolNet —— 把 API / repo / 验证工具暴露给 agent。
-- **Feedback Control**: AgentCoder, AdaCoder, AgentHarness —— 用 static analysis / 运行时错误 / 测试 / 人类反馈做迭代修复。
+**结果**（综述归纳的 6 个开放挑战）：
 
-#### Layer 3: Multi-Agent Orchestration
+| 挑战 | 含义 |
+|---|---|
+| 评估不只看最终成功 | 还要看过程质量、能否恢复、有无副作用 |
+| 反馈不完整时的验证 | 只有部分反馈时怎么判断对错 |
+| 不退步地改进 harness | 迭代 harness 时怎么不引入回归 |
+| 多 agent 共享状态一致 | 多个 agent 同时读写时保持一致 |
+| 安全关键动作的人类监督 / 扩展到多模态环境 | 高风险操作需要人把关；视觉、音频环境如何接入 |
 
-- **Roles**: manager / planner / coder / reviewer / tester
-- **Modes**: 协作编程 / 修复 / 辩论 / 红蓝对抗
-- **Topologies**: 中心化 / 分布式 / 流式协作（AutoGen, MetaGPT, Self-Collaboration）
+**要打折扣的地方**：
 
-![Application Domains](2026-05-28-hf-daily-papers-may16-28/2605.18747-fig3.png)
+- 综述没有新实验，三层框架是作者的组织方式。
+- 「第 3 类最重要」是作者观点，目前还没有评测基准来衡量 agent 自建代码产物的质量。
 
-*Figure 3: 5 个落地领域 —— Coding Assistance（SWE-bench, OpenHands）/ GUI 自动化（Mind2Web, WebArena）/ Embodied / Scientific Discovery（ChemCrow, Biomni）/ Personal & Recommendation。*
+**对我们有什么用**：设计 agent 系统时可以用这套词汇（接口、机制、产物、编排）当检查清单。特别值得做的是第 3 类：让 agent 把自己写的测试、临时工具保存下来并复用，并为它建评测。
 
-### 关键贡献：明确区分 3 类组件
+## 精读 3：RLVR 的更新其实是一个线性判别器（DelTA，中国人民大学 / 蚂蚁国际，204▲）
 
-作者认为长程 agentic 系统由三种东西耦合而成：
-1. **Model-internal capabilities**：模型的推理 / 感知 / 规划能力。
-2. **System-provided harness infrastructure**：预定义的 tools / API / sandbox / memory / validators —— 这是 OpenAI 和 Anthropic 当前 [harness engineering](https://www.anthropic.com/engineering) 的主要研究对象。
-3. **Agent-initiated code artifacts**：**agent 自己创建 / 执行 / 观察 / 修订 / 持久化 / 共享**的代码产物，比如 regression test、temporary tools、DSL 程序、可执行 workflow、reusable skills。
+**一句话**：DelTA 证明 RLVR 的序列级更新等价于 token 梯度空间里的一个线性判别器，而高频共享 token 把判别边界拉偏了；给 token 按区分度重新加权后，Qwen3-8B 在 7 个数学基准上平均分从 25.14 涨到 28.40。代码：<https://github.com/RUCBM/DelTA>
 
-第 3 类是**最被忽视、但最重要**的层次。Claude Code、Codex 这些系统的真正威力在 #3，而不是 #1 或 #2。
+**它要解决什么问题**：RLVR（reinforcement learning with verifiable rewards，用可自动判对错的奖励做强化学习）是 GRPO、DAPO 等推理后训练方法的统称。它的监督在回答层面：一个回答只有一个分数（advantage）。但参数更新是逐 token 累积的，两者粒度不匹配。近期工作（Meng 2026、Ma 2026）发现 RLVR 只让少数 token 的概率剧烈变化，大部分 token 几乎不动。那到底是哪些 token 被推高、哪些被压低？由什么决定？
 
-![Open Challenges](2026-05-28-hf-daily-papers-may16-28/2605.18747-fig4.png)
+**怎么做的**：
 
-*Figure 4: 6 个 open challenge。最关键的是 "evaluation beyond final task success"（光看任务通过率不够）和 "regression-free harness improvement"（怎么避免改了 harness 反而退步）。*
+1. **把更新写成判别器。** 对一个问题采样 G 个回答，按 advantage 分成正负两组。标准 RLVR 相当于把两组的 token 梯度加权平均，得到正中心 c⁺ 和负中心 c⁻。一个 token 的概率被推高还是压低，取决于它的梯度更靠近 c⁺ 还是 c⁻。整个更新等价于以 (c⁺ − c⁻) 为边界的线性判别。
+2. **找到问题。** 「Let's」「##」「Therefore」、公式分隔符这类高频 token 在正负回答里都大量出现，它们的梯度把两个中心同时拉向同一个与任务无关的「背景方向」。结果是真正有区分力、但出现得少的推理 token（比如关键的数学操作）被淹没。
+3. **修法。** 给每个 token 估一个区分度系数：梯度方向只在一侧常见、对侧很少的，系数大；两侧都常见的，系数小。在自归一化的 RLVR 目标里用这个系数重新加权，等于重塑了判别边界。实现上只是在 GRPO/DAPO 损失里加一个 token 级乘子，不加网络、不改模型。
 
-### 6 个 open challenges
+![图 8：DelTA 方法示意](2026-05-28-hf-daily-papers-may16-28/2605.21467-fig2.png)
+*这张图看什么：第 1 步收集每个 token 的梯度；第 2 步算出正负两个中心，中间灰色重叠区就是共享特征；第 3 步给靠近本侧中心、远离对侧的 token 高权重，重叠区低权重；第 4 步迭代后，两个中心只由有区分力的 token 决定（来源：arXiv 2605.21467 Fig. 2）。*
 
-1. 评估不只看 final task success（要看过程质量、可恢复性、副作用）。
-2. Verification under incomplete feedback（部分反馈下的正确性）。
-3. Regression-free harness improvement（迭代 harness 时怎么不引入回归）。
-4. Consistent shared state across multiple agents（多 agent 共享状态一致性）。
-5. Human oversight for safety-critical actions。
-6. Multimodal environments 扩展。
+**结果**（7 个数学基准的平均分，包括 AIME24、AIME25、HMMT 等）：
 
-### 启示
+| 模型 | 最强同规模基线 | DelTA |
+|---|---|---|
+| Qwen3-8B-Base | 25.14 | 28.40 |
+| Qwen3-14B-Base | 37.29 | 39.91 |
 
-- **这是 2026 年 agent 工程的"系统观"奠基之作**：把 Claude Code / Codex / OpenHands / Voyager 一类系统统一在一个框架里。
-- 对工程师：之前我们写"agent 框架"时各自为政，这篇综述给出了**共同词汇**（harness interface / mechanism / artifact / orchestration）。
-- 对研究者：第 3 类 "agent-initiated code artifacts" 是当前最薄弱的地方，未来 1-2 年的 agent 论文很可能集中在这里。
+8B 上提升 3.26 分，相当于相对提升约 13%；14B 上提升 2.62 分。在代码生成（HumanEval+、MBPP+、LiveCodeBench）、另一个模型 Olmo3-7B-Base 以及领域外推理任务上也保留了增益。
 
----
+![图 9：训练中的奖励曲线](2026-05-28-hf-daily-papers-may16-28/2605.21467-fig3.png)
+*这张图看什么：前 80 步两者几乎重合，之后 DAPO 的奖励回落到 0.65 左右，DelTA 继续升到接近 0.78（来源：arXiv 2605.21467）。*
 
-## Deep Dive 3 · DelTA：把 RLVR 看成线性判别器
+![图 10：训练中的回答长度](2026-05-28-hf-daily-papers-may16-28/2605.21467-fig4.png)
+*这张图看什么：DAPO 的回答长度在 80 步左右达到约 3800 token 后一路缩短到约 1900，DelTA 则持续增长到 5000 以上，说明它在没有长度奖励的情况下保住了长推理（来源：arXiv 2605.21467）。*
 
-> **Paper**: [2605.21467](https://huggingface.co/papers/2605.21467) (RUC + 蚂蚁国际)
-> **代码**: <https://github.com/RUCBM/DelTA>
+**要打折扣的地方**：
 
-### 核心问题：RLVR 在 token 层到底做了什么
+- 主要结果在 Qwen3 两个规模上，其他模型只验证了 Olmo3-7B。
+- 提升约 3 分，原笔记没有记录方差；论文附录有重复生成的评估，可以去核对显著性。
 
-RLVR (Reinforcement Learning from Verifiable Rewards) 是 GRPO / DAPO 等当前 LLM reasoning 后训练的统一称呼：用 response-level 的可验证奖励（如答案对错）做策略梯度。
+**对我们有什么用**：这是一个几乎零成本的 RLVR 改动（一个 token 级乘子），做推理模型后训练时值得直接试。它也提供了一个看问题的角度：训练信号被格式 token 稀释时，先检查 token 级的梯度分布。
 
-但 **response-level 监督 → token-level 更新**之间存在granularity mismatch：
-- 一个 response 只有一个 scalar advantage。
-- 但 policy update 是按 token 累积的。
+## 精读 4：自动科研系统，从一条直线变成可迭代的循环（AutoResearchClaw，UNC / UCSC / CMU 等，184▲）
 
-近期工作（Meng 2026, Ma 2026）发现 RLVR 诱导了**稀疏 token 分布偏移**：少数 token 概率剧烈变化，大部分几乎不动。
+**一句话**：AutoResearchClaw 用多 agent 辩论、失败自愈、数字和引用核验、7 种人机协作模式、跨运行经验积累五个机制，把自动科研流程从「一次跑到底」改成可迭代的循环；在 ARC-Bench 上严格总分 0.648，比 AI Scientist v2 的 0.419 高 54.7%。
 
-**关键问题**：到底是哪些 token 被推高 / 压低？什么决定了这个隐式选择？
-
-### 核心 insight：RLVR 更新 = 隐式线性判别器
-
-作者证明：sequence-level RLVR 的更新方向，等价于在 token-gradient 向量空间里的一个**线性判别器**。
-
-具体来说：
-- 给定一个 prompt 和 G 个 sampled responses，按 advantage 分成正负两组。
-- 标准 RLVR 通过对两组 response 的 token-gradient 向量做 advantage-weighted 平均，得到正负中心 c⁺ 和 c⁻。
-- 一个候选 token 的概率被推高 / 压低的判定规则是：**它的 token-gradient 向量更靠近 c⁺ 还是 c⁻**。
-- 整个 RLVR update 等价于以 (c⁺ - c⁻) 为决策边界的线性判别。
-
-### 发现的问题：高频共享 token 污染中心
-
-c⁺ 和 c⁻ 的构造存在一个根本缺陷：
-
-**"高频共享 token"（如 "Let's", "##", "Therefore", 数学公式分隔符）在正负 response 中都频繁出现**。它们的 token-gradient 方向会同时拉扯 c⁺ 和 c⁻，把两个中心都推向同一个"任务无关的背景方向"。
-
-后果：
-- c⁺ - c⁻ 的有效区分能力被稀释。
-- 真正稀疏但有判别力的 reasoning token（如关键的数学操作 token）被淹没。
-- 模型学到的更新方向更接近"背景结构"，而不是"区分高 / 低 reward response"。
-
-![Token-gradient distribution](2026-05-28-hf-daily-papers-may16-28/2605.21467-fig2.png)
-
-*Figure 2: Token-gradient 的可视化分析。可以看到正负组的 token gradient 在某些方向高度重叠，这些就是"共享背景"维度，标准 RLVR 给它们和稀疏判别方向一样的权重。*
-
-### DelTA 解法：判别度加权
-
-**Discriminative signal-guided Token Credit Assignment (DelTA)**：
-
-为每个 token 估计一个判别度系数 α_i：
-- α_i 大：这个 token 的 gradient 方向在自己一侧（正 or 负）出现频繁，但对侧很少 → **高判别度**，应该重点学习。
-- α_i 小：在两侧都频繁出现 → **共享背景**，应该弱化。
-
-然后在 self-normalized RLVR surrogate 上重新加权。这等价于**reshape 了诱导出来的 c⁺ - c⁻ 判别器**，让它更聚焦在稀疏 + 判别的方向上。
-
-实现层面非常轻量：只需要在标准 GRPO/DAPO 的损失里加一个 token-level 的判别度乘子，没有额外网络、不改 backbone。
-
-### 实验结果
-
-7 个数学 benchmark（包括 GSM8K, MATH, AIME, AMC, OlympiadBench 等）：
-
-![DelTA Results](2026-05-28-hf-daily-papers-may16-28/2605.21467-fig3.png)
-
-*Figure 3: 训练动态对比。DelTA 在前期就拉开和 baseline 的差距，且 reward 增长曲线更稳定。*
-
-| Backbone | Baseline (DAPO) | DelTA | Δ |
-|----------|-----------------|-------|---|
-| Qwen3-8B-Base | 47.8 avg | **51.0** | +3.26 |
-| Qwen3-14B-Base | 53.4 avg | **56.0** | +2.62 |
-
-额外验证：
-- **Code generation**: 在 LiveCodeBench / HumanEval+ 上同样有提升。
-- **跨 backbone**: 换到 LLaMA-3 系列依然有效。
-- **OOD**: 在数学训练 → 跨域 reasoning 任务上保留增益。
-
-![Layer-wise analysis](2026-05-28-hf-daily-papers-may16-28/2605.21467-fig4.png)
-
-*Figure 4: 不同 transformer layer 的 token-gradient 判别度分布。中后层的判别度信号最强，DelTA 主要是放大这部分。*
-
-### 启示
-
-- **RLVR 已经进入"显微镜阶段"**：不是再堆 trick，而是拆解机制。这条路子和 Adam 出来后那两年的 second-moment 拆解很像。
-- **3.26 平均分的提升在 Qwen3-8B 上是 6.8% 相对提升**，且实现成本极低（一行 token-level reweight）。这是当前 reasoning post-training 性价比最高的改动之一。
-- 概念上和 RLVR 的"低效 token credit"研究线 (Ma 2026, Meng 2026) 一脉相承，但 DelTA 给出了一个**几何上可解释**的视角：高频共享 token 把判别中心拉成"背景方向"。
-
----
-
-## Deep Dive 4 · AutoResearchClaw：从"线性 pipeline"到"自我强化"
-
-> **Paper**: [2605.20025](https://huggingface.co/papers/2605.20025) (UNC + UCSC + CMU + NUS + UCB + Rutgers + 9 机构)
-
-### 三大短板：现有自动科研系统的共同问题
-
-把 AI Scientist v2 / AIDE / Agent Laboratory 等系统做了一次系统对比后，作者总结出 3 个**结构性**短板：
+**它要解决什么问题**：作者对比了 AI Scientist v2、AIDE、Agent Laboratory 等系统，归纳出三个结构性短板：
 
 | 短板 | 后果 | 例子 |
-|------|------|------|
-| **Hypothesis 单 agent 生成评估** | 无法 surface 弱假设 | AI Scientist v2 同一个模型既提议又评分，自动化的"自我表扬"陷阱 |
-| **执行失败即终止** | 丢失中间产物，规避高风险实验 | AIDE 在 import 错误后直接放弃整个 trajectory |
-| **Run 之间无记忆** | 每次从零开始，重复犯同样错误 | Agent Laboratory 运行 10 次会重复犯第 1 次就出现的 bug |
+|---|---|---|
+| 假设由单个 agent 提出并自己评 | 弱假设筛不掉 | AI Scientist v2 同一个模型既提议又打分，陷入「自我表扬」 |
+| 执行失败就终止 | 丢掉中间结果，回避高风险实验 | AIDE 遇到 import 错误就放弃整条轨迹 |
+| 每次运行之间没有记忆 | 重复犯同样的错 | Agent Laboratory 跑 10 次会重复第 1 次就出现的 bug |
 
-作者论证：**这三个问题不是独立的，而是相互耦合的**。更好的 hypothesis 减少执行失败；更鲁棒的执行保留中间结果；跨 run 经验能同时改善 hypothesis 和执行。所以必须**联合解决**。
+作者认为这三个问题互相耦合：更好的假设减少执行失败，更稳的执行保住中间结果，跨运行经验同时改善假设和执行，所以必须一起解决。
 
-### AutoResearchClaw 五大机制
+**怎么做的**：
 
-#### 1. 多 agent 辩论（双阶段）
+![图 11：AutoResearchClaw 的整体流程](2026-05-28-hf-daily-papers-may16-28/2605.20025-fig1.png)
+*这张图看什么：一个研究想法依次经过「发现」（界定范围、查文献、多 agent 辩论出假设）、「实验」（自愈执行、第二轮辩论分析结果、决定转向还是精修）、「写作」（起草、审稿、修改、四层引用核验）三个阶段；橙色是可选的人工检查点，底部的跨运行演化把经验带到下一次（来源：arXiv 2605.20025 Fig. 1）。*
 
-- **Hypothesis 阶段**: Innovator（提高风险高回报假设）+ Pragmatist（评估硬件 / 时间预算）+ Contrarian（主动找漏洞）。最后由 Synthesizer 蒸馏成 2-4 个**可证伪**的假设，每个带 testability criteria 和所需 baseline。
-- **Result 阶段**: Optimist（找强发现）+ Skeptic（统计显著性 + confounds）+ Methodologist（可复现性 + data leakage）。Synthesizer 区分"被支持的发现"vs"未被支持的发现"，然后才进入写作阶段。
+1. **两轮多 agent 辩论。** 假设阶段由「创新者」（提高风险高回报的想法）、「务实者」（评估硬件和时间预算）、「反对者」（主动找漏洞）讨论，再由综合者提炼出 2–4 个可证伪的假设，每个都带检验标准和所需基线。结果阶段由「乐观者」（找强发现）、「怀疑者」（查统计显著性和混杂因素）、「方法学家」（查可复现性和数据泄漏）讨论，综合者区分「被支持」和「未被支持」的发现后才进入写作。每组 3 个 agent，避免回音室。
+2. **失败自愈的执行。** 每个实验先按架构深度、文件数、难度、历史失败率打分，分数高于 0.6 交给外部 AI 编码工具（如 Claude Code），低于 0.6 走内置的多阶段代码 agent。执行在 Docker 里分三阶段：装依赖（联网）、取数据（联网）、跑实验（**断网**），防止下载现成结果作弊；指标通过只读的评测程序上报，生成的代码改不了评测。实验失败或退化时，系统在「继续 / 同方向修 / 换方向」三者中选一个，换方向时把失败当作新证据带回假设阶段。
+3. **数字和引用双重核验。** 执行时建一个已核验数字的白名单（每个条件的均值、标准差、每个随机种子的测量）。写作时表格只能从白名单取数；写完后再抽出全文所有数字比对，摘要、结果、实验部分出现白名单里没有的数字就整篇拒收。引用走四层核验：DOI（CrossRef）→ 模糊标题（OpenAlex）→ arXiv ID → Semantic Scholar，再由 LLM 判断相关性，分为已核验、可疑、幻觉三类，幻觉引用直接删除。
+4. **7 种人机协作模式 + SmartPause。** SmartPause 根据系统的不确定度自动决定何时暂停，研究者经常推翻的阶段会更频繁地暂停。
 
-每个 panel 用 K=3 个 agent，避免 echo chamber。
+| 模式 | 介入点数 | 在哪里介入 |
+|---|---|---|
+| Full-Auto | 0 | 完全不介入 |
+| Gate-Only / Pre-Experiment / Post-Experiment | 各 3 | 文献筛选、实验设计、终检 / 只在实验前 / 只在实验后 |
+| **CoPilot** | **6** | 高杠杆点：选题研讨、基线选择、论文合写 |
+| Thorough | 约 10 | 所有阶段边界 |
+| Step-by-Step | 约 23 | 每个阶段都要批准 |
 
-#### 2. Self-Healing 执行（Pivot/Refine 循环）
-
-- **Cascading code generation**: 每个实验先打分（架构深度 / 文件数 / 难度 / 历史失败率），分数 > 0.6 派给外部 AI coder（如 Claude Code），< 0.6 走内置多阶段 code agent（先 blueprint → AST 摘要 → 文件生成）。
-- **Sandboxed execution**: Docker 三阶段网络策略 —— Phase 0 装依赖（联网）→ Phase 1 取数据（联网）→ Phase 2 执行（**断网**），防止结果泄漏和"下载预计算结果"作弊。Metric 通过只读 evaluation harness 上报，生成代码不能 redefine 评测。
-- **Pivot/Refine 决策**: 实验失败 / 退化时，repair loop 捕获失败签名 → 三选一：Proceed（继续）/ Refine（同方向修）/ Pivot（换方向，把失败作为新证据带回 hypothesis 阶段）。
-
-#### 3. Verifiable Result Reporting（双层防伪）
-
-- **Numeric registry**: 执行时构建 verified registry —— 所有数字（每条件均值 / 标准差 / 每 seed 测量）的白名单。写作时，预填的 LaTeX 表格只能从 registry 取数。生成完后，post-hoc verifier 重新提取所有数字，检查是否在 registry 里。**Abstract / Results / Experiments 中匹配不到 registry 的数字会触发 document rejection**，其他章节替换为可见占位符。
-- **Citation verification**: 4 层 pipeline —— DOI (CrossRef) → 模糊标题 (OpenAlex) → arXiv ID → Semantic Scholar fallback。然后 LLM 做 relevance 检查，分类成 Verified / Suspicious / Hallucinated。Hallucinated 的引用直接删除。
-
-#### 4. Human-in-the-Loop（7 种模式 + SmartPause）
-
-7 种模式从 Full-Auto 到 Step-by-Step 全光谱：
-
-| Mode | 干预点 | 描述 |
-|------|--------|------|
-| Full-Auto | 0 | 无人干预 |
-| Gate-Only | 3 | 文献筛选 / 实验设计 / 终质检 |
-| Thorough | ~10 | 所有阶段边界 |
-| **CoPilot** | **6** | 高杠杆点（包括 Idea Workshop / Baseline Navigator / Paper Co-Writer） |
-| Step-by-Step | ~23 | 所有 stage 都要批准 |
-| Pre-Experiment | 3 | 仅前期干预（文献 / 假设 / 设计） |
-| Post-Experiment | 3 | 仅后期干预（结果 / 论文 / 质检） |
-
-**SmartPause**: 基于系统不确定度，自适应触发暂停。研究者经常 override 的阶段会被更频繁暂停，反之亦然。
-
-#### 5. Cross-Run Evolution（跨 run 经验积累）
-
-每次 run 结束，从 repair attempts、Pivot/Refine 决策、HITL 反馈、verification 结果中提取**结构化 lesson**（category + severity score + 推荐 mitigation）。
-
-新 run 开始时，按 category 检索相关 lesson，用**时间衰减权重**排序：
+5. **跨运行演化。** 每次运行结束，从修复记录、转向/精修决策、人工反馈、核验结果里提取结构化的教训（类别 + 严重度 + 建议对策）。新运行开始时按类别检索，并按时间衰减加权：
 
 $$w(l) = s(l) \cdot \exp\left(-\ln 2 \cdot \frac{\Delta t}{T_{1/2}}\right)$$
 
-默认半衰期 30 天。Lesson 作为自然语言 overlay 注入 prompt，**无需重训**，对任何 LLM backbone 都适用。
+默认半衰期 30 天，即 30 天前的教训权重减半。教训以自然语言加进提示词，不需要重训，适用于任何模型。
 
-### 主要结果
+**结果**（ARC-Bench 实验阶段，25 个主题，严格总分）：
 
-ARC-Bench (25 ML topics + 20 科学领域 topics)：
+| 系统 | 严格总分 |
+|---|---|
+| AI Scientist v2 | 0.419 |
+| AIDE-ML | 0.511 |
+| AutoResearchClaw（Full-Auto，无人介入） | 0.596 |
+| AutoResearchClaw（CoPilot） | 0.648 |
 
-| System | ARC-Bench 实验阶段得分 |
-|--------|------------------------|
-| AIDE-ML | ~38 |
-| AI Scientist v2 | ~45 |
-| **AutoResearchClaw** | **~70** |
+54.7% 是 CoPilot 模式对 AI Scientist v2 的相对提升。即使完全不让人介入，Full-Auto 也明显高于两个基线，作者据此认为主要收益来自系统设计而不是人。人机协作消融（10 个主题、端到端跑到出论文）的结论是：**最好的不是完全自治，也不是逐步审批，而是只在 6 个高杠杆点介入的 CoPilot。** 完全自治会在关键决策点犯下无法挽回的错；逐步审批成本高，人也容易疲劳到随手点同意。
 
-相对 AI Scientist v2 提升 **54.7%**。
+**要打折扣的地方**：
 
-### HITL 消融的关键发现
+- ARC-Bench 是作者自己的基准，并用 LLM 当裁判打分，54.7% 应理解为在自家基准上的内部对比，不是自动科研能力的实质突破。
+- 25 个主题里，Full-Auto 有 2 个没跑出有效结果，都涉及复杂的多组件实验。
+- 54.7% 用的是有人介入的 CoPilot 模式，和完全自动的 AI Scientist v2 比并不完全对等。
 
-跨 7 种干预模式的端到端实验（10 ARC-Bench topics，端到端到完成 paper）：
+**对我们有什么用**：两点可以直接搬到一般的 agent 设计里。第一，「失败也是信息」：工具调用失败后不要只是重试或终止，而是把失败信号交还给规划器。第二，「数字白名单」：凡是 agent 写进报告的数字，都必须能追溯到实际执行记录，这对我们写 digest 一样适用。跨运行教训的时间衰减，也和 [Anthropic 的 Skills 设计](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) 中「经验需要选择性遗忘」的思路一致。
 
-**最佳模式不是 Full-Auto，也不是 Step-by-Step，而是 CoPilot（6 个高杠杆干预点）**。
+## 其余论文
 
-这个结论很重要：
-- 完全自主：模型在关键决策点犯错，后续无法补救。
-- 步步审批：人类成本高、效率低，且人类容易疲劳"乱点同意"。
-- **CoPilot 区域**：人介入在少数高杠杆点（idea 决策、baseline 选择、最终改稿），既保留了大部分自动化收益，又拦住了关键风险点。
+### agent 技能与自动科研
 
-### 启示
+- **[SkillOpt](https://huggingface.co/papers/2605.23904)**（186▲）：现在的技能文档大多是手写、一次性生成或松散迭代，没有任何「梯度信号」。SkillOpt 给每个技能引入评价指标和受控的更新策略，让技能演化可观测、可回滚。
+- **[SkillsVote](https://huggingface.co/papers/2605.18401)**（126▲）：从长程 agent 轨迹中采集经验、推荐给新任务、再根据反馈演化，把技能当成有版本、有质量、有负责人的可治理资源。
+- **[MMSkills](https://huggingface.co/papers/2605.13527)**（118▲）：把技能扩展到多模态视觉 agent，一个技能不只是提示词，而是「提示词 + 代码 + 学到的视觉策略」三件套。这三篇都在批评今天「提示词 + bash」形态的技能太扁平，和 Anthropic Claude Code 的 [SKILL.md](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) 思路一致：要把技能当成软件工件来管。
+- **[AI for Auto-Research](https://huggingface.co/papers/2605.18661)**（67▲）：自动科研的路线图加实操指南，声称目前最便宜的全自动论文生成已降到约 15 美元一篇。
+- **[SciAtlas](https://huggingface.co/papers/2605.22878)**（55▲）：把分散的论文、数据集、模型编织成大规模科研知识图谱，给研究型 agent 提供结构化背景。
+- **[Forecasting Scientific Progress](https://huggingface.co/papers/2605.22681)**：能否用 AI 预测科学进展？按时间分组评估后发现，现有模型只能预测短期趋势，长期突破仍不可预测。
 
-- 这是目前我看过的**最完整的 auto-research 系统蓝图**。前面的 AI Scientist 系列像 v0.1，这是 v1.0。
-- "失败 = 信息" 这个理念可以迁移到一般 agent 设计：很多 agent 框架在 tool call 失败后直接 retry 或终止，而不是把失败信号 feed 回 planner。
-- Cross-run lesson 的"时间衰减"机制和 [Anthropic 的 SKILL 系统](https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills) 的"long-term memory"设计哲学一致：经验需要选择性遗忘。
-- 但要打个折扣：ARC-Bench 是作者自家的 benchmark，且 LLM-as-judge 评测，54.7% 的相对提升应该谨慎理解为"在自家 benchmark 的内部对比"，而不是"自动科研能力实质性突破"。
+### RLVR 与奖励
 
----
+- **[Anti-Self-Distillation](https://huggingface.co/papers/2605.11609)**（193▲）：在线自蒸馏（OPD，让模型向「看到了标准答案的自己」对齐）是推理 RL 的主流后训练方法之一。作者证明这会导致「自我塌缩」：模型学不到新东西，只是强化已有的模式。他们提出基于 PMI（点互信息）的替代信号，避免塌缩，同时保住长思维链的推理结构。
+- **[DVAO](https://huggingface.co/papers/2605.25604)**（128▲）：多个奖励同时用时，标准 GRPO 的 advantage 估计方差会爆炸。DVAO 动态地按方差自适应，让多奖励融合更稳。
+- **[Minimal RLVR](https://huggingface.co/papers/2605.21468)**：只用秩 1 的权重轨迹也能训出有效的 RLVR，说明参数空间的几何结构出乎意料地低维。
+- **[Learning to Foresee](https://huggingface.co/papers/2605.11739)**：在线蒸馏之所以提效，不是因为监督信号更密，而是因为隐含了一种「前瞻」机制。
+- **长上下文 RL**：[GoLongRL](https://huggingface.co/papers/2605.19577) 做面向能力、多任务对齐的长上下文 RLVR；[ACC](https://huggingface.co/papers/2605.21850) 把 agent 轨迹编译成长上下文训练数据，省去人工策划长文档；[Process Rewards with Learned Reliability](https://huggingface.co/papers/2605.15529) 让过程奖励模型不只判断「这一步对不对」，还给出「这个判断有多可信」，下游可以选择性地采信。
 
-## 趋势分析
+### 多模态的故障模式
 
-### 1. Agent 工程从"框架百花齐放"走向"系统学科"
+- **[When Vision Speaks for Sound](https://huggingface.co/papers/2605.16403)**（149▲）：视频大模型的「音频理解」经常是视觉假象，比如看到狗就说「听到了狗叫」，不管实际音轨是什么。新基准 VS4S 验证了这一点：在保留音频、替换视频的对照设置下，模型表现急剧下降。
+- **[Perception or Prejudice](https://huggingface.co/papers/2605.22109)**（169▲）：现有基准只给性格判断打数值分。作者改成开放式生成题，发现模型输出几乎全是第一印象和刻板印象：穿西装就「专业可靠」，有纹身就「叛逆」。
 
-5 月初，社区还在讨论 LangChain vs LangGraph vs Claude Code SDK 哪个框架好。5 月底，Code as Agent Harness 这种**60 页的系统综述**出现，把 100+ 工作放进统一三层框架。这种从"工具竞争"到"理论建构"的跃迁，意味着 agent loop 正在从应用层下沉到一个独立的学科 —— 类似 2017 年 Transformer 之后 attention 从一个 trick 变成一个学科。
+加上 CiteVQA，三篇把「幻觉」细分成了三种：引用出处错（归因幻觉）、用一种模态冒充另一种（模态幻觉）、按外表下结论（判断幻觉）。每一种都需要专门的基准才能暴露。
 
-具体信号：
-- **共同词汇出现**：harness interface / mechanism / artifact / orchestration 这套术语开始被引用。
-- **Skill 工程化**：SkillOpt / SkillsVote / MMSkills 三篇同周出现，把 skill 从"prompt template"上升到"可治理 / 可优化 / 可演化"的资源。
-- **Auto-Research 成熟**：AutoResearchClaw 不再是 "AI Scientist 的下一篇"，而是给整个 auto-research 子领域提供了完整脚手架。
+### GUI 与电脑操作 agent
 
-### 2. RLVR 进入"机制研究"阶段
+| 论文 | 一句话 |
+|---|---|
+| [Video2GUI](https://huggingface.co/papers/2605.14747) | 从录屏视频反向合成 GUI 操作轨迹，作为通用 GUI agent 的预训练数据 |
+| [OpenComputer](https://huggingface.co/papers/2605.19769) | 带验证器的软件世界，给电脑操作 agent 提供可验证的 RL 环境 |
+| [MobileGym](https://huggingface.co/papers/2605.26114) | 在浏览器里运行的轻量手机 GUI 仿真，可大规模并行 |
+| [π-Bench](https://huggingface.co/papers/2605.14678) | 评测主动型个人助理在长流程任务上的表现 |
+| [Macaron-A2UI](https://huggingface.co/papers/2605.24830) | 给个人 agent 生成界面的生成式 UI 模型 |
 
-如果说 2025 年的 RLVR 论文都在比"我加了什么 trick"，2026 年 5 月这批论文都在拆"GRPO 内部到底在做什么"：
-- DelTA：RLVR 是隐式线性判别器
-- Anti-Self-Distillation: OPD 会自我塌缩
-- Minimal RLVR: rank-1 trajectory 就够了
-- DVAO: 多奖励下方差爆炸
-- Learning to Foresee: OPD 的提效来自"前瞻"而非密集监督
+GUI agent 训练最大的两个瓶颈是数据量和奖励信号。录屏合成轨迹解决前者，可验证仿真器解决后者，这条路线很可能成为接下来 GUI agent 训练的主线。
 
-这种**集体转向机制层**的现象很像 Adam 出来后那两年大量"second moment estimator 拆解" paper。预期：未来 6 个月，会有更多 RLVR 几何 / 信息论解释，可能出现一个统一框架（类似 PPO / TRPO 的早期理论文章）。
+### 视频生成与世界模型
 
-### 3. 评测范式：从"答对率"到"过程可信度"
+| 论文 | 一句话 |
+|---|---|
+| [LongLive-2.0](https://huggingface.co/papers/2605.18739) | NVFP4 全栈并行，长视频训练和推理同时加速且省显存 |
+| [Gamma-World](https://huggingface.co/papers/2605.28816) | 生成式多 agent 世界建模，不再局限于双人场景 |
+| [WBench](https://huggingface.co/papers/2605.25874) | 交互式视频世界模型的多轮评测基准 |
+| [EvalVerse](https://huggingface.co/papers/2605.23271) | 面向专业电影级视频生成、考虑制作流程的评测 |
+| [Enhancing Train-Free Infinite-Frame Generation](https://huggingface.co/papers/2605.18233) | 不训练也能让视频模型生成连贯的长视频 |
+| [WorldKV](https://huggingface.co/papers/2605.22718) | 世界检索 + KV 压缩，让自回归视频保持持久的世界状态 |
+| [PhysX-Omni](https://huggingface.co/papers/2605.21572) | 统一刚体、软体、关节体，生成可直接用于仿真的 3D 资产 |
 
-CiteVQA、VS4S、Perception or Prejudice、AutoResearchClaw 的 verifier-grounded reporting，都在反复强调一件事：**最终答案对不对已经不够了**。需要评估：
-- 答案的归因（CiteVQA 的 SAA）
-- 答案的模态来源（VS4S 的视觉 vs 听觉）
-- 答案的过程合理性（PRM with reliability）
-- 答案中数字的真实性（AutoResearchClaw 的 numeric registry）
+### 长上下文与推理效率
 
-这是 2025 年 hallucination 研究的自然延伸：从"模型瞎编"具体化到"瞎编的具体形式"。
+| 论文 | 一句话 |
+|---|---|
+| [Full Attention Strikes Back](https://huggingface.co/papers/2605.16928) | 约 100 步训练把全注意力迁移成稀疏注意力，几乎无损 |
+| [OSCAR](https://huggingface.co/papers/2605.17757) | INT2 KV 缓存量化，按谱协方差做旋转 |
+| [OScaR](https://huggingface.co/papers/2605.19660) | 极致 KV 缓存量化的「奥卡姆剃刀」式简化 |
+| [HRM-Text](https://huggingface.co/papers/2605.20613) | 受生物启发的高效预训练，不靠暴力扩大规模 |
+| [Lens](https://huggingface.co/papers/2605.21573) | 3.8B 文生图模型在多个基准上超过 6B 以上的模型 |
 
-### 4. Computer-Use / GUI Agent 数据飞轮初步成型
+这几篇的共同思路是保住已有的预训练投入，在后训练阶段做优化，比从头训一个高效架构更容易落地。
 
-Video2GUI（录屏 → 合成轨迹）+ OpenComputer（verifier-grounded 软件世界）+ MobileGym（轻量并行仿真）三件套，第一次让 GUI agent 训练**摆脱了人工标注瓶颈**。这个组合很可能是 2026 下半年 GUI agent 训练的主线 —— 因为它同时解决了"数据规模"和"奖励信号"。
+其他：[TransitLM](https://huggingface.co/papers/2605.22355)（175▲）跳过地图基础设施，让 LLM 直接给出公交线路，并发布了大规模的无地图公交数据；[PhysBrain 1.0](https://huggingface.co/papers/2605.15298)（143▲）把视频转成物理理解语料，补 VLA 模型缺的物理先验；[Mega-ASR](https://huggingface.co/papers/2605.19833)（131▲）用大规模真实声学仿真提升真实场景语音识别的鲁棒性；[LocateAnything](https://huggingface.co/papers/2605.27365)（108▲）并行解码边框，明显加快视觉定位。
 
-### 5. 推理效率：从"激进结构改造"到"温和迁移"
+## 本期观察
 
-Full Attention Strikes Back 提出"100 步训练就能把 full attention 转成 sparse"，这种**激进结构 → 温和迁移**的思路，比之前的"从头训练 efficient 架构"更工程友好。OSCAR / OScaR 在 KV-cache 量化上也是类似哲学：保留预训练投资，做后训练优化。
+**评测正在从「答对率」转向「过程可信度」。** CiteVQA 看出处，When Vision Speaks for Sound 看信息来自哪个模态，带可信度的过程奖励看每一步，AutoResearchClaw 的数字白名单看报告里的数字是否真实。它们都在说同一件事：只看最终答案已经不够。这是幻觉研究从「模型会瞎编」走到「具体怎么瞎编」的自然延伸。
 
----
+**agent 工程从比较框架走向建立学科。** 一边是 Code as Agent Harness 这样把 100 多项工作放进统一框架的综述，一边是 SkillOpt、SkillsVote、MMSkills 同周出现，把技能从「提示词模板」变成可优化、可治理、可演化的资源。AutoResearchClaw 则给自动科研提供了一套相对完整的脚手架。
 
-## Open Questions
+**RLVR 研究在拆机制。** DelTA（判别器视角）、Anti-Self-Distillation（自蒸馏会塌缩）、Minimal RLVR（秩 1 就够）、DVAO（多奖励下方差爆炸）、Learning to Foresee（蒸馏提效来自前瞻）都在问「GRPO 内部到底在做什么」，而不是再加一个新技巧。
 
-1. **Agent skill 的"梯度"是什么？** SkillOpt 提出把 skill 进化做成"深度学习优化器"，但还没明确定义 skill 的 metric / loss / 反向梯度。这会是接下来几个月的关键问题。
-2. **DelTA 之外，RLVR 还有多少"机制层 free lunch"？** 高频共享 token 只是一个症状。如果 RLVR update 真的是一个隐式判别器，那么 imbalanced sampling、reward shaping、advantage normalization 都可以从判别器视角重新审视。
-3. **CiteVQA 揭示的"答对引错"，是 RAG 系统的根本问题还是 alignment 问题？** 如果 SFT 阶段引入 citation alignment（类似 Anthropic 在 Citations API 的做法），是否能从根上解决？
-4. **AutoResearchClaw 的 cross-run lesson 会不会饱和？** 半衰期 30 天的设计意味着 lesson 不会无限累积，但当 lesson 库覆盖了大部分常见错误后，新增 lesson 的边际价值会快速下降。
-5. **Code as Agent Harness 的第 3 层（agent-initiated code artifacts）如何评测？** 综述提到这是最被忽视的层次，但如何系统评估"agent 自己生成的临时工具"的质量，目前还没有 benchmark。
+## 值得追的问题
 
----
+1. 技能的「梯度」是什么？SkillOpt 把技能演化比作优化器，但技能的指标、损失和反向信号还没有明确定义。
+2. 如果 RLVR 更新真的是判别器，那么不平衡采样、奖励塑形、advantage 归一化是否都可以从判别器视角重新审视？
+3. 「答对引错」是 RAG 系统的根本问题还是对齐问题？如果在 SFT 阶段加入引用对齐（类似 Anthropic Citations API 的做法），能否从根上解决？
+4. AutoResearchClaw 的跨运行教训会不会饱和？教训库覆盖了大部分常见错误之后，新教训的边际价值会快速下降。
+5. agent 自己生成的临时工具，质量怎么评测？目前还没有基准。
 
-## References
+## 参考文献
 
-### Hugging Face Daily Papers
-- 主页: <https://huggingface.co/papers>
-- API: `GET https://huggingface.co/api/daily_papers?date=YYYY-MM-DD&limit=50`
-- 本期覆盖：2026-05-18 至 2026-05-28（去重后 394 篇，精选 25 篇）
+| arXiv | 标题 |
+|---|---|
+| [2605.12882](https://huggingface.co/papers/2605.12882) | CiteVQA（代码：[opendatalab/CiteVQA](https://github.com/opendatalab/CiteVQA)） |
+| [2605.18747](https://huggingface.co/papers/2605.18747) | Code as Agent Harness（[论文列表](https://github.com/YennNing/Awesome-Code-as-Agent-Harness-Papers)） |
+| [2605.21467](https://huggingface.co/papers/2605.21467) | DelTA（代码：[RUCBM/DelTA](https://github.com/RUCBM/DelTA)） |
+| [2605.20025](https://huggingface.co/papers/2605.20025) | AutoResearchClaw |
 
-### Deep Dive Papers
-- **CiteVQA**: <https://huggingface.co/papers/2605.12882> · [Code](https://github.com/opendatalab/CiteVQA)
-- **Code as Agent Harness**: <https://huggingface.co/papers/2605.18747> · [Github](https://github.com/YennNing/Awesome-Code-as-Agent-Harness-Papers)
-- **DelTA**: <https://huggingface.co/papers/2605.21467> · [Code](https://github.com/RUCBM/DelTA)
-- **AutoResearchClaw**: <https://huggingface.co/papers/2605.20025>
+其余论文链接见总览表与各节。HF Daily Papers 主页：<https://huggingface.co/papers>。ARC-Bench 详见 AutoResearchClaw 论文附录。
 
-### 相关阅读
-- 上一期 digest: [2026-05-15 (May 8-15)](/research-notes/2026-05-15-hf-daily-papers-may8-15.md)
-- Anthropic Agent Skills 设计: <https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills>
-- ARC-Bench: 见 AutoResearchClaw 论文 Appendix
+<details><summary>运行记录（抓取与核验）</summary>
+
+#### 抓取范围
+
+- 覆盖 2026-05-16 至 05-28，共 9 个发布日，去重后 394 篇，精选 25 篇，4 篇精读。原「References」一节写的是「本期覆盖 2026-05-18 至 2026-05-28」，与开头的 05-16 不一致，保留原样记录在此。
+- API：`GET https://huggingface.co/api/daily_papers?date=YYYY-MM-DD&limit=50`
+- 上一份 digest：[2026-05-15 (May 8-15)](/research-notes/2026-05-15-hf-daily-papers-may8-15.md)
+- 原文正文按 HF feed 排名引用编号（如 Minimal RLVR #51、Learning to Foresee #39、Forecasting Scientific Progress #56），这些是全量排名序号，不在精选 25 篇表里。
+- 本份没有保存抓取快照，无法跑 `hf_digest_verify.py`；改写后用保留性检查确认链接、图片、arXiv id 未丢失。
+
+#### 改写时对照论文原文的更正（2026-12-15）
+
+- **DelTA 数字**：原表写 DAPO 基线 47.8 → 51.0（8B）、53.4 → 56.0（14B），并据此算出「6.8% 相对提升」。打开 arXiv HTML（2605.21467）核对，这四个数字在论文中不存在；论文写的是「最强同规模基线」25.14 → 28.40（8B）、37.29 → 39.91（14B），最强基线是 SAPO 而不是 DAPO。已按论文改正，相对提升改为约 13%。
+- **DelTA 其他**：原文说「换到 LLaMA-3 系列依然有效」「包括 GSM8K, MATH, AIME, AMC, OlympiadBench」。论文里没有 LLaMA，第二个模型是 Olmo3-7B-Base；数学基准含 AIME24、AIME25、HMMT，没有找到 GSM8K、AMC、OlympiadBench。已改正。
+- **DelTA 图注**：原文把 fig2 写成「token 梯度分布可视化」、fig4 写成「各层判别度分布」。打开图片核对：fig2 是方法四步示意图，fig3 是奖励曲线，fig4 是回答长度曲线。已改正。
+- **Code as Agent Harness 图注**：原文把 fig2 写成「Harness Mechanisms」、fig3 写成「5 个落地领域」、fig4 写成「6 个 open challenge」。打开图片核对：fig2 是接口层三种角色，fig3 是接口层时间线，fig4 是机制层（规划/记忆/工具/控制/优化）时间线。已改正；6 个开放挑战保留为正文表格。
+- **AutoResearchClaw 数字**：原表写 AIDE-ML 约 38、AI Scientist v2 约 45、AutoResearchClaw 约 70。论文正文是严格总分 AI Scientist v2 0.419、AIDE-ML 0.511、Full-Auto 0.596、CoPilot 0.648（54.7% = 0.648 / 0.419 − 1）。已按论文改正。原文「25 ML topics + 20 科学领域 topics」与论文表 2「25 topics」不一致，正文只写 25 个主题。
+- 新增图片 `2605.20025-fig1.png`：取自 arXiv HTML `2605.20025v2/figures/main_figure.png`（PNG，约 3.6MB）。
+- 删去的推断性说法：「Anthropic 之前提出的 Code as Agent Harness 视角」（无出处）、「2026 年 agent 工程的系统观奠基之作」、「类似 2017 年 Transformer 之后 attention 成为学科」、「像 Adam 出来后的 second moment 拆解」、「未来 6 个月会出现统一框架」、「AI Scientist 像 v0.1，这是 v1.0」。原文「5 月初 OpenAI、Sakana AI 都在推自动科研」无出处，已删。
+
+</details>

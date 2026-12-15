@@ -1,74 +1,97 @@
-# Blog Deep Dive：Inkling —— DeepSeek-V3 配方上的三处"意外"（Raschka）
+# 博客精读：Inkling——Thinking Machines 的 975B 开放 MoE，沿用 DeepSeek-V3 配方但改了三处
 
 - **Date:** 2026-07-20
 - **Tags:** #blog-deep-dive #moe #open-weight-models #architecture #position-encoding #inkling
 
-## 来源
+**原文**：Sebastian Raschka，[Inkling: A New Open-Weight 975B MoE with a Few Surprises](https://sebastianraschka.com/blog/2026/inkling-architecture-benchmark-notes.html)，个人博客，2026-07-16。Raschka 的信息来自 Thinking Machines Lab 07-15 的开源公告、HF 上的模型 config 和 Transformers 实现；**没有 arXiv 论文**。
 
-[Sebastian Raschka — Inkling: A New Open-Weight 975B MoE with a Few Surprises](https://sebastianraschka.com/blog/2026/inkling-architecture-benchmark-notes.html)（个人博客，2026-07-16）。基于 Thinking Machines Lab 07/15 的开源发布 + HF config + Transformers 实现（**原文未引用 arXiv 论文**，来源为官方公告与代码）。
+## 要点
 
-> 本周 tech-blogs 周报 [`tech-blogs/2026-W30.md`](/tech-blogs/2026-W30.md) 的深读候选。与 [长上下文综述](/research-notes/2026-07-20-llm-long-context.md)（位置编码外推）、[推理努力度综述](/research-notes/2026-07-20-blog-reasoning-effort.md)（同作者、含 Inkling 连续 effort 案例）直接相关。
+- Inkling 是 Thinking Machines Lab 开源的稀疏 MoE（混合专家）模型：**总参数 975B，每个 token 只激活 41B（4.2%）**，最长支持 100 万 token 上下文。
+- 整体是 DeepSeek-V3 式的大 MoE 配方：普通 Transformer 解码器 + GQA（分组查询注意力，多个查询头共享一组 key/value 以省显存），没有用 DeepSeek 的 MLA，也没有混入 Mamba。
+- 三处不寻常：每块里加了小卷积；词嵌入之后多一个 RMSNorm；**不用 RoPE**，改用学出来的相对位置偏置。
+- 跑分有赢有输：指令遵循和事实问答赢 GLM-5.2，编程和 agent 类基准明显落后（Terminal-Bench 2.1 低约 19 分）。Raschka 评价这份成绩单「诚实得让人耳目一新」。官方的定位是配合自家 Tinker 平台做微调和特化，而不是开箱刷榜。
 
-## TL;DR
+## 精读：Inkling 架构（Inkling: A New Open-Weight 975B MoE with a Few Surprises，Thinking Machines Lab / Raschka 解读，个人博客）
 
-Inkling 是 Thinking Machines Lab 突然开源的 **975B 总参 / 41B 激活（4.2%）稀疏 MoE，最长 1M 上下文**。整体沿用 **DeepSeek-V3 式大 MoE 配方**（常规 Transformer decoder + GQA，非 MLA、非 Mamba 混合），但有**三处不寻常设计**：小卷积层、embedding 后额外 RMSNorm、**学习式相对位置偏置替代 RoPE**。基准画像"有好有坏"（Raschka 称之 refreshingly honest），主打配合其 Tinker 平台做**微调与特化**。
+**一句话**：Thinking Machines Lab 在 DeepSeek-V3 式大 MoE 上加了短卷积、额外的嵌入归一化和学习式相对位置偏置，做出一个 975B 总参数、41B 激活、支持 1M 上下文的开放权重基座；它在部分基准上赢了 GLM-5.2，但编程和 agent 任务明显落后，主打用来微调。
 
-## 核心：架构与三处"意外"
+**它要解决什么问题**：开放权重的大 MoE 基本都沿用 DeepSeek-V3 的结构，长上下文则普遍靠 RoPE（旋转位置编码）加频率缩放来外推。Inkling 想要一个适合二次微调、上下文长到 1M 的基座，并试了一种不依赖 RoPE 的位置方案；官方称它比 RoPE「表现更好、对更长序列外推更好」。
 
-**总体规格**：66 decoder 层——**55 层局部滑窗注意力（窗口 512）+ 11 层全局**；全部常规 **GQA**；标准 MoE FFN。
+**怎么做的**：
+
+1. **整体规格**：66 层解码器，其中 **55 层是局部滑动窗口注意力（窗口 512 个 token），11 层是全局注意力**；全部用普通 GQA，FFN 是标准 MoE。
+2. **改动一：小卷积**。在 K/V 投影之后、以及注意力和 MLP 分支的输出上，各加一个卷积核长度为 4 的短卷积。作用是很便宜地把相邻几个 token 的信息混一下，给模型一点「近处的词更相关」的先验。
+3. **改动二：嵌入后多一个 RMSNorm**。独立于每块注意力前的 RMSNorm，在 config 和 Transformers 实现里都打开了。
+4. **改动三：学习式相对位置偏置，替代 RoPE**。偏置由输入决定、靠训练学出来。在全局层里，它**只作用于前 1024 个 token**，再远就没有位置信号，注意力完全按内容来分配（和 NoPE「不用位置编码」的思路类似）。
+
+![Inkling 架构图与发布时基准对比（Raschka 原文配图）](2026-07-20-blog-inkling-moe/inkling-hero.png)
+*这张图看什么：左边是 Raschka 画的单个解码块——注意力前有 K/V 短卷积和「Learned relative-position bias」，注意力和 MoE 后各有一个 kernel 4 的短卷积，底部是额外的 Embedding RMSNorm；MoE 层每个 token 只走 6 个路由专家加 2 个共享专家。右上雷达图里蓝色的 Inkling 在 IFBench、MMMU Pro、AudioMC 上靠外，在 SWE-bench Pro、Terminal Bench 2.1 上靠内。右下三张小图是同一模型按不同推理长度扫出来的曲线：生成 token 越多分数越高，到一定长度后趋平。*
+
+下面是按原文文字描述整理的结构示意（自绘，不是原文图）：
 
 ```mermaid
 graph TB
-    E["Token Embedding"] --> N0["额外 RMSNorm（意外②）"]
+    E["Token Embedding"] --> N0["额外 RMSNorm（改动二）"]
     N0 --> L["66 层 decoder<br/>(55 局部滑窗512 + 11 全局)"]
     subgraph 每层
-    A["GQA 注意力"] --> C1["kernel-4 卷积（意外①）"]
-    C1 --> M["MoE FFN"] --> C2["kernel-4 卷积（意外①）"]
+    A["GQA 注意力"] --> C1["kernel-4 卷积（改动一）"]
+    C1 --> M["MoE FFN"] --> C2["kernel-4 卷积（改动一）"]
     end
     L --> H["输出头"]
-    P["学习式相对位置偏置（意外③）<br/>替代 RoPE；全局层只覆盖前 1024 token"] -.注入.-> A
+    P["学习式相对位置偏置（改动三）<br/>替代 RoPE；全局层只覆盖前 1024 token"] -.注入.-> A
 ```
+
+和同类模型比：
 
 | 维度 | Inkling | 对照 |
 |---|---|---|
-| 总参 / 激活 | 975B / 41B（**4.2%**） | Kimi K2.5 1T/32B（3.2%，更稀疏）；GLM-5.2 744B/40B |
-| 注意力 | 常规 **GQA** | Nemotron 3 Ultra 走 Mamba-Transformer 混合；DeepSeek 系走 MLA |
-| 位置编码 | **学习式、输入相关相对位置偏置** | 官方称比 RoPE 外推更好 |
+| 总参数 / 激活 | 975B / 41B（4.2%） | Kimi K2.5 1T / 32B（3.2%，更稀疏）；GLM-5.2 744B / 40B |
+| 注意力 | 普通 GQA | Nemotron 3 Ultra 是 Mamba-Transformer 混合；DeepSeek 系用 MLA |
+| 位置编码 | 学习式、随输入变化的相对位置偏置 | 主流是 RoPE |
 
-**三处"意外"**：
-1. **小卷积层**：K/V 投影后、以及注意力/MLP 分支输出上加 **kernel-4 短卷积**——廉价的局部 token 混合、注入短程归纳偏置。
-2. **token embedding 后额外一个 RMSNorm**：独立于每块 pre-attention 的 RMSNorm（config 与 Transformers 实现里都启用了）。
-3. **学习式相对位置偏置替代 RoPE**：全局层里偏置**只作用于前 1024 token**，超出后注意力实质变**内容驱动**（类似 NoPE 直觉）。官方称"表现更好、对更长序列外推更好"。
+**结果**（发布时数字，对比 GLM-5.2）：
 
-## 基准（发布时，vs GLM-5.2）
+| 基准 | Inkling | GLM-5.2 |
+|---|---|---|
+| IFBench（指令遵循） | **79.8** | 73.3 |
+| SimpleQA Verified（事实问答） | **43.9** | 38.1 |
+| HLE（高难综合推理，无工具） | 29.7 | **40.1** |
+| SWE-Bench Pro Public（真实代码修复） | 54.3 | **62.1** |
+| Terminal-Bench 2.1（终端 agent 任务） | 63.8 | **82.7** |
 
-| Benchmark | Inkling | GLM-5.2 | 胜负 |
-|---|---|---|---|
-| IFBench | **79.8** | 73.3 | ✅ |
-| SimpleQA Verified | **43.9** | 38.1 | ✅ |
-| HLE（无工具） | 29.7 | **40.1** | ❌ |
-| SWE-Bench Pro Public | 54.3 | **62.1** | ❌ |
-| Terminal-Bench 2.1 | 63.8 | **82.7** | ❌ |
+Inkling 在「听指令、答事实」上更好，但在要多步推理和动手写代码的任务上明显落后。Raschka 的对比里还有 Nemotron 3 Ultra、Kimi K2.5、GPT-5.6 Sol、Claude Fable 5。
 
-Raschka 提醒：发布时数字、混了内外部 harness，小差异别过度解读。对照还引用了 Nemotron 3 Ultra / Kimi K2.5 / GPT-5.6 Sol / Claude Fable 5。
+**要打折扣的地方**：
 
-## 我的反思
+- 都是发布时的数字，而且混用了官方内部和外部的评测框架。Raschka 提醒小差距不要过度解读。
+- 信息是二手的：Raschka 的博客整理自官方公告和代码，没有论文、没有同行评审。
+- 「1M 外推比 RoPE 好」目前只是官方说法，还没有独立复现。
+- 解码速度未必占优：激活 41B 比 Kimi K2.5 的 32B 大，加上普通 GQA，Raschka 也怀疑原始解码速度不是它的强项。
 
-- **"抛弃 RoPE" 的又一个产品级实践**。Inkling 的**学习式相对位置偏置 + 滑窗为主**组合，是继 ALiBi、NoPE 之后，又一个在旗舰级模型上少依赖/不依赖 RoPE 的真实案例。这值得和我 [长上下文综述](/research-notes/2026-07-20-llm-long-context.md) §1（位置编码外推谱系）对照追踪——如果它的"1M 外推更好"被独立验证，会是对"RoPE 频率缩放"主流路线的一个有力挑战。
-- **卷积回归 Transformer**。kernel-4 卷积做局部混合，让人想起早期 conv-augmented Transformer；配合 55/66 层都是滑窗，Raschka 推测正是这种"局部性偏重"的设计让学习式位置偏置好用——局部靠卷积+滑窗、长程靠稀疏全局层的内容驱动注意力。
-- **"诚实的基准画像"是个信号**。Inkling 有明显弱项（Terminal-Bench 落后近 20 分），却照样发布。这与本周 Reddit 的 "benchmaxx" 质疑、以及我在 [长程 agent 整理](/research-notes/2026-07-20-long-horizon-agents.md) 里"harness 越强、模型 benchmark 越失真"的观察呼应：**当模型主打"可微调基座"（配 Tinker）而非"开箱屠榜"，刷单一榜单的动机就下降了**。
-- **可信度提示**：本篇转写自 Raschka 博客（其信息又来自官方公告 + HF config/代码），**非同行评审、无 arXiv 论文**；架构图为我据文字描述自绘的 mermaid（非原文图）。基准数字为发布时口径，建议独立复核。
+**对我们有什么用**：
 
-## Open Questions
+- **长上下文**：它是继 ALiBi、NoPE 之后，又一个在旗舰规模上不用 RoPE 的真实案例。如果「1M 外推更好」被独立验证，会是对「RoPE + 频率缩放」主流路线的一次有力挑战，值得和 [长上下文综述](/research-notes/2026-07-20-llm-long-context.md) 第 1 节（位置编码外推）对照着看。
+- **架构**：短卷积管近处、滑窗占 55/66 层、长程靠少量全局层按内容检索。Raschka 推测正是这种偏局部的设计，让学习式位置偏置能用得好。
+- **评测**：一个弱项明显的模型照样发布，说明当模型主打「可微调基座」而不是「开箱刷榜」时，刷单一榜单的动机会下降。这和 [长程 agent 整理](/research-notes/2026-07-20-long-horizon-agents.md) 里「agent 框架越强、模型单独的 benchmark 越失真」的观察一致。
 
-1. 学习式相对位置偏置的"1M 外推更好"能否被**独立复现**？还是又一个"官方声称、社区待验"（对照长上下文综述里对名义窗口的怀疑）？
-2. 4.2% 激活 + 常规 GQA 的组合，**解码吞吐**到底如何？Raschka 也存疑——激活footprint 比 Kimi K2.5 大，raw decoding 速度未必是优势。
-3. kernel-4 卷积带来的短程归纳偏置，对**长程精确检索**（大海捞针类）是帮助还是干扰？滑窗为主的设计会不会牺牲跨百万 token 的精确回忆？
+## 还没回答的问题
 
-## 跟进阅读
+1. 学习式相对位置偏置的「1M 外推更好」能否被独立复现？
+2. 4.2% 激活 + 普通 GQA，解码吞吐实际如何？
+3. kernel-4 卷积带来的近程偏好，对长程精确检索（大海捞针类）是帮助还是干扰？滑窗为主的设计会不会牺牲跨百万 token 的精确回忆？
 
-- 同作者本周另一篇（已深读）：[推理努力度控制](/research-notes/2026-07-20-blog-reasoning-effort.md)（其中 Inkling 作为"连续 effort"案例出现）。
+## 相关阅读
+
+- 同作者同周另一篇：[推理努力度控制](/research-notes/2026-07-20-blog-reasoning-effort.md)，其中 Inkling 作为「连续调节推理努力」的案例出现。
 - [长上下文综述](/research-notes/2026-07-20-llm-long-context.md)（位置编码外推 / 稀疏注意力）。
-- 本周 Reddit W30（Inkling/Kimi K3 在 r/datascience、r/LocalLLaMA 的讨论）。
+- 同周 tech-blogs 周报 [`tech-blogs/2026-W30.md`](/tech-blogs/2026-W30.md)；同周 Reddit W30 有 Inkling / Kimi K3 在 r/datascience、r/LocalLLaMA 的讨论。
 
-> 说明：原文未引用 arXiv 论文，故本篇无新增文献入库。
+<details><summary>运行记录（抓取与入库）</summary>
+
+- 本篇是 `tech-blogs/2026-W30.md` 的深读候选。
+- 原文页面直接 curl 返回 406（Not Acceptable），经 `r.jina.ai` 取到正文与配图地址；配图 `https://sebastianraschka.com/images/blog/2026/inkling/hero.webp` 下载后转成 PNG（`inkling-hero.png`）。图右下角注明基准数据来自 Thinking Machines 官方公告。
+- mermaid 结构图为据文字描述自绘。
+- 原文未引用 arXiv 论文，故本篇无新增文献入库。
+
+</details>

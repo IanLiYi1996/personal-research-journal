@@ -1,188 +1,222 @@
-# HF Daily Papers 中文摘要：2026-07-10 ~ 07-20
+# HF 每日论文 · 7 月 10–20 日：agent 的瓶颈从模型转到了 harness 代码本身
 
 - **Date:** 2026-07-20
 - **Tags:** #hf-daily-papers #digest #agent #multimodal #video #rl #distillation #long-horizon
 
-## Context
+> 本份覆盖 7 月 10 日到 20 日进入 Hugging Face Daily Papers 的 141 篇论文，按点赞数（▲）选出前 25 篇介绍。
 
-- **覆盖范围**：2026-07-10 ~ 07-20（上一份 digest 覆盖至 07-09）。
-- **数据获取**：逐日调用 HF `daily_papers` API（`limit=100&sort=publishedAt`）。07/11–12、07/18–19 为周末投稿空档（0 篇）。
-- **本周体量**：合计 **141 篇唯一论文**，与上一份 digest **无重叠**。按 upvotes 降序取 **Top 25 精选**。
-- **主线信号**：本周最强信号是 **Agent / Harness（42 篇）** 与 **视频/多模态（38 篇）** 双主线；**RL/蒸馏/自进化（16 篇）**为第三主线。榜首两篇——Harness Handbook（201）与 LongStraw（180）——都指向"**长程 agent 的系统工程**"这条大主线。
-- **约束**：所有引用为真实 HF/arXiv link，全部 141 篇已入 `references.bib`（`add_paper.py` 核验，个别未上 arXiv 索引的除外）。
+## 今天看什么
 
-> **联动**：本周 #2 的 **LongStraw** 我已单独写过深读 [`2026-07-20-longstraw-longcontext-rl.md`](/research-notes/2026-07-20-longstraw-longcontext-rl.md)，本文不重复深挖、只在趋势里点名；#1 Harness Handbook 与本项目 [长程 agent 整理](/research-notes/2026-07-20-long-horizon-agents.md) 的 Pillar I（harness）直接呼应。
+- **改 agent 之前，先得找到「这个行为写在哪」。** 本期榜首 [Harness Handbook](https://huggingface.co/papers/2607.13285)（▲201）把 agent 的外围代码自动整理成一本「按行为组织」的手册，让改代码的 agent 能逐层找到要改的地方。**最值得读。**
+- **大模型做 RL 太贵，可以在小模型上做完再「转交」。** [Direct-OPD](https://huggingface.co/papers/2607.05394)（▲131）只把小模型在 RL 中学到的「变化量」蒸馏给大模型，三个学生模型都超过了比它们弱的老师。
+- **长上下文 RL 推到 200 万 token。** [LongStraw](https://huggingface.co/papers/2607.14952)（▲180）在固定 GPU 预算下做到这一点，另有单独深读（见文末链接）。
+- **视频模型在往「实时交互」和「通用视觉基座」两头走。** [Vidu S1](https://huggingface.co/papers/2607.03118) 做实时交互式视频生成，[VideoChat3](https://huggingface.co/papers/2607.14935) 是全开源的视频理解模型。
 
-## 论文总览表（Top 25 by upvotes）
+本期主题分布：agent / harness 相关约 42 篇，视频与多模态约 38 篇，RL / 蒸馏 / 自进化约 16 篇。这里的 harness 指 agent 外面那层代码：拼 prompt、管状态、调工具、安排执行顺序。
 
-| # | arXiv | 标题 | ▲ |
+## 论文总览（前 25，按 ▲）
+
+| # | 论文 | 一句话 | ▲ |
 |---|---|---|---|
-| 1 | [2607.13285](https://huggingface.co/papers/2607.13285) | Harness Handbook：让演化中的 agent harness 可读/可导航/可编辑 | 201 |
-| 2 | [2607.14952](https://huggingface.co/papers/2607.14952) | LongStraw：固定 GPU 预算下突破 2M token 的长上下文 RL | 180 |
-| 3 | [2607.14935](https://huggingface.co/papers/2607.14935) | VideoChat3：全开源、高效通用的视频 MLLM | 151 |
-| 4 | [2607.03118](https://huggingface.co/papers/2607.03118) | Vidu S1：实时交互式视频生成模型 | 138 |
-| 5 | [2607.05394](https://huggingface.co/papers/2607.05394) | Weak-to-Strong Generalization via Direct On-Policy Distillation | 131 |
-| 6 | [2607.13125](https://huggingface.co/papers/2607.13125) | Boogu-Image-0.1：增强开源统一多模态理解与生成 | 127 |
-| 7 | [2607.12463](https://huggingface.co/papers/2607.12463) | Function-Aware FIM：面向编码 agent 基座的中训练 | 105 |
-| 8 | [2607.10383](https://huggingface.co/papers/2607.10383) | ABot-N1：通用视觉语言导航基座模型 | 101 |
-| 9 | [2607.12395](https://huggingface.co/papers/2607.12395) | Ring-Zero：把 Zero-RL 扩到万亿参数以涌现推理 | 93 |
-| 10 | [2607.14777](https://huggingface.co/papers/2607.14777) | SEED：面向 agentic RL 的自进化 on-policy 蒸馏 | 93 |
-| 11 | [2607.05382](https://huggingface.co/papers/2607.05382) | Search Beyond What Can Be Taught：演化 agentic 视觉生成的知识边界 | 86 |
-| 12 | [2607.10350](https://huggingface.co/papers/2607.10350) | ABot-AgentOS：带终身多模态记忆的通用机器人 agent OS | 84 |
-| 13 | [2607.11886](https://huggingface.co/papers/2607.11886) | Read It Back：预训练 MLLM 是文生图的零样本奖励模型 | 82 |
-| 14 | [2607.09024](https://huggingface.co/papers/2607.09024) | 视频生成模型是通用视觉学习器 | 81 |
-| 15 | [2607.08964](https://huggingface.co/papers/2607.08964) | Long-Horizon-Terminal-Bench：稠密奖励评测长程终端任务 | 74 |
-| 16 | [2607.10400](https://huggingface.co/papers/2607.10400) | SynthDocBench：长上下文视觉文档理解的可控基准 | 70 |
-| 17 | [2603.29616](https://huggingface.co/papers/2603.29616) | Video-Oasis：重思视频理解的评测 | 64 |
-| 18 | [2607.15257](https://huggingface.co/papers/2607.15257) | SearchOS-V1：鲁棒的开放域信息检索 agent 协作 | 62 |
-| 19 | [2607.12625](https://huggingface.co/papers/2607.12625) | KnowAct-GUIClaw：自进化记忆与技能的个人 GUI 助手 | 56 |
-| 20 | [2607.09657](https://huggingface.co/papers/2607.09657) | Scalable Visual Pretraining for Language Intelligence | 55 |
-| 21 | [2601.16211](https://huggingface.co/papers/2601.16211) | Why Can't I Open My Drawer：缓解零样本组合动作识别的对象捷径 | 54 |
-| 22 | [2607.09125](https://huggingface.co/papers/2607.09125) | 低重叠拍摄下的 4D 人-场景重建 | 53 |
-| 23 | [2607.13639](https://huggingface.co/papers/2607.13639) | OvisOCR2 技术报告 | 53 |
-| 24 | [2607.15207](https://huggingface.co/papers/2607.15207) | BadWAM：世界-动作模型"梦对了却做错了" | 49 |
-| 25 | [2607.11487](https://huggingface.co/papers/2607.11487) | LightMem-Ego：面向日常生活的 AI 记忆 | 47 |
+| 1 | [Harness Handbook](https://huggingface.co/papers/2607.13285) | 把不断演化的 agent harness 整理成可读、可导航、可编辑的手册 | 201 |
+| 2 | [LongStraw](https://huggingface.co/papers/2607.14952) | 固定 GPU 预算下把长上下文 RL 推到 2M token 以上 | 180 |
+| 3 | [VideoChat3](https://huggingface.co/papers/2607.14935) | 全开源、高效的通用视频多模态大模型 | 151 |
+| 4 | [Vidu S1](https://huggingface.co/papers/2607.03118) | 实时交互式视频生成模型 | 138 |
+| 5 | [Weak-to-Strong via Direct-OPD](https://huggingface.co/papers/2607.05394) | 小模型做 RL，把「策略变化」蒸给大模型 | 131 |
+| 6 | [Boogu-Image-0.1](https://huggingface.co/papers/2607.13125) | 开源的统一多模态理解与生成模型 | 127 |
+| 7 | [Function-Aware FIM](https://huggingface.co/papers/2607.12463) | 按函数边界做「填中间」训练，给编码 agent 打底 | 105 |
+| 8 | [ABot-N1](https://huggingface.co/papers/2607.10383) | 通用视觉语言导航基座模型 | 101 |
+| 9 | [Ring-Zero](https://huggingface.co/papers/2607.12395) | 把 Zero-RL 扩到万亿参数以涌现推理 | 93 |
+| 10 | [SEED](https://huggingface.co/papers/2607.14777) | 面向 agentic RL 的自进化 on-policy 蒸馏 | 93 |
+| 11 | [Search Beyond What Can Be Taught](https://huggingface.co/papers/2607.05382) | 让视觉生成 agent 靠搜索扩展知识边界 | 86 |
+| 12 | [ABot-AgentOS](https://huggingface.co/papers/2607.10350) | 带终身多模态记忆的机器人 agent 操作系统 | 84 |
+| 13 | [Read It Back](https://huggingface.co/papers/2607.11886) | 预训练多模态模型可直接当文生图的奖励模型 | 82 |
+| 14 | [视频生成模型是通用视觉学习器](https://huggingface.co/papers/2607.09024) | 论证视频生成模型可当通用视觉表征 | 81 |
+| 15 | [Long-Horizon-Terminal-Bench](https://huggingface.co/papers/2607.08964) | 用分步奖励评测长程终端任务 | 74 |
+| 16 | [SynthDocBench](https://huggingface.co/papers/2607.10400) | 长上下文视觉文档理解的可控基准 | 70 |
+| 17 | [Video-Oasis](https://huggingface.co/papers/2603.29616) | 重新审视视频理解的评测方式 | 64 |
+| 18 | [SearchOS-V1](https://huggingface.co/papers/2607.15257) | 开放域信息检索的多 agent 协作系统 | 62 |
+| 19 | [KnowAct-GUIClaw](https://huggingface.co/papers/2607.12625) | 记忆和技能会自我进化的个人 GUI 助手 | 56 |
+| 20 | [Scalable Visual Pretraining](https://huggingface.co/papers/2607.09657) | 用视觉预训练提升语言能力 | 55 |
+| 21 | [Why Can't I Open My Drawer](https://huggingface.co/papers/2601.16211) | 缓解零样本组合动作识别中的「看物体猜动作」捷径 | 54 |
+| 22 | [低重叠 4D 人-场景重建](https://huggingface.co/papers/2607.09125) | 拍摄视角重叠很少时重建人和场景的 4D 结构 | 53 |
+| 23 | [OvisOCR2](https://huggingface.co/papers/2607.13639) | OCR 专项技术报告 | 53 |
+| 24 | [BadWAM](https://huggingface.co/papers/2607.15207) | 世界-动作模型「想象对了，动作却错了」 | 49 |
+| 25 | [LightMem-Ego](https://huggingface.co/papers/2607.11487) | 面向日常生活的轻量 AI 记忆 | 47 |
 
-## 分主题详解
+## 精读 1：Harness Handbook——给 agent 代码写一本「按行为查」的手册（Tencent HY LLM Frontier / Indiana / UMD / UGA / NUS，▲201）
 
-### 主题一：Agent Harness 与长程系统工程（本周最强）
+[arXiv:2607.13285](https://huggingface.co/papers/2607.13285)
 
-榜首扎堆于此，延续了近两月"harness 是下一个战场"的主线。
-- **Harness Handbook**（#1, ▲201，见 Deep Dive 1）：把 agent harness 代码库自动结构化成"行为中心"的手册，解决 harness 演化中的**行为定位**瓶颈。
-- **LongStraw**（#2, ▲180）：固定 GPU 预算下把 GRPO 长上下文 RL 推到 2M+ token——已单独深读。
-- **SearchOS-V1**（#18, ▲62）：开放域信息检索的多 agent 协作系统。
-- **KnowAct-GUIClaw**（#19, ▲56）：带**自进化记忆与技能**的个人 GUI 助手——把"越用越会"落到桌面操作。
-- **Long-Horizon-Terminal-Bench**（#15, ▲74）：用稠密奖励评测 agent 在**长程终端任务**上的极限——直击"长程"的可测性。
-- **AgentCompass**（▲39）：统一的 agent 能力评测基础设施。
+**一句话**：作者用静态程序分析加 LLM 把 agent harness 代码库自动整理成「按行为组织」的手册，再让 coding agent 按手册逐层下钻找代码，结果是修改请求的定位准确率和编辑计划质量都明显提高。
 
-### 主题二：视频理解与生成（多模态第一大类）
+**它要解决什么问题**：agent 的能力不只取决于模型，也取决于 harness。harness 要随模型、API、环境和需求不停修改。改之前得先找到「实现某个行为的所有代码位置」，即行为定位（behavior localization）。难点在于：修改需求说的是「系统该做什么」，代码却按文件、函数、模块组织；生产级 harness 又大又耦合，一个行为常常散落在多个文件、执行阶段和状态转移里。
 
-- **VideoChat3**（#3, ▲151）：全开源、高效的通用视频 MLLM，主打"开放 + 通用"。
-- **Vidu S1**（#4, ▲138）：**实时交互式**视频生成——把视频生成从离线推向交互。
-- **Video Generation Models are General-Purpose Vision Learners**（#14, ▲81）：论证视频生成模型可作通用视觉表征学习器，呼应"生成即理解"。
-- **Video-Oasis**（#17, ▲64）/ **SynthDocBench**（#16, ▲70）：分别重思视频理解评测、长上下文视觉文档理解基准。
-- **4D 人-场景重建**（#22, ▲53）/ **MetaView**（▲35，单目新视角合成）：4D/3D 视觉持续升温。
+**怎么做的**：
 
-### 主题三：统一多模态理解与生成
+1. **生成手册**：用静态分析加 LLM 辅助，从代码库自动合成一份以行为为中心的文档。每个行为条目写清目的、触发条件、输入、处理步骤、输出、异常，并链接到对应源码。
+2. **渐进式披露（BGPD，Behavior-Guided Progressive Disclosure）**：coding agent 先看系统概览（L1），再看组件概览（L2），最后看具体单元（L3），逐层缩小范围。
+3. **对照源码验证**：找到的候选位置要和当前源码核对，避免手册过时导致改错地方。
 
-- **Boogu-Image-0.1**（#6, ▲127）：增强开源的**统一**多模态理解+生成。
-- **Read It Back**（#13, ▲82）：发现预训练 MLLM 可直接当文生图的**零样本奖励模型**——省掉专门训练 reward model。
-- **Concurrent Image Understanding and Generation**（▲30）：自纠式的理解-生成并发。
-- **OvisOCR2**（#23, ▲53）：OCR 专项技术报告。
+![Harness Handbook 结构与渐进式披露（arXiv:2607.13285 Fig.）](2026-07-20-hf-daily-papers-jul10-20/harness-handbook-x1.png)
+*这张图看什么：左边是手册的分层目录（系统概览、执行阶段、状态与数据、组件），中间是一条「主循环」行为条目的写法，右边是 agent 从 L1 到 L3 逐层下钻时每层能看到的信息。*
 
-### 主题四：RL / 蒸馏 / 自进化
+**结果**：在两个开源 agent harness 的多种修改请求上，用手册辅助规划后，行为定位准确率和编辑计划质量都显著提升。原笔记没有记录具体数字。
 
-- **Weak-to-Strong via Direct-OPD**（#5, ▲131，见 Deep Dive 2）：在小模型上做 RL、再把"RL 引起的策略偏移"蒸给大模型，绕开大模型昂贵的 rollout。
-- **Ring-Zero**（#9, ▲93）：把 Zero-RL 扩到**万亿参数**以涌现推理。
-- **SEED**（#10, ▲93）：面向 agentic RL 的**自进化 on-policy 蒸馏**。
-- **Search Beyond What Can Be Taught**（#11, ▲86）：演化 agentic 视觉生成的知识边界（自进化思想进入视觉生成）。
-- **Function-Aware FIM**（#7, ▲105）：以函数感知的 fill-in-the-middle 做编码 agent 基座的**中训练**。
+**要打折扣的地方**：
 
-### 主题五：具身 / 机器人 / 世界模型
+- 只在两个开源 harness 上测试，生产代码库规模和耦合度可能更高。
+- 手册是一次性生成的。harness 快速迭代时，手册能否自动保持同步，论文摘要里没有回答。
+- 本质上是软件工程里的老问题 feature location（功能定位），新意在于 agent harness 的行为特别分散。
 
-- **ABot-N1**（#8, ▲101）：通用**视觉语言导航**基座模型。
-- **ABot-AgentOS**（#12, ▲84）：带**终身多模态记忆**的机器人 agent OS——H3（跨任务经验积累）在具身域的落地。
-- **Xiaomi-Robotics-1 / U0**（▲36/43）：VLA 模型规模化 + 统一具身合成。
-- **BadWAM**（#24, ▲49）：揭示世界-动作模型"梦对了却做错"——生成的想象正确但动作执行错误，指出 WAM 的一个失效模式。
+**对我们有什么用**：和长程 agent 工程直接相关。能力越来越多地写在 harness 里，harness 本身的可维护性就成了瓶颈；「按行为检索」而不是「按文件检索」，可以直接借鉴到我们维护 agent 代码的方式。相关整理见 [长程 agent 整理](/research-notes/2026-07-20-long-horizon-agents.md)。
 
-### 主题六：记忆 / 长上下文 / 效率
-
-- **LightMem-Ego**（#25, ▲47）：面向日常生活的轻量 AI 记忆。
-- **RAGU**（▲31）：多步 GraphRAG 引擎 + 紧凑领域适配。
-- **xHC（Expanded Hyper-Connections）**（▲36）/ **KronQ**（▲32，Kronecker 分解 Hessian 的 LLM 量化）：架构与量化侧的效率工作。
-
-## Deep Dive 1：Harness Handbook（▲201，本周榜首）
-
-[arXiv:2607.13285](https://huggingface.co/papers/2607.13285)（Tencent HY LLM Frontier / Indiana / UMD / UGA / NUS）
-
-**问题**：现代 agent 的能力不只取决于基座模型，还取决于 **harness**——构造 prompt、管理状态、调用工具、协调执行的那层代码。而 harness 需要随模型/API/环境/需求**不断修改**。修改前，开发者（或 coding agent）必须先定位"实现某个行为的所有代码位置"。难点在于：生产级 harness 往往**庞大、耦合紧、行为分散**在多个文件/函数/执行阶段/状态转移里，而修改需求描述的是"系统应该做什么"，代码库却是按文件/函数/模块组织的。**行为定位（behavior localization）成了 harness 演化的核心瓶颈**。
-
-**方法**：
-1. **Harness Handbook**——一种**以行为为中心**的表示，通过**静态程序分析 + LLM 辅助的行为结构化**，自动从 harness 代码库合成；它把实现知识围绕"系统行为"组织，并把每个行为**链接到对应源码**。
-2. **BGPD（Behavior-Guided Progressive Disclosure，行为引导的渐进式披露）**——引导 coding agent 从高层行为描述**逐层下钻**到相关实现细节（L1 系统概览 → L2 组件概览 → L3 单元深入），并对候选位置**对照当前源码验证**。
-
-![Harness Handbook 结构（左：系统概览/执行阶段/状态与数据/组件的分层目录；中：主循环行为条目——目的/触发条件/输入/处理步骤/输出/异常等）+ 渐进式披露 L1→L2→L3（右：从系统概览到组件概览再到单元深入，信息由浅入深，附各层包含的信息清单）（arXiv:2607.13285 Fig.）](2026-07-20-hf-daily-papers-jul10-20/harness-handbook-x1.png)
-
-**效果**：在两个开源 agent harness 的多样化修改请求上，Handbook 辅助的规划**显著提升行为定位准确率与编辑计划质量**。
-
-**我的看法**：这篇拿榜首不意外——它精准命中了本项目 [长程 agent 整理](/research-notes/2026-07-20-long-horizon-agents.md) 里 Pillar I 的痛点：**当能力越来越多地沉淀在 harness，harness 本身的可维护性就成了瓶颈**。有意思的是它把"读懂代码库"从传统的"按文件检索"翻转成"按行为检索"——这与软件工程里的 feature location 是同一个老问题，但在 agent harness 这种"行为高度分散"的代码里尤为尖锐。它也间接印证了我在长程 agent 笔记里的判断：harness 工程正在成为独立的工程学科。
-
-## Deep Dive 2：Weak-to-Strong via Direct On-Policy Distillation（▲131）
+## 精读 2：Direct-OPD——在小模型上做 RL，只把「变化量」交给大模型（Weak-to-Strong Generalization via Direct On-Policy Distillation，▲131）
 
 [arXiv:2607.05394](https://huggingface.co/papers/2607.05394)
 
-**问题**：RLVR（可验证奖励 RL）是提升推理的强配方，但**对每个新的强模型都重跑一遍代价极高**——训练时目标模型要生成海量 rollout。模型越大，后训练本身越成为瓶颈。
+**一句话**：Direct-OPD 先在小模型上做 RL，再把「RL 前后小模型策略的差别」当作奖励教给大模型，结果三个学生模型的 AIME24 成绩都超过了这个较弱的老师。
 
-**核心思路（weak-to-strong）**：在**小模型**上跑 RL（rollout 便宜），再把它学到的东西迁移去提升**大模型**。但直接蒸馏"RL 之后的弱 teacher"不够——teacher 的最终策略把"有用的 RL 收益"和"小模型自身的局限"混在了一起。
+**它要解决什么问题**：RLVR（reinforcement learning with verifiable rewards，用可自动判对错的奖励做强化学习）是提升推理的常用配方，但每换一个更大的模型都要重跑一遍，大模型生成大量 rollout（训练时的试答）非常贵。一个想法是在便宜的小模型上做 RL，再把成果迁移给大模型。问题是直接蒸馏「RL 后的小模型」，会把小模型自身的能力局限也一起教给大模型。
 
-**方法 Direct-OPD**：只迁移 teacher 的 **RL 引起的策略偏移（policy shift）**，而非其绝对策略。做法是把 **post-RL teacher 与它自己 pre-RL 的 reference 对比**，用二者的 **log-ratio 作为给 student 的稠密隐式奖励**。
+**怎么做的**：
 
-![(a) Direct-OPD vs 普通 OPD：训练中 Direct-OPD(蓝)的 AIME24 avg@32 持续爬升到 ~0.63，而普通 OPD(红)反而跌破 teacher 甚至掉到 0.50——直接蒸馏 post-RL teacher 会把小模型的局限一起学过来；(b) weak-to-strong 泛化：以小 teacher(ref 28.5)指导，Qwen3-1.7B/4B、R1-Distill-7B 分别 +14.1/+5.1/+6.4，全部超过 teacher（arXiv:2607.05394 Fig.）](2026-07-20-hf-daily-papers-jul10-20/w2s-opd-x1.png)
+1. 在小模型上跑 RL，得到 RL 前（pre-RL）和 RL 后（post-RL）两个版本。
+2. 对学生模型生成的每个回答，计算这两个版本概率的对数比 log(π_post / π_pre)。它只反映「RL 到底改变了什么」，不包含小模型本身的水平。
+3. 把这个对数比当作逐 token 的稠密奖励，用 OPD（on-policy distillation，让学生在自己生成的回答上向老师学习）训练大模型。
 
-**关键结果**（AIME24 avg@32）：
+![Direct-OPD 与普通 OPD 的训练曲线对比，以及弱到强泛化结果（arXiv:2607.05394 Fig.）](2026-07-20-hf-daily-papers-jul10-20/w2s-opd-x1.png)
+*这张图看什么：左图里 Direct-OPD（蓝）的 AIME24 avg@32 一路涨到约 0.63，普通 OPD（红）反而掉到 0.50 左右、低于老师，说明直接学 RL 后的小模型会连它的局限一起学；右图是三个学生用同一个弱老师（老师自身 28.5 分）训练后的提升。*
 
-| Student | Initial | Direct-OPD | 提升 |
+**结果**（AIME24 avg@32，即每题采样 32 次的平均正确率）：
+
+| 学生模型 | 训练前 | Direct-OPD 后 | 提升 |
 |---|---|---|---|
-| Qwen3-1.7B | 48.x | 62.x | **+14.1** |
-| Qwen3-4B | 72.6 | 77.7 | **+5.1** |
-| R1-Distill-7B | 56.x | 63.x | **+6.4** |
+| Qwen3-1.7B | 约 48 | 约 62 | +14.1 |
+| Qwen3-4B | 72.6 | 77.7 | +5.1 |
+| R1-Distill-7B | 约 56 | 约 63 | +6.4 |
 
-三个 student 用**同一个弱 teacher**（teacher 自身水平 ref 28.5）指导后**全部反超 teacher**，实现真正的 weak-to-strong 泛化。
+老师自己只有 28.5 分，三个学生训练后都远高于它。这说明迁移过去的是「RL 带来的改进方向」，而不是老师的能力上限。小模型收益最大，4B 模型基础已经高，涨幅较小。
 
-**我的看法**：这篇的巧思在于**"蒸偏移而非蒸策略"**——把 log(π_post / π_pre) 当稠密奖励，等于只提取了"RL 到底改变了什么"，剥离了弱模型的能力天花板。这和本项目 [推理努力度综述](/research-notes/2026-07-20-blog-reasoning-effort.md) 里 DeepSeek V4 的 on-policy 蒸馏、以及本周 SEED（#10）的自进化蒸馏是同一股潮流：**当大模型 RL 越来越贵，"在小模型上做实验、把增量迁移到大模型"会成为标准范式**。一个待验证点是——这套"策略偏移"在数学之外（如 agent 长程任务）是否同样可迁移。
+**要打折扣的地方**：
 
-## 其他值得关注（精选剩余，一句话）
+- 只报告了数学（AIME24）。在 agent 长程任务、创意写作、多轮对话等没有可验证奖励的领域是否成立，未知。
+- 方法的前提是老师的「策略变化」本身是有益的；没有可验证奖励时，这一点难以保证。
+- 原笔记里部分数字只记到整数位（如 48.x），表中「约」字即此意。
 
-- **Scalable Visual Pretraining for Language Intelligence**（#20, ▲55）：用视觉预训练反哺语言智能，探索"看图学语言"。
-- **Why Can't I Open My Drawer?**（#21, ▲54）：缓解零样本组合动作识别里的"对象捷径"偏差。
-- **AdvancedMathBench**（▲32）：高等数学推理基准套件。
-- **From Pixels to States**（▲32）：重思交互式世界模型的状态表示。
-- **KeyFrame-Compass / MultiRef-Compass / Blind-Spots-Bench**（▲37/32/31）：多模态评测"Compass/Bench"系列继续扩张——本周评测类论文密集。
-- **Cura 1T**（▲32）：面向 agentic 医疗的专用万亿模型。
-- **Loop the Loopies!**（▲31）：循环/迭代结构的探索（标题俏皮，内容待考）。
+**对我们有什么用**：大模型 RL 越来越贵，「小模型上做实验、把增量迁移到大模型」值得关注。本期 SEED（#10）的自进化蒸馏、Ring-Zero（#9）的万亿参数 Zero-RL 也在从不同角度降低后训练成本。相关背景见 [推理努力度综述](/research-notes/2026-07-20-blog-reasoning-effort.md)。
 
-## 趋势分析
+## 其余论文
 
-1. **长程 agent 的"系统工程转向"坐实**。榜首两篇（Harness Handbook + LongStraw）+ SEED/SearchOS/KnowAct/AgentCompass/Long-Horizon-Terminal-Bench，共同指向：**agent 的下一步竞争在 harness 的可维护性、长程 RL 的可训练性、以及长程能力的可评测性**——而非单纯堆模型。这与本项目 [长程 agent 整理](/research-notes/2026-07-20-long-horizon-agents.md) 的两支柱框架完全同频。
-2. **"在小模型上做 RL、把增量迁移到大模型"成为显学**。Direct-OPD（#5）、SEED（#10）、Ring-Zero（#9）从不同角度攻击"大模型后训练太贵"——蒸偏移、自进化蒸馏、Zero-RL 扩规模。后训练的**成本结构**正在被重新设计。
-3. **视频从"生成"走向"实时交互 + 通用表征"**。Vidu S1（实时交互）、VideoChat3（开源通用理解）、"视频生成模型是通用视觉学习器"三篇合起来，暗示视频模型正从单一生成任务，走向**交互式 + 作为通用视觉基座**。
-4. **自进化记忆下沉到具身与个人助手**。ABot-AgentOS（终身记忆）、KnowAct-GUIClaw（自进化技能）、LightMem-Ego（日常记忆）——H3（跨任务经验积累）从论文概念开始进入具体产品形态。
+### Agent 与长程任务
 
-## Open Questions
+- **LongStraw**（#2，▲180）：固定 GPU 预算下用 GRPO 把长上下文 RL 推到 2M token 以上。单独深读见 [`2026-07-20-longstraw-longcontext-rl.md`](/research-notes/2026-07-20-longstraw-longcontext-rl.md)。
+- **Long-Horizon-Terminal-Bench**（#15，▲74）：用分步的稠密奖励评测 agent 在长程终端任务上的表现。
+- **SearchOS-V1**（#18，▲62）：多个 agent 协作做开放域信息检索。
+- **KnowAct-GUIClaw**（#19，▲56）：个人桌面 GUI 助手，记忆和技能会在使用中自我积累。
+- **AgentCompass**（▲39）：统一的 agent 能力评测基础设施。
 
-1. Harness Handbook 的"行为中心表示"能否**自动跟随 harness 演化保持同步**？行为定位的准确率在 harness 快速迭代时会不会衰减？
-2. Direct-OPD 的"蒸策略偏移"在**非可验证领域**（agent、创意、多轮对话）是否还成立？log-ratio 作为稠密奖励的前提是 teacher 的偏移"纯正"，这在没有 verifiable reward 时能否保证？
-3. 本周评测类论文（Compass/Bench 系列）井喷——**评测的碎片化**是否会稀释信号？需要一个像 RULER 之于长上下文那样的"戳穿虚标"的统一 agent 评测。
-4. 视频生成模型作"通用视觉学习器"，与专门的视觉编码器相比，在**下游理解任务**上的性价比究竟如何？
+### 视频理解与生成
 
-## References
+- **VideoChat3**（#3，▲151）：全开源、高效的通用视频多模态大模型。
+- **Vidu S1**（#4，▲138）：实时交互式视频生成，把视频生成从离线渲染推向交互。
+- **视频生成模型是通用视觉学习器**（#14，▲81）：论证视频生成模型学到的表征可用于一般视觉任务。
+- **Video-Oasis**（#17，▲64）与 **SynthDocBench**（#16，▲70）：前者重新审视视频理解评测，后者是可控的长上下文视觉文档理解基准。
+- **低重叠 4D 人-场景重建**（#22，▲53）与 **MetaView**（▲35，单目新视角合成）：4D / 3D 视觉方向。
 
-> 本周覆盖 141 篇，全部经 `add_paper.py` 核验入 `references.bib`（个别未上 arXiv 索引者除外）。以下列 Top 25 的 HF link（完整列表见总览表）。
+### 统一多模态理解与生成
 
-- Harness Handbook — https://huggingface.co/papers/2607.13285
-- LongStraw — https://huggingface.co/papers/2607.14952 （另见本项目深读）
-- VideoChat3 — https://huggingface.co/papers/2607.14935
-- Vidu S1 — https://huggingface.co/papers/2607.03118
-- Weak-to-Strong via Direct-OPD — https://huggingface.co/papers/2607.05394
-- Boogu-Image-0.1 — https://huggingface.co/papers/2607.13125
-- Function-Aware FIM — https://huggingface.co/papers/2607.12463
-- ABot-N1 — https://huggingface.co/papers/2607.10383
-- Ring-Zero — https://huggingface.co/papers/2607.12395
-- SEED — https://huggingface.co/papers/2607.14777
-- Search Beyond What Can Be Taught — https://huggingface.co/papers/2607.05382
-- ABot-AgentOS — https://huggingface.co/papers/2607.10350
-- Read It Back — https://huggingface.co/papers/2607.11886
-- Video Generation as Vision Learners — https://huggingface.co/papers/2607.09024
-- Long-Horizon-Terminal-Bench — https://huggingface.co/papers/2607.08964
-- SynthDocBench — https://huggingface.co/papers/2607.10400
-- Video-Oasis — https://huggingface.co/papers/2603.29616
-- SearchOS-V1 — https://huggingface.co/papers/2607.15257
-- KnowAct-GUIClaw — https://huggingface.co/papers/2607.12625
-- Scalable Visual Pretraining — https://huggingface.co/papers/2607.09657
-- Why Can't I Open My Drawer — https://huggingface.co/papers/2601.16211
-- 4D Human-Scene Reconstruction — https://huggingface.co/papers/2607.09125
-- OvisOCR2 — https://huggingface.co/papers/2607.13639
-- BadWAM — https://huggingface.co/papers/2607.15207
-- LightMem-Ego — https://huggingface.co/papers/2607.11487
+- **Boogu-Image-0.1**（#6，▲127）：开源的统一多模态理解加生成模型。
+- **Read It Back**（#13，▲82）：发现预训练多模态大模型可以直接当文生图的零样本奖励模型，省掉专门训练奖励模型。
+- **Concurrent Image Understanding and Generation**（▲30）：理解和生成同时进行并自我纠错。
+- **OvisOCR2**（#23，▲53）：OCR 专项技术报告。
 
-> 说明：deep-dive 配图取自各自 arXiv HTML（已注明）；LongStraw 未在本文重复深挖，详见 [`2026-07-20-longstraw-longcontext-rl.md`](/research-notes/2026-07-20-longstraw-longcontext-rl.md)。
+### RL、蒸馏与训练
+
+- **Ring-Zero**（#9，▲93）：把 Zero-RL（不经监督微调直接做 RL）扩到万亿参数，观察推理能力涌现。
+- **SEED**（#10，▲93）：面向 agentic RL 的自进化 on-policy 蒸馏。
+- **Search Beyond What Can Be Taught**（#11，▲86）：把自进化思路用到视觉生成 agent 上。
+- **Function-Aware FIM**（#7，▲105）：FIM（fill-in-the-middle，给出前后文让模型补中间）按函数边界来做，用作编码 agent 基座的中期训练。
+
+### 具身、机器人与世界模型
+
+- **ABot-N1**（#8，▲101）：通用视觉语言导航基座模型。
+- **ABot-AgentOS**（#12，▲84）：带终身多模态记忆的机器人 agent 操作系统，让机器人跨任务积累经验。
+- **Xiaomi-Robotics-1 / U0**（▲36 / 43）：VLA（视觉-语言-动作）模型的规模化与统一具身数据合成。
+- **BadWAM**（#24，▲49）：世界-动作模型的一种失效方式：模型对未来的想象是对的，执行的动作却是错的。
+
+### 记忆、效率与其他
+
+- **LightMem-Ego**（#25，▲47）：面向日常生活的轻量 AI 记忆。
+- **RAGU**（▲31）：多步 GraphRAG 引擎，加紧凑的领域适配。
+- **xHC**（Expanded Hyper-Connections，▲36）与 **KronQ**（▲32，用 Kronecker 分解近似 Hessian 做 LLM 量化）：架构和量化方面的效率工作。
+- **Scalable Visual Pretraining for Language Intelligence**（#20，▲55）：用视觉预训练反过来提升语言能力。
+- **Why Can't I Open My Drawer?**（#21，▲54）：零样本组合动作识别里，模型常靠「看到抽屉就猜开抽屉」走捷径，这篇想缓解它。
+- **AdvancedMathBench**（▲32）：高等数学推理基准。
+- **From Pixels to States**（▲32）：重新思考交互式世界模型该用什么状态表示。
+- **KeyFrame-Compass / MultiRef-Compass / Blind-Spots-Bench**（▲37 / 32 / 31）：又一批多模态评测基准。
+- **Cura 1T**（▲32）：面向医疗 agent 的万亿参数专用模型。
+- **Loop the Loopies!**（▲31）：探索循环 / 迭代结构，原笔记只有标题，内容未读。
+
+## 本期观察
+
+**agent 的竞争点在往系统工程移。** 榜首两篇 Harness Handbook 和 LongStraw，加上 SEED、SearchOS、KnowAct、AgentCompass、Long-Horizon-Terminal-Bench，讲的都不是换更强的模型，而是 harness 好不好维护、长程 RL 训不训得动、长程能力测不测得出来。
+
+**「小模型上做 RL，把增量迁到大模型」开始成为常见思路。** Direct-OPD 蒸馏策略变化，SEED 做自进化蒸馏，Ring-Zero 直接把 Zero-RL 推到万亿参数。三者都在回应同一个问题：大模型后训练太贵。
+
+**评测基准越来越碎。** 本期 Compass / Bench 类论文很多，每个只测一小块能力。缺少一个像 RULER（检验长上下文模型实际有效长度的基准）那样能「戳穿虚标」的统一 agent 评测。
+
+## 值得继续追的问题
+
+1. Harness Handbook 的手册能否跟随代码自动更新？harness 快速迭代时定位准确率会不会下降？
+2. Direct-OPD 在没有可验证奖励的领域（agent、创意、多轮对话）还成立吗？
+3. 视频生成模型当通用视觉基座，在下游理解任务上和专门的视觉编码器相比性价比如何？
+
+## 参考文献
+
+本期 141 篇已入 `references.bib`（个别未上 arXiv 索引的除外）。下表列前 25 篇。
+
+| arXiv | 标题 |
+|---|---|
+| [2607.13285](https://huggingface.co/papers/2607.13285) | Harness Handbook |
+| [2607.14952](https://huggingface.co/papers/2607.14952) | LongStraw（另见本项目深读） |
+| [2607.14935](https://huggingface.co/papers/2607.14935) | VideoChat3 |
+| [2607.03118](https://huggingface.co/papers/2607.03118) | Vidu S1 |
+| [2607.05394](https://huggingface.co/papers/2607.05394) | Weak-to-Strong Generalization via Direct On-Policy Distillation |
+| [2607.13125](https://huggingface.co/papers/2607.13125) | Boogu-Image-0.1 |
+| [2607.12463](https://huggingface.co/papers/2607.12463) | Function-Aware FIM |
+| [2607.10383](https://huggingface.co/papers/2607.10383) | ABot-N1 |
+| [2607.12395](https://huggingface.co/papers/2607.12395) | Ring-Zero |
+| [2607.14777](https://huggingface.co/papers/2607.14777) | SEED |
+| [2607.05382](https://huggingface.co/papers/2607.05382) | Search Beyond What Can Be Taught |
+| [2607.10350](https://huggingface.co/papers/2607.10350) | ABot-AgentOS |
+| [2607.11886](https://huggingface.co/papers/2607.11886) | Read It Back |
+| [2607.09024](https://huggingface.co/papers/2607.09024) | Video Generation Models are General-Purpose Vision Learners |
+| [2607.08964](https://huggingface.co/papers/2607.08964) | Long-Horizon-Terminal-Bench |
+| [2607.10400](https://huggingface.co/papers/2607.10400) | SynthDocBench |
+| [2603.29616](https://huggingface.co/papers/2603.29616) | Video-Oasis |
+| [2607.15257](https://huggingface.co/papers/2607.15257) | SearchOS-V1 |
+| [2607.12625](https://huggingface.co/papers/2607.12625) | KnowAct-GUIClaw |
+| [2607.09657](https://huggingface.co/papers/2607.09657) | Scalable Visual Pretraining for Language Intelligence |
+| [2601.16211](https://huggingface.co/papers/2601.16211) | Why Can't I Open My Drawer |
+| [2607.09125](https://huggingface.co/papers/2607.09125) | 4D Human-Scene Reconstruction |
+| [2607.13639](https://huggingface.co/papers/2607.13639) | OvisOCR2 |
+| [2607.15207](https://huggingface.co/papers/2607.15207) | BadWAM |
+| [2607.11487](https://huggingface.co/papers/2607.11487) | LightMem-Ego |
+
+<details><summary>运行记录（抓取与核验）</summary>
+
+#### 抓取
+
+- 覆盖范围：2026-07-10 ~ 07-20（上一份 digest 覆盖至 07-09）。
+- 逐日调用 HF `daily_papers` API（`limit=100&sort=publishedAt`）。07/11–12、07/18–19 为周末投稿空档（0 篇）。
+- 合计 141 篇唯一论文，与上一份 digest 无重叠，按 upvotes 降序取 Top 25。
+- 主题计数：Agent / Harness 42 篇，视频 / 多模态 38 篇，RL / 蒸馏 / 自进化 16 篇。
+
+#### 入库与核验
+
+- 所有引用为真实 HF / arXiv 链接；141 篇已经 `add_paper.py` 核验入 `references.bib`，个别未上 arXiv 索引的除外。
+- 精读配图取自各自 arXiv HTML。
+- 本期无 `~/fetch-cache/` 快照，未跑 `hf_digest_verify.py`。
+
+</details>

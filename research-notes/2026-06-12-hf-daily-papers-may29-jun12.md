@@ -1,144 +1,82 @@
-# HF Daily Papers Digest · 2026-05-29 ~ 06-12
+# HF 每日论文 · 5 月 29 日–6 月 12 日：agent 在真实行业工作上，最强配置也只通过四分之一
 
 > **Date**: 2026-06-12
 > **Tags**: #digest #huggingface #weekly #agent-benchmark #peft #world-model #on-policy-distillation
-> **Coverage**: 2026-05-29 ~ 2026-06-12（覆盖 11 个发布日，去重后共 **521 篇**论文，精选 **25 篇**，4 篇 deep dive）
-> **上一份 digest**: [2026-05-28 (May 16-28)](/research-notes/2026-05-28-hf-daily-papers-may16-28.md)
+> 覆盖 5-29 到 6-12 共 11 个发布日（两个周末无发布），去重后 521 篇，这里精选 25 篇，精读 4 篇。
 
-## Context
+## 这两周看什么
 
-这两周（含两个周末无发布）的 HF Daily Papers 出现了几个清晰的主线，与上一期的"agent harness 工程化"延续但重心上移：
+- **agent 刷爆了各种榜单，但做真实行业工作还差得远。** [Agents' Last Exam](https://huggingface.co/papers/2606.05405)（ALE）请 250 多位行业专家贡献「要做几天到几周」的真实项目当考题。最强的 Codex + GPT-5.5 总通过率 26%，最难一档不到 10%，多数 agent 在最难档是 0。**最值得读。**
+- **微调小插件（adapter）被重新定位成「每个人自己的那一层模型」。** [On the Scaling of PEFT](https://huggingface.co/papers/2606.02437) 提出：底座模型共享，个人偏好、技能、习惯存在小 adapter 里，目标是「一个万亿参数底座 + 百万个个人 adapter」。
+- **只用卫星图就能生成可交互的 3D 城市。** [ABot-Earth 0.5](https://huggingface.co/papers/2606.09967) 直接生成 3D 高斯点云（3DGS），每平方公里不到 10 分钟，已覆盖 300 多个城市。
+- **开源多模态模型能「无损」看 256K 长度的长视频。** [Kwai Keye-VL-2.0](https://huggingface.co/papers/2606.10651) 第一次把 DeepSeek 稀疏注意力用到多模态模型上，30B 总参数、每次只激活 3B。
+- **大家开始研究「蒸馏时参数到底改了哪里」。** [On the Geometry of OPD](https://huggingface.co/papers/2606.07082) 发现在线蒸馏的更新很快被锁进一个很窄的低维子空间。
 
-1. **评测从"能力"转向"经济价值"**：本期榜首 Agents' Last Exam（#1，294 upvotes）由 250+ 行业专家共建，把 agent 放到真实、可验证、有经济价值的长流程工作上——最难档全通过率只有 **2.6%**，最强 Codex+GPT-5.5 在最易档也不到 50%。配套出现 ResearchClawBench（#17）、SWE-Explore（#13）、Claw-SWE-Bench（#37）等一批"拆解 agent 子能力"的 benchmark。
+## 论文总览（精选 25 篇）
 
-2. **PEFT 范式升格为"持久个人模型"基础设施**：On the Scaling of PEFT（#2，228 upvotes）把 adapter 从"省钱的微调替代"重新定义为强共享底座之上的**持久本地状态**，提出 Scale Up / Down / Out 三轴，指向"万亿参数底座 + 百万个个人适配器"。Code2LoRA（#18）、LatentSkill（#32）是同一思路的具体实例。
+| # | 论文 | 主题 | 一句话 | ▲ |
+|---|---|---|---|---|
+| 1 | [Agents' Last Exam](https://huggingface.co/papers/2606.05405) | Agent 评测 | 250+ 专家共建的真实长流程基准，最难档几乎没人通过 | 294 |
+| 2 | [Scaling of PEFT](https://huggingface.co/papers/2606.02437) | PEFT / 基础设施 | 把 adapter 看成强底座上的「持久个人状态」，提出三条扩展方向 | 228 |
+| 3 | [ABot-Earth 0.5](https://huggingface.co/papers/2606.09967) | 3D 世界模型 | 卫星图直接生成 3DGS 城市，<10 分钟/km²，300+ 城市 | 209 |
+| 4 | [Crafter](https://huggingface.co/papers/2605.30611) | Agent / 科研绘图 | 多 agent 协作生成**可编辑**的科研插图 | 192 |
+| 5 | [Kwai Keye-VL-2.0](https://huggingface.co/papers/2606.10651) | 多模态 / 长视频 | 稀疏注意力用到多模态，256K 长视频 | 177 |
+| 6 | [Domino](https://huggingface.co/papers/2605.29707) | 推理加速 | 投机解码里并行起草草稿，再轻量修正 | 145 |
+| 7 | [AgentDoG 1.5](https://huggingface.co/papers/2605.29801) | Agent 安全 | 1k 样本训出 0.8B–8B 的安全审查模型，接近闭源 | 142 |
+| 8 | [Qwen-VLA](https://huggingface.co/papers/2605.30280) | 机器人 | 一个模型同时做操作和导航，跨机器人形态 | 140 |
+| 9 | [Cosmos 3](https://huggingface.co/papers/2606.02800) | 全模态世界模型 | 语言/图/视频/音频/动作放进同一个模型 | 115 |
+| 10 | [Imaginative Perception Tokens](https://huggingface.co/papers/2606.03988) | 空间推理 | 让视觉语言模型先写出「想象的视角」再回答空间问题 | 115 |
+| 11 | [COLLEAGUE.SKILL](https://huggingface.co/papers/2605.31264) | Agent Skill | 把一个人的各种工作痕迹整理成可检查、可纠错的 skill 包 | 111 |
+| 12 | [Audio Interaction Model](https://huggingface.co/papers/2606.05121) | 流式音频 | 一直在听、随时决定是否回应的在线语音模型 | 108 |
+| 13 | [SWE-Explore](https://huggingface.co/papers/2606.07297) | 编码 Agent 评测 | 单独测「在代码仓库里找到相关代码」的能力 | 108 |
+| 14 | [GrepSeek](https://huggingface.co/papers/2605.29307) | 搜索 Agent | agent 直接用 shell 命令翻语料，两阶段训练让 RL 更稳 | 106 |
+| 15 | [OCC-RAG](https://huggingface.co/papers/2606.00683) | 小模型 / RAG | 专门做「只按材料回答」的小模型，用 3M 条多跳合成数据 | 89 |
+| 16 | [UnEmbedding as Feature Lens](https://huggingface.co/papers/2606.07502) | 文本嵌入 | 用 LLM 输出层矩阵改进句向量，压掉高频词干扰 | 87 |
+| 17 | [ResearchClawBench](https://huggingface.co/papers/2606.07591) | 自动科研评测 | 40 个任务让 agent 复现真实论文，最强只得 21.5 分 | 85 |
+| 18 | [Code2LoRA](https://huggingface.co/papers/2606.06492) | 代码 / 超网络 | 给每个代码仓库自动生成专属 LoRA，不占提示词 | 83 |
+| 19 | [OmniRetrieval](https://huggingface.co/papers/2605.29250) | 检索 | 统一检索多种知识源，按各源原生的查询方式派发 | 77 |
+| 20 | [MoE Router via MPI](https://huggingface.co/papers/2606.12397) | MoE | 用幂迭代让路由器和专家的主方向对齐 | 76 |
+| 21 | [Role-Agent](https://huggingface.co/papers/2606.10917) | Agent 自举 | 一个 LLM 同时扮演 agent 和环境，一起进化 | 73 |
+| 22 | [Arbor / HTR](https://huggingface.co/papers/2606.11926) | 自动科研 | 用「假设树」组织研究，长期协调者 + 短期执行者 | 70 |
+| 23 | [Geometry of OPD](https://huggingface.co/papers/2606.07082) | 在线蒸馏 | 在线蒸馏的参数更新会被锁进一个窄子空间 | 67 |
+| 24 | [Trust-Region Behavior Blending](https://huggingface.co/papers/2605.31159) | 在线蒸馏 | 蒸馏初期用「最像老师的策略」代替学生去生成 | 66 |
+| 25 | [Latent Spatial Memory](https://huggingface.co/papers/2606.09828) | 视频世界模型 | 把 3D 记忆直接存在扩散模型的潜空间里 | 62 |
 
-3. **世界模型走向"全模态 + 工业可用"**：Cosmos 3（#9）用单一 mixture-of-transformers 统一语言/图像/视频/音频/动作；ABot-Earth 0.5（#3，209 upvotes）直接在 3DGS 空间做生成式地球建模，**< 10 分钟/平方公里**；Latent Spatial Memory（#27）把 3D 记忆搬进 latent 空间。
+## 精读 1：agent 的「最后一场考试」（Agents' Last Exam，294▲）
 
-4. **On-Policy Distillation（OPD）进入机理研究**：连续三篇——On the Geometry of OPD（#24）发现"subspace locking"现象、Trust-Region Behavior Blending（#25）、CollectionLoRA（#28）——开始拆解 OPD 在参数空间里的更新轨迹，与上一期 RLVR 的"显微镜化"趋势接续。
+**一句话**：ALE 和 250 多位行业专家一起，把真实的、做完要几天到几周的行业项目变成可自动打分的考题，用来测 agent 能不能产生实际经济价值；结果是最强配置也只通过约四分之一。
 
-下文按主题分组：先论文总览表，再分主题详解，最后 4 篇 deep dive + 趋势分析 + Open Questions。
+**它要解决什么问题**：过去几年 AI 在棋类、奥数、竞赛编程上都超过了人，但「经济产出」这个最终指标几乎没动。作者把这叫 AI 的 *utility problem*（效用问题）：榜单进步得比真实产业变化快得多。原因之一是金融、法律、电气工程、制造这些关键行业，根本没有可验证、被广泛采用的评测，研究方向也就不会往那里走。
 
----
+**怎么做的**：
 
-## 论文总览表（精选 25 篇）
+1. **按美国联邦职业分类出题**：参照 O\*NET / SOC 2018，把非体力行业分成 13 个行业簇、55 个子领域、1000 多个任务。作者把 16 个已有主流基准映射到这 55 个子领域上，发现即使合起来，仍有 13 个子领域完全没人测过。
+2. **题目来自真实项目**：专家提交自己做完的项目，经过五道质控（征集 → 提交 → 一审 → 实现并由工程师试跑 → 委员会终审）。
+3. **自动打分，不用 LLM 当裁判**：最常用的是「先过门槛再打分」（gate-and-score）。先检查硬条件，比如「刀路没有碰撞」「文件能被解析」；不过就是 0 分，过了再算连续的质量分。
+4. **防泄题**：1490 个实例只公开 150 个（约 10%），其余放在私有池里轮换。
 
-| # | Paper | 主题 | Upvotes | 一句话 |
-|---|------|------|---------|--------|
-| 1 | [Agents' Last Exam](https://huggingface.co/papers/2606.05405) | Agent 评测 | 294 | 250+ 专家共建的经济价值长流程基准；最难档全通过率仅 2.6% |
-| 2 | [Scaling of PEFT](https://huggingface.co/papers/2606.02437) | PEFT / 基础设施 | 228 | adapter = 强底座上的持久本地状态；Scale Up/Down/Out 三轴 |
-| 3 | [ABot-Earth 0.5](https://huggingface.co/papers/2606.09967) | 3D 世界模型 | 209 | 卫星图直出 3DGS 地球，<10 分钟/km²，300+ 城市 |
-| 4 | [Crafter](https://huggingface.co/papers/2605.30611) | Agent / 科研绘图 | 192 | 多 agent harness 生成**可编辑**科研插图，跨图类型/输入 |
-| 5 | [Kwai Keye-VL-2.0](https://huggingface.co/papers/2606.10651) | 多模态 / 长视频 | 177 | 首个把 DeepSeek 稀疏注意力(DSA)用到多模态，256K 无损长视频 |
-| 6 | [Domino](https://huggingface.co/papers/2605.29707) | 推理加速 / SD | 145 | 投机解码解耦因果建模与自回归起草，并行起草+轻量 refine |
-| 7 | [AgentDoG 1.5](https://huggingface.co/papers/2605.29801) | Agent 安全 | 142 | 1k 样本训出 0.8B–8B 轻量安全对齐模型，逼近闭源 |
-| 8 | [Qwen-VLA](https://huggingface.co/papers/2605.30280) | VLA / 具身 | 140 | 单一 VLA 统一操作/导航跨任务、环境、机器人形态 |
-| 9 | [Cosmos 3](https://huggingface.co/papers/2606.02800) | 全模态世界模型 | 115 | 语言/图/视频/音频/动作统一进 mixture-of-transformers |
-| 10 | [Imaginative Perception Tokens](https://huggingface.co/papers/2606.03988) | 空间推理 | 115 | IPT：外化"想象视角"中间表征，补强 VLM 空间推理 |
-| 11 | [COLLEAGUE.SKILL](https://huggingface.co/papers/2605.31264) | Agent Skill | 111 | 把"人/角色"的异构痕迹蒸馏成可检查、可纠错的 skill 包 |
-| 12 | [Audio Interaction Model](https://huggingface.co/papers/2606.05121) | 流式音频 | 108 | 统一在线 LALM：always-on 感知-决策-响应循环 |
-| 13 | [SWE-Explore](https://huggingface.co/papers/2606.07297) | 编码 Agent 评测 | 108 | 专门隔离评测仓库探索能力，848 issues / 10 语言 |
-| 14 | [GrepSeek](https://huggingface.co/papers/2605.29307) | 搜索 Agent | 106 | 让 agent 用 shell 命令直接"翻语料"，两阶段训练稳定 RL |
-| 15 | [OCC-RAG](https://huggingface.co/papers/2606.00683) | SLM / RAG | 89 | 专用小模型做忠实 QA，3M 多跳合成数据 |
-| 16 | [UnEmbedding as Feature Lens](https://huggingface.co/papers/2606.07502) | 文本嵌入 | 87 | LLM 的 unembedding 矩阵=特征透镜，EmbedFilter 抑制高频词 |
-| 17 | [ResearchClawBench](https://huggingface.co/papers/2606.07591) | 自动科研评测 | 85 | 10 领域 40 任务端到端复现真实论文，最强 agent 仅 21.5 |
-| 18 | [Code2LoRA](https://huggingface.co/papers/2606.06492) | 代码 / 超网络 | 83 | 超网络生成仓库专属 LoRA，零推理 token 开销，随 diff 演化 |
-| 19 | [OmniRetrieval](https://huggingface.co/papers/2605.29250) | 检索 | 77 | 统一异构知识源检索，按源原生语言派发而非同质化 |
-| 20 | [MoE Router via MPI](https://huggingface.co/papers/2606.12397) | MoE | 76 | 用流形幂迭代对齐 router 行与专家主奇异方向 |
-| 21 | [Role-Agent](https://huggingface.co/papers/2606.10917) | Agent 自举 | 73 | 单 LLM 同时当 agent 和环境，双角色协同进化 |
-| 22 | [Arbor / HTR](https://huggingface.co/papers/2606.11926) | 自动科研 | 70 | 假设树细化(HTR)：长寿命 coordinator + 短寿命 executor |
-| 23 | [Geometry of OPD](https://huggingface.co/papers/2606.07082) | On-Policy 蒸馏 | 67 | OPD 更新存在 subspace locking，介于 SFT 与 RLVR 之间 |
-| 24 | [Trust-Region Behavior Blending](https://huggingface.co/papers/2605.31159) | On-Policy 蒸馏 | 66 | TRB warmup：早期 rollout 换成信赖域内最接近 teacher 的策略 |
-| 25 | [Latent Spatial Memory](https://huggingface.co/papers/2606.09828) | 视频世界模型 | 62 | Mirage：3D 记忆直接存 diffusion latent，省去像素回环 |
+![图 1：ALE 的任务分类，13 个行业簇、55 个子领域](2026-06-12-hf-daily-papers-may29-jun12/ale-fig1.png)
+*这张图看什么：考题覆盖的行业范围，远超编程和网页操作这类常见 agent 基准。*
 
----
+![图 2：ALE 评测流程，任务说明、agent、执行环境三者分开](2026-06-12-hf-daily-papers-may29-jun12/ale-fig2.png)
+*这张图看什么：任务、agent 和环境彼此解耦，所以同一道题可以换不同的 agent 框架和底座模型来比。*
 
-## 主题一 · Agent 评测：从"能力"到"经济价值"
+作者测的是「通用电脑操作 agent」，把它的能力拆成五层：Brain（推理）/ Eyes（看屏幕）/ Body / Hands / Feet（操作和移动）。传统命令行 agent（如 SWE-agent）缺 Eyes，图形界面 agent 则后三层很浅。
 
-本期最强信号是评测哲学的转向。社区开始承认一个尴尬事实：**agent 刷爆了各种 benchmark，却没在真实产业里产生对得上的经济价值**。这一期一口气出现多个直面该问题的基准。
+**结果**（原文 Table 1 节选，Pass 为全部检查都通过的比例，%）：
 
-### Agents' Last Exam（#1，294 upvotes）
+| Agent（底座模型） | 易 | 难 | 总通过率 | 备注 |
+|---|---|---|---|---|
+| Codex（GPT-5.5） | 42.4 | 8.6 | **26.2** | 最高；跑完全部任务约 $594、82 小时 |
+| ALE-Claw（GPT-5.5） | 35.6 | 8.6 | 24.2 | |
+| Cursor（GPT-5.5） | 36.4 | 2.9 | 22.5 | |
+| Claude Code（Sonnet 4.6） | 31.4 | 0.0 | 17.1 | |
+| Gemini 3.1 Pro | 29.7 | 0.0 | 15.8 | token 消耗高达 2053M |
+| Kimi K2.6 | 16.9 | 1.4 | 9.4 | |
 
-ALE 的核心论点是"benchmark-成功 与 GDP-相关影响 之间的鸿沟本质是评测问题"。它和 250+ 行业专家共建，依据 O\*NET / SOC 2018 美国联邦职业分类，把非物理行业组织成 **13 个行业簇 / 55 个子领域 / 1000+ 任务**。关键设计：
+这些数字说明：同一个 Codex + GPT-5.5 在 Terminal-Bench 上能拿 82%，到 ALE 最容易的一档也不到 50%，最难一档不到 10%。多数主流 agent（包括 Claude Code）在最难档是 0。跑一遍的账单本身也很有参考价值：单任务动辄上百美元、几十小时。
 
-- **真实工作流**：任务不是合成的，而是专家贡献的已完成项目（耗时数天到数周），经过五道质控门（专家征集 → 提交 → 一审 → 实现+工程师 dry-run → 委员会终审）。
-- **可验证而不用人评**：围绕"交付物/里程碑"做结构化检查，最常见是 **gate-and-score**——先过二元前置条件（如"刀路无碰撞""文件可解析"），再算连续质量分；gate 不过直接 0 分。刻意避免 LLM-as-judge。
-- **抗污染**：1490 个实例只公开 150 个（~10%），其余私有池滚动轮换。
-- **评测对象**是 Generalist Computer-Use Agent（GCUA）——把能力拆成 Brain / Eyes / Body / Hands / Feet 五层，传统 CLI agent（SWE-agent）缺 Eyes，GUI agent 则 Body/Hands/Feet 浅。
-
-详见下方 deep dive 的完整 Table 1 数据。
-
-### SWE-Explore（#13）· ResearchClawBench（#17）· 子能力隔离评测
-
-与 ALE 的"端到端"互补，这两篇走"拆解"路线：
-- **SWE-Explore** 专门隔离**仓库探索**能力——给定 repo + issue，要求 explorer 在固定行预算内返回相关代码区域的排序列表，覆盖 848 issues / 10 语言 / 203 仓库，ground truth 从成功解决该 issue 的独立轨迹蒸馏而来。它指出 SWE-bench 把编码当"解决/未解决"二元预测，掩盖了 repo 理解、上下文检索、代码定位、bug 诊断等细粒度能力。
-- **ResearchClawBench** 评测端到端自主科研：10 领域 40 任务，每个 grounded 在一篇真实论文上，评测时隐藏目标论文，用专家多模态 rubric 拆成加权标准。结果：最强自主 agent（Claude Code）平均仅 **21.5**，离可靠"再发现"还很远。
-
-> 三个 benchmark 共同传递的信息：**通过率/解决率这种粗粒度指标已经饱和或失真**，下一代评测要么拉到真实经济价值（ALE），要么下钻到子能力（SWE-Explore）。
-
----
-
-## 主题二 · PEFT 升格为"持久个人模型"基础设施
-
-### On the Scaling of PEFT（#2，228 upvotes）
-
-这篇把 PEFT 从"更便宜的全量微调"重新框定为**强共享底座之上的持久本地状态**：底座提供共享能力，adapter 承载实例特有行为（偏好、技能、工具习惯、类记忆更新）。三条 scaling 轴：
-
-- **Scale Up**：底座越强，小的本地更新越有用；
-- **Scale Down**：adapter 能小到什么程度仍可靠；
-- **Scale Out**：大量持久化适配实例如何共存。
-
-并给出基础设施样例 **MinT**，管理 adapter 的身份、版本、来源、评估与服务驻留。终极图景是"万亿参数底座 + 百万个个人模型"。
-
-### Code2LoRA（#18）· LatentSkill（#32）· 同一思路的具象化
-
-- **Code2LoRA** 用超网络为每个仓库生成专属 LoRA，**零推理 token 开销**注入仓库知识。两种用法：Static（单快照转 adapter，适合稳定代码库理解）、Evo（用 GRU 隐状态随 code diff 更新，适合活跃开发的演化代码库）。配套 RepoPeftBench。
-- **LatentSkill** 把"in-context 文本技能"转成"in-weight 潜在技能"——技能不再只是 prompt，而是固化进权重。
-
-这与上一期的 Agent Skill 热潮接上了：**skill / adapter / 个人状态正在收敛成同一个研究对象**——可版本化、可治理、可演化的本地能力载体。
-
----
-
-## 主题三 · 世界模型：全模态化与工业可用
-
-- **Cosmos 3（#9）**：NVIDIA 系，单一 mixture-of-transformers 联合处理与生成语言/图像/视频/音频/动作，把 VLM、视频生成器、世界模拟器、world-action 模型收进一个框架。后训练版本被 Artificial Analysis 评为最佳开源 T2I / I2V，RoboArena 上最佳策略模型。
-- **ABot-Earth 0.5（#3，209 upvotes）**：直接在 3DGS 表征空间做**生成式地球建模**，仅凭卫星图就能合成 3D 场景，**< 10 分钟/平方公里**，已覆盖 190+ 国家 300+ 城市；内建多 LOD，可在 Web 地图引擎实时交互。详见 deep dive。
-- **Latent Spatial Memory（#27，Mirage）**：视频世界模型维持 3D 一致性通常靠 RGB 空间显式点云记忆，既贵又有损（像素回环丢特征）。Mirage 把 3D 记忆直接存进 diffusion latent 空间，用深度引导反投影建记忆、latent 空间 warp 合成新视角，消除像素重建的信息损失。
-
----
-
-## 主题四 · On-Policy Distillation 进入机理研究
-
-延续上一期 RLVR 的"显微镜化"，本期焦点转向 OPD：
-
-- **On the Geometry of OPD（#23）**：用参数空间诊断刻画 OPD 更新轨迹，发现它处于"relaxed off-principal regime"——比 SFT 影响更少权重、更避开主方向，比 RLVR 约束更松。最关键发现是 **subspace locking**：累计更新迅速进入一个狭窄低维通道；把训练约束在早期形成的子空间里能保住 OPD 性能，却会严重损害 SFT，说明该锁定子空间对 OPD 是功能充分的。
-- **Trust-Region Behavior Blending（#24，TRB）**：OPD 早期 student rollout 质量差，teacher 监督被浪费在低质前缀上。TRB 在 warmup 阶段把早期 rollout 策略换成"信赖域内最接近 teacher"的行为策略，KL 预算退火到 0 后回归纯 student rollout。两个数学推理蒸馏设定上取得最强平均分。
-
-> 这一组工作把 OPD 从"经验有效的技巧"推向"可解释的优化几何"，和 PEFT 那条线一样，都在追问**更新到底发生在参数空间的哪里**。
-
----
-
-## 深入分析
-
-### Deep Dive 1 · Agents' Last Exam（#1）—— 经济价值的"最后一场考试"
-
-![ALE 任务分类体系：13 行业簇 / 55 子领域](2026-06-12-hf-daily-papers-may29-jun12/ale-fig1.png)
-
-**问题动机**。过去几年 AI 刷过了棋类、奥数、竞赛编程，但"经济产出"这个最终指标几乎没动。作者把这称为 AI 的 *utility problem*：基准胜利积累得比真实产业转型快得多。而 benchmark 又强烈塑造研究方向（ImageNet 之于 CV）——金融、法律、电气工程、制造这些经济中枢行业缺乏可验证、被广泛采用的评测。ALE 就是要补这个洞。
-
-**三大构建难点与对策**：
-
-| 难点 | 现有做法的妥协 | ALE 的对策 |
-|---|---|---|
-| 长流程真实工作流采集贵 | 用更短的 computer-use 任务 / 合成环境 / 纯 QA | 专家贡献"耗时数天到数周"的真实已完成项目，5 道质控门 |
-| 广行业覆盖难 | 只覆盖有限领域 | 250+ 专家咨询委员会按 O\*NET/SOC 映射工作流地形 |
-| 异构输出难验证 | 依赖人工判断（GDPval、Remote Labor Index） | gate-and-score + 结构化交付物检查，避免 LLM-as-judge |
-
-作者还做了覆盖度对比：把 16 个主流先前 benchmark 映射到 55 子领域坐标系，发现**即使取并集，仍有 13/55 子领域完全没被覆盖**。
-
-![ALE 评测管线：Task Spec / Agent / Environment 三者解耦](2026-06-12-hf-daily-papers-may29-jun12/ale-fig2.png)
-
-**主结果（Table 1 节选，按 Overall Pass Rate 排序）**。每档报告全通过率 Pass(%) / 均分 Score(%)；三档难度分别约对应 Easy / Medium / Hard。注意成本与耗时之大：
+<details><summary>完整 Table 1 节选（原笔记全部 11 行，含中档）</summary>
 
 | Agent (Backbone) | Easy Pass | Med Pass | Hard Pass | Overall Pass | 备注 |
 |---|---|---|---|---|---|
@@ -154,128 +92,196 @@ ALE 的核心论点是"benchmark-成功 与 GDP-相关影响 之间的鸿沟本�
 | Claude Code (Opus 4.7) | 23.7 | 30.6 | 0.0 | 14.1 | |
 | Kimi K2.6 | 16.9 | 18.6 | 1.4 | 9.4 | |
 
-**结论**：最强配置（Codex+GPT-5.5）已在 Terminal-Bench 拿到 82%，却在 ALE 最易档不到 50%、最难档不到 10%；多数主流 agent（含 Claude Code）在最难档接近 **零通过**。跨主流 harness×backbone 的平均全通过率仅 **2.6%**。ALE 被设计成"living benchmark"，任务池随新行业上线持续增长。
+</details>
 
-> **启示**：当一个领域被可验证、广泛采用的评测"捕获"后，进展往往加速、部署随之而来。ALE 赌的是——如果前沿 agent 能通过这场"最后的考试"，进展才会真正登记为经济转型。对从业者而言，这也是一份难得的"成本×耗时×token"真实账单（单任务跑一遍动辄上百美元、数十小时）。
+**要打折扣的地方**：
 
-### Deep Dive 2 · ABot-Earth 0.5（#3）—— 卫星图直出的生成式 3D 地球
+- 「平均全通过率」口径不一：原笔记记作「跨主流 harness×底座的平均全通过率 2.6%」；arXiv 摘要当前版本写的是「最难档平均全通过率低于 1%」。引用时以论文最新版为准。
+- 自动检查能否充分代表「经济价值」，是个开放问题；门槛式打分容易漏掉「能用但不完美」的交付物。
+- 一旦各家针对 ALE 的题型做专门优化，这些低分多久会失真，还不知道。私有池轮换只能缓解。
 
-![ABot-Earth 0.5：跨 190+ 国家、300+ 城市的 3DGS 世界](2026-06-12-hf-daily-papers-may29-jun12/earth-fig1.png)
+**对我们有什么用**：做 agent 评估时，「门槛 + 质量分」比 LLM 裁判更可复现，值得借鉴；它也提供了一份真实的成本和耗时账单，可用来估算长任务 agent 的部署成本。ALE 设计成「活的基准」，任务池会随新行业加入持续增长，值得跟踪。
 
-**核心定位**。这是一个**直接在 3D Gaussian Splatting（3DGS）表征空间**做生成的框架，仅以地理参考的卫星影像为条件，合成大规模、近无缝的 3D 航拍场景，且不需要知道卫星图的精确拍摄角度或多视重叠。生成速率 **< 10 分钟/平方公里**，可在 Web 地图引擎上以多 LOD 实时交互。
+## 精读 2：卫星图直接生成 3D 城市（ABot-Earth 0.5，209▲）
 
-**为什么不走"object-centric"或"视频世界模型"老路**：现有户外生成器要么依赖合成虚拟资产、要么靠不受约束的想象幻觉，因此缺乏真实物理与地理真实性，无法跨越 sim-to-real 鸿沟。ABot-Earth 主张"**直接在高质量真实重建上训练原生 3D 场景**"。
+**一句话**：ABot-Earth 0.5 只用带地理坐标的卫星图做条件，直接生成 3D 高斯点云（3DGS，一种用大量小椭球表示场景、可快速渲染的 3D 表示）形式的大片城市场景，每平方公里不到 10 分钟。
 
-![数据管线：多源影像 → ABot-3DGS 重建 → 分块多视渲染 → 多粒度质控](2026-06-12-hf-daily-papers-may29-jun12/earth-fig2.png)
+**它要解决什么问题**：现有户外场景生成器要么靠合成的虚拟素材，要么靠模型自由「想象」，生成的东西缺乏真实的物理和地理准确性，拿来训练机器人或无人机时有很大的「模拟到现实」落差。作者的主张是：**直接用高质量的真实重建数据来训练原生 3D 场景生成**。它也不需要知道卫星图的精确拍摄角度，也不需要多张图重叠。
 
-**数据引擎**四阶段：大规模多源影像采集 → ABot-3DGS 重建 → 空间分块 + 多视相机渲染产出训练 tile → tile/view/dataset 三级质量评估与筛选。三类互补数据源（部分公开数据集规模）：
+**怎么做的**：
+
+1. **数据引擎四步**：大规模采集多源影像 → 用 ABot-3DGS 做三维重建 → 按空间切块、多视角渲染出训练用的图块 → 在图块、视角、数据集三级做质量筛选。
+2. **补上「从天上看」和「从地面看」的落差**：FromOrbit2Ground 模块用 Z-Monotonic SDF（一种有符号距离场，描述每个点离物体表面多远）从稀疏的俯视图恢复封闭的城市几何，再用扩散模型补出建筑立面纹理。
+3. **工程上可用**：内建多级细节（LOD），能在网页地图引擎里实时交互；生成结果还能和精细重建的地标模型放在一起编辑。
+
+![图 3：ABot-Earth 0.5 生成的 3DGS 世界，覆盖 190+ 国家、300+ 城市](2026-06-12-hf-daily-papers-may29-jun12/earth-fig1.png)
+*这张图看什么：覆盖范围是全球尺度，不是单个演示场景。*
+
+![图 4：数据管线，多源影像 → ABot-3DGS 重建 → 分块多视角渲染 → 多级质控](2026-06-12-hf-daily-papers-may29-jun12/earth-fig2.png)
+*这张图看什么：训练数据本身就是真实场景的三维重建，这是它和「靠想象生成」方法的根本区别。*
+
+**结果**：原文给的是覆盖与速度：< 10 分钟/平方公里，已覆盖 190 多个国家的 300 多个城市。部分公开数据源规模如下：
 
 | 数据集 | 影像数 | 覆盖面积 | 类型 | 视角 |
 |---|---|---|---|---|
-| DFC 2019 | 1K | 25 km² | Satellite | Off-nadir |
-| UrbanScene3D | 128K | 55 km² | UAV | Any |
-| UrbanBIS | 113K | 10.78 km² | UAV | Any |
+| DFC 2019 | 1K | 25 km² | 卫星 | 斜视 |
+| UrbanScene3D | 128K | 55 km² | 无人机 | 任意 |
+| UrbanBIS | 113K | 10.78 km² | 无人机 | 任意 |
 
-其中卫星路径用 **FromOrbit2Ground** 模块解决轨道俯视与地面渲染之间的极端视角鸿沟：Z-Monotonic SDF 从稀疏俯视恢复 watertight 城市几何，扩散修复网络合成高保真立面纹理。
+**要打折扣的地方**：
 
-**意义**：作者把它定位成"超低成本、高效率"的全球数字地球方案，并直接指向下游具身 AI——比如闭环 UAV 导航的高保真仿真沙盒。原生 3DGS 还能与精细重建的地标模型**可组合共编辑**，做混合现实。
+- 原笔记只记录了速度和覆盖面，没有记录几何精度的定量对比。
+- 下游的无人机导航更看重「测起来准」，而作者强调的是「看起来真」，两者差多少没有数据。
 
-> 与 Cosmos 3、Latent Spatial Memory 放在一起看：**世界模型的"地基"正在从像素/视频转向显式 3D 表征**，而 3DGS 因其对植被、立面、镜面水体等非流形拓扑的原生捕捉，正在成为这条路线的事实标准表征。
+**对我们有什么用**：暂无直接关系。若要做具身或无人机仿真，它可以提供低成本的真实城市沙盒（作者也直接把闭环无人机导航作为目标场景）。
 
-### Deep Dive 3 · Kwai Keye-VL-2.0（#5）—— 把稀疏注意力带进多模态长视频
+## 精读 3：开源多模态模型「无损」看 256K 长视频（Kwai Keye-VL-2.0，177▲）
 
-![Keye-VL-2.0-30B-A3B 在时序定位与长视频理解上的性能对比](2026-06-12-hf-daily-papers-may29-jun12/keye-fig1.png)
+**一句话**：快手的 Keye-VL-2.0-30B-A3B 把 DeepSeek 稀疏注意力（DSA）第一次用到多模态模型上，用来处理 256K 长度的长视频；再用「多老师在线蒸馏」把各项专长合回一个模型。
 
-**模型**：Kwai Keye-VL-2.0-**30B-A3B**，开源 MoE 多模态基础模型，总参 30B、**激活仅 3B**。Vision Encoder 继承 Keye-VL-1.5-8B，Language Decoder 基于 Qwen3-30B-A3B-Thinking-2507。目标是把模型从"短视频感知"推到"长流程 agentic 推理"。
+**它要解决什么问题**：两个瓶颈。
 
-**两个核心创新**，对应两个瓶颈：
+- **长视频撑爆显存**：普通的全注意力在长视频上会让 KV cache（模型为每个已读 token 存的中间结果）线性膨胀，只能大幅抽帧，丢掉时间上的连续性。
+- **多任务一起训会互相遗忘**：想让模型同时会写代码、用工具、搜网页，又不丢数学和语言推理能力，很难。
 
-1. **极端上下文扩展（基础设施瓶颈）** — 首次把 **DeepSeek Sparse Attention（DSA）** 适配到基于 GQA 的多模态架构。标准 dense attention 在长视频上会导致 KV cache 灾难性膨胀、被迫激进抽帧而牺牲时序连续性。DSA 通过压缩+稀疏化视频特征聚合，把 KV cache 的线性增长约束住，从而**无损处理 256K 极长视频上下文**，把视频理解从"帧受限感知"变成"全局上下文推理"。配套的工程：可扩展视频 I/O、ViT-LM 异构并行、自定义 DSA kernel。
+**怎么做的**：
 
-2. **多任务对齐的灾难性遗忘（算法瓶颈）** — 提出 **Cross-Modal Multi-Teacher On-Policy Distillation（MOPD）**：通过动态路由，让专用 teacher 对 student 生成的轨迹给出跨模态、跨任务的 dense token 级反馈，监督 on-policy rollout，把任务特定专长隔离后蒸馏回统一 MoE 底座。再叠加 Context-RL 与 Video-RL（bucket advantage scaling）稳定长序列决策、减少视觉幻觉。这套设计让 agent 能力（Code / Tool Use / Web Search）大幅提升的同时，保住 STEM/数学/语言推理基线。
+1. **模型底子**：MoE（混合专家）结构，总参数 30B、每次只激活 3B。视觉编码器沿用 Keye-VL-1.5-8B，语言部分基于 Qwen3-30B-A3B-Thinking-2507。
+2. **稀疏注意力**：把 DSA 适配到 GQA（分组查询注意力）架构上，对视频特征做压缩和稀疏聚合，压住 KV cache 的增长，从而处理 256K 长度的视频上下文。配套做了视频读写、ViT 与语言模型的异构并行、自定义 DSA 算子。
+3. **多老师在线蒸馏（MOPD）**：「在线蒸馏」指学生模型在自己生成的回答上向老师学习。这里按任务动态路由到不同的专业老师，老师对学生的每个 token 给反馈，把各项专长蒸馏回同一个 MoE 底座。之后再加 Context-RL 和 Video-RL 稳定长序列决策、减少看图「幻觉」。
 
-**结果**：在 TimeLens 框架下的细粒度时序定位（ActivityNet、QVHighlights、Charades）多项设置上超过 Gemini-3-Flash；在 Video-MME-v2、LongVideoBench 等极长上下文评测上呈现"非线性能力跃升"。模型 checkpoint 已开源。
+![图 5：Keye-VL-2.0-30B-A3B 在时序定位和长视频理解上的对比](2026-06-12-hf-daily-papers-may29-jun12/keye-fig1.png)
+*这张图看什么：它和其他模型在多项时序定位与长视频基准上的分数对比，用来支撑「长视频能力明显提升」的说法。*
 
-> 这是上一期 LongLive-2.0（长视频 infra）趋势的延续——但 Keye 把重点放在**算法层（稀疏注意力 + on-policy 蒸馏）而非纯 infra**，并且和本期 OPD 机理研究（#23/#24）、MoE router 研究（#20）形成呼应：MoE + 稀疏注意力 + on-policy 蒸馏正在成为开源多模态大模型的标准配方。
+**结果**：
 
-### Deep Dive 4 · On the Scaling of PEFT（#2）—— adapter 作为"持久个人状态"
+| 评测 | 原文结论 |
+|---|---|
+| 细粒度时序定位（ActivityNet、QVHighlights、Charades，TimeLens 框架） | 多项设置超过 Gemini-3-Flash |
+| 超长上下文（Video-MME-v2、LongVideoBench） | 作者称出现「非线性能力跃升」 |
+| agent 能力（Code / Tool Use / Web Search） | 大幅提升，同时保住 STEM、数学、语言推理基线 |
 
-**范式重述**。论文不把 PEFT 当"更便宜的全量微调"，而是当**强共享底座之上的持久本地状态**：底座 = 共享能力，adapter = 实例特有行为（偏好、技能、工具习惯、类记忆更新）。这把"微调"从一次性训练动作，变成了一种**长期存储介质**。
+模型权重已开源。
 
-**三条 scaling 轴**：
+**要打折扣的地方**：
 
-| 轴 | 问题 | 含义 |
+- 「无损」是作者自述。稀疏化在高动态画面、密集小目标这类视频上会不会掉点，需要第三方独立评测。
+- 原笔记没有记录具体分数，表里只是方向性结论。
+
+**对我们有什么用**：和多模态方向直接相关。「MoE + 稀疏注意力 + 在线蒸馏」正在成为开源多模态大模型的常见配方，这份技术报告的工程细节可以作为参考。
+
+## 精读 4：adapter 是「每个人自己的那一层模型」（On the Scaling of PEFT，228▲）
+
+**一句话**：这篇立场论文把 PEFT（参数高效微调，例如 LoRA，只训练少量附加参数）从「更便宜的全量微调」重新定义为「强共享底座之上的持久本地状态」，并提出 Scale Up / Down / Out 三条扩展方向。
+
+**它要解决什么问题**：现在大家把 adapter 当作一次性的、省钱的训练产物。作者认为它应该是一种**长期存储介质**：底座提供共享能力，adapter 存每个实例特有的东西，比如偏好、技能、工具使用习惯、类似记忆的更新。
+
+**怎么做的**：
+
+1. **三条扩展方向**，作者用生物学做类比（见下图）。
+2. **配套基础设施 MinT**：管理 adapter 的身份、版本、来源、评估结果和部署位置，把 adapter 当作需要治理的一等资源。
+
+![图 6：PEFT 的三条扩展方向，以生物学作类比（原文 Figure 1）](2026-06-12-hf-daily-papers-may29-jun12/peft-fig1.png)
+*这张图看什么：(a) Scale Up 类比「越复杂的生物，调控 DNA 占比越高」，即底座越强，小的本地更新越有用；(b) Scale Down 类比「人与人共享 99% 以上的基因」，即个人差异只需很小的存储；(c) Scale Out 对应大量个体共存。*
+
+| 方向 | 问的问题 | 含义 |
 |---|---|---|
-| **Scale Up** | 底座越强，小的本地更新是否越有用？ | 共享先验越好，少量本地更新越能撬动行为 |
-| **Scale Down** | adapter 能小到什么程度仍可靠？ | 探索"个人状态"的最小存储成本 |
-| **Scale Out** | 大量持久化适配实例如何共存？ | 走向"百万个个人模型" |
+| **Scale Up** | 底座越强，小的本地更新是否越有用？ | 共享先验越好，少量更新越能改变行为 |
+| **Scale Down** | adapter 能小到什么程度仍可靠？ | 「个人状态」的最小存储成本 |
+| **Scale Out** | 大量持久 adapter 如何共存？ | 走向「百万个个人模型」 |
 
-**基础设施 MinT**：管理 adapter 的身份、版本(revision)、来源(provenance)、评估与服务驻留(residency)——把 adapter 当成需要治理的一等公民资源，而不是临时产物。
+**结果**：这是一篇立场与框架论文，原笔记没有记录定量结果。作者的终极图景是「万亿参数共享底座 + 百万级个人 adapter」。
 
-**终极图景**：万亿参数的共享底座 + 百万级别的持久个人 adapter。这和本期 Code2LoRA（仓库级 adapter，随 diff 演化）、LatentSkill（in-context 技能固化进权重）、以及上一期的 Agent Skill 治理热潮，共同勾勒出一个方向——
+**要打折扣的地方**：
 
-> **"模型权重"正在分层**：底层是缓慢演化的共享底座，上层是大量小而持久、可版本化、可治理的个人/任务 adapter。这既是个人化（personalization）的工程路径，也是 agent "长期记忆"的另一种实现——把记忆写进权重而非上下文。
+- 以观点为主。大规模同时服务时，adapter 之间的干扰、路由、版本漂移、评估成本，MinT 给了框架但没有回答。
+- 「百万个 adapter」目前是愿景，不是已验证的系统。
 
----
+**对我们有什么用**：给 agent「长期记忆」提供了另一条路：把记忆写进权重，而不是塞进上下文。同期的 Code2LoRA（给每个代码仓库生成 LoRA，并随代码改动更新）和 LatentSkill（把提示词里的技能固化进权重）是这条思路的具体例子。
 
-## 趋势分析
+## 其余论文
 
-把这两周放在一起，可以看到几条相互咬合的主线：
+**Agent 评测：拆成子能力来测**
 
-1. **评测的"经济价值转向"**（ALE / ResearchClawBench / SWE-Explore / Claw-SWE-Bench / TASTE）。粗粒度通过率失效，下一代基准要么拉到真实 GDP 相关工作、要么下钻到子能力。一个反复出现的硬数据：**最强 agent 在真实长流程任务上的全通过率仍是个位数**。
+- **SWE-Explore**：单独测「找代码」的能力。给定仓库和 issue，要求在固定行数预算内返回相关代码区域的排序列表；848 个 issue、10 种语言、203 个仓库，标准答案取自成功解决该 issue 的独立轨迹。作者的观点是，SWE-bench 只看「解决/没解决」，掩盖了理解仓库、检索上下文、定位代码、诊断 bug 这些细粒度能力。
+- **ResearchClawBench**：测端到端自主科研。10 个领域 40 个任务，每个都对应一篇真实论文；评测时把目标论文藏起来，用专家写的多模态评分细则打分。最强的 Claude Code 平均只有 21.5 分。
+- 同期还有 Claw-SWE-Bench、TASTE 等同类基准（原笔记只列了名字）。
 
-2. **权重的分层化**（PEFT scaling / Code2LoRA / LatentSkill）。共享底座 + 持久个人 adapter 的双层结构正在成型，skill / memory / personalization 在这一层收敛。
+**PEFT 与「技能写进权重」**
 
-3. **世界模型的 3D 化与全模态化**（Cosmos 3 / ABot-Earth / Latent Spatial Memory）。表征底座从像素/视频转向显式 3D（3DGS）；模态边界被 mixture-of-transformers 抹平。
+- **Code2LoRA**：用超网络（生成其他网络参数的网络）为每个仓库生成专属 LoRA，推理时不额外占 token。Static 版把一个代码快照转成 adapter，适合稳定的代码库；Evo 版用 GRU 隐状态随代码 diff 更新，适合在活跃开发的代码库。配套基准 RepoPeftBench。
+- **LatentSkill**：把写在提示词里的文本技能，转成存在权重里的「潜在技能」。
 
-4. **训练动态的"显微镜化"持续**（OPD geometry / TRB / MoE router via MPI / UnEmbedding lens）。研究重心从"堆训练量"转向"理解更新发生在参数空间何处、表征几何如何"。
+**世界模型**
 
-5. **agent 自我改进闭环**（Role-Agent 双角色协同、Arbor 假设树、GrepSeek 直接语料交互）。agent 越来越多地"自己当环境、自己造任务、自己积累经验"。
+- **Cosmos 3**（NVIDIA）：用一个 mixture-of-transformers 同时理解和生成语言、图像、视频、音频、动作，把视觉语言模型、视频生成器、世界模拟器收进一个框架。后训练版本被 Artificial Analysis 评为最佳开源文生图/图生视频模型，在 RoboArena 上是最佳策略模型。
+- **Latent Spatial Memory（Mirage）**：视频世界模型要保持 3D 一致，通常在 RGB 空间存点云记忆，又贵又丢信息。Mirage 直接把 3D 记忆存进扩散模型的潜空间，用深度引导反投影建记忆、在潜空间里变换视角，省去了来回重建像素的损失。
 
----
+**在线蒸馏（OPD）的机理**
 
-## Open Questions
+- **On the Geometry of OPD**：从参数空间看在线蒸馏的更新轨迹。它比 SFT 改动的权重更少、更避开主方向，又比 RLVR（用可验证奖励做强化学习）约束更松。最关键的发现是 **subspace locking（子空间锁定）**：累计更新很快进入一条窄的低维通道；把训练限制在早期形成的这个子空间里，OPD 性能保得住，SFT 却会严重受损，说明这个子空间对 OPD 来说已经够用。
+- **Trust-Region Behavior Blending（TRB）**：在线蒸馏初期，学生自己生成的回答质量差，老师的指导浪费在烂开头上。TRB 在预热阶段改用「在信赖域内最接近老师的策略」来生成，随后把 KL 预算退火到 0，回到纯学生生成。在两个数学推理蒸馏设定上取得最高平均分。
 
-1. **ALE 会不会重蹈"被优化即失真"？** 滚动私有池能抗污染，但当各家开始针对 ALE 任务类型做工程优化，2.6% 这个数字多久会失真？"经济价值"能否真的被 gate-and-score 这类自动检查充分捕获？
-2. **百万个 adapter 的 Scale Out 真实瓶颈在哪？** 路由、冲突、版本漂移、评估成本——MinT 提了框架，但大规模并发服务时 adapter 之间的干扰与组合泛化仍是未知数。
-3. **3DGS 生成式世界模型的几何正确性如何验证？** ABot-Earth 强调渲染真实感，但下游具身导航更依赖几何/度量精度——"看起来真"与"测起来准"之间的 gap 有多大？
-4. **subspace locking 是 OPD 的福还是祸？** 锁定低维子空间解释了 OPD 为何稳定，但是否也限制了它能学到的能力上限？能否主动设计/扩展这个子空间？
-5. **稀疏注意力在多模态上的"无损"边界**：Keye 宣称 256K 无损，但稀疏化在何种视频内容（高动态、密集小目标）下会真正掉点，仍需独立第三方评测。
+**其他值得一提**
 
----
+- **Crafter**：多 agent 协作生成可编辑的科研插图，支持多种图类型和输入。
+- **AgentDoG 1.5**：只用 1k 样本训出 0.8B–8B 的 agent 安全对齐模型，效果接近闭源。
+- **Role-Agent / Arbor / GrepSeek**：agent 自己当环境、自己维护假设树、直接用 shell 翻语料，都是「agent 自我改进闭环」方向的尝试。
+- **UnEmbedding as Feature Lens**：LLM 的输出层矩阵可以当「特征透镜」，作者据此提出 EmbedFilter 来抑制高频词对句向量的干扰。
 
-## References
+## 本期观察
 
-**精选论文（按 upvotes）**
-- [1] [Agents' Last Exam](https://huggingface.co/papers/2606.05405) · arXiv 2606.05405
-- [2] [On the Scaling of PEFT](https://huggingface.co/papers/2606.02437) · arXiv 2606.02437
-- [3] [ABot-Earth 0.5: Generative 3D Earth Model](https://huggingface.co/papers/2606.09967) · arXiv 2606.09967
-- [4] [Crafter: Multi-Agent Harness for Editable Scientific Figures](https://huggingface.co/papers/2605.30611) · arXiv 2605.30611
-- [5] [Kwai Keye-VL-2.0 Technical Report](https://huggingface.co/papers/2606.10651) · arXiv 2606.10651
-- [6] [Domino: Decoupling Causal Modeling in Speculative Decoding](https://huggingface.co/papers/2605.29707) · arXiv 2605.29707
-- [7] [AgentDoG 1.5: Agent Safety Alignment](https://huggingface.co/papers/2605.29801) · arXiv 2605.29801
-- [8] [Qwen-VLA: Unified Vision-Language-Action](https://huggingface.co/papers/2605.30280) · arXiv 2605.30280
-- [9] [Cosmos 3: Omnimodal World Models](https://huggingface.co/papers/2606.02800) · arXiv 2606.02800
-- [10] [Imaginative Perception Tokens](https://huggingface.co/papers/2606.03988) · arXiv 2606.03988
-- [11] [COLLEAGUE.SKILL](https://huggingface.co/papers/2605.31264) · arXiv 2605.31264
-- [12] [Audio Interaction Model](https://huggingface.co/papers/2606.05121) · arXiv 2606.05121
-- [13] [SWE-Explore](https://huggingface.co/papers/2606.07297) · arXiv 2606.07297
-- [14] [GrepSeek](https://huggingface.co/papers/2605.29307) · arXiv 2605.29307
-- [15] [OCC-RAG](https://huggingface.co/papers/2606.00683) · arXiv 2606.00683
-- [16] [Your UnEmbedding Matrix is Secretly a Feature Lens](https://huggingface.co/papers/2606.07502) · arXiv 2606.07502
-- [17] [ResearchClawBench](https://huggingface.co/papers/2606.07591) · arXiv 2606.07591
-- [18] [Code2LoRA](https://huggingface.co/papers/2606.06492) · arXiv 2606.06492
-- [19] [OmniRetrieval](https://huggingface.co/papers/2605.29250) · arXiv 2605.29250
-- [20] [Redesign MoE Routers with Manifold Power Iteration](https://huggingface.co/papers/2606.12397) · arXiv 2606.12397
-- [21] [Role-Agent](https://huggingface.co/papers/2606.10917) · arXiv 2606.10917
-- [22] [Arbor: Hypothesis-Tree Refinement](https://huggingface.co/papers/2606.11926) · arXiv 2606.11926
-- [23] [On the Geometry of On-Policy Distillation](https://huggingface.co/papers/2606.07082) · arXiv 2606.07082
-- [24] [Trust-Region Behavior Blending](https://huggingface.co/papers/2605.31159) · arXiv 2605.31159
-- [25] [Latent Spatial Memory for Video World Models](https://huggingface.co/papers/2606.09828) · arXiv 2606.09828
+**评测在从「能力」转向「经济价值」。** ALE 拉到真实行业工作，SWE-Explore 和 ResearchClawBench 则下钻到子能力。共同的信息是：粗粒度的通过率已经饱和或失真。一个反复出现的硬数字是，最强 agent 在真实长流程任务上的通过率仍然很低。
 
-**数据来源**
-- Hugging Face Daily Papers API: `GET /api/daily_papers?date=YYYY-MM-DD`（2026-05-29 ~ 06-12，11 个发布日）
-- 全文与图表: `https://huggingface.co/papers/{id}.md` 及 `https://arxiv.org/html/{id}v1/`
-- 去重基准: 上一份 digest [2026-05-28 (May 16-28)](/research-notes/2026-05-28-hf-daily-papers-may16-28.md)
+**模型权重在分层。** PEFT 立场论文、Code2LoRA、LatentSkill 都指向同一个结构：底层是缓慢演化的共享底座，上层是大量小而持久、可版本化的个人或任务 adapter。这也是 agent 长期记忆的另一种实现方式。
 
+**训练研究越来越关心「参数改在了哪里」。** OPD 几何、TRB、MoE 路由器的幂迭代、UnEmbedding 透镜，都不再只是堆训练量，而是追问更新在参数空间里的位置和表征的几何结构。
 
+## 待解答的问题
+
+1. ALE 被针对性优化后，低分会多快失真？「经济价值」能否被门槛式自动检查充分捕获？
+2. 百万个 adapter 同时服务时，真正的瓶颈是路由、冲突、版本漂移还是评估成本？
+3. 3DGS 生成的城市「看起来真」，几何上「测起来准」吗？差距有多大？
+4. 子空间锁定让 OPD 稳定，是否也限制了它能学到的上限？能不能主动设计或扩展这个子空间？
+5. 稀疏注意力在什么样的视频内容上开始不再「无损」？
+
+## 参考文献
+
+| arXiv | 标题 |
+|---|---|
+| [2606.05405](https://huggingface.co/papers/2606.05405) | Agents' Last Exam |
+| [2606.02437](https://huggingface.co/papers/2606.02437) | On the Scaling of PEFT |
+| [2606.09967](https://huggingface.co/papers/2606.09967) | ABot-Earth 0.5: Generative 3D Earth Model |
+| [2605.30611](https://huggingface.co/papers/2605.30611) | Crafter: Multi-Agent Harness for Editable Scientific Figures |
+| [2606.10651](https://huggingface.co/papers/2606.10651) | Kwai Keye-VL-2.0 Technical Report |
+| [2605.29707](https://huggingface.co/papers/2605.29707) | Domino: Decoupling Causal Modeling in Speculative Decoding |
+| [2605.29801](https://huggingface.co/papers/2605.29801) | AgentDoG 1.5: Agent Safety Alignment |
+| [2605.30280](https://huggingface.co/papers/2605.30280) | Qwen-VLA: Unified Vision-Language-Action |
+| [2606.02800](https://huggingface.co/papers/2606.02800) | Cosmos 3: Omnimodal World Models |
+| [2606.03988](https://huggingface.co/papers/2606.03988) | Imaginative Perception Tokens |
+| [2605.31264](https://huggingface.co/papers/2605.31264) | COLLEAGUE.SKILL |
+| [2606.05121](https://huggingface.co/papers/2606.05121) | Audio Interaction Model |
+| [2606.07297](https://huggingface.co/papers/2606.07297) | SWE-Explore |
+| [2605.29307](https://huggingface.co/papers/2605.29307) | GrepSeek |
+| [2606.00683](https://huggingface.co/papers/2606.00683) | OCC-RAG |
+| [2606.07502](https://huggingface.co/papers/2606.07502) | Your UnEmbedding Matrix is Secretly a Feature Lens |
+| [2606.07591](https://huggingface.co/papers/2606.07591) | ResearchClawBench |
+| [2606.06492](https://huggingface.co/papers/2606.06492) | Code2LoRA |
+| [2605.29250](https://huggingface.co/papers/2605.29250) | OmniRetrieval |
+| [2606.12397](https://huggingface.co/papers/2606.12397) | Redesign MoE Routers with Manifold Power Iteration |
+| [2606.10917](https://huggingface.co/papers/2606.10917) | Role-Agent |
+| [2606.11926](https://huggingface.co/papers/2606.11926) | Arbor: Hypothesis-Tree Refinement |
+| [2606.07082](https://huggingface.co/papers/2606.07082) | On the Geometry of On-Policy Distillation |
+| [2605.31159](https://huggingface.co/papers/2605.31159) | Trust-Region Behavior Blending |
+| [2606.09828](https://huggingface.co/papers/2606.09828) | Latent Spatial Memory for Video World Models |
+
+<details><summary>运行记录（抓取与核验）</summary>
+
+- 覆盖：2026-05-29 ~ 2026-06-12，11 个发布日，去重后 521 篇，精选 25 篇，4 篇 deep dive。
+- 上一份 digest：[2026-05-28 (May 16-28)](/research-notes/2026-05-28-hf-daily-papers-may16-28.md)，作为去重基准。
+- 数据来源：Hugging Face Daily Papers API `GET /api/daily_papers?date=YYYY-MM-DD`；全文与图表取自 `https://huggingface.co/papers/{id}.md` 及 `https://arxiv.org/html/{id}v1/`。
+- 原笔记正文中的论文编号（如 Claw-SWE-Bench #37、LatentSkill #32、Latent Spatial Memory #27）与上方总览表的序号不一致（部分论文不在精选 25 篇内）；改写时已去掉这些编号。
+- 2026-12 改写时补图：精读 4 的配图取自 arXiv HTML `2606.02437v2/x1.png`。
+- 本期没有本地快照，未跑 `hf_digest_verify.py`。
+
+</details>

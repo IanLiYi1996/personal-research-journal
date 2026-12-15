@@ -2,12 +2,19 @@
 
 **日期**: 2026-07-20
 **Tags**: #survey #blog-deep-dive #reasoning #rlvr #inference-scaling #test-time-compute #efficient-reasoning #reasoning-effort
-**起点**: [Sebastian Raschka — Controlling Reasoning Effort in LLMs](https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms)（*Ahead of AI*，2026-07-18）
-**关联**: [`research-notes/2026-07-08-blog-harness-engineering.md`](/research-notes/2026-07-08-blog-harness-engineering.md)（推理模型 + agent harness 视角）
+**原文**：Sebastian Raschka，[Controlling Reasoning Effort in LLMs](https://magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms)，*Ahead of AI*，2026-07-18。本文前半（第 1–7 节）按这篇博客讲工业界的做法，后半（第 8–12 节）补上学术文献，整理成一份综述。文中引用的 arXiv 论文都已核对并录入本项目 `references.bib`。
 
-> **说明**：本文以 Raschka 博客的**工业实践骨架**（RLVR → 两种扩展轴 → 6 家开源模型配方）为主线，向上叠加一层**学术文献综述**（§8–§12），把"推理努力度如何被控制"组织成一个可长期维护的分类法。所有 arXiv 引用均已核对并录入本项目 `references.bib`（遵循「引用须可验证」约束）。
+**一句话**：推理努力度（reasoning effort）就是 API 里的 low / medium / high 旋钮，它在不换模型的前提下调节模型「想多久」；各家主要靠「不同长度惩罚的强化学习 + 带档位标签的微调」训出这个旋钮，而最高档普遍收益递减，所以按任务难度选档比默认拉满更划算。
 
-## TL;DR
+## 要点
+
+- **这个旋钮调的是推理扩展**（推理时多花算力），和「换更大的模型」（训练扩展）是两条不同的轴；小模型开高档可以追平大模型开低档。
+- **推理能力来自 RLVR**（可验证奖励强化学习：只看最终答案对不对来给奖励），中间的思考过程从不被直接监督。`<think>` 标签本身不提升能力，只是格式。
+- **档位怎么训出来**：给每档配不同的长度惩罚做 RL，或者 RL 之后用带档位标签的数据再做一次微调。六家开源模型的具体配方见第 7 节；其中 Kimi K2.5 交替「有预算 / 无约束」两阶段 RL，token 少用约 25–30%，性能基本不掉。
+- **根本问题是过度思考**：推理模型对简单题也写长篇，学术界的方法几乎都是「保住难题正确率，同时压短简单题」。
+- **还没解决的**：自动选档。GPT-5 上线过 Auto 模式又撤了。
+
+## 总览：概念与分类法
 
 **推理努力度（reasoning effort）控制**指：在**不换模型**的前提下，通过一个开关 / 系统提示 / 连续标量 / token 预算，调节模型"想多久"（推理轨迹长度），从而在**准确率↔成本/延迟**之间移动工作点。它是"推理扩展（inference scaling）"这条轴上的用户可控旋钮。
 
@@ -50,6 +57,7 @@ Raschka 的核心判断：目前**没有单一"最优"配方**（各家 checkpoi
 ![模型选择菜单（Luna/Terra/Sol）与 reasoning effort 菜单对应两条不同的扩展轴](2026-07-20-blog-reasoning-effort/fig23-two-scaling-axes.png)
 
 ![GPT-5.6 模型家族在 Artificial Analysis Coding Agent Index 上的训练扩展与推理扩展曲线——二者叠加，且高档 effort 边际收益递减](2026-07-20-blog-reasoning-effort/fig24-gpt56-two-axes-coding.png)
+*这张图看什么：横轴是 API 成本，纵轴是编程 agent 综合分。三条线是 Luna、Terra、Sol 三个模型（训练扩展，橙色箭头），每条线上的点是 None 到 Max 各档（推理扩展，紫色箭头）。Terra 开 Max（约 78 分）已经高于 Sol 开 Medium（约 75 分），成本还略低；Sol 从 XHigh 到 Max 成本多出约 600 美元，分数只涨约 1 分。*
 
 ## 3｜推理模型是怎么训出来的：RLVR
 
@@ -154,6 +162,7 @@ $$R(e) = R_{\text{task}} - \lambda(e)\, N_{\text{tokens}}$$
 - **Kimi K2.5 的 "Toggle" 法**是本节最亮眼的结果：交替"有预算 / 无约束"两阶段 RL，让模型**token 效率大幅提升而 benchmark 性能基本持平**。
 
 ![Toggle 方法让 Kimi K2.5 在保持整体 benchmark 性能的同时大幅提升 token 效率](2026-07-20-blog-reasoning-effort/fig29-kimi-toggle-efficiency.png)
+*这张图看什么：左边是七个基准的分数，Toggle 前后的两圈几乎重合（5 个略升、2 个略降）；右边是 token 用量，七个基准全部减少，橙色内圈明显比灰色外圈小。*
 
 ![Toggle 方法的两阶段概览：交替进行有预算与无约束的 RL](2026-07-20-blog-reasoning-effort/fig30-toggle-two-phases.png)
 
@@ -212,14 +221,14 @@ effort 控制之所以成为一个独立课题，根源是 **overthinking phenom
 - **调度层（在会话/系统层面省 effort）** — *Sleep-time Compute*（Lin et al., arXiv:2504.13171）：让模型在 query 到来**之前**离线"预想"上下文、预计算有用量，把 test-time 算力需求降约 5×；对同一上下文的多个相关 query 摊薄成本再降 2.5×。这把"省 effort"从单次调用推广到了 agent/会话调度层。
 - **宏观脉络** — RLVR 作为推理能力的驱动力，其在 LLM 全生命周期中的位置见 Liu et al. 的综述 *Reinforcement Learning Meets LLMs*（arXiv:2509.16679）；CoT 的开山之作是 Wei et al.（arXiv:2201.11903）。
 
-## 综述作者视角 + 我的评述
+## 评述：要打折扣的地方与对我们有什么用
 
-- **最有工程价值的一点**是 effort 的经济学曲线（Fig 19 / 24）：高档 effort 边际收益递减，意味着"默认拉满"往往是浪费——真正省钱的做法是按任务难度**分档路由**。这与本项目上一篇 [`2026-07-08-blog-harness-engineering.md`](/research-notes/2026-07-08-blog-harness-engineering.md) 里"harness 承担越来越多决策"的趋势一致：effort 选择正在从"用户手动旋钮"往"harness/router 自动推断"迁移。
+- **最有工程价值的一点**是 effort 的经济学曲线（Fig 19 / 24）：高档 effort 边际收益递减，意味着"默认拉满"往往是浪费——真正省钱的做法是按任务难度**分档路由**。这与 [`2026-07-08-blog-harness-engineering.md`](/research-notes/2026-07-08-blog-harness-engineering.md) 里"harness 承担越来越多决策"的趋势一致：effort 选择正在从"用户手动旋钮"往"harness/router 自动推断"迁移。
 - **Kimi K2.5 的 Toggle 结果**（token −25~30% 而性能持平）值得单独关注——它说明当前推理模型在默认档位下存在大量"过度思考"的冗余 token，交替预算 RL 是一条可复现的压缩路径。
 - 一个方法论提醒：文章里 effort-conditioned RLVR/SFT 的示意图（Fig 21）作者**明确标注是"可能的实现，非 OpenAI 官方确认"**——闭源模型的 effort 机制多为推测，只有开源权重模型（第 7 节 6 家）的机制是有技术报告背书的。引用时要区分这两类可信度。
 - 文章使用了 2026 年的前瞻性命名（GPT-5.6、DeepSeek V4、Inkling 等），部分为作者的框架化叙述而非全部已发布产品——转述时需注明。
 
-## Open Questions
+## 还没回答的问题
 
 1. **自动 effort 选择（"圣杯"）**能否稳健实现？GPT-5 曾上线又移除 Auto 模式说明这不简单——难点在于"预判一道题需要多少思考"本身可能就需要思考。router 层的轻量分类器（L2 自适应）vs. 让模型自己决定，哪条路更实际？Conformal Thinking 的"风险控制"框架是否给出了一条可证明的中间路线？
 2. Kimi Toggle 的"token −25~30% 性能持平"能否推广到**代码 / agent 长程任务**？现有结果（含 ALP、Adaptive Dual Reasoner）多在数学 / 通用 benchmark 上，长程任务对"想够不够久"更敏感。

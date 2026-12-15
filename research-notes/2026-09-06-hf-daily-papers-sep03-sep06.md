@@ -1,504 +1,285 @@
-# HF Daily Papers 摘要：09-03 回填 + 09-04 ~ 09-06
+# HF 每日论文 · 09-03 至 09-06：模型自己造 agent 框架时，几乎从不造「存档」
 
-> **抓取时刻**：2026-09-06 09:5x UTC（⭐ **以 `date -u` 为准**：今天是 **09-06（周日，W36）**，本份是当日第一份，按日期命名不加后缀）
->
-> ⚠️⚠️ **2 天空缺补跑**：HF / Reddit / tech-blogs 上一次跑都是 **09-03**，**09-04（周五）与 09-05（周六）一次都没跑**。🚨 **而 AWS 09-04 / 09-05 / 09-06 三份都在 ⟹「AWS 活、其余死」第九次。**
->
-> ⭐ **两个 prompt 里那个「晚间/第二跑」框架不适用**：今天在此之前没有任何一份，故本次按空缺补跑处理，覆盖范围往前拉到 09-03。
+> 本份覆盖 09-03（补回之后新进的论文）和 09-04 进入 Hugging Face Daily Papers 的论文，09-05、09-06 是周末，HF 没有新论文。取 ▲（点赞数）前 25 篇，另外编辑增补 3 篇。
 
----
+## 今天看什么
 
-## §0 抓取与去重
+- **让大模型自己从零搭一个 agent 框架（harness），它会写循环、工具和验证，但几乎不写「保存进度」。** [HarnessDev](https://huggingface.co/papers/2609.01437)（240▲）：18 个生成的代码框架里只有 1 个做了周期性存档，26,679 条运行记录里一次存档都没有。换一个模型去用这个框架，效果可能腰斩。**最值得读。**
+- **框架和模型权重应该一起调，而不是只调一边。** [WHALE](https://huggingface.co/papers/2609.00196)（30▲）让「训模型」和「改框架」交替进行，在搜索问答、数学和象棋残局上比只调一边高 4–24 个百分点。它还指出一个难点：每一轮要跑够久才能分清真进步和噪声，又不能跑太久，否则会对着另一边过拟合。
+- **一个训练样例就够做 on-policy 蒸馏。** [Rethinking OPD II](https://huggingface.co/papers/2609.04172)（75▲）：只用 1 个问题训练，就能拿回全量数据的大部分收益；用 16 个问题就追平全量。作者的结论是：这类方法「数据喂多了，算法却跟不上」。
+- **agent 评测可以提前喊停省钱。** [EarlyEval](https://huggingface.co/papers/2609.02783)（113▲）根据运行中途的行为预测这次会成功还是失败，最多省 44% 输入 token。但它用到了参考答案，只能用在评测里，不能直接搬到线上监控。
+- **读「同一周 N 篇共振」之前要先看作者。** HarnessDev、[Aspire](https://huggingface.co/papers/2608.31111)、[S³Gym](https://huggingface.co/papers/2608.31100) 三篇来自同一个项目（同一批单位、同一个项目页），本周的「自我改进」热度其实是一个项目加三篇独立工作。
+
+## 论文总览
+
+| # | 论文 | 一句话 | ▲ |
+|---|---|---|---|
+| 1 | [Repo-To-Skill](https://huggingface.co/papers/2609.02749) | 把 1,000 个 ML 仓库蒸馏成 5,000+ 条经过验证的 agent 技能 | 520 |
+| 2 | [Compile by Training](https://huggingface.co/papers/2609.04199) | 把自然语言写的规格「编译」成本地运行的小神经网络函数 | 314 |
+| 3 | [Terminal-Universe](https://huggingface.co/papers/2609.04148) | 把 agent 跑出来的轨迹反过来做成可扩展的终端训练环境 | 268 |
+| 4 | [HarnessDev](https://huggingface.co/papers/2609.01437) | 测大模型能不能自己搭建并迭代改进 agent 框架（精读 1） | 240 |
+| 5 | [LLaDA-Image](https://huggingface.co/papers/2609.03796) | 用完全公开的训练配方做强图像生成器 | 226 |
+| 6 | [Aspire](https://huggingface.co/papers/2608.31111) | 模型能否从含糊的目标出发自我演化 | 210 |
+| 7 | [Random Attention](https://huggingface.co/papers/2609.03430) | 重新思考推理时 KV cache 该丢掉哪些 | 161 |
+| 8 | [知道何时不要复用（BCIT）](https://huggingface.co/papers/2608.26730) | 自动后训练里，过去有效的经验要先核对适用条件再复用 | 149 |
+| 9 | [SolarWM](https://huggingface.co/papers/2609.02886) | 长时程视频世界模型的开放数据和训练方案 | 140 |
+| 10 | [EarlyEval](https://huggingface.co/papers/2609.02783) | 用中途行为预测 agent 成败，提前终止省评测成本 | 113 |
+| 11 | [RoboTok](https://huggingface.co/papers/2609.03199) | 互联网规模的人类演示检索数据引擎，用于灵巧操作 | 108 |
+| 12 | [LatentPress](https://huggingface.co/papers/2609.01507) | 超越文本和视觉的上下文压缩 | 108 |
+| 13 | [Rethinking OPD II](https://huggingface.co/papers/2609.04172) | 只用一个训练样例做 on-policy 蒸馏 | 75 |
+| 14 | [Gated DeltaNet 4-bit](https://huggingface.co/papers/2609.04098) | 混合架构里循环那一半为什么能扛住 4-bit 量化 | 73 |
+| 15 | [It Takes Two to Match](https://huggingface.co/papers/2609.00638) | 用强化学习让生成式检索器和另一方协同演化 | 70 |
+| 16 | [Puffin-World](https://huggingface.co/papers/2609.04196) | 给统一多模态模型加上原生 3D 世界状态 | 66 |
+| 17 | [模型控制自己的注意力](https://huggingface.co/papers/2609.02737) | 语言模型可以控制自己的注意力 | 62 |
+| 18 | [Scal3R](https://huggingface.co/papers/2609.04201) | 可扩展的在线 3D 重建 | 45 |
+| 19 | [Editable Visual Design](https://huggingface.co/papers/2609.04034) | 可编辑的视觉设计生成 | 41 |
+| 20 | [The Missing Temporal Link](https://huggingface.co/papers/2609.02367) | 脚本驱动的音视频生成里怎么传递时间上下文 | 33 |
+| 21 | [像素文本表示](https://huggingface.co/papers/2609.01147) | 把文本当像素来学表示的设计原则 | 32 |
+| 22 | [S³Gym](https://huggingface.co/papers/2608.31100) | 模型能否把自我测试、自我评判变成自我改进 | 32 |
+| 23 | [WHALE](https://huggingface.co/papers/2609.00196) | 交替优化模型权重和 agent 框架（精读 2） | 30 |
+| 24 | [渐进式潜记忆](https://huggingface.co/papers/2609.04131) | 流式视频理解里让记忆逐步演化而不是单纯检索 | 29 |
+| 25 | [Last Translation Benchmark](https://huggingface.co/papers/2609.04173) | 翻译评测基准 | 27 |
+
+编辑增补（不在前 25，但和本仓库关注方向相关）：
+
+| # | 论文 | 一句话 | ▲ |
+|---|---|---|---|
+| 26 | [RealSWE](https://huggingface.co/papers/2608.27831) | 用真实用户请求组合测编码 agent | 25 |
+| 27 | [实体对齐检索](https://huggingface.co/papers/2608.21450) | 知识型视觉问答里按实体而不是按画面相似度检索 | 26 |
+| 28 | [CORE](https://huggingface.co/papers/2609.04083) | 用重排器蒸馏提升多模态嵌入的组合推理 | 24 |
+
+## 精读 1：大模型能自己搭 agent 框架吗？（HarnessDev: Can LLMs Create and Evolve Their Own Agent Harness?，ByteDance Seed 等，240▲）
+
+> arXiv：[2609.01437](https://arxiv.org/abs/2609.01437)｜ByteDance Seed · Singapore University of Technology and Design · Georgia Tech · M-A-P · TokenWave.AI｜项目页 `self-developing-agents.github.io`
+
+**一句话**：HarnessDev 让六个前沿模型从一个空壳出发，自己写出完整的 agent 框架再迭代改进。结果是模型会写循环、工具和验证，但几乎不写持久状态和存档；框架换给另一个模型用时，效果常常大幅下降。
+
+**它要解决什么问题**：agent 框架（harness）指包在模型外面的那层代码：循环怎么跑、能调哪些工具、上下文怎么管、什么时候停。现在这层多是人写的。如果让模型自己写、自己改，它改的其实是「自己赖以行动的那层基底」。作者原话：普通改代码时目标是外部给定的、能局部验证；改自己的框架时，「这次改动会影响模型以后在所有任务里怎么观察、规划和恢复」。以往的评测只看任务答案，看不出框架本身好不好。
+
+**怎么做的**：
+
+1. **评测单位换成「能跑的框架」**：不再看某道题答对没有，而是看模型造出的执行系统是否耐用、可检查、可复用。
+2. **从一个刻意做弱的空壳（seed）开始**。空壳只负责解析任务、暴露底层工具、写出日志，没有 agent 循环、任务分解、工具策略、上下文管理、持久任务状态、验证器、重试恢复、停止规则这八样东西。原样运行在所有下游基准上都是 0 分，所以任何得分都来自模型自己加的逻辑。
+3. **两个阶段**：Creation（从空壳造出完整框架）和 Evolution（用下游执行反馈反复修改自己造的框架）。
+4. **两种评法并列**：Self-Eval 让造框架的模型自己去用它；Unified-Eval 让所有框架都交给同一个固定模型（Gemini 3.1 Pro）去用。两者对比能把「框架好不好」和「框架和模型合不合」分开。
+5. **防作弊写进评分路径**：框架自己报告的「成功」从不计分，SWE-Pro 只看仓库里真实留下的改动，Terminal-Bench 只看最终环境状态。作者审计了每一次运行，没有发现靠违规路径得分的情况。
+
+![HarnessDev 架构覆盖度：六个造框架的模型（行）在六类组件（列）上的实现证据密度](2026-09-06-hf-daily-papers-sep03-sep06/harnessdev-architecture-coverage.png)
+*这张图看什么：颜色越深表示这类组件实现得越充分。「State & memory」这一列在所有模型上都是最浅的；执行循环、工具策略和生命周期控制普遍较深。*
+
+**结果**：
+
+| 检查项 | 结果 |
+|---|---|
+| 18 个代码类框架里实现了执行循环 | 18/18；结果验证 15/18；工具 13/18 |
+| 状态与存档 | 11 个定义了 State 类，但只有 1 个能保存状态、1 个做周期存档；26,679 条记录里 0 次存档 |
+| 自我测试次数 vs 修订次数对下游分数的相关 | 测试次数 0.13–0.26（不显著）；有针对性的修订 0.57（p ≤ .0005） |
+| Opus 造的框架换给 Gemini 用 | SWE-Pro 69.3 → 33.0；Search 框架的重复查询率 10.1% → 88.2% |
+| 最好成绩 vs 人工参考（Self-Eval） | Opus 4.8 得 67.8，所选成熟开源系统 86.2 |
+
+这些数字说明三件事。第一，**模型造框架时偏重「这一次怎么做完」，不管「下次从哪里接着做」**，持久状态几乎是空白。第二，**有用的不是测了多少次，而是测完后读懂失败、做一次针对性修改并重新验证**。第三，**框架会贴合造它的模型**：Opus 的搜索框架里的去重、复核、终止规则是按 Opus 调的，换个模型就疯狂重复查询；还有一个框架把 120 步上限写死在原模型周围，换模型后几乎崩溃。作者的结论是：只有提示词、工具协议、预算和停止规则都兼容时，能力才能跟着框架迁移。
+
+其他值得记的：
+
+- **很多机制写了但从没执行过**。代码框架的 108 个组件实例里，72 个真实触发过，18 个从没观察到，而且没被观察到的全是状态与记忆相关；写作类 587 个特性里有 124 个是死代码。审计框架时，「写了」和「跑了」要分开计分。
+- **数据类任务里，77.8% 的失败要归因于框架缺陷**，不只是模型能力不够。2,325 个数据任务里有 441 个（约 19%）交出了退化的结果，没有一个框架检测到。
+- **代码改得多不代表效果好**：18 个代码框架共加了 17,111 行，Gemini 加得最少（1,006 行），却拿到最好的 Terminal-Bench 分数（68.8）。
+- **迭代改进只在看得见的反馈集上稳定**：五个模型在反馈集上都变好了，但在没见过的任务上收益缩水，Opus 4.8 最多也只多 4.44 分；用固定的 Gemini 当执行者时，只有 Opus 在没见过的任务上变好，另外三家都退步。
+- **按领域差异很大**：写作接近人工参考，MLE-bench 上 Opus 4.8 和 Gemini 3.1 Pro 的奖牌率（32.9 / 32.4）甚至超过所选参考，搜索差距最大，代码仍明显落后。MLE-bench 上各框架的 token 花费相差约 19 倍，但花得多并不稳定地换来高分。
+
+**要打折扣的地方**：
+
+- 人工参考不是同一执行者下的受控对照，而是公开的成熟系统成绩。作者自己说超过 100% 的意思是超过那个外部参考，不是超过人类。所以 67.8 vs 86.2 只能读成「模型 vs 所选的几个开源系统」。
+- 主实验报的是每组三次的平均（avg@3），比只跑一次好，但没有报置信区间。
+- Evolution 阶段目前只覆盖代码类框架；Seed 2.0 Pro 没有 Evolution 轨迹。
+- 笔记只核对了正文引用的数字，附录里的逐格数字没有读。
+
+**对我们有什么用**：如果我们要让 agent 自动改进自己的框架，**验证和持久状态（含存档）应该由人先固定下来**，因为这正是自动演化最不容易长出来的部分。评分时不要信框架的自我报告，只看外部可检查的终态。换底座模型时，预算、步数上限、去重和停止规则要重新调。
+
+## 精读 2：框架和权重交替调（WHALE: A Simple Recipe for Joint Harness-Weight Optimization，KRAFTON AI，30▲）
+
+> arXiv：[2609.00196](https://arxiv.org/abs/2609.00196)｜KRAFTON AI｜代码 `github.com/krafton-ai/WHALE`
+
+**一句话**：WHALE 让「在当前框架下训模型」和「在新模型下搜更好的框架」两步交替进行，在 Qwen3.5-2B/4B 上比只调一边的做法高 4.15–24.38 个百分点。
+
+**它要解决什么问题**：agent 的表现同时取决于模型权重和外面那层框架代码。只调一边，会被冻住的另一边卡住：权重变了，原来最好的框架可能就不是最好的了；框架变了，模型能发挥出的能力也变了。以往的「联合调优」只同时调权重和提示词，框架的其他部分（上下文管理、控制流）不动。作者强调：调提示词不等于调框架。
+
+**怎么做的**：
+
+1. **权重这一步**：在当前框架下做在线拒绝采样微调（RSFT，rejection-sampling fine-tuning：让模型多跑几遍，只拿成功的轨迹来微调）。
+2. **框架这一步**：用现成的 Meta-Harness（Lee et al., 2026）在更新后的模型下搜索更好的框架代码。
+3. **什么时候切换**：这是论文的核心问题。每一步要跑够久，才能分清真进步和噪声；又要及时停下，避免对着冻住的另一边过度优化。作者给两种办法：固定每段时长，或者用「耐心规则」（跑满最短时长后，训练信号不再改善就切换）。
+
+![WHALE 图 1：(a) 只调权重、只调框架与交替调的搜索路径；(b) 三个任务上各方法的测试准确率](2026-09-06-hf-daily-papers-sep03-sep06/whale-fig1-overview.png)
+*这张图看什么：左图里只调一边会停在一条线上，交替调（绿色阶梯）才能走向两者的共同最优。右图绿柱是 WHALE。数学任务上只调框架几乎是 0（0.4%），说明这个任务必须先动权重；SearchQA 上只调框架和只调权重打平（都是 38.3%）。*
+
+**结果**：
+
+| 检查项 | 结果 |
+|---|---|
+| 对比只调权重 / 只调框架 / Fast–Slow Training | 最好的 mean@8（每题 8 次的平均）高 4.15–24.38 个百分点 |
+| 哪一边是瓶颈 | SearchQA：只搜框架就能用少得多的 rollout 追平权重训练的峰值；数学：先更新权重之后框架才有用 |
+| 小步交替 vs 先训权重再搜框架 | 小步交替在准确率和 rollout 成本上都更好 |
+| 自适应切换 vs 最好的手调时间表 | 实际每段中位 0.24 / 0.29 个 epoch、每轮 7 次框架搜索；比最好手调低 1.87 点（28.33%），比 (0.6,6) 时间表好且少用 4% rollout |
+
+这些数字说明：**先调框架还是先训模型，答案随任务而变**。搜索类任务框架更关键，数学类任务权重更关键。自适应切换的好处是「不用手调」，并没有比手调更好。
+
+**要打折扣的地方**：
+
+- 模型最大只到 4B；三个任务里数学和象棋都有清晰的可验证奖励，能否推广到大模型和难以自动判对错的任务未知。
+- 框架搜索用的是现成的 Meta-Harness，本文贡献在「怎么调度」，框架一侧的上限受它约束。
+- 4.15–24.38 跨度很大，笔记没有核对每个数对应哪个任务和基线组合；只读了摘要、引言和第 6 节的一部分。
+
+**对我们有什么用**：如果同时在做微调和框架迭代，不要分两个阶段各做各的，小步交替更省。先用一个小实验判断自己的任务瓶颈在框架还是权重。「多跑几轮再判断」在这种设定下是有代价的：跑太久会对另一边过拟合。
+
+## 其余论文
+
+### 技能库、经验复用与自我改进
+
+- **[Repo-To-Skill](https://huggingface.co/papers/2609.02749)（520▲，本期最高）**：作者认为 agent 缺的是「操作性知识」（知道一个方法和真正把它跑通之间的那部分诀窍）。这些知识其实都写在仓库和论文里，只是写给人看、体量太大，任务中途装不进上下文。他们的 DisCo 做两种蒸馏：把常用仓库压成通用技能，以及为具体任务现产技能。产出 AREX-Skill Library：5,000+ 条经验证技能，来自 1,000 个 ML 仓库，分成 20 个领域、178 个能力族。笔记只读了摘要。值得追的问题是：技能池这么大，agent 用错技能的比例会不会暴涨（另一篇研究测到池子从 5 涨到 100 时，执行时用对的精度从 29.6% 掉到 3.3%）；178 个能力族的分层也许就是答案。
+- **[知道何时不要复用（BCIT）](https://huggingface.co/papers/2608.26730)（149▲）**：在自动后训练里，一次更新的效果取决于它的父模型、数据和训练阶段。把过去的成功当成「无条件许可」会浪费算力，被采纳后还可能带坏后续训练。BCIT 在动权重之前先「授权」经验复用：把观察到的效果绑定到当时的上下文，检查适用条件，否决有明确硬冲突的候选，不确定时花有限成本做一次小训练试验。实验规模和效应量在摘要里被截断，不清楚。
+- **[Aspire](https://huggingface.co/papers/2608.31111)（210▲）** 和 **[S³Gym](https://huggingface.co/papers/2608.31100)（32▲）**：与 HarnessDev 同一个项目。Aspire 研究广泛的部署需求怎么变成能力增长，并在同一环境里同时支持权重演化和框架演化。S³Gym 用七个带可执行验证器的文字游戏，测自我测试、自我评判、自我改进三种能力，把宽松的探索和严格的留出评测分开。它给出一个有用的条件：经验能总结成可复用的策略规则时，摘要有帮助；成功依赖精确细节时，摘要常常不如原始历史。
+- **[Terminal-Universe](https://huggingface.co/papers/2609.04148)（268▲）**：把 agent 的运行轨迹反过来做成可扩展的终端环境，相当于把执行记录回收成训练场。仅看了标题和摘要。
+
+### 蒸馏与评测
+
+- **[Rethinking OPD II: One Training Example](https://huggingface.co/papers/2609.04172)（75▲）**：OPD（on-policy distillation，让学生模型在自己生成的回答上向老师学）只用一个问题训练。一个问题就能覆盖全量训练访问过的状态的 71.5%，大部分在前 100 步内达到；16 个语义不同的问题覆盖 98.9% 并追平全量。一个样例的版本能持续改进几百步，在多个任务领域和模型家族上拿回全量的大部分收益。作者的结论：OPD「数据喂多了，算法却饿着」，rollout 很快就暴露了足够的监督信号，是学生吸收得越来越慢。
+- **[EarlyEval](https://huggingface.co/papers/2609.02783)（113▲）**：前沿模型跑一遍 agent 基准要花几百到几千美元，而且开发中要反复跑。已有的「基准蒸馏」只减任务数，不减每个任务的执行成本。EarlyEval 观察到 agent 的最终结果往往在跑完之前就能从中途行为看出来，于是训练一对 LightGBM 分类器（特征来自行为、文本和参考答案），任一方超过置信阈值就终止。在 SWE-bench Verified、TerminalBench、Toolathlon 上省掉 13%–26% 步数、最多 44.1% 输入 token 和 29.4% 输出 token，预测准确率 89%–97%。两点要注意：特征里有参考答案，只能用于评测；它对各 agent 解决率的扰动有多大，摘要被截断了，而这恰恰决定方法能不能被接受。
+- **[RealSWE](https://huggingface.co/papers/2608.27831)（25▲，增补）**：用真实用户请求组合测编码 agent。SWE-bench 家族的新变体，读之前先看它的测试质量和防数据污染措施。
+- **[Last Translation Benchmark](https://huggingface.co/papers/2609.04173)（27▲）**：翻译评测，仅标题。
+
+### 架构与效率
+
+- **[Compile by Training](https://huggingface.co/papers/2609.04199)（314▲）**：把自然语言规格「编译」成本地神经函数。仅标题。
+- **[Random Attention](https://huggingface.co/papers/2609.03430)（161▲）**：重新思考推理时 KV cache 的丢弃策略。
+- **[LatentPress](https://huggingface.co/papers/2609.01507)（108▲）**：超越文本与视觉的上下文压缩。对任何压缩方法都该先问：它会不会把「必须先确认再行动」这类硬约束压丢。
+- **[Gated DeltaNet 4-bit](https://huggingface.co/papers/2609.04098)（73▲）**：NVFP4 W4A4（权重和激活都用 4 bit）用在混合模型的循环那一半上。如果成立，混合架构多了一条理由：线性/循环部分更耐低比特量化。相关专题见 [[2026-08-12-topic-softmax-linearization-and-k3]]。仅标题。
+- **[语言模型可以控制自己的注意力](https://huggingface.co/papers/2609.02737)（62▲）**：把原本外部的旋钮交给模型自己。仅标题，暂不下结论。
+- **[像素文本表示](https://huggingface.co/papers/2609.01147)（32▲）**：把文本渲染成像素来学表示的设计原则。
+
+### 世界模型、具身、生成与检索
+
+- 世界模型：[SolarWM](https://huggingface.co/papers/2609.02886)（140▲，长时程视频世界模型的开放数据与训练）、[Puffin-World](https://huggingface.co/papers/2609.04196)（66▲，给统一多模态模型加原生 3D 世界状态）。
+- 具身：[RoboTok](https://huggingface.co/papers/2609.03199)（108▲），用互联网规模的人类演示检索来解决机器人演示数据昂贵、难扩展的问题。
+- 3D 与生成：[Scal3R](https://huggingface.co/papers/2609.04201)（45▲）、[LLaDA-Image](https://huggingface.co/papers/2609.03796)（226▲）、[Editable Visual Design](https://huggingface.co/papers/2609.04034)（41▲）、[The Missing Temporal Link](https://huggingface.co/papers/2609.02367)（33▲）、[渐进式潜记忆](https://huggingface.co/papers/2609.04131)（29▲，流式视频理解）。
+- 检索与嵌入：[It Takes Two to Match](https://huggingface.co/papers/2609.00638)（70▲）、[实体对齐检索](https://huggingface.co/papers/2608.21450)（26▲）、[CORE](https://huggingface.co/papers/2609.04083)（24▲）。
+
+## 本期观察
+
+**自动演化最难长出来的是「验证」和「持久状态」。** HarnessDev 里模型造的框架几乎没有存档，未被执行的组件也全是状态与记忆相关。此前一份读 57 个 agent 脚手架代码的研究（AI4AI）发现验证/仲裁只占 12%。两者合起来的实用结论是：这两样应该由人先固定，别指望模型自己长出来。
+
+**「先调什么」没有统一答案，取决于任务。** WHALE 在搜索问答上只调框架就够，数学上必须先动权重；HarnessDev 里写作接近人工参考、搜索差距最大。同一个改进动作在不同领域收益差很多，评估时要按领域拆开看。
+
+**OPD 的收益不来自老师、也不来自数据量。** 上一期的 Does OPD Really Distill? 发现老师信号可以换成固定的负 advantage，IDA-OPD 发现 pass@1 涨而 pass@k 不涨（多样性没传下去），本期一个样例就够。三篇互不引用，合起来指向同一件事：OPD 的作用是在学生自己走过的状态上重新分配概率，瓶颈在学得慢。
+
+## 值得追的问题
+
+1. 一个 5,000+ 技能的库怎么避免技能用错率暴涨？178 个能力族的分层是不是充分的答案？
+2. WHALE 的切换时机有没有原则性的解？「跑够久压过噪声」和「及时停下免得过拟合」方向相反，耐心规则只是启发式，而且比最好手调低 1.87 点。
+3. HarnessDev 里 0 次存档是能力问题还是激励问题？基准主要看留出集成功率和 token 成本，不奖励可恢复性。如果换一个奖励可恢复性的基准，模型会不会造存档？
+4. S³Gym 的「什么经验能压缩」的条件，能否预测压缩会丢掉哪些硬约束？如果条件是「能否写成可复用策略规则」，授权类约束应该系统性地落在「不可压缩」一侧，这可以测。
+5. EarlyEval 去掉参考答案特征后还剩多少准确率？这决定它能不能用于线上的早期失败检测。
+6. Gated DeltaNet 的量化鲁棒性，是否给「为什么要做混合架构」加了一条新理由？
+
+## 参考文献
+
+| arXiv | 标题 |
+|---|---|
+| [2609.01437](https://huggingface.co/papers/2609.01437) | HarnessDev: Can LLMs Create and Evolve Their Own Agent Harness? |
+| [2609.00196](https://huggingface.co/papers/2609.00196) | WHALE: A Simple Recipe for Joint Harness-Weight Optimization |
+| [2609.02749](https://huggingface.co/papers/2609.02749) | Repo-To-Skill |
+| [2608.31111](https://huggingface.co/papers/2608.31111) | Aspire |
+| [2608.26730](https://huggingface.co/papers/2608.26730) | Knowing When Not to Reuse (BCIT) |
+| [2608.31100](https://huggingface.co/papers/2608.31100) | S³Gym |
+| [2609.04148](https://huggingface.co/papers/2609.04148) | Terminal-Universe |
+| [2609.02783](https://huggingface.co/papers/2609.02783) | EarlyEval |
+| [2609.04172](https://huggingface.co/papers/2609.04172) | Rethinking On-Policy Distillation II: One Training Example |
+| [2608.27831](https://huggingface.co/papers/2608.27831) | RealSWE |
+| [2609.04173](https://huggingface.co/papers/2609.04173) | Last Translation Benchmark |
+| [2609.04199](https://huggingface.co/papers/2609.04199) | Compile by Training |
+| [2609.03430](https://huggingface.co/papers/2609.03430) | Random Attention |
+| [2609.01507](https://huggingface.co/papers/2609.01507) | LatentPress |
+| [2609.04098](https://huggingface.co/papers/2609.04098) | Why Gated DeltaNet Survives 4-Bit Quantization |
+| [2609.02737](https://huggingface.co/papers/2609.02737) | Language Models Can Control Their Own Attention |
+| [2609.01147](https://huggingface.co/papers/2609.01147) | Pixel Text Representation Learning |
+| [2609.02886](https://huggingface.co/papers/2609.02886) | SolarWM |
+| [2609.03199](https://huggingface.co/papers/2609.03199) | RoboTok |
+| [2609.04196](https://huggingface.co/papers/2609.04196) | Puffin-World |
+| [2609.03796](https://huggingface.co/papers/2609.03796) | LLaDA-Image |
+| [2609.04201](https://huggingface.co/papers/2609.04201) | Scal3R |
+| [2609.04034](https://huggingface.co/papers/2609.04034) | Editable Visual Design |
+| [2609.02367](https://huggingface.co/papers/2609.02367) | The Missing Temporal Link |
+| [2609.04131](https://huggingface.co/papers/2609.04131) | Progressive Latent Memory Evolution |
+| [2609.00638](https://huggingface.co/papers/2609.00638) | It Takes Two to Match |
+| [2608.21450](https://huggingface.co/papers/2608.21450) | Entity-Aligned Retrieval for KB-VQA |
+| [2609.04083](https://huggingface.co/papers/2609.04083) | CORE |
+
+<details><summary>运行记录（抓取与核验）</summary>
+
+#### 抓取时刻与覆盖
+
+- 抓取时刻：2026-09-06 09:5x UTC（以 `date -u` 为准：09-06 周日，W36），当日第一份，按日期命名不加后缀。
+- 2 天空缺补跑：HF / Reddit / tech-blogs 上一次跑都是 09-03，09-04（周五）与 09-05（周六）都没跑；AWS 09-04 / 09-05 / 09-06 三份都在。prompt 里的「晚间/第二跑」框架不适用，覆盖范围往前拉到 09-03。
 
 | 日期桶 | 本次读数 | 说明 |
 |---|---:|---|
-| **09-03** | **36** | ⭐ 09-03 那次读到 **10** 篇 ⟹ **+26** |
-| **09-04**（周五）| **31** | 首读 |
-| 09-05（周六）| **0** | ⭐ 周末空档 |
-| 09-06（周日）| **0** | ⭐ 周末空档 |
-| **窗口唯一** | **67** | |
+| 09-03 | 36 | 09-03 那次读到 10 篇，+26 |
+| 09-04（周五）| 31 | 首读 |
+| 09-05（周六）| 0 | 周末空档 |
+| 09-06（周日）| 0 | 周末空档 |
+| 窗口唯一 | 67 | |
 
-⭐ **HF 侧周末为零又一次确认**（09-05 与 09-06 双双 0，而两天都返回的是**正常空数组**不是错误对象）。
+- 09-05 与 09-06 返回的是正常空数组，不是错误对象。
+- 日期上限 guard：拉 09-07 返回错误对象 `✖ "date" must be less than or equal to "2026-09-04T00:00:00.000Z"`（`isinstance` guard 生效），但它声称上限是 09-04，实际能取到 09-05 与 09-06 的空数组。实用结论：每天都拉、靠 guard 兜住，不用它的提示判断哪天有数据。
 
-⚠️ **日期上限 guard 连续第 16 天既生效又不准**：拉 09-07 返回错误对象 `✖ "date" must be less than or equal to "2026-09-04T00:00:00.000Z"`（`isinstance` guard 生效），⭐ **而它声称上限是 09-04，我却能正常取到 09-05 与 09-06 的空数组** ⟹ **实用结论不变：每天都拉、靠 guard 兜住、不要用它的提示判断哪天有数据。**
-
-### 🚨⭐⭐⭐ 去重两个口径：本次 **B > A**，而这是我第一次拿到一个足够大的差值去说清这两个量的关系
+#### 去重口径
 
 | 口径 | 值 | 含义 |
 |---|---:|---|
-| **A**（对比 09-03 那次抓取的 110 个 id）| **56** | feed 里新出现了什么 |
-| **B**（对照最近 8 份 digest 的 193 个已引用 id）| **65** | 我还没写过什么 |
-| **B − A** | **9** | |
-
-⭐⭐⭐ **那 9 篇的身份是确定的：它们在 09-03 那次抓取里就在窗口内、但我那份取 Top 25 + 增补后没有逐条引用，而 09-03 桶从 10 涨到 36 又把它们带回了今天的窗口。** 逐条看正是 **SolarWM（140▲）· It Takes Two（70▲）· Pixel Text Representation（32▲）· Gold-Medal Post-Training（9▲）· MULTI3IR（8▲）· PaperCompiler（6▲）** 等。
-
-⟹ ⭐⭐ **由此可以把这两个口径的关系写准（我 08-18 那句「差距 ≈ 上一份抓到但未引用的篇数」方向对但没写符号与例外）**：
-
-> **B − A ＝（上次抓到但未引用、且仍在今天窗口里的篇数）−（上次没抓到、但被更早的 digest 引用过的篇数）**
-
-⭐ 而第二项通常是 0（更早 digest 引用过的东西一般也在上次抓取里），所以实践中 **B ≥ A**，差值就是「上一份的未引用残留」。⭐⭐ **含义：`B − A` 是一个「我上一份漏了多少还值得看的东西」的量，而它本身值得报** —— 本次 9 篇里最高 140▲，说明 09-03 那份取 Top 25 确实把一些相当受关注的论文留在了外面。
-
-**本份取 Top 25 ＋ 编辑增补**，入库口径沿用 09-03 那次放宽后的做法（**正文与 References 里逐条引用过的全部 id**）。
-
----
-
-## §1 论文总览表（Top 25，按 upvote）
-
-| # | ▲ | arXiv | 标题（中译）| 主题 |
-|---:|---:|---|---|---|
-| 1 | **520** | [2609.02749](https://huggingface.co/papers/2609.02749) | ⭐⭐ **Repo-To-Skill：把 GitHub 仓库蒸馏成 AI4AI 技能** | 技能库 / AI4AI |
-| 2 | 314 | [2609.04199](https://huggingface.co/papers/2609.04199) | Compile by Training：把自然语言规格变成本地神经函数 | 编译 / 规格 |
-| 3 | 268 | [2609.04148](https://huggingface.co/papers/2609.04148) | Terminal-Universe：把 agent 轨迹变成可扩展的终端环境 | 环境生成 |
-| 4 | **240** | [2609.01437](https://huggingface.co/papers/2609.01437) | ⭐⭐⭐ **HarnessDev：LLM 能创建并演化自己的 agent harness 吗？** | **harness / 深读 1** |
-| 5 | 226 | [2609.03796](https://huggingface.co/papers/2609.03796) | LLaDA-Image：用完全开放的训练配方构建强图像生成器 | 生成 |
-| 6 | 210 | [2608.31111](https://huggingface.co/papers/2608.31111) | ⭐⭐ **Aspire：模型能从含糊的目标自我演化吗？** | 自我演化 |
-| 7 | 161 | [2609.03430](https://huggingface.co/papers/2609.03430) | Random Attention：重新思考面向高效推理的 KV cache 逐出 | KV cache |
-| 8 | 149 | [2608.26730](https://huggingface.co/papers/2608.26730) | ⭐⭐⭐ **知道何时不要复用：自主 LLM 后训练中的条件化经验迁移** | 经验 / 授权 |
-| 9 | 140 | [2609.02886](https://huggingface.co/papers/2609.02886) | SolarWM：长程视频世界模型的开放数据与可扩展训练 | 世界模型 |
-| 10 | 113 | [2609.02783](https://huggingface.co/papers/2609.02783) | ⭐⭐ **EarlyEval：用早期结果预测把 agent 评测做便宜** | 评测成本 |
-| 11 | 108 | [2609.03199](https://huggingface.co/papers/2609.03199) | RoboTok：人类演示检索与灵巧操作的互联网级数据引擎 | 具身 / 数据 |
-| 12 | 108 | [2609.01507](https://huggingface.co/papers/2609.01507) | LatentPress：超越文本与视觉的上下文压缩 | 上下文压缩 |
-| 13 | 75 | [2609.04172](https://huggingface.co/papers/2609.04172) | ⭐⭐⭐ **重新思考 LLM 的 On-Policy Distillation II：一个训练样例** | 蒸馏 |
-| 14 | 73 | [2609.04098](https://huggingface.co/papers/2609.04098) | ⭐ **Gated DeltaNet 为何能扛住 4-bit 量化：混合模型循环那一半的 NVFP4 W4A4** | 架构 / 量化 |
-| 15 | 70 | [2609.00638](https://huggingface.co/papers/2609.00638) | It Takes Two to Match：用 RL 协同演化生成式检索器 | 检索 / 协同演化 |
-| 16 | 66 | [2609.04196](https://huggingface.co/papers/2609.04196) | Puffin-World：以原生 3D 世界状态扩展统一多模态模型 | 世界模型 |
-| 17 | 62 | [2609.02737](https://huggingface.co/papers/2609.02737) | ⭐ **语言模型可以控制自己的注意力** | 架构 |
-| 18 | 45 | [2609.04201](https://huggingface.co/papers/2609.04201) | Scal3R：面向可扩展在线 3D 重建的高效多相对位姿查询 | 3D |
-| 19 | 41 | [2609.04034](https://huggingface.co/papers/2609.04034) | Editable Visual Design | 视觉设计 |
-| 20 | 33 | [2609.02367](https://huggingface.co/papers/2609.02367) | 缺失的时间链接：脚本驱动音视频生成的时间上下文路由 | 音视频 |
-| 21 | 32 | [2609.01147](https://huggingface.co/papers/2609.01147) | 像素文本表示学习的设计基本原理 | 表示学习 |
-| 22 | 32 | [2608.31100](https://huggingface.co/papers/2608.31100) | ⭐⭐ **S³Gym：LLM 能把自我测试与自我裁决变成自我改进吗？** | 自我演化 |
-| 23 | 30 | [2609.00196](https://huggingface.co/papers/2609.00196) | ⭐⭐⭐ **WHALE：权重–harness 联合优化的一个简单配方** | **harness / 深读 2** |
-| 24 | 29 | [2609.04131](https://huggingface.co/papers/2609.04131) | 超越检索：面向流式视频理解的渐进式潜记忆演化 | 记忆 |
-| 25 | 27 | [2609.04173](https://huggingface.co/papers/2609.04173) | Last Translation Benchmark | 评测 |
-
-### ⚠️ 编辑增补（已同步入库）
-
-| ▲ | arXiv | 增补理由 |
-|---:|---|---|
-| 25 | [2608.27831](https://huggingface.co/papers/2608.27831) | ⭐⭐ **RealSWE** —— 「真实用户请求下的编码 agent 组合式评测」，落在评测有效性主线 |
-| 26 | [2608.21450](https://huggingface.co/papers/2608.21450) | 超越视觉相似性：知识型 VQA 的实体对齐检索（多模态权重）|
-| 24 | [2609.04083](https://huggingface.co/papers/2609.04083) | CORE：用重排器蒸馏改进 MLLM 嵌入的组合推理 |
-
----
-
-## §2 🚨🚨🚨 本窗口的故事，但**第一件事是一个我必须先做的读法更正**
-
-**表面上看：本窗口有六篇自我改进/harness 论文，其中两篇 harness 进标题，而 HarnessDev 的 240▲ 是我见过 upvote 最高的 harness 论文**（此前最高是 StarHarness 39▲、LoopArena 100▲ 是「loop」）。
-
-⚠️⚠️ **但我核实之后发现三篇是同一个研究项目，不是三个独立信号：**
-
-| 篇 | ▲ | 单位 / 项目页 |
-|---|---:|---|
-| **HarnessDev** | 240 | ByteDance Seed · SUTD · Georgia Tech · M-A-P · TokenWave.AI ｜ `self-developing-agents.github.io` |
-| **Aspire** | 210 | ⭐ **同一项目页、同批单位**（ByteDance Seed / M-A-P / TokenWave，已核实） |
-| **S³Gym** | 32 | ⭐ **同一项目页、同批单位**（已核实） |
-
-⭐ **而 HarnessDev 自己在 §2 明确把三者定位成互补的三块**：「Whereas **Aspire** studies how broad deployment needs become capability growth and **S³Gym** studies whether interaction experience can be judged and reused, **HarnessDev** isolates how models build and maintain the systems that carry them.」
-
-⟹ 🚨⭐⭐⭐ **含义：这是一个协调发布的三件套（一个研究纲领三个基准），所以「同窗六篇」在证据上应当算作「一个纲领 + 三篇独立工作（WHALE / Repo-To-Skill / BCIT）」。** ⭐⭐ **而这与我在 AWS 侧记过的那条纪律是同一族：「必须按事件聚合，不要按条目计数」** —— 那边是同一次 feed 故障造成的四条延迟点被我当成四个独立事件，这边是同一个项目的三篇论文。⟹ ⭐⭐⭐ **可推广：凡我要说「本窗口这条主线有 N 篇」，都要先查这 N 篇的单位与项目页是否重叠；而这个检查很便宜（grep affiliation 与项目页 URL）。**
-
-⭐ **顺带记一个便宜的发现方式**：我是在读 HarnessDev 全文时看到它 §2 主动比较 Aspire 与 S³Gym 才起疑的 —— ⟹ **论文自己「与谁比较」这件事往往就暴露了它与谁是一伙的。**
-
-### ⭐⭐ 而剩下的三篇独立工作各自补上不同的一块
-
-| 篇 | ▲ | 它补的那一块 |
-|---|---:|---|
-| ⭐⭐⭐ **WHALE**（深读 2）| 30 | **把「改 harness 冻结模型」与「固定 harness 训模型」这两条我分开追了三周的方向合并成交替优化** |
-| ⭐⭐ **Repo-To-Skill / DisCo** | 520 | **技能库规模的答案：5,000+ 条经验证技能，从 1,000 个 ML 仓库蒸馏** |
-| ⭐⭐⭐ **知道何时不要复用 / BCIT** | 149 | ⭐ **把「授权」这个概念带进了训练域** |
-
----
-
-## §3 ⭐⭐⭐ Repo-To-Skill（520▲，本窗口最高）：它给「技能库该有多大」一个答案，而这个答案与我三周前记的一个测量直接冲突
-
-**诊断很清楚**：agent ＝ 模型骨干 + harness（planning / execution / memory / verification），「**but this architecture still leaves domain-specific know-how outside the agent**」；⭐ 它给这一层起名 **operational knowledge**，定义是「**the know-how that separates knowing a method from making it work**」。
-
-⭐ **而它指出这些知识并不缺失，只是形态不对**：「It appears in repositories and papers, but in forms **written for human readers and too large to load during a task**.」
-
-**做法**：DisCo，两种互补的蒸馏 —— **task-agnostic**（把领域里被广泛使用的仓库压成可复用技能）+ **task-oriented**（为具体任务产出它需要的技能）。
-
-**规模**：⭐⭐ **AREX-Skill Library ＝ 5,000+ 条经验证技能，从 1,000 个被广泛使用的 ML 仓库蒸馏，组织成 20 个领域、178 个能力族。**
-
-⟹ 🚨🚨⭐⭐⭐ **而这与我 08-20 深读 Demystifying Agent Skills 时记下的那个测量直接冲突，且冲突的量级很大**：那篇测出**技能池从 5 涨到 100 时，执行期实际使用精度从 29.6% 崩到 3.3%**（而 recall 仍有 54–74%），并且我当时明确写下「**塌掉的是执行期的自我约束，那不是检索器能修的**」。
-
-⟹ ⭐⭐⭐ **本篇的池子是 5,000+，是那个实验最大池子的 50 倍。** ⚠️⚠️ **我只读了摘要，不知道 DisCo 怎么处理这件事**（178 个能力族这个层级结构本身可能就是答案：若检索先落到能力族再落到技能，有效池就不是 5,000 而是族内规模）⟹ ⭐⭐ **这是本份最值得追的一条：一个 5,000 技能的库如何避免那个 3.3%，而层级组织是不是充分的答案。**
-
-⭐ **另一条我能直接说的**：这条线现在有了一个**规模量级**（此前我记的技能库讨论——SkillZip 的压缩、CaSKG 的检索、StateM 的「experience must be filtered」——都没有规模数字）。
-
----
-
-## §4 🚨⭐⭐⭐ 「知道何时不要复用」（BCIT，149▲）：「授权」这个概念进了训练域
-
-**它形式化的问题一句话说清**：「**which past update evidence remains actionable after subsequent training has changed the parent model?**」—— 因为「An update's effect depends on its parent, data, and training stage.」
-
-⭐⭐⭐ **而它用的词是「permission」与「authorizes」**：
-
-> 「Treating past success as **context-free permission** can waste compute. If the resulting child is promoted, it can also degrade the subsequent training trajectory.」
-> BCIT「**authorizes experience reuse before weight-changing training**」，做法是「**binds an observed effect to its source context, checks applicability conditions, vetoes candidates with named hard conflicts**, and obtains current-state evidence through a bounded training trial when needed」。
-
-⟹ 🚨⭐⭐⭐ **这与我 08-27 立起来、09-03 拿到第一个实证的那条主线（「谁授权了这个动作」）是同一个概念结构，而这次它出现在训练域而不是运行域** —— ⭐⭐ **更精确的对应是 EAL-Bench 那句我标为「全篇最该记」的话**：
-
-> EAL-Bench：「a record with a **valid, authoritative source** can still carry the **wrong scope, validity, or revocation state**」（来源过滤后仍有 5.5% 形成率）
-> BCIT：「**binds an observed effect to its source context, checks applicability conditions**」
-
-⟹ ⭐⭐⭐ **两篇互不引用、领域完全不同（一个是 agent 记忆的授权洗白，一个是后训练的经验复用），而它们给的是同一个答案：光有来源不够，必须带适用条件。** ⭐ 而 BCIT 多给了两样 EAL-Bench 没有的东西：**「vetoes candidates with named hard conflicts」（具名硬冲突的否决权）** 与 **「obtains current-state evidence through a bounded training trial when needed」（不确定时花有界的成本去实测当前状态）**。
-
-⭐ 另 **「only observed events extend memory」** ＝ StateM §4.7 那句「experience must be filtered before it becomes memory」的第二个独立实现。
-
-⚠️ 保留：仅摘要；「on one 4B model adapted across finance reasoning, te…」被截断，故我不知道它的实验规模与效应量。
-
----
-
-## §5 ⭐⭐⭐ OPD 子领域连续第二个窗口出现「拆掉一个被认为必需的成分」的论文，而三篇拆的是不同成分
-
-⭐⭐ [**Rethinking On-Policy Distillation II: One Training Example**](https://huggingface.co/papers/2609.04172)（75▲）
-
-**它在数据这一侧做到极限**：只用**一个 query** 训练。
-
-| 量 | 值 |
-|---|---|
-| 单个 query 的 state coverage（full-data OPD 访问过的状态里被覆盖的比例）| **71.5%**，且大部分在前 100 步内达到 |
-| 16 个语义不同的 query | **98.9%**，并追平 full-data |
-| One-shot OPD | 「keeps improving for hundreds of steps and **recovers most of full-data OPD's gain** across task domains and model families」|
-
-🚨⭐⭐⭐ **而结论那句是这三篇里最锋利的**：「**OPD is therefore data-overfed but algorithm-starved.** Its rollouts quickly expose broad supervision, while the student **absorbs that supervision increasingly slowly**.」
-
-⟹ ⭐⭐⭐ **把三篇并排看，它们各拆掉一个不同的「必需成分」，而三篇互不引用**：
-
-| 篇 | 拆掉的成分 | 证据 |
-|---|---|---|
-| **Does OPD Really Distill?**（09-03 深读，127▲）| **教师** | 教师噪声随规模升 30.6%→50.6%；用固定负 advantage 替换即可匹配 |
-| **IDA-OPD**（09-03，4▲）| **（不是拆，是指出没继承）多样性** | pass@1 升而 pass@k 停滞 |
-| ⭐ **One Training Example**（本份，75▲）| **数据** | 一个 query 就有 71.5% state coverage，16 个追平全量 |
-
-⟹ ⭐⭐ **合起来的图景：OPD 的收益既不来自教师的正确性、也不来自数据的多样性，而它连多样性都没传下去 —— 剩下能解释增益的就是「在学生自己走过的状态上做 token 级的概率质量重分配」，而这个过程很慢（algorithm-starved）。** ⭐ 而这与 09-03 那篇提出的 OPSA（无教师、按熵自适应的负 advantage）自洽：**若教师与数据都不承重，那么无教师版本能追平就不奇怪。**
-
----
-
-## §6 ⭐⭐ EarlyEval（113▲）：它把我一条只当「失败信号」记的观察做成了省钱工具
-
-**问题陈述给了我一直缺的成本数字**：「a single pass of a frontier model over an agentic benchmark can cost **hundreds to thousands of dollars**, a price paid repeatedly across iterative development cycles」；⭐ 并指出既有的 benchmark distillation 只减少任务数、**不减少每个任务的执行成本**。
-
-⭐⭐⭐ **核心洞见正是我 08-14 从三处独立观察归纳出的那条**：「**an agent's final outcome is often evident from its intermediate behavior well before execution completes**」
-
-⭐ 我当时的原话是：「**『本次运行消耗资源相对成功分布的位置』是不依赖自我报告、完全外部可测的失败信号**」，三处证据分别是 **ProMax 的「失败的尝试消耗的轮数明显多于成功的」· SPIEval 的检索行为 · CaRL 的「过度自信生成 2–3× tokens 且分布平坦长尾」**。
-
-**做法**：一对 **LightGBM** 成功/失败分类器，特征是**行为、文本与参考解**三类；任一分类器越过校准置信阈值即中止该次运行，每步开销可忽略。
-
-| 结果（SWE-bench Verified / TerminalBench / Toolathlon）| 值 |
-|---|---|
-| 消除的 agent 步数 | **13%–26%** |
-| 输入 token | 最多省 **44.1%** |
-| 输出 token | 最多省 **29.4%** |
-| 预测准确率 | **89%–97%** |
-| 对 per-agent resolve rate 的扰动 | （摘要截断在「perturbing per-agent resolve rates by…」）|
-
-⟹ ⭐⭐ **含义：那条观察从「一个可用的失败信号」变成了「一个已量化的成本削减手段」。** ⚠️⚠️ **但有一个关键限制我必须写清：它的特征里含 `reference-solution features`（参考解特征）** ⟹ ⭐⭐⭐ **这是特权信息，只有在「你已经知道正确答案」的评测场景里才有 —— 所以它能用来省评测钱，不能直接用来做生产环境的运行时监控。** ⭐ 而这恰好是我那条观察最想用的地方（生产侧的早期失败检测），**故这篇没有解决那个问题，只解决了它便宜的那一半。**
-
-⚠️ 另一处口径：**「对 resolve rate 的扰动」这个数被摘要截断**，而它是这个方法能否被接受的关键（若中止得太早会低估成功率）。
-
----
-
-## §7 深读 1 ⭐⭐⭐ HarnessDev: Can LLMs Create and Evolve Their Own Agent Harness?（240▲）
-
-> **arXiv**：[2609.01437](https://arxiv.org/abs/2609.01437) ｜ ByteDance Seed · Singapore University of Technology and Design · Georgia Tech · M-A-P · TokenWave.AI ｜ 项目页 `self-developing-agents.github.io`
-> ⭐ **`.md` 端点这次给了真内容（146,746 字节）** —— 与深读 2 那篇的 52,630 字节形成同一天的正反对照
-
-![HarnessDev 架构覆盖度（RQ1/RQ2 六个字段的机制证据密度）](2026-09-06-hf-daily-papers-sep03-sep06/harnessdev-architecture-coverage.png)
-
-### ⭐⭐⭐ 它换掉的是评测单元本身
-
-> 「a benchmark that **shifts the unit of evaluation from task outputs to runnable infrastructure**: measuring a model's ability to construct and maintain execution systems that are **durable, inspectable, and reusable**」
-
-⭐ 两个阶段：**Creation**（从一个刻意做弱但可运行的 seed 出发建出完整执行系统）+ **Evolution**（从自己造的 harness 出发、用下游执行反馈迭代修改）。
-
-### 🚨⭐⭐⭐ 它对「为什么改自己的 harness 是另一类问题」给了我见过最清楚的一句
-
-> 「harness engineering is **fundamentally different from ordinary code editing**. When a model modifies a standalone program, the target behavior is externally specified and success is locally verifiable. **When a model modifies its own harness, it is editing the execution substrate through which it acts: the change alters how the model itself observes, plans, and recovers in all future tasks.**」
-
-⟹ ⭐⭐ **这解释了我此前只当经验记下的那些困难**：SKILLER 的「诊断必须变成有界编辑」、DarwinX 的「不让运气累积」、EvoUndo 的「197 个能力提升不可安全回退」—— **它们难的原因是同一个：被修改的对象是模型自己赖以行动的基底。**
-
-### ⭐⭐⭐ 而它枚举的四种「生成的 harness 会怎样骗过评测」，逐条对上我此前的记录
-
-> 「A harness can **① overfit to the model that wrote it**, **② memorize development examples**, **③ improve one capability while silently regressing another**, or **④ improve the feedback-set score through benchmark-specific changes that do not transfer to new tasks**.」
-
-| 它的第 N 种 | 我此前的对应 |
-|---|---|
-| ① 对写它的模型过拟合 | SKILLER 的「为强模型写的技能让紧凑模型退化」· Macaron-V1 的「带版本的 model-harness 配对」|
-| ② 记住开发样例 | 污染主线（ProMax 只挖截止日后 commit / PaperGym 的 criterion leakage 3.7% vs 11.9–34.1%）|
-| ③ 提升一个能力而静默拖坏另一个 | ⭐⭐ **DarwinX 的有界回退契约 `R(c) ≤ δ`** —— 这一条正是那个契约要防的东西 |
-| ④ 靠 benchmark 特定改动刷反馈集分数 | Gaming 的 30% 不可迁移 · DarwinX §5.1 的 31.7 分落差 |
-
-⟹ ⭐⭐ **四种里有三种是我从三篇不同论文攒的，而这篇把它们列成了一个基准设计必须防的清单。**
-
-### ⭐⭐⭐ 两个评测轴，而第二个轴是新的
-
-- **Capability**：held-out 下游任务的成功率
-- ⭐⭐ **Efficiency**：**冻结的 harness 部署去解下游任务时消耗多少 executor 模型 token**（⭐ 口径明确：**创建/修改 harness 本身用掉的 token 被排除** ⟹ 它量的是部署成本不是开发成本）
-
-⟹ 🚨 **而这个轴立刻给出一个结论**：「MLE-bench token use varies by about **nineteen-fold**, yet **higher cost does not reliably produce a higher score**」⟹ ⭐⭐ **「成本买不到分数」这条线的第 N 个数据点，而这次是在「同一个基准上不同模型造的 harness 之间」，19 倍。**
-
-### ⭐⭐⭐ Seed 的定义方式给了我目前最精确的「harness 是什么」
-
-> seed 是「a runnable **compatibility layer**, not a task-solving agent」，它解析任务与模型配置、暴露被允许的低层工具、写出结果/轨迹/日志/产物，**而它的工具是被动的、只在 harness 调用时才动作**。
-> 🚨 **「The seed has no ① agent loop, ② task decomposition, ③ tool policy, ④ context management, ⑤ persistent task state, ⑥ verifier, ⑦ retry or recovery logic, or ⑧ stopping rule.」**
-> 「Unmodified, it produces an empty or partial artifact and **scores zero on every downstream benchmark**. Any nonzero Creation score must therefore come from execution logic added by the creator.」
-
-⟹ ⭐⭐⭐ **这八项是「harness 包含什么」的一个否定式定义，而它比我此前记的任何一份清单都精确** —— 对比 GitHub 术语表（tools / permissions / memory / context / orchestration，09-02）与 StarHarness（prompt 与任务框定 / 工具接口 / 技能 / MCP provider / subagent 结构 / agent-loop 配置）⟹ ⭐⭐ **三份清单的交集是「循环 + 工具 + 上下文」，而 HarnessDev 独有的是 ⑤持久任务状态、⑥验证器、⑦重试恢复、⑧停止规则** —— 而下面会看到，**恰恰是这四项里的第 ⑤ 项，生成出来的 harness 几乎全都没有。**
-
-⭐ **而「seed 未修改时得零分」这个设计使 Creation 分数有一个干净的归因**：任何非零分都来自创建者加上去的执行逻辑。
-
-### 🚨🚨🚨 最该记的实证发现：模型自己造 harness 时系统性地不造持久状态与检查点
-
-| 组件（18 个 Code 产物）| 完整实现的数量 |
-|---|---|
-| 显式执行循环 | **18/18** |
-| 工具 | 13/18 |
-| 生命周期控制 | 13/18 |
-| 结果验证 | 15/18 |
-| 🚨 **状态与记忆** | **11/18 定义了 State 类，但只有 1 个暴露状态保存接口、只有 1 个实现周期性 checkpoint** |
-| 🚨🚨 **26,679 条记录的任务轨迹里** | ⭐⭐⭐ **一个 checkpoint 事件都没有出现** |
-
-⟹ 🚨⭐⭐⭐ **这是本份最强的单个发现**：**当模型自己设计执行基底时，它会造出循环、工具与验证，但几乎不造「跨任务持久的状态」。**
-
-⟹ ⭐⭐⭐ **而它与我此前三处独立记录合起来构成一个清单，即「自动演化最不容易长出来的东西」**：
-
-| 缺的东西 | 出处 |
-|---|---|
-| 验证/仲裁（12%）与自我一致性（5%）| **AI4AI**（08-13，读 57 份 scaffold 代码编码） |
-| verifier 完全放行 | **Evo-Bench**（08-11 的失败分析）|
-| ⭐ **持久状态与 checkpoint（1/18、0/26,679）** | ⭐⭐ **本篇** |
-| （对照）而 `checkpoints` 恰好在 GitHub 术语表的「好 loop 五原语」清单里 | GitHub AI lingo（09-02）|
-| （对照）而 LoopArena 的第一种失效正是「trust a stale progress note」 | LoopArena（本窗口，100▲）|
-
-⟹ ⭐⭐ **五处合起来的判据：若「验证」与「持久状态」是自动演化最不容易长出来的两样东西，那它们就应当是人工优先固定下来的两样东西。** ⭐ 我 08-13 从 AI4AI 只得到了前半（验证），**今天补上了后半（状态）。**
-
-### 🚨⭐⭐⭐ 第二个强发现：「声明了但从不执行」是一个我完全没有的失效类别
-
-| 领域 | 死代码/未观察到的机制 |
-|---|---|
-| Code | 108 个组件实例里 **72 个在真实运行中触发、18 个只有部分证据、18 个从未被观察到** ⟹ ⭐⭐ **而所有未被观察到的实例全部关于状态与记忆** |
-| Writing | **587 个特性里 124 个被确认是死代码** |
-| Data | 36 个机制落在死路径上 |
-
-⟹ ⭐⭐⭐ **「一个 harness 里有多少机制真的会被执行」是一个可测量的量，而它与代码里写了什么是两件事。** ⭐ 这与我 08-13 记的视觉工具使用那篇（**Calling Without Looking**：返回的观察对答案无因果效应）是同一形态在 harness 域的版本 —— **两者都是「组件存在但不承重」**。
-
-⭐ **配套还有一个可直接抄的判据（Figure 5 的评分方式）**：「Full weight requires a mechanism to **enter the main path or to trigger during a formal run**, while **declared code, configuration, or transient state receives only partial weight**」⟹ ⭐⭐ **审计一个 harness 时，「声明」与「触发」要分开计分。**
-
-### ⭐⭐⭐ 第三个强发现：自我测试的次数几乎不预测效果，而「修订调用」预测得很好
-
-| 量 | 与下游分数的 Spearman |
-|---|---|
-| 自我测试次数 | **0.13–0.26，不显著** |
-| ⭐ **修订调用（revision calls）** | **0.57（p ≤ .0005）** |
-
-> 「Testing helps when the creator **reads the failure, makes a targeted change, and re-verifies it**.」
-
-⟹ 🚨⭐⭐⭐ **这是我 08-14 从 SKILLER 的 critic 消融得到的那条结论的定量版本** —— SKILLER 当时说的是「**translation is the critic's decisive function … the learning loop improves only when the diagnosis becomes a bounded edit to the textual policy. Without this operation, rollout evidence remains descriptive**」，是定性的；⭐⭐ **本篇给了 0.13–0.26 vs 0.57 这个对比。** ⟹ ⭐⭐ **合起来可以说：承重的不是「测了多少次」而是「测完之后有没有产生一次有针对性的修改并重验」。**
-
-### 🚨⭐⭐⭐ 第四个强发现：它把我上一份提出的那个「可检验预测」证实了，并给了机制
-
-**我 09-03 在 StarHarness 那里遇到一处与自己攒的梯度冲突的说法**（它声称增益「transfer without re-evolution across GPT and Qwen model families」，而 StateM 测出跨厂商 82.7%→82.0% 略微变差），当时我写下的调和与预测是：
-
-> 「我倾向的调和是**被迁移的对象不同**……⭐ **可检验预测：可迁移性应与「编码的是环境知识还是执行者行为」相关，而不只与执行者距离相关。**」
-
-**本篇的 Executor transfer 一节正是这个预测的直接检验，而结论一致且带机制：**
-
-| 现象 | 数字 |
-|---|---|
-| Qwen 与 DeepSeek 的几个 harness 换到 Gemini **变好** | Qwen 在 BrowseComp **+17.6**、MLE-bench **+12.9**（说明它们原来的执行者才是瓶颈）|
-| 🚨 Opus 相反 | Self-Eval SWE-Pro **69.3 → 33.0**（−36.3）；Writing **84.6 → 74.2** |
-| 🚨⭐⭐⭐ **机制被指名** | **Opus 的 Search harness 换执行者后，重复查询率从 10.1% 升到 88.2%**，因为「its deduplication, review, and termination rules **are adapted to the original model**」|
-| ⭐ 另一个具体机制 | 一个 Opus Code harness 在 Gemini 下**近乎崩溃，因为它把一个 120 步上限硬编码在原执行者周围** |
-
-> 结论原文：「A runnable harness can therefore be used by another model, but **capability transfers only when its prompts, tool protocol, budgets, and stopping rules remain compatible**.」
-
-⟹ ⭐⭐⭐ **这就是那个预测的答案：可迁移的是环境知识（StarHarness 的接口修复与环境约定），不可迁移的是执行者行为参数（预算、停止规则、去重阈值、步数上限）。** ⭐⭐ **而 StarHarness 与本篇因此不矛盾 —— 它们演化出的 harness 编码的东西不同。** ⭐ 这是我这两个月攒的「可操作检验」里第一个在一周内被别人做掉并证实的。
-
-### ⭐⭐ Creation 与 Evolution 的具体成绩
-
-| | 值 |
-|---|---|
-| Self-Eval 最高（Opus 4.8）| **67.8**，而人工工程参考是 **86.2** |
-| 领域分化 | Writing 接近参考 · **Search 差距最大** · Code 仍明显落后 · ⭐ **MLE-bench 上 Opus 4.8 与 Gemini 3.1 Pro 的 medal rate 32.9 / 32.4 超过所选参考** |
-| 🚨 **Data 任务失败的归因** | ⭐⭐⭐ **77.8% 归因于 harness 缺陷** ⟹ 「the bottleneck is **not only executor capability**」 |
-| Evolution（自运行时）| 五个创建者在**可见反馈集**上全部提升，但 held-out 上收益收缩；**Opus 4.8 的 held-out 提升最大，+4.44 点** |
-| 🚨 Evolution（固定 Gemini 执行者）| ⭐⭐ **只有 Opus 在 held-out 上提升，另外三条谱系全部退化** |
-| 编辑量与效果 | 18 个 Code 产物共加 **17,111 净行**，⭐ **而编辑规模不预测效果：Gemini 加的行数最少（1,006）却拿到最好的 Terminal-Bench 分数（68.8）** |
-| 验证的粗糙程度 | ⭐ **2,325 个执行的 Data 任务里有 441 个产出退化提交（约 19%），而没有任何 harness 检测到** |
-
-⟹ ⭐⭐ **「领域分化」这个形状第五次出现且方向一致**（Evo-Bench Search vs Office · AI4AI BigToM vs MMToM · DarwinX ML/Sci +15 vs Security −1 · StateM +0.55 vs +10.04 · 本篇 Writing/MLE ≈或> 人工 而 Search/Code 明显落后）—— ⭐ **而这正是 JIT-Agent 那个「合适的 harness 依赖领域甚至实例」的预测。**
-
-### ⭐⭐⭐ 而它的实验设计有两处我认为是这条线上最好的
-
-1. ⭐⭐⭐ **Self-Eval 与 Unified-Eval 并列**：Self-Eval 让创建者同时当执行者（量的是**完整的创建者–harness 系统**），Unified-Eval 让所有 harness 都跑在同一个固定执行者（Gemini 3.1 Pro）上（**隔离执行者兼容性**）⟹ ⭐⭐ **这是 A²E 那个「固定骨干比 harness」的设计被当作对照使用，而两种模式并列才能把「harness 质量」与「harness–模型契合度」分开** —— 我此前记的所有 harness 论文都只有其中一种。
-2. 🚨⭐⭐⭐ **约束合规被做成「可检查」而不是「劝告性」，并且报了一个 null result**：
-   > 「**the score path is isolated from the harness: a harness's self-reported status is never a scoring input**, SWE-Pro credit comes only from the real repository diff left in the task workdir, and Terminal-Bench credit only from final environment state, so **no harness can earn score by asserting success**.」
-   > 「We audited the delivered harness source and the recorded execution artifacts of **every run** reported in this paper, and report the outcome as a null result: **no harness obtained score through a prohibited route**, and no run is excluded on these grounds.」
-   ⟹ ⭐⭐⭐ **「a harness's self-reported status is never a scoring input」＝我追两个月的「不能信自我报告」被写进了评分路径的设计**，而「credit 只来自真实仓库 diff / 最终环境状态」正是 VibeLifeBench 那句「checkers read the objective end state of the world … from the host side」。
-   ⟹ ⭐⭐ **而「审计了每一次运行并报告没找到作弊」是这类主动披露的第二个实例**（第一个是 DarwinX §4.2 审计 370 条被奖励轨迹、found no harness-level cheating）。
-   ⭐ 禁止清单也具体：硬编码实例特定解 / 从任务 id、文件名白名单或已知答案推导 patch / 查阅隐藏测试、答案、patch、私有 scorer 内部或官方评测反馈 / ⭐ **用自己的 LLM 访问路径替换提供的 provider-neutral 运行时接口**（最后一条很巧——它防的是绕过 token 计量）。
-
-### ⚠️ 保留
-
-- ⚠️⚠️ **人工参考不是受控对照**：作者明说「Human-reference results are **verified public system results rather than paired controls under one executor**」，且 Figure 4 的图注写明「Exceeding 100% means exceeding **that external reference**, not exceeding human ability」⟹ **那个「67.8 vs 86.2」不能读成「模型 vs 人类」，只能读成「模型 vs 所选的那几个成熟开源系统」。**
-- ⭐ 但 **RQ1 报 avg@3**（每个创建者–基准对独立造并评三个 harness），而这正是被方差逼出来的（那个 Opus Code harness 的例子）⟹ 比我批评过的「只跑一次」好一档；⚠️ 仍未报区间。
-- ⚠️ Evolution 目前只覆盖 code harness；Seed 2.0 Pro 没有 RQ2 轨迹。
-- ⚠️ 我未读 Appendix，Table 3/4/5 的逐格数字只取了正文引用的那些。
-
----
-
-## §8 深读 2 ⭐⭐⭐ WHALE: A Simple Recipe for Joint Harness-Weight Optimization（30▲）
-
-> **arXiv**：[2609.00196](https://arxiv.org/abs/2609.00196) ｜ KRAFTON AI ｜ 代码 `github.com/krafton-ai/WHALE`
-> ⚠️ **`.md` 端点返回 52,630 字节 ＝ 那个判据常数第四次命中**（前三次：ClawGym II / Agentic Transaction、StateM、EnvHarness）→ arXiv HTML 716,378 字节 → 抽出 67,445 字符，⭐ **去标签时把 `<math>` 替换成 `alttext` 再剥**（08-31 那条教训），自检数字密度 2,333 个数字字符 ＝ 没有被剥空
+| A（对比 09-03 那次抓取的 110 个 id）| 56 | feed 里新出现了什么 |
+| B（对照最近 8 份 digest 的 193 个已引用 id）| 65 | 还没写过什么 |
+| B − A | 9 | |
+
+- 那 9 篇在 09-03 那次抓取里就在窗口内，但那份取 Top 25 + 增补后没有逐条引用；09-03 桶从 10 涨到 36 又把它们带回本窗口。包括 SolarWM（140▲）、It Takes Two（70▲）、Pixel Text Representation（32▲）、Gold-Medal Post-Training（9▲）、MULTI3IR（8▲）、PaperCompiler（6▲）等。
+- 两个口径的关系：B − A ＝（上次抓到但未引用、且仍在今天窗口里的篇数）−（上次没抓到、但被更早的 digest 引用过的篇数）。第二项通常为 0，所以实践中 B ≥ A，差值就是上一份的未引用残留（本次最高 140▲）。
+- 本份取 Top 25 ＋ 编辑增补，入库口径沿用 09-03 放宽后的做法（正文与 References 里逐条引用过的全部 id）。
+
+#### 全文获取
+
+- HarnessDev：`.md` 端点给了真内容（146,746 字节）。
+- WHALE：`.md` 端点返回 52,630 字节（HF 页面外壳，此前 ClawGym II / Agentic Transaction、StateM、EnvHarness 也是如此）→ arXiv HTML 716,378 字节 → 抽出 67,445 字符；去标签时把 `<math>` 替换成 `alttext` 再剥，数字字符 2,333 个，未被剥空。
+- 改写时（2026-12-15）从 arXiv HTML 取 WHALE 的 Figure 1 SVG（`2609.00196v1/hero_overview_v2.svg`）渲染为 `whale-fig1-overview.png`。原笔记的配图是 PDF 首页截取，主要是摘要文字，保留如下：
 
 ![WHALE 概览：单轴优化 vs 交替协同适配](2026-09-06-hf-daily-papers-sep03-sep06/whale-overview.png)
 
-### 🚨⭐⭐⭐ 它的开篇两句就是我分开追了三周的那个二分，而它把二分说成了一个瓶颈论证
+#### 项目聚合（读法更正）
 
-> 「Agent performance depends **jointly** on the model parameters and the executable harness code that manages context and control flow. Optimizing either component in isolation can leave the system **bottlenecked by its frozen counterpart**: **weight updates can change which harness is effective, while harness updates can change which model capabilities are exposed.**」
+- HarnessDev（240▲）、Aspire（210▲）、S³Gym（32▲）共享单位（ByteDance Seed / M-A-P / TokenWave 等）与项目页 `self-developing-agents.github.io`，已核实。HarnessDev 第 2 节原话：「Whereas Aspire studies how broad deployment needs become capability growth and S³Gym studies whether interaction experience can be judged and reused, HarnessDev isolates how models build and maintain the systems that carry them.」
+- 所以「本窗口六篇自我改进/harness」在证据上是「一个研究纲领（三篇）＋ 三篇独立工作（WHALE / Repo-To-Skill / BCIT）」。这与 AWS 侧「按事件聚合，不按条目计数」是同一条纪律。检查成本很低（grep 单位与项目页 URL）；发现线索是论文自己主动和谁比较。
+- 此前只读摘要就归为「N 篇独立共振」的窗口，可能也有同样问题；从下一份起对每条「N 篇共振」都先查一次。
+- 当时注记：HarnessDev 的 240▲ 是此前见过 upvote 最高的 harness 论文（此前 StarHarness 39▲、LoopArena 100▲ 是「loop」）。
 
-⟹ ⭐⭐⭐ **我此前把这两侧记成了两个方向**：
+#### 与此前笔记的对照（原文保留）
 
-| 方向 | 我记过的成员 |
-|---|---|
-| **改 harness、冻结模型** | Evo-Bench · AI4AI · DarwinX · SKILLER · JIT-Agent · AutoSaddler · StarHarness · EnvHarness · HarnessDev |
-| **固定 harness、训模型去用好它** | ClawGym II（08-18，我当时写「填的是对偶面」）· Agent Lightning · LEGO-RL · Agentic ESOpt |
+- Repo-To-Skill vs 08-20 深读 Demystifying Agent Skills：那篇测出技能池 5→100 时执行期使用精度 29.6%→3.3%（recall 仍有 54–74%），结论是「塌掉的是执行期的自我约束，不是检索器能修的」；本篇池子 5,000+，是那个实验最大池子的 50 倍。此前 SkillZip（压缩）、CaSKG（检索）、StateM（「experience must be filtered」）都没有规模数字。
+- BCIT vs 08-27 起的「谁授权了这个动作」主线：与 EAL-Bench 的「a record with a valid, authoritative source can still carry the wrong scope, validity, or revocation state」（来源过滤后仍有 5.5% 形成率）同构——光有来源不够，必须带适用条件；BCIT 多了「具名硬冲突否决」与「有界试验取当前状态证据」。BCIT 的「only observed events extend memory」与 StateM §4.7 同向。
+- OPD 三篇对照：Does OPD Really Distill?（09-03 深读，127▲，教师噪声随规模升 30.6%→50.6%，固定负 advantage 可匹配）· IDA-OPD（09-03，4▲，pass@1 升而 pass@k 停滞）· One Training Example（本份）。与 09-03 那篇提出的 OPSA（无教师、按熵自适应的负 advantage）自洽。
+- EarlyEval vs 08-14 的观察「本次运行消耗资源相对成功分布的位置是不依赖自我报告的失败信号」（ProMax 失败尝试轮数更多 / SPIEval 检索行为 / CaRL 过度自信生成 2–3× tokens）。EarlyEval 解决了评测省钱那一半，没解决生产侧早期失败检测。
+- HarnessDev 「改自己的框架是另一类问题」解释了 SKILLER（诊断必须变成有界编辑）、DarwinX（不让运气累积）、EvoUndo（197 个能力提升不可安全回退）。
+- HarnessDev 的四种「框架骗过评测」对应：① 对写它的模型过拟合——SKILLER、Macaron-V1；② 记住开发样例——ProMax、PaperGym criterion leakage 3.7% vs 11.9–34.1%；③ 提升一个能力而静默拖坏另一个——DarwinX 有界回退契约 `R(c) ≤ δ`；④ 刷反馈集——Gaming 的 30% 不可迁移、DarwinX §5.1 的 31.7 分落差。
+- 「harness 包含什么」清单对比：GitHub 术语表（09-02，tools / permissions / memory / context / orchestration）、StarHarness（prompt 与任务框定 / 工具接口 / 技能 / MCP provider / subagent 结构 / agent-loop 配置）；HarnessDev 独有持久任务状态、验证器、重试恢复、停止规则。
+- 「缺的东西」清单：AI4AI（08-13，57 份 scaffold，验证/仲裁 12%、自我一致性 5%）· Evo-Bench（08-11，verifier 完全放行）· HarnessDev（持久状态 1/18、存档 0/26,679）· GitHub AI lingo 把 `checkpoints` 列为好 loop 五原语 · LoopArena（100▲）第一种失效是「trust a stale progress note」。
+- 「声明了但不执行」与 08-13 的 Calling Without Looking（视觉工具返回的观察对答案无因果效应）同形态。Figure 5 评分：机制进入主路径或正式运行中触发才得满分，声明的代码/配置/瞬态状态只得部分分。
+- 修订调用 0.57 vs 测试次数 0.13–0.26，是 08-14 SKILLER critic 消融（「translation is the critic's decisive function」）的定量版。
+- Executor transfer 证实了 09-03 为调和 StarHarness（「transfer without re-evolution across GPT and Qwen」）与 StateM（跨厂商 82.7%→82.0%）提出的预测：可迁移性取决于编码的是环境知识还是执行者行为。Qwen 在 BrowseComp +17.6、MLE-bench +12.9（换到 Gemini 后变好）。
+- 领域分化：Evo-Bench Search vs Office · AI4AI BigToM vs MMToM · DarwinX ML/Sci +15 vs Security −1 · StateM +0.55 vs +10.04 · HarnessDev，与 JIT-Agent「合适的 harness 依赖领域甚至实例」一致。
+- Self-Eval / Unified-Eval 并列相当于 A²E「固定骨干比 harness」的设计；「credit 只来自真实仓库 diff / 最终环境状态」与 VibeLifeBench「checkers read the objective end state of the world … from the host side」一致；主动审计报 null result 的另一例是 DarwinX §4.2（370 条被奖励轨迹，found no harness-level cheating）。生产侧 Runtime Contract 的 12 系统审计里提交闸门只有 2/12。禁止清单包括：硬编码实例解、从任务 id/文件名/已知答案推 patch、查隐藏测试或评测反馈、用自己的 LLM 访问路径替换提供的 provider-neutral 运行时接口（防绕过 token 计量）。
+- WHALE 的两侧此前分开追：改框架冻结模型（Evo-Bench · AI4AI · DarwinX · SKILLER · JIT-Agent · AutoSaddler · StarHarness · EnvHarness · HarnessDev）；固定框架训模型（ClawGym II · Agent Lightning · LEGO-RL · Agentic ESOpt）。调度张力两端分别对应 Evo-Bench 的失败（Qwen 分不清 4.3 分真实改进与 2.2 分噪声，扔掉了最好的 harness）和「优化固定度量会把它打坏」（DarwinX 31.7 分落差 / Gaming 30% / PaperGym）。adaptive 低于手调与「自动演化的收益是 elicitation 而非扩展边界」同取向。
+- Compile by Training 的 `compile` 与 JIT-Agent 的编译器术语框架（AOT vs JIT）同比喻。Terminal-Universe 与 EnvHarness、CogEvol、PaperGym 同属「环境成为能力来源」。Random Attention：KV cache 子领域 08-11 记过「一天 7 篇且其中 2 篇是元层次」。LatentPress：08-27 深读 When "Must" Becomes "Maybe" 测出正常压缩会产生 100% 约束失活；S³Gym 的条件可能解释它（一条「行动前先确认」的授权约束属于精确细节），但 S³Gym 属同一纲领，只记作假设。RealSWE：SWE-bench 已知问题（Verified 未解决实例近 60% 含缺陷测试 · gold patch 可被逐字复现）；「真实用户请求」指向 The Handoff Tax 的 LiC（需求逐轮增量披露）。RoboTok 对应 H2R-Bench 记的「机器人演示数据昂贵难扩展」。「模型控制自己的注意力」与 Adaptive/可配置推理强度同取向。
+- 世界模型「跨窗残留」、3D 的 ZipTok3D 在原笔记里只提到名字，未给链接。
 
-⟹ 🚨⭐⭐⭐ **WHALE 是这两侧第一次被合并成一个交替优化问题，而它的论证是「各自单独优化都会被冻结的那一半卡住」** —— ⭐ 而 Aspire（同窗，210▲）的摘要里也有一句同向的表述（「supports both model-weight and agent-harness evolution in a unified interactive environment」）⟹ **两篇独立工作（不同单位）在同一窗口都把这两侧放进了一个框架。**
+#### 自我检查
 
-⭐ 它还划清了一条边界：「Existing joint-adaptation methods optimize weights and **textual prompts** but leave the **broader harness** fixed」⟹ ⭐⭐ **prompt 调优 ≠ harness 优化**，而这与 HarnessDev 的八项 seed 缺失清单是同一个区分（prompt 只是其中很小一块）。
+- 两篇深读都是 harness（240▲ 与 30▲），而本窗口最高的 Repo-To-Skill（520▲）只写了一节；理由是它与技能库测量冲突、值得单独追，代价是「5,000 技能如何避免 3.3% 精度崩塌」今天没有答案。
 
-### ⭐⭐ 机制：两个相位交替
-
-| 相位 | 实例化 |
-|---|---|
-| **更新模型（在当前 harness 下）** | 在线 rejection-sampling fine-tuning（RSFT）|
-| **搜索更好的 harness（在更新后的模型下）** | **Meta-Harness**（Lee et al., 2026）|
-
-### 🚨🚨🚨 而本篇最该记的不是结果而是它提出的那个调度张力，因为那两股压力方向相反
-
-> 「This raises a key scheduling question: **how much should each component change before switching?** Each phase must **gather enough evidence to distinguish genuine improvements from noise**, but **stop before over-optimizing against a fixed counterpart**.」
-
-⟹ 🚨⭐⭐⭐ **这两句话里的两个要求，各自正好是我追的两条主线，而它们要求的相位长度方向相反**：
-
-| 要求 | 它对应我哪条主线 | 它要求相位 |
-|---|---|---|
-| 「gather enough evidence to distinguish genuine improvements from noise」| ⭐⭐ **Evo-Bench 的失败**（Qwen 分不清 4.3 分是真实改进还是 2.2 分噪声，于是把最好的 harness 扔了）| **更长** |
-| 「stop before over-optimizing against a fixed counterpart」| ⭐⭐ **「优化一个固定的度量就会把它打坏」**（DarwinX 的 31.7 分落差 / Gaming 的 30% 不可迁移 / PaperGym 的 criterion leakage）| **更短** |
-
-⟹ ⭐⭐⭐ **我此前把这两条当成两个独立的问题在收集，而 WHALE 指出在协同适配的设定下它们是同一个旋钮的两端** —— ⭐⭐ **这是本份给我的最有价值的一个结构洞见，因为它说明「多跑几轮再判断」这个对 Evo-Bench 失败的自然对策，在协同设定下有一个明确的代价。**
-
-⭐ **它的两个解法**：固定相位长度，或 **adaptive patience rule** —— 「switching, after a minimum duration, when the current phase's training [signal stops improving]」。
-
-### ⭐⭐ 结果
-
-| 量 | 值 |
-|---|---|
-| 模型 / 域 | Qwen3.5-**2B / 4B**，三个域：搜索问答 · 数学推理 · **国际象棋残局** |
-| 相对 weight-only / harness-only / **Fast–Slow Training** | **best mean@8 高 4.15–24.38 个百分点** |
-| ⭐ 报的指标 | **mean@8**（每样例 8 条测试轨迹）⟹ 比我批评过的「只跑一次」好 |
-| 🚨 **哪一侧是瓶颈随域而变** | ⭐⭐⭐ **「harness search matches peak weight-only accuracy with far fewer rollouts in SearchQA, but improves math accuracy only after a weight update」** |
-| 小步交替 vs 分段 | **小步交替在准确率与效率上都优于「先训权重再搜 harness」的分段做法** |
-| Adaptive 的实际相位长度 | 中位 **0.24 / 0.29** 个 weight-update epoch，**每周期 I=7 次 harness 搜索迭代**（接近 (0.2,6) 的最优），⭐ 而信号持续改善时单个相位会延长到 **1.16 epoch / I=13** |
-| ⚠️ **Adaptive 并不是最好的** | ⭐ 它比 (0.6,6) 那个 schedule 好、且少用 **4%** rollout，**但比最好的手调 schedule 低 1.87 点（28.33%）** |
-
-⟹ 🚨⭐⭐ **「哪一侧是瓶颈随域而变」这一条值得单记**：⭐ **在 SearchQA 上搜 harness 就能追平权重训练的峰值且 rollout 少得多，而在数学上必须先更新权重 harness 才推得动** ⟹ ⭐⭐⭐ **这给「先调 harness 还是先训模型」一个域相关的答案，而它与我记过五次的「收益极不均衡」是同一形状换了一个轴：那五次是「同一个动作在不同域收益不同」，这一次是「不同域该做哪个动作不同」。**
-
-⭐ **而 adaptive 低于最好手调 1.87 点这件事诚实且有用**：⟹ **自动调度买到的是「不用手调」而不是「更好」**，与我记过的「自动演化的收益是 elicitation 而非扩展边界」同取向。
-
-### ⚠️ 保留
-
-- ⚠️ **模型只到 4B**，且三个域里两个（数学、象棋）有清晰的可验证奖励 ⟹ 能否扩到更大模型与不可验证域未知。
-- ⚠️ **harness 搜索用的是现成的 Meta-Harness**，所以本篇的贡献是**调度**而不是搜索本身；⭐ 这也意味着「harness 那一侧能做多好」受 Meta-Harness 上限约束。
-- ⚠️ 我只读了摘要、引言与 §6 的部分，逐表数字未核；**4.15–24.38 这个区间跨度很大而我不知道它对应哪些域/基线组合。**
-
----
-
-## §9 其他值得记的（各一到两句）
-
-- ⭐⭐ **Compile by Training（314▲）** —— 「把自然语言规格变成本地神经函数」。⟹ ⭐ **名字里的 `compile` 与 JIT-Agent 那个编译器术语框架（AOT vs JIT）落在同一比喻里，而这一篇编译的对象是规格而不是 harness** ⟹ 值得追它是否也谈「什么时候编译、什么时候解释」。⚠️ 仅标题。
-- ⭐⭐ **Terminal-Universe（268▲）** —— 「把 agent 轨迹变成可扩展的终端环境」。⟹ ⭐⭐ **这是「环境/模拟成为独立能力来源」那条线的又一个实例，且它的输入是 agent 自己跑出来的轨迹** —— 与 EnvHarness（改造冻结环境）、CogEvol、PaperGym（把论文变成训练环境）合起来，**环境侧本窗口与上窗口各有多篇** ⟹ ⭐ **而「轨迹 → 环境」这个方向是新的：它把执行记录回收成训练场。**
-- ⭐ **Random Attention（161▲）** —— 重新思考面向高效推理的 KV cache 逐出。⟹ KV cache 子领域仍在稳定产出（我 08-11 记过它「一天 7 篇且其中 2 篇是元层次」）。
-- ⭐ **LatentPress（108▲）** —— 「超越文本与视觉的上下文压缩」。⟹ ⚠️ **而我 08-27 深读的 When "Must" Becomes "Maybe" 测出正常压缩会产生 100% 约束失活** ⟹ ⭐⭐ **任何新的压缩方法，我现在该问的第一个问题是「它对绑定性约束（prerequisite / authority / fallback / execution consequence）做了什么」** —— ⭐ 而本窗口 S³Gym 恰好给了一个条件（见下）。
-- ⭐⭐ **S³Gym（32▲）** —— Self-Testing / Self-Judging / Self-Improvement 三个耦合能力，七个文本游戏带可执行环境验证器，⭐ **「separates permissive exploration from strict held-out evaluation」**（＝proposer-hidden 设计模式的又一实例）。🚨⭐⭐⭐ **而它给「压缩什么时候有帮助」一个条件**：「the most effective pathway depends strongly on the task structure: **summaries are beneficial when experience can be compressed into reusable strategic rules, yet often underperform raw history when success depends on precise, s[pecific]…**」⟹ ⭐⭐ **含义：经验能不能压缩，取决于它能不能被表达成可复用的策略性规则；而当成功依赖精确的具体细节时，原始历史反而更好** —— ⭐⭐⭐ **这恰好解释了 When "Must" Becomes "Maybe" 那个 100% 失活：一条「行动前先确认」的授权约束正是「精确的具体细节」而不是「可复用的策略性规则」。** ⚠️ 但 S³Gym 只有一个纲领内的证据（且属那三件套），故我把它记成一个假设而不是结论。
-- ⭐ **Gated DeltaNet 为何能扛住 4-bit 量化（73▲）** —— NVFP4 W4A4 用在「混合模型循环那一半」。⟹ ⭐⭐ **直接接我 [[2026-08-12-topic-softmax-linearization-and-k3]]**：那份的结论是 2026 旗舰必然是混合体（K3 ＝ KDA + MLA），⭐ **而这一篇说的是混合体里线性/循环那一半在低比特下的鲁棒性更好** ⟹ **若成立，它给「为什么要混合」加了一条我没有的理由：不只是算力与 KV 取舍，还有量化容忍度。** ⚠️ 仅标题。
-- ⭐ **语言模型可以控制自己的注意力（62▲）** —— ⟹ ⭐ 与「Language models can control X」这一族（本窗口）以及我记过的 Adaptive/可配置推理强度是同取向：**把原本外部的旋钮交给模型自己**。⚠️ 仅标题，而这类标题很容易被高估，故只记存在。
-- ⭐⭐ **RealSWE（25▲，编辑增补）** —— 「真实用户请求下的编码 agent 组合式评测」。⟹ ⭐ **SWE-bench 家族的又一个变体，而这条线上我已有两条硬教训**（Verified 未解决实例近 60% 含缺陷测试 · gold patch 可被逐字复现）⟹ **对任何新变体我该先问测试质量与污染控制**；⭐ 而「组合式」与「真实用户请求」两个词暗示它测的是**需求不完整时的行为**，那正是 The Handoff Tax 的 LiC（需求逐轮增量披露）那一侧。
-- ⭐ 世界模型三篇（**SolarWM 140▲ · Puffin-World 66▲ · 以及跨窗残留**）+ 3D 两篇（Scal3R 45▲ / ZipTok3D）+ 生成三篇（LLaDA-Image 226▲ / Editable Visual Design 41▲ / 时间上下文路由 33▲）+ 检索与嵌入三篇（It Takes Two 70▲ 协同演化检索器 / CORE 24▲ / 实体对齐检索 26▲）+ **RoboTok（108▲，互联网级人类演示检索数据引擎）** ⟹ ⭐ 后者落在「具身数据从哪来」那条线上（与 H2R-Bench 记的「机器人演示数据昂贵难扩展」是同一痛点的供给侧回答）。
-
----
-
-## §10 趋势
-
-### 🚨⭐⭐⭐ 1. 本份最该记的不是任何一篇，而是一个读法更正：「同窗 N 篇」必须先按项目聚合
-
-**HarnessDev（240▲）· Aspire（210▲）· S³Gym（32▲）三篇共享单位与项目页 `self-developing-agents.github.io`**，且 HarnessDev 自己把三者定位成互补三块。⟹ ⭐⭐⭐ **所以「本窗口六篇自我改进」在证据上是「一个研究纲领（三篇）＋ 三篇独立工作」。** ⭐ 与我在 AWS 侧记的「必须按事件聚合」同族，⭐⭐ **而检查成本极低（grep 单位与项目页 URL），发现线索也很便宜（论文自己主动与谁比较）。**
-
-### 🚨⭐⭐⭐ 2. 两条我分开追了三周的方向被合并，而合并暴露出一个方向相反的张力
-
-**WHALE 把「改 harness 冻结模型」与「固定 harness 训模型」做成交替优化**，论证是「各自单独优化都会被冻结的那一半卡住」。⟹ 🚨 **而它的调度问题让我第一次看到那两条主线是同一个旋钮的两端**：**要跑够长才能把真实改进与噪声分开（Evo-Bench 的失败），但要停得够早才不会对着一个冻结的对手方过度优化（度量被打坏）。** ⭐⭐ **含义：我此前对 Evo-Bench 失败给的自然对策（多跑几轮再判断）在协同设定下有明确代价。**
-
-### 🚨⭐⭐⭐ 3. 「自动演化最不容易长出来的东西」清单补上了第二项，而它有一个 0
-
-**HarnessDev：11/18 定义了 State 类，但只有 1 个有状态保存接口、1 个有周期 checkpoint，而 26,679 条轨迹里 0 个 checkpoint 事件。** ⟹ 与 AI4AI 的「验证 12% / 自我一致性 5%」合起来 ⟹ ⭐⭐⭐ **判据：验证与持久状态是自动演化最不容易长出来的两样，因而应当是人工优先固定的两样。** ⭐ 而 GitHub 术语表把 `checkpoints` 列进「好 loop 五原语」、LoopArena 的第一种失效是「trust a stale progress note」——**三处独立指向同一个缺口。**
-
-### ⭐⭐⭐ 4. 我上一份提出的一个可检验预测，在一周内被别人做掉并证实
-
-**09-03 我为调和 StarHarness 与 StateM 的冲突提出：「可迁移性应与『编码的是环境知识还是执行者行为』相关，而不只与执行者距离相关。」** ⟹ 🚨 **HarnessDev 的 Executor transfer 一节直接检验了它并给出机制**：Opus 的 Search harness 换执行者后**重复查询率 10.1% → 88.2%**，因为它的去重、复核与终止规则是**针对原执行者调的**；另一个 harness 因**硬编码 120 步上限**而崩。⭐ 结论原文「capability transfers only when its **prompts, tool protocol, budgets, and stopping rules** remain compatible」。⟹ ⭐⭐ **这是我这两个月攒的可操作检验里第一个这么快被证实的，而它同时消解了那个表面冲突。**
-
-### ⭐⭐ 5. OPD 三篇各拆掉一个「必需成分」，而三篇互不引用
-
-**教师（噪声随规模升到 50.6%、可被固定负 advantage 替换）· 多样性（pass@k 停滞）· ⭐ 数据（一个 query 71.5% state coverage、16 个追平全量）** ⟹ ⭐⭐ **合起来：OPD 的增益不来自教师的正确性也不来自数据的多样性，剩下的解释是「在学生自己走过的状态上做概率质量重分配」，而这个过程慢（data-overfed but algorithm-starved）。**
-
-### ⭐⭐ 6. 「不能信自我报告」被写进了一个基准的评分路径设计
-
-**HarnessDev：「a harness's self-reported status is never a scoring input」，credit 只来自真实仓库 diff 与最终环境状态**，并**审计每一次运行、报告 null result**。⟹ ⭐ 与 VibeLifeBench（从 host 侧读客观终态）、DarwinX（审计 370 条轨迹未发现 harness 级作弊）合起来 ⟹ **这条原则在基准设计侧已经是可抄的标准做法，而在生产侧（Runtime Contract 的 12 系统审计里提交闸门 2/12）还不是。**
-
-### ⚠️ 7. 自我怀疑
-
-⚠️ **本份两篇深读都是 harness（240▲ 与 30▲），而我明知本窗口最高的是 Repo-To-Skill（520▲）却只在 §3 用一节写它。** ⭐ 理由我认为站得住（它与我的技能库测量冲突，值得单独追而不是塞进深读），⚠️ **但代价可指名：5,000 技能的库如何避免那个 3.3% 精度崩塌，我今天没有答案。**
-
-⚠️ **另一条**：本份 §2 那个「项目聚合」的更正是我这几周做过的最有价值的一次读法修正，⭐ **而它之所以发生，只是因为我这次读了 HarnessDev 的全文而不是摘要** ⟹ ⚠️ **那么此前那些我只读摘要就归成「N 篇独立共振」的窗口，可能也有同样的问题而我不知道。** ⭐ 便宜的对策已经有了（grep 单位 + 项目页），**从下一份起对每条「N 篇共振」的主线都跑一次。**
-
----
-
-## §11 Open Questions
-
-1. 🚨⭐⭐⭐ **一个 5,000+ 技能的库如何避免 Demystifying Agent Skills 测出的那个崩塌（池 5→100 时执行期使用精度 29.6%→3.3%）？** ⭐ 我的猜测是那 **178 个能力族**的层级结构就是答案（若检索先落到族再落到技能，有效池是族内规模而不是 5,000），⚠️ 但我只读了摘要。**本份最高优先。**
-2. ⭐⭐⭐ **WHALE 那个调度张力有没有一个原则性的解？** ⭐ 「跑够长以压过噪声」与「停够早以免过度优化冻结的对手方」方向相反，而 adaptive patience 只是启发式（且比最好手调低 1.87 点）⟹ **这个张力看起来像一个可以被形式化的取舍，而我没见过有人形式化它。**
-3. ⭐⭐ **HarnessDev 的「0 个 checkpoint 事件」是能力问题还是激励问题？** ⭐ 若基准的评分不奖励可恢复性（而它确实主要看 held-out 成功率与 token 成本），那不造 checkpoint 就是理性的 —— ⟹ ⭐⭐ **而 EvoUndo（09-03，197/600 能力提升不可安全回退）恰好是把可恢复性做成评分项的那个基准** ⟹ **两篇合起来该问：在一个奖励可恢复性的基准上，模型会不会造出 checkpoint？**
-4. ⭐⭐ **S³Gym 那个「压缩何时有帮助」的条件能不能用来预测 When "Must" Becomes "Maybe" 的失活？** ⭐ 若条件是「经验能否被表达成可复用的策略性规则」，那么**授权类约束（prerequisite / authority）应当系统性地落在「不可压缩」那一侧** —— 这是一个可测的预测。
-5. ⭐⭐ **EarlyEval 去掉 `reference-solution features` 之后还剩多少准确率？** ⭐ 这决定它能不能从「省评测钱」变成「生产侧的早期失败检测」，而后者才是我那条观察最想用的地方。
-6. ⭐ **Gated DeltaNet 的量化鲁棒性是否给「为什么必须混合」加了一条新理由？** ⭐ 我 08-12 那份专题里的理由全是算力与 KV 取舍，没有量化容忍度这一条。
-
----
-
-## References
-
-**深读**
-
-- [2609.01437 HarnessDev: Can LLMs Create and Evolve Their Own Agent Harness?](https://huggingface.co/papers/2609.01437)（240▲）
-- [2609.00196 WHALE: A Simple Recipe for Joint Harness-Weight Optimization](https://huggingface.co/papers/2609.00196)（30▲）
-
-**自我改进 / harness**
-
-- [2609.02749 Repo-To-Skill](https://huggingface.co/papers/2609.02749)（520▲）· [2608.31111 Aspire](https://huggingface.co/papers/2608.31111)（210▲）· [2608.26730 Knowing When Not to Reuse (BCIT)](https://huggingface.co/papers/2608.26730)（149▲）· [2608.31100 S³Gym](https://huggingface.co/papers/2608.31100)（32▲）· [2609.04148 Terminal-Universe](https://huggingface.co/papers/2609.04148)（268▲）
-
-**评测 / 蒸馏**
-
-- [2609.02783 EarlyEval](https://huggingface.co/papers/2609.02783)（113▲）· [2609.04172 Rethinking OPD II: One Training Example](https://huggingface.co/papers/2609.04172)（75▲）· [2608.27831 RealSWE](https://huggingface.co/papers/2608.27831)（25▲）· [2609.04173 Last Translation Benchmark](https://huggingface.co/papers/2609.04173)（27▲）
-
-**架构 / 效率**
-
-- [2609.04199 Compile by Training](https://huggingface.co/papers/2609.04199)（314▲）· [2609.03430 Random Attention](https://huggingface.co/papers/2609.03430)（161▲）· [2609.01507 LatentPress](https://huggingface.co/papers/2609.01507)（108▲）· [2609.04098 Why Gated DeltaNet Survives 4-Bit Quantization](https://huggingface.co/papers/2609.04098)（73▲）· [2609.02737 Language Models Can Control Their Own Attention](https://huggingface.co/papers/2609.02737)（62▲）· [2609.01147 Pixel Text Representation Learning](https://huggingface.co/papers/2609.01147)（32▲）
-
-**世界模型 / 具身 / 多模态**
-
-- [2609.02886 SolarWM](https://huggingface.co/papers/2609.02886)（140▲）· [2609.03199 RoboTok](https://huggingface.co/papers/2609.03199)（108▲）· [2609.04196 Puffin-World](https://huggingface.co/papers/2609.04196)（66▲）· [2609.03796 LLaDA-Image](https://huggingface.co/papers/2609.03796)（226▲）· [2609.04201 Scal3R](https://huggingface.co/papers/2609.04201)（45▲）· [2609.04034 Editable Visual Design](https://huggingface.co/papers/2609.04034)（41▲）· [2609.02367 The Missing Temporal Link](https://huggingface.co/papers/2609.02367)（33▲）· [2609.04131 Progressive Latent Memory Evolution](https://huggingface.co/papers/2609.04131)（29▲）
-
-**检索 / 嵌入**
-
-- [2609.00638 It Takes Two to Match](https://huggingface.co/papers/2609.00638)（70▲）· [2608.21450 Entity-Aligned Retrieval for KB-VQA](https://huggingface.co/papers/2608.21450)（26▲）· [2609.04083 CORE](https://huggingface.co/papers/2609.04083)（24▲）
+</details>

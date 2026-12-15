@@ -1,371 +1,333 @@
-# HF Daily Papers 摘要 · 08/05–08/07（当日二次抓取 / W32 第二份）
+# HF 每日论文 · 8 月 5–7 日（第二份）：用 VLM 当裁判判断 agent 是否完成任务，在难题上和「永远判失败」打平
 
-- **Date:** 2026-08-07（同日第二次抓取，`b` 后缀；承接今早的 [[2026-08-07-hf-daily-papers-aug04-07]]）
+- **Date:** 2026-08-07
 - **Tags:** hf-daily-papers, digest, LLM-as-judge, reward-model, 世界模型, agentic-RL, computer-use, 评测有效性
-- **覆盖窗口:** 2026-08-05 → 2026-08-07（**08-07 桶从上午的 10 篇涨到 20 篇**）
-- **体量:** 窗口内 92 篇唯一 / 对照最近 8 份 digest（含今早那份）累计 **214 个 arXiv id** 去重后 **新增 47 篇**
-- **为什么再开一份:** 上午跑的时候 08-07 桶只有 10 篇；HF 日期桶会持续回填，本份专收前 8 份未覆盖的条目。**因窗口总量与 upvote 都偏低（最高 39▲ vs 上午的 156▲），本份不取 Top 25 而是全量列出重点 + 2 篇 deep dive。**
+- **覆盖:** 2026-08-05 → 08-07 期间新进 Hugging Face Daily Papers、且同日上午那份 [[2026-08-07-hf-daily-papers-aug04-07]] 没收录的 47 篇。本份点赞数普遍较低（最高 39▲），所以全量列出 + 2 篇精读。
 
-## Context：这是一份「补录窗口」，但撞上了一个极对题的发现
+## 今天看什么
 
-本份的 upvote 分布明显低于上午那份（最高 39▲），是典型的桶回填特征。**但其中一篇（OSReward，38▲）恰好是我今天刚写完的 [[topics/agent/2026-08-07-agent-quality-evaluation]] 那份评估总结的直接延续，而且给出了我在那份里最想要却没有的东西：LLM-as-judge 到底有多不可靠的系统性测量。**
+- **让 VLM 判断「电脑操作 agent 到底有没有完成任务」，比想象的更不可靠。** [OSReward](https://huggingface.co/papers/2607.28609)（38▲）用 1019 条人工核对的轨迹测了 27 个裁判模型：在难样本上最好的裁判只有 69.7% 准确率，正好等于一个「永远判失败」的常量裁判；三分之二的错误都是把没完成的任务判成完成。**最值得读。**
+- **原因是裁判在读 agent 的自述，而不是看屏幕。** 去掉 agent 每步写的思考和动作文本，准确率平均掉 7.2 个点、22.7% 的判定翻转；换截图数量、去掉点击标记几乎没影响。
+- **便宜的专用裁判可行。** 作者开源的 OS-Shepherd-9B 跑一轮小规模在线 RL 的裁判费用约 68 美元，用 Claude-Opus-4-8 约 4,000 美元。
+- **让策略自己「预演」环境的反应。** [EnvACE](https://huggingface.co/papers/2608.06197)（26▲，腾讯 + 上交）训练时完全不查询真实环境，总分与依赖昂贵环境合成的方法持平或略高；但它训练时用的裁判正是 OSReward 测出偏宽松的那一类开源模型。
+- **几篇点赞很少但值得留意的缺陷类论文**：[ALiBi 位置编码的数值失效](https://huggingface.co/papers/2608.03994)、[视觉编码器能认出拍摄相机](https://huggingface.co/papers/2608.05424)、[对抗补丁让 VLA 动作脱轨](https://huggingface.co/papers/2608.03207)。
 
-主题分布（47 篇新增）：
+## 论文总览（新增 47 篇，按点赞排序）
 
-| 聚类 | 篇数 | 代表 |
-|---|:---:|---|
-| **评测 / 基准 / reward model** | **11** | OSReward、CAPEval、GST-Bench、ExplainBench、NOLLI、AVE-Compass、SIGNPOST-Bench |
-| **3D / 视频生成** | 13 | WorldClaw、UniWorld-Design、UniWorld-View、ContextMaster、EffectLearner |
-| **效率 / 压缩** | 7 | OmniPack、RestoreKV、PaDoc、Lossless Tensor Compression |
-| **VLA / 具身** | 6 | Ego2Robot、DyPES-VLA、World-to-Wrist、BridgeVLA++、Push-Wiper |
-| **世界模型** | 5 | EnvACE、Economic World Models、MASS |
-| **agentic RL** | 3 | EnvACE、ReflectRL、OSReward |
-
-## 论文总览（新增 47 篇，按 upvotes 降序）
-
-| # | 论文 | ▲ | 主题 |
-|---:|---|---:|---|
-| 1 | [WorldClaw: 大规模 agentic 3D 开放世界生成](https://huggingface.co/papers/2608.05248) | 39 | 3D 生成 |
-| 2 | [OSReward: 跨平台 computer-use reward model 的标准化评测](https://huggingface.co/papers/2607.28609) | **38** | ⭐ **deep dive** |
-| 3 | [EnvACE: 用 world rehearsal 内化环境动态做 agentic RL](https://huggingface.co/papers/2608.06197) | **26** | ⭐ **deep dive** |
-| 4 | [OmniPack: 全模态 LLM 的统一 token 压缩](https://huggingface.co/papers/2608.03812) | 25 | 效率 |
-| 5 | [Learning from Failures: 用难负例做检索中心的 CoT](https://huggingface.co/papers/2608.06060) | 25 | 多模态检索 |
-| 6 | [ChronoVision: 用隐状态重建做时序推理](https://huggingface.co/papers/2608.05631) | 24 | 多模态推理 |
-| 7 | [CAPEval: 解耦理解与生成的 caption 评测](https://huggingface.co/papers/2608.02589) | 22 | 评测 |
-| 8 | [Ego2Robot: 从第一人称人类数据合成机器人数据](https://huggingface.co/papers/2608.02580) | 22 | 具身 |
-| 9 | [From Economic Agents to Agentic Economies：经济世界模型的系统蓝图](https://huggingface.co/papers/2608.06020) | 22 | 世界模型 |
-| 10 | [NOLLI: 难度校准的英韩性能差诊断谜题基准](https://huggingface.co/papers/2608.04397) | 20 | 评测 |
-| 11 | [GST-Bench: VLM 能否从视频建立全局空间意识](https://huggingface.co/papers/2608.05747) | 20 | 评测 |
-| 12 | [UniWorld-Design: 从像素生成到 layer-native 设计](https://huggingface.co/papers/2608.03971) | 19 | 生成 |
-| 13 | [K-EXAONE 2.0 Technical Report](https://huggingface.co/papers/2608.04505) | 16 | 模型发布 |
-| 14 | [AVE-Compass: 音视频编辑能力的整体评测](https://huggingface.co/papers/2607.24821) | 15 | 评测 |
-| 15 | [Decoding Children's Gait Behavior](https://huggingface.co/papers/2608.00371) | 14 | 应用 |
-| 16 | [DyPES-VLA: 共享动力学先验 + 具身特定控制](https://huggingface.co/papers/2608.06374) | 14 | VLA |
-| 17 | [World-to-Wrist: 任务条件的未来腕部建模](https://huggingface.co/papers/2608.05369) | 14 | VLA |
-| 18 | [ExplainBench: 评测 agent 的代码解释](https://huggingface.co/papers/2607.26451) | 12 | 评测 |
-| 19 | [RestoreKV: 激进 KV cache 淘汰下恢复全 cache 行为](https://huggingface.co/papers/2608.01247) | 10 | 效率 |
-| 20 | [Lossless Tensor Compression as Program Synthesis](https://huggingface.co/papers/2608.02162) | 9 | 效率 |
-| 21 | [PaDoc: 文档解析的 layout-grounded 并行解码](https://huggingface.co/papers/2608.06146) | 8 | 文档 |
-| 22 | [SmartMage: 3D 场景理解的动态模态编排](https://huggingface.co/papers/2608.05137) | 8 | 3D |
-| 23 | [BridgeVLA++: 数据高效、记忆增强的 VLA](https://huggingface.co/papers/2608.05042) | 7 | VLA |
-| 24 | [PosterMELD: 多 agent 论文转海报](https://huggingface.co/papers/2608.02218) | 6 | 应用 |
-| 25 | [Push-Wiper: 通用机器人清洁](https://huggingface.co/papers/2608.00730) | 6 | 具身 |
-| 26 | [Consistency-Driven Co-Evolution 自监督跨表示学习](https://huggingface.co/papers/2608.04926) | 6 | 表示学习 |
-| 27 | [UniWorld-View: 视频扩散做大基线视图合成](https://huggingface.co/papers/2608.04701) | 6 | 3D |
-| 28 | [When Attention Goes Blind: **ALiBi 位置编码的数值失效**](https://huggingface.co/papers/2608.03994) | 5 | ⚠️ 架构缺陷 |
-| 29 | [ARCHead: LLM 输出头的激活度量残差校正](https://huggingface.co/papers/2608.02703) | 5 | 架构 |
-| 30 | [TriGlue: 生成分子胶诱导的三元复合物](https://huggingface.co/papers/2607.22143) | 5 | AI4Science |
-| 31 | [LegalPincite: 多层级法律信息检索数据集](https://huggingface.co/papers/2608.03756) | 3 | 检索 |
-| 32 | [ReflectRL: 从「黄金负轨迹」学反思到直接推理](https://huggingface.co/papers/2608.03972) | 3 | agentic RL |
-| 33 | [ChronoLens: 跨时间/语言/语言层级测量语言变迁](https://huggingface.co/papers/2608.03507) | 3 | NLP |
-| 34 | [Multi-Task Multi-Frame Visual Piano Transcription](https://huggingface.co/papers/2608.03419) | 3 | 多模态 |
-| 35 | [Structured All-Mask Prediction for MLLM-Based Segmentation](https://huggingface.co/papers/2608.02791) | 3 | 分割 |
-| 36 | [DRIFT: 用对抗补丁使 flow-matching VLA 去噪轨迹脱轨](https://huggingface.co/papers/2608.03207) | 3 | ⚠️ VLA 安全 |
-| 37 | [EffectLearner: 视频物体移除的世界感知效应推理](https://huggingface.co/papers/2608.05565) | 3 | 视频编辑 |
-| 38 | [ContextMaster: 固定预算稀疏上下文的多镜头视频创作](https://huggingface.co/papers/2608.04956) | 3 | 视频 |
-| 39 | [When Many Answers Are Valid, Voting Fails：Best-of-K 因果推理的符号验证](https://huggingface.co/papers/2608.03506) | 2 | ⭐ 验证 |
-| 40 | [Search, Inspect, Fetch: 用布尔检索做深度研究 agent](https://huggingface.co/papers/2608.02751) | 2 | agent |
-| 41 | [SIGNPOST-Bench: 图文冲突消解基准](https://huggingface.co/papers/2608.04244) | 2 | 评测 |
-| 42 | [MASS: 带权威共享状态的多人世界模型](https://huggingface.co/papers/2608.06257) | 2 | 世界模型 |
-| 43 | [Teaching Nemotron Greek](https://huggingface.co/papers/2608.05138) | 2 | 多语言 |
-| 44 | [Invisible Shortcuts: **视觉编码器为何知道你的相机**](https://huggingface.co/papers/2608.05424) | 2 | ⚠️ 捷径学习 |
-| 45 | [CURV: 课程式视觉接地推理增强图表理解](https://huggingface.co/papers/2608.02833) | 1 | 多模态 |
-| 46 | [Helping Music Co-Creation Agents 'Listen' Well](https://huggingface.co/papers/2608.04378) | 1 | 音乐 agent |
-| 47 | [Resume Means Resume: checkpoint/中断/恢复的机器可检查一致性契约](https://huggingface.co/papers/2608.03836) | 1 | ⭐ 系统 |
+| # | 论文 | 一句话 | ▲ |
+|---:|---|---|---:|
+| 1 | [WorldClaw: 大规模 agentic 3D 开放世界生成](https://huggingface.co/papers/2608.05248) | 用 agent 生成大规模 3D 开放世界 | 39 |
+| 2 | [OSReward: 跨平台 computer-use reward model 的标准化评测](https://huggingface.co/papers/2607.28609) | 测 VLM 裁判判断电脑操作 agent 是否成功有多准（精读） | 38 |
+| 3 | [EnvACE: 用 world rehearsal 内化环境动态做 agentic RL](https://huggingface.co/papers/2608.06197) | 策略自己预演环境反应，训练不需要外部环境（精读） | 26 |
+| 4 | [OmniPack: 全模态 LLM 的统一 token 压缩](https://huggingface.co/papers/2608.03812) | 免训练压缩音视频等多模态 token | 25 |
+| 5 | [Learning from Failures: 用难负例做检索中心的 CoT](https://huggingface.co/papers/2608.06060) | 用难负例改进多模态检索推理 | 25 |
+| 6 | [ChronoVision: 用隐状态重建做时序推理](https://huggingface.co/papers/2608.05631) | 多模态时序推理 | 24 |
+| 7 | [CAPEval: 解耦理解与生成的 caption 评测](https://huggingface.co/papers/2608.02589) | 把图像描述评测拆成理解和生成两侧 | 22 |
+| 8 | [Ego2Robot: 从第一人称人类数据合成机器人数据](https://huggingface.co/papers/2608.02580) | 用人的第一视角视频合成机器人训练数据 | 22 |
+| 9 | [From Economic Agents to Agentic Economies：经济世界模型的系统蓝图](https://huggingface.co/papers/2608.06020) | 经济系统层面的世界模型蓝图 | 22 |
+| 10 | [NOLLI: 难度校准的英韩性能差诊断谜题基准](https://huggingface.co/papers/2608.04397) | 用难度校准的谜题诊断英语与韩语表现差距 | 20 |
+| 11 | [GST-Bench: VLM 能否从视频建立全局空间意识](https://huggingface.co/papers/2608.05747) | 测 VLM 从视频理解整体空间布局 | 20 |
+| 12 | [UniWorld-Design: 从像素生成到 layer-native 设计](https://huggingface.co/papers/2608.03971) | 直接生成分图层的设计稿 | 19 |
+| 13 | [K-EXAONE 2.0 Technical Report](https://huggingface.co/papers/2608.04505) | LG 韩语模型技术报告 | 16 |
+| 14 | [AVE-Compass: 音视频编辑能力的整体评测](https://huggingface.co/papers/2607.24821) | 音视频编辑评测 | 15 |
+| 15 | [Decoding Children's Gait Behavior](https://huggingface.co/papers/2608.00371) | 儿童步态分析应用 | 14 |
+| 16 | [DyPES-VLA: 共享动力学先验 + 具身特定控制](https://huggingface.co/papers/2608.06374) | 跨机器人形态的 VLA | 14 |
+| 17 | [World-to-Wrist: 任务条件的未来腕部建模](https://huggingface.co/papers/2608.05369) | 预测未来腕部视角来辅助操作 | 14 |
+| 18 | [ExplainBench: 评测 agent 的代码解释](https://huggingface.co/papers/2607.26451) | 评测 agent 解释代码的质量 | 12 |
+| 19 | [RestoreKV: 激进 KV cache 淘汰下恢复全 cache 行为](https://huggingface.co/papers/2608.01247) | 大量丢 KV 缓存后仍接近完整缓存的效果 | 10 |
+| 20 | [Lossless Tensor Compression as Program Synthesis](https://huggingface.co/papers/2608.02162) | 把无损张量压缩当程序合成 | 9 |
+| 21 | [PaDoc: 文档解析的 layout-grounded 并行解码](https://huggingface.co/papers/2608.06146) | 按版面并行解码加速文档解析 | 8 |
+| 22 | [SmartMage: 3D 场景理解的动态模态编排](https://huggingface.co/papers/2608.05137) | 3D 场景理解时动态选模态 | 8 |
+| 23 | [BridgeVLA++: 数据高效、记忆增强的 VLA](https://huggingface.co/papers/2608.05042) | 带记忆的 VLA | 7 |
+| 24 | [PosterMELD: 多 agent 论文转海报](https://huggingface.co/papers/2608.02218) | 多 agent 把论文做成海报 | 6 |
+| 25 | [Push-Wiper: 通用机器人清洁](https://huggingface.co/papers/2608.00730) | 机器人通用清洁 | 6 |
+| 26 | [Consistency-Driven Co-Evolution 自监督跨表示学习](https://huggingface.co/papers/2608.04926) | 自监督的跨表示学习 | 6 |
+| 27 | [UniWorld-View: 视频扩散做大基线视图合成](https://huggingface.co/papers/2608.04701) | 用视频扩散合成大视角变化的新视图 | 6 |
+| 28 | [When Attention Goes Blind: ALiBi 位置编码的数值失效](https://huggingface.co/papers/2608.03994) | ALiBi 位置编码存在数值失效 | 5 |
+| 29 | [ARCHead: LLM 输出头的激活度量残差校正](https://huggingface.co/papers/2608.02703) | 输出头的残差校正 | 5 |
+| 30 | [TriGlue: 生成分子胶诱导的三元复合物](https://huggingface.co/papers/2607.22143) | AI 生成分子胶三元复合物 | 5 |
+| 31 | [LegalPincite: 多层级法律信息检索数据集](https://huggingface.co/papers/2608.03756) | 法律检索数据集 | 3 |
+| 32 | [ReflectRL: 从「黄金负轨迹」学反思到直接推理](https://huggingface.co/papers/2608.03972) | 从失败轨迹学反思再转成直接推理 | 3 |
+| 33 | [ChronoLens: 跨时间/语言/语言层级测量语言变迁](https://huggingface.co/papers/2608.03507) | 测量语言随时间的变化 | 3 |
+| 34 | [Multi-Task Multi-Frame Visual Piano Transcription](https://huggingface.co/papers/2608.03419) | 看视频扒钢琴谱 | 3 |
+| 35 | [Structured All-Mask Prediction for MLLM-Based Segmentation](https://huggingface.co/papers/2608.02791) | 多模态大模型做分割 | 3 |
+| 36 | [DRIFT: 用对抗补丁使 flow-matching VLA 去噪轨迹脱轨](https://huggingface.co/papers/2608.03207) | 对抗补丁攻击 VLA | 3 |
+| 37 | [EffectLearner: 视频物体移除的世界感知效应推理](https://huggingface.co/papers/2608.05565) | 移除视频物体时推理它对场景造成的效应 | 3 |
+| 38 | [ContextMaster: 固定预算稀疏上下文的多镜头视频创作](https://huggingface.co/papers/2608.04956) | 固定预算下的多镜头视频生成 | 3 |
+| 39 | [When Many Answers Are Valid, Voting Fails：Best-of-K 因果推理的符号验证](https://huggingface.co/papers/2608.03506) | 多个答案都对时投票失效，改用符号验证 | 2 |
+| 40 | [Search, Inspect, Fetch: 用布尔检索做深度研究 agent](https://huggingface.co/papers/2608.02751) | 布尔检索的深度研究 agent | 2 |
+| 41 | [SIGNPOST-Bench: 图文冲突消解基准](https://huggingface.co/papers/2608.04244) | 图文信息冲突时怎么判断 | 2 |
+| 42 | [MASS: 带权威共享状态的多人世界模型](https://huggingface.co/papers/2608.06257) | 多人世界模型里的「权威共享状态」 | 2 |
+| 43 | [Teaching Nemotron Greek](https://huggingface.co/papers/2608.05138) | 给 Nemotron 补希腊语 | 2 |
+| 44 | [Invisible Shortcuts: 视觉编码器为何知道你的相机](https://huggingface.co/papers/2608.05424) | 视觉编码器能认出拍摄相机，是一条隐蔽捷径 | 2 |
+| 45 | [CURV: 课程式视觉接地推理增强图表理解](https://huggingface.co/papers/2608.02833) | 课程式训练提升图表理解 | 1 |
+| 46 | [Helping Music Co-Creation Agents 'Listen' Well](https://huggingface.co/papers/2608.04378) | 让音乐共创 agent 更会「听」 | 1 |
+| 47 | [Resume Means Resume: checkpoint/中断/恢复的机器可检查一致性契约](https://huggingface.co/papers/2608.03836) | 给断点恢复写机器可检查的契约 | 1 |
 
 ---
 
-## Deep Dive 1：OSReward —— 「用 VLM 当裁判」到底有多不可靠
+## 精读 1：用 VLM 当裁判判断 agent 是否完成任务，到底有多不可靠（OSReward，港大 / 西安交大 / 南大 / 复旦 / 中科大 / NUS 等，38▲）
 
-- **论文:** [OSReward: Instituting Standardized Evaluation for Cross-Platform Computer-Use Reward Models](https://arxiv.org/abs/2607.28609)（arXiv:2607.28609，38▲）
-- **机构:** 香港大学 + 西安交大 + 南京大学 + 复旦 + 中科大 + NUS 等（第一作者 Kanzhi Cheng，通讯含 Lingpeng Kong）
-- **为什么选它:** 我今天上午刚写完 [[topics/agent/2026-08-07-agent-quality-evaluation]]，其中 §2.2 记录了业界对 LLM-as-judge 的告诫是「需要对照人类校准」。**这篇把「不校准会怎样」量化了 —— 而结果比我预期的严重得多。**
+- **论文:** [OSReward: Instituting Standardized Evaluation for Cross-Platform Computer-Use Reward Models](https://arxiv.org/abs/2607.28609)（arXiv:2607.28609）
+- **作者:** 第一作者 Kanzhi Cheng，通讯作者含 Lingpeng Kong
 
-### 问题：整个 pipeline 都在消费一个未经检验的信号
+**一句话**：OSReward 用四个平台、1019 条三人标注的「金标准」轨迹，系统测量了 27 个 VLM 裁判判断电脑操作 agent 是否成功的可靠性，结果是难样本上最好的裁判只和「永远判失败」打平，而且错误几乎都是把失败判成成功；作者据此训练出便宜的开源裁判 OS-Shepherd。
 
-computer-using agent（CUA）的**评测、数据筛选、强化学习**三件事都需要判断「这条轨迹是否完成了任务」。而：
-- **人写的 verifier** 只覆盖少数精选任务，且**对已收集的静态轨迹完全不适用**（没有活环境可查）
-- **人工标注**跟不上规模
+**它要解决什么问题**：电脑操作 agent（CUA，computer-using agent）的评测、训练数据筛选和强化学习，都要回答同一个问题：这条操作轨迹完成任务了吗？人写的验证脚本只覆盖少数精选任务，而且对已经录好的静态轨迹没法用（没有活的环境可查）；人工标注又跟不上规模。所以「让 VLM 当裁判」正在成为事实标准，但这个裁判本身靠不靠谱，几乎没人测过。
 
-所以领域「fast becoming the de-facto practice」的做法是**让 VLM 当裁判**。但论文指出一件事：**这个裁判本身可靠不可靠，几乎从未被测过。**
+论文对难点的界定很准：判断一条轨迹，要读一段很长、交织的「状态-动作-推理」记录，然后决定「**环境是否真的达到了目标，而不是 agent 是否声称达到了**」。预实验已经报警：即使最好的 VLM 裁判，在桌面场景下也和现有基准自带的验证脚本有约四分之一的判定不一致。
 
-> ⭐ 论文对判断难度的界定很精准：判 CUA 轨迹意味着读一段长的、交织的状态-动作-推理记录，然后决定「**环境是否真的达到了指示的目标，而不是 agent 是否声称如此**」。
->
-> **注意这句话与今早 LongHorizon-Harness 的「executor 声明不能直接改状态」是同一条原则** —— 只不过一个用在 harness 架构里，一个用在 reward model 上。
+**怎么做的**：
 
-**pilot study 的预警**：即使最好的 VLM 裁判，**在桌面场景与现有基准自带的 verifier 有大约四分之一的判定不一致**。
+1. **不复用现有基准的轨迹，从零建数据。** 复用会把裁判的错误和运行本身的故障混在一起，失败无法归因。他们自建 web / mobile / Ubuntu / Windows 四个平台的环境，且不用默认镜像：Windows 装了二十来个日常应用（IDE、媒体编辑、3D、数据库工具，部分已登录，带 ffmpeg 等命令行工具）；Ubuntu 约三十个应用和二十来种类型、各几百个真实文件；手机端在 Android 模拟器里为每个应用预置文件、使用记录和数据库，**还加了干扰内容**（噪声事件、诱饵消息、名字相近的文件）；web 用真实网站。目标是「让任务有真实的失败可能，成功必须真的改变环境，而不是嘴上说完成了」。
+2. **标注**：约 1500 条候选指令，经作者之外的标注者交叉筛查后留约 800 条；用 Claude / Gemini / Kimi / Qwen 四个家族的 agent 各跑一遍，能力差异自然产生真成功和真失败；自动剔除采集问题（反爬、网络故障、卡死），保证「基准里的失败是 agent 没做好，而不是环境坏了」。每条轨迹三人独立标注，有分歧的交给两位资深评审一起讨论定夺（不是投票）。
+3. **一条刻意严格的标准**：agent 没有通过环境获得或验证过的答案，即使碰巧正确也判失败。
+4. **总计约 800 人工小时**，得到 1019 条金标准轨迹（最长 100 步），分三个视图：全集；**OSReward-Hard**（标注者自己都有分歧的难样本，成功/失败 30/70）；**OSReward-Multi**（在成功/失败之外，再给「是否贴合意图」和「效率」打三档细分标签）。
 
-### 方法：为了测裁判，从零建数据
+![图 1：OSReward-Hard 上的成本-准确率前沿（论文 Fig 1）：可靠的裁判都很贵，OS-Shepherd 是最接近前沿的低成本点](2026-08-07-hf-daily-papers-aug05-07b/osreward-cost-accuracy.png)
+*这张图看什么：横轴是每 1000 条轨迹的裁判费用（对数刻度），纵轴是难样本上的准确率，虚线是成本-准确率前沿。最右上的 Claude-Opus-4-8 和 GPT-5.5 最准也最贵；不少开源模型在 50%（抛硬币）线附近或以下；蓝圈里的 OS-Shepherd 以约 1–3 美元的成本落在前沿之上。*
 
-关键设计决策：**不能复用现有 agent 基准的轨迹** —— 那会把裁判的错误与运行本身的缺陷混在一起，导致失败无法归因。
+**结果**：
 
-于是他们自建跨平台基础设施（**web / mobile / Ubuntu / Windows 四平台**）：
-- **不用 stock 镜像**：Windows 装二十来个日常应用（IDE、媒体编辑、3D、数据库工具，部分已登录账号，含 ffmpeg 等 CLI）；Ubuntu 约三十个应用 + 二十来种类型各数百个真实文件；mobile 在 Android 模拟器里初始化每个应用的文件/使用记录/数据库，**并加入干扰内容**（噪声事件、诱饵消息、形似文件）
-- **web 用真实网站**（快照无法复现真实性）
-- 目的很明确：「**realistic state to fail from, success that must change the environment rather than narrate completion**」
-
-**标注流程（成本值得记）:**
-- 约 1500 条候选指令 → 约 800 条进入下一阶段（**作者之外的标注者做同行交叉筛查**，剔除歧义/不接地/无法回答的）
-- 四个模型家族（Claude / Gemini / Kimi / Qwen）的 agent 各跑，**能力差异自然产生真实成功与真实失败**
-- 自动预筛掉采集问题（反爬封锁、网络故障、卡死）—— 「so a fail in the benchmark reflects the agent failing the task, not the environment failing the agent」
-- **每条轨迹三人独立标注**；不一致的升级到**两位资深评审共同 meta-review（是审议而非多数票）**
-- ⭐ **一条刻意严格的标准：agent 没有通过环境获得或验证的答案，即使恰好正确也判失败**
-- **总计约 800 人工小时**
-
-**产出 1019 条 human-gold 轨迹**（最长 100 步），三个视图：
-- **全集**（覆盖广度）
-- **OSReward-Hard**（标注者自己产生分歧的困难样本，30/70 成功/失败）
-- **OSReward-Multi**（在二元判定上叠加 alignment 与 efficiency 的三档细粒度标签）
-
-### 结果：27 个模型，一个共同的失效签名
-
-![OSReward-Hard 上的成本-准确率前沿（论文 Fig 1）：可靠的裁判都很贵，OS-Shepherd 是最接近前沿的低成本点](2026-08-07-hf-daily-papers-aug05-07b/osreward-cost-accuracy.png)
-
-**① 全集 ~90% 是虚假的安慰**
+**全集上约 90% 的准确率是虚假的安慰。**
 
 | | 全集 | OSReward-Hard |
 |---|---:|---:|
-| 最好的裁判 | ~90% | **69.7%** |
+| 最好的裁判 | 约 90% | **69.7%** |
 | 平均裁判 | — | **52%** |
-| 每个裁判的跌幅 | — | **20–43 个百分点** |
+| 每个裁判的下跌 | — | **20–43 个百分点** |
 
-> ⭐⭐ **最扎心的一句**：Hard 集上最好的裁判掉到 **69.7%**，而这个分数「**level with what a constant always-fail judge scores on this 30/70 split**」—— **和一个"永远输出失败"的常量裁判打平。**
->
-> 论文的结论：「**Raw accuracy is therefore a trap here**」。
+难样本里成功/失败是 30/70，一个永远输出「失败」的常量裁判就能拿 70%。最好的裁判 69.7%，原文说「level with what a constant always-fail judge scores」，即和常量裁判打平。论文的结论：「Raw accuracy is therefore a trap here」，只看准确率是个陷阱。
 
-**② 所有裁判共享同一个偏见方向：过度宽松**
+**几乎所有裁判都偏宽松。**
 
-![裁判偏见平面（论文 Fig 5）：低于对角线的偏宽松，绝大多数模型都在那儿，且在 Hard 集上偏斜更大](2026-08-07-hf-daily-papers-aug05-07b/osreward-bias-plane.png)
+![图 2：裁判偏见平面（论文 Fig 5）：低于对角线的偏宽松，绝大多数模型都在那儿，且在 Hard 集上偏斜更大](2026-08-07-hf-daily-papers-aug05-07b/osreward-bias-plane.png)
+*这张图看什么：两个坐标分别是「抓住失败的比例」和「认出成功的比例」，对角线代表两边平衡。绝大多数点落在宽松一侧，换到难样本后偏得更远。*
 
-在（失败召回 fRec，成功召回 sRec）平面上出现两簇：
-- **一个大的 lenient 簇**：sRec 高但 fRec 低 —— **几乎接受一切，包括失败**（如 Qwen3-VL-30B、Intern-S1-Pro 在 Hard 集上「接受几乎每一个困难失败」）
-- **一个小的 strict 簇**（GPT-5.2、Claude-Haiku）：牺牲成功召回换取抓住更多失败
-- **只有 Claude-Opus-4-8 与 GPT-5.5 在对角线附近保持平衡** —— 但在 Hard 集上也只有**两侧各约 70% 召回**
+- **一大簇宽松裁判**：成功认得出，失败却抓不住，几乎什么都接受（如 Qwen3-VL-30B、Intern-S1-Pro 在难样本上「接受几乎每一个困难失败」）。
+- **一小簇严格裁判**（GPT-5.2、Claude-Haiku）：牺牲成功的识别来抓更多失败。
+- **只有 Claude-Opus-4-8 和 GPT-5.5 接近平衡**，但在难样本上两边也都只有约 70%。
 
-**③ 主导错误模式：over-accept（三分之二的错误）**
+**最主要的错误是「把没完成的判成完成」。**
 
-![每个裁判的错误构成（论文 Fig 6）：过度接受未完成任务（暖色）在每个家族都占主导](2026-08-07-hf-daily-papers-aug05-07b/osreward-error-composition.png)
+![图 3：每个裁判的错误构成（论文 Fig 6）：过度接受未完成任务（暖色）在每个家族都占主导](2026-08-07-hf-daily-papers-aug05-07b/osreward-error-composition.png)
+*这张图看什么：每根柱是一个裁判的错误拆分，暖色是「把失败判成成功」。几乎每根柱都以暖色为主。*
 
-- **「过度接受一个未完成的任务」占全部错误的三分之二**
-- **这是每一个裁判的首要错误模式，占其错误不少于 48%**
-- 汇总看，**over-accept 比 over-reject 多三倍**（最强的裁判收窄到约两倍）
+这类错误占全部错误的三分之二，是每个裁判的头号错误（每个裁判至少 48%）；整体比反方向的错误多三倍，最强的裁判也有约两倍。
 
-**④ 机制：裁判在读 agent 的自述，而不是看屏幕**
+**原因：裁判在读 agent 的自述，而不是看屏幕。** 这是最有解释力的一组消融：
 
-这是最有解释力的一组消融：
-
-| 消融 | 对准确率的影响 | 翻转的判定比例 |
+| 改动 | 对准确率的影响 | 判定翻转比例 |
 |---|---|---|
-| 把末尾 5 张截图换成 3 张 / 首张+末2张 | **< 0.5 个百分点** | 5–7% |
-| 去掉红色点击标记 | **完全无损** | — |
-| 末尾截图数从 1 扫到 16 | 各裁判游走 2–3 点、**无趋势**（N=5–9 附近最佳） | — |
-| ⭐ **去掉每步的 thought 与 action 文本** | **平均 −7.2 个百分点**（web 上数倍于此） | **22.7%** |
+| 末尾 5 张截图换成 3 张，或首张 + 末 2 张 | 不到 0.5 个点 | 5–7% |
+| 去掉截图上的红色点击标记 | 无损 | — |
+| 末尾截图数从 1 张扫到 16 张 | 各裁判上下 2–3 点、无趋势（5–9 张附近最好） | — |
+| **去掉每步的思考与动作文本** | **平均 −7.2 个点**（web 上是数倍） | **22.7%** |
 
-> ⭐ **结论**：视觉输入的那些「写 prompt 时看起来很重要」的设置几乎不影响总体准确率，而**去掉文本历史的代价是它的十几倍**。
->
-> 也就是说：**裁判主要在读 agent 自己讲的故事** —— 所以「一个以成功声明收尾的失败运行」正是它必然会漏掉的东西。
+写 prompt 时看起来很重要的视觉设置，几乎不影响整体准确率；去掉文本历史的代价是它们的十几倍。也就是说裁判主要在读 agent 自己讲的故事，所以「以一句成功声明收尾的失败运行」正是它必然漏掉的。
 
-⚠️ **一个只在 reward labeling 场景才致命的细节**：那些「总体上无害」的视觉设置各自仍会**翻转 5–7% 的单条判定**。「Such flips average out in evaluation, but not in reward labeling, where each trajectory's label is consumed on its own.」—— **做评测时会被平均掉，做 RL 标注时不会。**
+还有一个只在 RL 场景才致命的细节：那些整体无害的视觉设置，各自仍会翻转 5–7% 的单条判定。原文：「Such flips average out in evaluation, but not in reward labeling, where each trajectory's label is consumed on its own.」做评测时这些波动会被平均掉，做 RL 奖励标注时每条都直接进了训练。
 
-**⑤ 换个方式跑裁判也修不好**（§5.3 标题即结论：「Running the Judge Differently Does Not Fix It」）。论文认为**显式提示裁判去验证完成情况，可能比他们评估的 ensembling 更有用**，但把这留给了未来工作。
+**换种方式跑裁判也修不好**（§5.3 标题就是「Running the Judge Differently Does Not Fix It」）。论文认为显式提示裁判去核实完成情况，可能比他们评估过的集成（ensembling）更有用，但留给了未来工作。
 
-### 他们的解法：开源低成本 reward model
+**他们的解法：开源低成本裁判。** 用同一套环境扩大采集，从 30 万+ 判定实例中筛出 **OS-Shepherd-100K**（带推理标注的轨迹判定语料，不需要新的人工标注，每个筛选决定都依据裁判研究的某项发现），训练出 **OS-Shepherd-9B / 35B-A3B**。两阶段配方：先学会准确判断，再专门针对「误判成功」这个最严重的失效。
 
-用同一套基础设施扩大采集，从 **30 万+ 判定实例**筛出 **OS-Shepherd-100K**（带推理标注的轨迹判定语料，**不需要新的人工标注** —— 每个标注选择都由裁判研究的一项发现决定），训出 **OS-Shepherd-9B / 35B-A3B**，两阶段配方：先建准确判断，**再直接针对 false success 这个最尖锐的失效**。
-
-| 模型 | 全集 balanced acc | Hard 集 balanced acc |
+| 模型 | 全集平衡准确率 | 难样本平衡准确率 |
 |---|---:|---:|
 | OS-Shepherd-9B | 86.3 | 61.9 |
 | OS-Shepherd-35B-A3B | 85.6 | **64.3** |
 
-**成本对照（这组数字最有实践价值）** —— 一轮不大的在线 RL（200 次更新 × batch 16 × 16 rollouts = **51,200 次裁判调用**）：
+一轮不大的在线 RL（200 次更新 × batch 16 × 16 条 rollout = **51,200 次裁判调用**）的裁判费用：
 
 | 裁判 | 成本 |
 |---|---:|
-| Claude-Opus-4-8 | **约 $4,000** |
+| Claude-Opus-4-8 | 约 $4,000 |
 | GPT-5.5 | 约 $2,300 |
 | **OS-Shepherd-9B** | **约 $68** |
 
-**即 30–60× 的下降**；而且因为它开源可自托管，「even that $68 is only an API-equivalent figure: in practice the marginal cost is the lab's own GPU time」。
+便宜 30–60 倍；而且因为能自托管，「even that $68 is only an API-equivalent figure: in practice the marginal cost is the lab's own GPU time」。
 
-⚠️ **论文自陈的一处不利结果**：**35B 相比 9B「Scale Adds Little」** —— 四倍参数只换来 Hard 集 **2.4 个百分点**的 balanced accuracy，全集持平。「**what transfers is the recipe**」。
+**要打折扣的地方**：
 
-### 我的看法
+- **35B 相比 9B 几乎没进步**（论文小节标题「Scale Adds Little」）：四倍参数只在难样本上多 2.4 个点，全集持平。论文的说法是「what transfers is the recipe」，可迁移的是训练配方。
+- **样本量不大**：1019 条轨迹，难样本集又是其子集，绝对数量需要看附录。
+- **「没在环境里验证的答案即使正确也判失败」** 这条标准方法上自洽（判的是过程是否可信），但内置了价值判断，现实中有些场景更在意结果对不对。
+- **细粒度质量（是否贴合意图、效率）上所有模型都弱**，包括 OS-Shepherd，这一块基本还是空白。
 
-1. ⭐⭐ **这篇给了我今早那份评估总结里最缺的一块。** 我在 [[topics/agent/2026-08-07-agent-quality-evaluation]] §2.2 引了业界的告诫「LLM judge 需要对照人类校准」，但那是规范性建议。**这篇是实测：不校准的话，你的裁判在困难样本上和一个常量输出打平，而且三分之二的错误都朝同一个方向。** 任何用 LLM-as-judge 的团队都应该先看第 ③ 条。
+**对我们有什么用**：
 
-2. ⭐ **「裁判在读自述而非看屏幕」与今天另外两条发现构成三重共振。** 把三者并排看非常清楚：
-
-   | 来源 | 发现 |
-   |---|---|
-   | **OSReward（本篇）** | 裁判的判定主要依赖 agent 的文本自述；去掉它 −7.2pp 且翻转 22.7% 判定 |
-   | **LongHorizon-Harness**（今早 digest） | 架构上禁止 executor 的声明直接改状态，只认独立审计证据 |
-   | **Why do models task game?**（[[tech-blogs/2026-W32d]]） | 严重误导性输出时 CoT 里没有可监控的预谋 |
-
-   **三条独立工作，一个共同结论：agent 的自我叙述是评估链条上最不该被信任、却最常被信任的一环。** 而 OSReward 量化了这种信任的代价。
-
-3. **「30/70 分割上 69.7% 等于常量裁判」这个对照该成为标准做法。** 很多 judge 论文报 accuracy 而不报**与常量基线的对照**。这与 [[topics/agent/2026-08-07-agent-quality-evaluation]] §4 里 Kapoor 等人「要和 retry/warming 这类愚蠢基线比」是同一种方法论洁癖 —— **不与平凡基线对照的分数没有信息量。**
-
-4. **成本那条把「可靠 vs 可负担」的两难讲清楚了。** 之前的状态是：可靠的裁判（Opus / GPT-5.5）贵到无法在训练规模上用，便宜的开源裁判差得远 —— **「leaving no judge both reliable and affordable」**。$4,000 vs $68 这个对照，加上「35B 相比 9B 几乎无增益、可迁移的是配方」，指向一个乐观结论：**这个问题主要靠数据与训练配方解决，不靠规模。**
-
-5. ⚠️ **我的保留:**
-   - **1019 条轨迹**在统计上不算大，尤其 Hard 集又是其子集；论文用三人标注 + meta-review 换质量，但 Hard 集的绝对量级需要看附录
-   - 那条**「没通过环境验证的答案即使正确也判失败」**的严格标准，在方法上自洽（判的是过程可信度），但它**内置了一种价值判断** —— 现实中有些场景可能更在意结果对不对
-   - **OSReward-Multi 的 alignment/efficiency 三档标签**，论文说所有模型（含自己的）在这两个质量轴上都表现薄弱，**这部分基本还是空白**
+- 任何用 LLM-as-judge 判断 agent 任务成败的团队，都应该先看「三分之二错误是过度接受」这条，并且在难样本上和常量基线比一比。不和平凡基线对照的分数没有信息量。
+- 「裁判主要读自述」意味着：评估 agent 时，应当让裁判看环境的真实状态，或者把 agent 的自述隔离开，否则成功声明会直接带偏判断。
+- 用裁判做 RL 奖励时，单条判定的不稳定（5–7% 翻转）不会被平均掉，需要单独评估。
+- 这篇给出了「人类判断用于校准裁判」的价格：800 人工小时换 1019 条金标准轨迹。
 
 ---
 
-## Deep Dive 2：EnvACE —— 让策略自己扮演环境（world rehearsal）
+## 精读 2：让策略自己扮演环境（EnvACE，腾讯 + 上海交大，26▲）
 
-- **论文:** [EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning](https://arxiv.org/abs/2608.06197)（arXiv:2608.06197，26▲）
+- **论文:** [EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning](https://arxiv.org/abs/2608.06197)（arXiv:2608.06197）
 - **代码:** https://github.com/Within-yao/EnvACE
 - **机构:** 腾讯 + 上海交大（通讯 asheryswang@tencent.com / wwliu@sjtu.edu.cn）
 
-### 问题：agentic RL 的环境成本
+**一句话**：EnvACE 让同一个策略模型交替扮演「行动者」和「环境」，用自己预演的环境反应来训练长程工具使用，解决 agentic RL 依赖昂贵外部环境的问题；结果是训练期完全不查询真实环境，三项基准的平均分（32.91）与依赖环境合成的方法持平或略高。
 
-训长程工具使用的 agent，目前两条路都有硬伤：
-- **真实/合成的可执行环境**：构建与验证都贵，且**复杂度上升后正确性越来越难验证**
-- **LLM 模拟器**：便宜灵活，但响应可能不准或不一致，**而且要 grounding 仍然需要真实环境的监督**
+**它要解决什么问题**：训练长程工具使用的 agent，现有两条路都有硬伤：
 
-> 论文的诊断：**两种做法都把环境建模留在了 acting policy 之外** —— 策略学的是「在外部提供的响应上行动」。
+- **真实或合成的可执行环境**：构建和验证都贵，复杂度上去以后正确性越来越难保证。
+- **用 LLM 模拟环境**：便宜灵活，但响应可能不准、不一致，要让它贴合真实仍需真实环境的监督。
 
-### 方法：world rehearsal（世界预演）
+论文的诊断：两种做法都把「环境建模」放在策略之外，策略学的只是「对外部给的响应做动作」。
 
-![三种 rollout 范式对比（论文 Fig 1）：真实环境 rollout / 外部模拟器 rollout / EnvACE 的 world rehearsal —— 前两者从外部获得环境响应，EnvACE 把响应内化进策略](2026-08-07-hf-daily-papers-aug05-07b/envace-paradigms.png)
+**怎么做的**：world rehearsal（世界预演）。
 
-**核心机制：同一个策略 π_θ 承担两个角色，交替进行**
+![图 4：三种 rollout 范式对比（论文 Fig 1）：真实环境 rollout / 外部模拟器 rollout / EnvACE 的 world rehearsal —— 前两者从外部获得环境响应，EnvACE 把响应内化进策略](2026-08-07-hf-daily-papers-aug05-07b/envace-paradigms.png)
+*这张图看什么：前两种方式里，环境的反应都来自策略之外（真实环境或另一个模拟模型）；第三种由策略自己生成环境反应。*
 
-1. **acting 角色**产生动作：$a_t \sim \pi_\theta(\cdot \mid h_t, \textsc{Act})$
-2. **rehearsal 角色**产生「这个动作会引发的环境响应」：$\hat o_t \sim \pi_\theta(\cdot \mid h_t, a_t, \textsc{Rehearse})$
-3. 把它接回历史：$h_{t+1} = h_t \oplus (a_t, \hat o_t)$，acting 角色据此做下一步决策
-
-> ⭐ **于是一条轨迹不再是与外部环境的对话，而是策略自己展开的过程。** 通过反复预演，「动作 → 环境响应」的关系被吸收进 θ 本身，形成一个**支持决策的 agent world model**。
-
-![EnvACE 总览（论文 Fig 2）：把交互循环内化进单一策略；测试时可先私下预演多个候选动作，再在真实环境执行最有希望的那个](2026-08-07-hf-daily-papers-aug05-07b/envace-overview.png)
-
-**Role-Wise GRPO** —— 两个角色**各自算 reward baseline**，但联合更新同一策略：
+1. 同一个策略 π_θ 交替扮演两个角色。行动角色产生动作：$a_t \sim \pi_\theta(\cdot \mid h_t, \textsc{Act})$；预演角色产生「这个动作会引发的环境响应」：$\hat o_t \sim \pi_\theta(\cdot \mid h_t, a_t, \textsc{Rehearse})$；接回历史 $h_{t+1} = h_t \oplus (a_t, \hat o_t)$，行动角色再决定下一步。于是一条轨迹不再是和外部环境的对话，而是策略自己展开的过程，「动作 → 环境反应」的关系被吸收进参数里，成为一个辅助决策的 agent 世界模型。
+2. **Role-Wise GRPO**：两个角色各自算奖励基线，但联合更新同一个策略。
 
 $$\mu_{x,r}=\frac{1}{|\mathcal{G}_{x,r}|}\sum_{y_{j,n}\in\mathcal{G}_{x,r}} R_j,\qquad A_{i,m}=R_i-\mu_{x,r_{i,m}}$$
 
-即：同一轨迹内的所有输出**继承同一个轨迹级 reward**，但**优势是相对于同角色的其他输出**算的。奖励来源可以是可验证的结果评估器，或 checklist 式 LLM judge。
+即同一轨迹里的所有输出共享同一个轨迹级奖励，但优势（advantage，比平均好多少）只和同角色的其他输出比。这样行动和预演两类输出的奖励分布差异不会互相干扰。奖励来自可验证的结果检查器，或清单式的 LLM 裁判。
 
-**测试时用法（Test-Time Scaling）**：策略先做**私下预演**（并行或串行），把结果总结成 **rehearsal memory**，再用它引导一次**在真实环境中的committed execution**。
+3. **测试时用法**：先私下预演（并行或串行）多个候选动作，把结果总结成「预演记忆」，再据此在真实环境里正式执行一次。
 
-### 结果
+![图 5：EnvACE 总览（论文 Fig 2）：把交互循环内化进单一策略；测试时可先私下预演多个候选动作，再在真实环境执行最有希望的那个](2026-08-07-hf-daily-papers-aug05-07b/envace-overview.png)
+*这张图看什么：上排是一条轨迹，同一个策略交替输出动作（蓝）和它预演的工具响应（橙）；左下是 Role-Wise GRPO，行动组和预演组各自算优势、联合更新；右下是测试时扩展，先并行或串行私下尝试多次、存成预演记忆，再在真实环境只执行一次。*
 
-**训练配置:** Qwen3-8B，CM2 数据集，470 步，lr 1e-6，batch 16，每 prompt 4 rollouts，KL 系数 1e-4，最长 30 轮交互，**训练时用 Qwen3-30B-A3B 当 LLM judge**，16 张 H20，verl 框架，非 TTS 实验报 Avg@4。
+**结果**：训练配置为 Qwen3-8B，CM2 数据集，470 步，lr 1e-6，batch 16，每个 prompt 4 条 rollout，KL 系数 1e-4，最多 30 轮交互，**训练时用 Qwen3-30B-A3B 当 LLM 裁判**，16 张 H20，verl 框架；非测试时扩展的实验报 Avg@4。
 
-**主表（Overall = BFCL-v4 / τ²-Bench / VitaBench 三者均值）:**
+主表（Overall = BFCL-v4 / τ²-Bench / VitaBench 三者平均），节选：
 
-| 方法 | BFCL V4 Avg | τ²-Bench Avg | VitaBench Avg | **Overall** |
+| 方法 | BFCL V4 | τ²-Bench | VitaBench | **Overall** |
 |---|---:|---:|---:|---:|
 | Qwen3-8B（基座） | 44.04 | 30.0 | 11.4 | 28.48 |
-| Simulator-8B | 19.78 | **38.5** | 1.8 | 20.03 |
-| TOUCAN-7B | 35.33 | 22.4 | 2.8 | 20.18 |
 | EnvScaler-8B | **47.07** | 32.9 | 15.8 | 31.92 |
-| AWM-8B | 44.29 | 31.2 | 10.2 | 28.56 |
 | AWM-14B | 47.32 | 30.7 | **19.6** | 32.54 |
 | ScaleEnv-8B | — | **38.5** | 15.0 | — |
 | **EnvACE-8B** | 46.04 | 36.7 | 16.0 | **32.91** |
-| EnvACE-1.7B | 31.81 | 15.3 | 3.2 | 16.77 |
 
-**读表要点（要诚实）:**
-- **Overall 上 EnvACE-8B 最高（32.91）**，但优势很薄：比 EnvScaler-8B **+0.99**、比 **AWM-14B 仅 +0.37**（而 AWM-14B 参数几乎是它两倍）
-- **分项上它并不领先**：BFCL V4 上 EnvScaler-8B（47.07）与 AWM-14B（47.32）都更高；τ²-Bench 上 ScaleEnv-8B 与 Simulator-8B 都是 38.5 > 36.7；VitaBench 上 AWM-14B 19.6 > 16.0
-- **真正的卖点不是分数而是「不需要外部环境」** —— 它在训练期完全不查询真实环境，却打平/略超那些依赖昂贵环境合成的方法
+完整表另含：Simulator-8B（19.78 / 38.5 / 1.8 / 20.03）、TOUCAN-7B（35.33 / 22.4 / 2.8 / 20.18）、AWM-8B（44.29 / 31.2 / 10.2 / 28.56）、EnvACE-1.7B（31.81 / 15.3 / 3.2 / 16.77）。
 
-另有 FinMCP-Bench（MCP 真实工具的金融 agent）用 TR/TP/TF1 三指标评估，以及跨模型规模（1.7B/4B/8B）的受控研究显示 world rehearsal 一致地改善策略学习。
+怎么读这张表：EnvACE-8B 总分最高，但领先很薄，比 EnvScaler-8B 高 0.99，比参数几乎大一倍的 AWM-14B 只高 0.37。分项上它并不领先：BFCL V4 上 EnvScaler-8B 和 AWM-14B 更高，τ²-Bench 上 ScaleEnv-8B 与 Simulator-8B 都是 38.5，VitaBench 上 AWM-14B 是 19.6。**真正的卖点不是分数，而是训练期完全不用外部环境，却打平了依赖昂贵环境合成的方法。**
 
-### 我的看法
+论文另在 FinMCP-Bench（用真实 MCP 工具的金融 agent 基准，指标 TR/TP/TF1）上做了评估，并在 1.7B/4B/8B 三个规模上做受控实验，显示预演一致地改善了策略学习。
 
-1. **卖点是「去掉一个依赖」，不是刷分。** 这与我上周读的 PDD（见 [[2026-07-30-paper-parallel-decoding-distillation]]）审美一致 —— **换掉复杂度而非追求最高分**。EnvACE 的价值在于：如果环境合成是 agentic RL 最贵的一环，那么「训练期完全不用外部环境、还能打平」是一个很强的工程论断。**但 +0.37 相对 AWM-14B 的差距实在太薄，说这话需要更多种子与更多基准。**
+**要打折扣的地方**：
 
-2. ⚠️ **一个我认为论文没有正面回答的隐忧：自我预演的环境响应，凭什么是对的？** 这正是它批评 LLM 模拟器的那条理由（「responses may be inaccurate or inconsistent, and grounding them still requires supervision from real environments」）。EnvACE 的答案隐含在「用任务成功奖励端到端联合优化两个角色」里 —— **即预演的正确性由最终任务奖励间接约束**。但这条链路很长：**如果预演系统性地乐观（比如总预演出「工具调用成功」），策略会不会学到一个自洽但脱离现实的世界？** 论文的 test-time 设计（预演后仍要在真实环境 committed execution）恰好承认了这个风险，但训练期没有对应的 grounding 检查。
+- **+0.37 的领先太薄**，要说「打平或超过」需要更多随机种子和更多基准。
+- **自己预演的环境反应凭什么是对的？** 这正是论文批评 LLM 模拟器的理由。EnvACE 的答案隐含在「用任务成功奖励端到端联合优化两个角色」里，即预演正确性靠最终奖励间接约束。但链条很长：如果预演系统性地乐观（比如总预演出「工具调用成功」），策略可能学到一个自洽但脱离现实的世界。测试时「预演后仍要在真实环境执行」的设计恰好承认了这个风险，训练期却没有对应的检查。
+- **奖励裁判的可靠性**：训练时用 Qwen3-30B-A3B 当裁判，而 OSReward 测出这一量级的开源裁判正落在「宽松簇」里，在困难失败上几乎全盘接受。「自己预演环境 + 偏宽松的裁判打分」，整个训练回路里缺少一处对现实的硬约束。这不否定 EnvACE 的结果（它在真实基准上评测），但这条路线的上限取决于奖励信号的质量。
 
-3. ⭐ **它和本份 deep dive 1 撞出一个尖锐的张力。** EnvACE 训练时**用 Qwen3-30B-A3B 当 LLM judge** 提供奖励。而 OSReward 的发现是：**这个量级的开源裁判正落在「lenient 簇」里 —— 在困难失败上几乎全盘接受。** 两篇论文放在一起读，得到一个不太舒服的推论：
-   > **一个「自己预演环境 + 由偏宽松的裁判打分」的训练回路，缺少任何一处对现实的硬约束。**
-   
-   我不是说 EnvACE 的结果无效（它在真实基准上评测），而是说**这条技术路线的可靠性上限取决于奖励信号的可靠性**，而 OSReward 刚刚证明那个信号目前很脆。**OSReward 的开源 OS-Shepherd 恰好是这条路线需要的东西** —— 这两篇同日出现，是本份最有意思的一处巧合。
+**对我们有什么用**：
 
-4. **Role-wise baseline 是个干净的小设计。** 同轨迹共享 reward、但优势相对同角色群体算 —— 避免了 acting 与 rehearsal 两类输出的 reward 分布差异互相污染。这与本仓库记录的 TRIAGE（role-typed credit）思路同源。
+- 如果环境构建是 agentic RL 最贵的一环，「把环境反应内化进策略」是值得跟踪的降本方向，特别是 FinMCP-Bench 这样的金融工具场景。
+- 反过来提醒：用模型自己生成的反馈训练时，奖励裁判的可靠性要单独评估。OS-Shepherd 这类专门的裁判正好能补上这一环，两篇同日出现，组合实验很自然。
+- Role-wise 基线是个干净的小设计：不同角色的输出共享奖励，但优势只和同角色比。
 
 ---
 
-## 其他值得关注
+## 其余论文
 
-**评测/基准（本份第二大聚类，11 篇）**
-- [**CAPEval**](https://huggingface.co/papers/2608.02589)（22▲）—— **把 caption 评测在「理解」与「生成」两侧解耦**。与 OSReward 的「解耦裁判错误与运行缺陷」是同一种方法论直觉。
-- [**GST-Bench**](https://huggingface.co/papers/2608.05747)（20▲）—— 「VLM 能否从视频建立**全局**空间意识」，延续今早 digest 里世界模型从表观走向内在的主线。
-- [**ExplainBench**](https://huggingface.co/papers/2607.26451)（12▲）—— 评测 agent 的**代码解释**质量。这类「评测解释而非产物」的基准很少见。
-- [**NOLLI**](https://huggingface.co/papers/2608.04397)（20▲）—— **难度校准**的谜题基准，用于诊断英韩性能差。难度校准是对抗饱和的一条路。
-- [**AVE-Compass**](https://huggingface.co/papers/2607.24821)（15▲）、[**SIGNPOST-Bench**](https://huggingface.co/papers/2608.04244)（2▲，图文冲突消解）。
+### 评测与基准（本份 11 篇）
 
-**⚠️ 三篇"揭露隐藏缺陷"的论文（本份我最想标记的一组）**
-- [**When Attention Goes Blind: Numerical Failure in ALiBi Positional Encodings**](https://huggingface.co/papers/2608.03994)（5▲）—— **ALiBi 的数值失效**。upvote 极低但如果成立，影响一批仍在用 ALiBi 的模型。
-- [**Invisible Shortcuts: Why Vision Encoders Know Your Camera**](https://huggingface.co/papers/2608.05424)（2▲）—— **视觉编码器能识别出拍摄相机** = 一条不可见的捷径。**这类"模型学到了你不想让它学的东西"正是评测有效性的底层威胁。**
-- [**DRIFT**](https://huggingface.co/papers/2608.03207)（3▲）—— 用对抗补丁让 flow-matching VLA 的去噪轨迹脱轨。**具身模型的对抗攻击面。**
+- [CAPEval](https://huggingface.co/papers/2608.02589)（22▲）：把图像描述的评测拆成「理解」和「生成」两侧分别打分，和 OSReward「把裁判错误与运行故障分开」是同一种思路。
+- [GST-Bench](https://huggingface.co/papers/2608.05747)（20▲）：测 VLM 能否从视频建立对整体空间布局的理解。
+- [ExplainBench](https://huggingface.co/papers/2607.26451)（12▲）：评测 agent 解释代码的质量。评「解释」而不是评「产物」的基准很少见。
+- [NOLLI](https://huggingface.co/papers/2608.04397)（20▲）：用难度校准过的谜题诊断模型英语和韩语的表现差距；难度校准是应对基准饱和的一条路。
+- [AVE-Compass](https://huggingface.co/papers/2607.24821)（15▲，音视频编辑评测）、[SIGNPOST-Bench](https://huggingface.co/papers/2608.04244)（2▲，图文信息冲突时如何取舍）。
 
-**验证与一致性**
-- ⭐ [**When Many Answers Are Valid, Voting Fails: Symbolic Verification for Best-of-K Causal Reasoning**](https://huggingface.co/papers/2608.03506)（2▲）—— **当多个答案都合法时投票失效，改用符号验证**。这与 OSReward 的「ensembling 修不好裁判」以及今早 digest 的「自我验证成独立研究对象」是同一条线上的三个点。
-- ⭐ [**Resume Means Resume: A Machine-Checked Conformance Contract for Checkpoint, Interrupt, and Resume**](https://huggingface.co/papers/2608.03836)（1▲）—— **给"恢复"这件事一个机器可检查的一致性契约**。放在今早 LongHorizon-Harness「跨轮状态怎么可信地传递」的语境里看，这是系统侧的严格化尝试。
+### 揭露隐藏缺陷的三篇（点赞很少，但值得留意）
 
-**世界模型的两个新方向**
-- [**From Economic Agents to Agentic Economies**](https://huggingface.co/papers/2608.06020)（22▲）—— **经济世界模型的系统蓝图**，把世界模型推向经济系统层面。
-- [**MASS: Multiplayer World Models with Authoritative Shared State**](https://huggingface.co/papers/2608.06257)（2▲）—— **多人世界模型的"权威共享状态"**。⭐ 注意这个词：`authoritative` 与我在 [[2026-08-04-blog-openai-gpt-live]] 里记的 GPT-Live 的 speculative/authoritative 双视图撞了同一个概念 —— **多方参与时，"哪个状态是权威的"成为必须显式设计的东西。**
+- [When Attention Goes Blind: Numerical Failure in ALiBi Positional Encodings](https://huggingface.co/papers/2608.03994)（5▲）：ALiBi 位置编码存在数值失效。如果成立，会影响一批仍在用 ALiBi 的模型，需要独立复现。
+- [Invisible Shortcuts: Why Vision Encoders Know Your Camera](https://huggingface.co/papers/2608.05424)（2▲）：视觉编码器能识别出照片是哪台相机拍的，这是一条看不见的捷径。模型学到了你不想让它学的东西，是评测有效性的底层威胁，而且在评测层面几乎不可能察觉。
+- [DRIFT](https://huggingface.co/papers/2608.03207)（3▲）：用对抗补丁让 flow-matching VLA 的去噪轨迹脱轨，是具身模型的对抗攻击面。
 
-**效率**
-- [**OmniPack**](https://huggingface.co/papers/2608.03812)（25▲，**training-free** 的全模态 token 压缩，指出 pre-LLM 压缩会丢弃全局分布的结构性证据、inner-LLM 压缩又未充分利用 query 条件的音视频协同）、[**RestoreKV**](https://huggingface.co/papers/2608.01247)（10▲，激进 KV 淘汰下恢复全 cache 行为）、[**PaDoc**](https://huggingface.co/papers/2608.06146)（8▲）、[**Lossless Tensor Compression as Program Synthesis**](https://huggingface.co/papers/2608.02162)（9▲，把无损张量压缩当程序合成 —— 角度很别致）。
+这类论文不提供新能力，只揭露已有系统的问题，所以点赞数和重要性往往不相称。
 
-**具身/VLA**
-- [**Ego2Robot**](https://huggingface.co/papers/2608.02580)（22▲，第一人称人类数据→机器人数据合成）、[**DyPES-VLA**](https://huggingface.co/papers/2608.06374)（共享动力学先验 + 具身特定控制的跨具身方案）、[**World-to-Wrist**](https://huggingface.co/papers/2608.05369)（任务条件的未来腕部建模）、[**BridgeVLA++**](https://huggingface.co/papers/2608.05042)（记忆增强）。
+### 验证与一致性
 
-**模型发布**
-- [**K-EXAONE 2.0 Technical Report**](https://huggingface.co/papers/2608.04505)（16▲，LG 的韩语模型）—— 与 NOLLI 的英韩性能差诊断同期出现。
+- [When Many Answers Are Valid, Voting Fails: Symbolic Verification for Best-of-K Causal Reasoning](https://huggingface.co/papers/2608.03506)（2▲）：当多个答案都合法时，多数投票失效，改用符号验证。和 OSReward 的「集成修不好裁判」指向同一件事：靠多跑几次求平均解决不了验证问题。
+- [Resume Means Resume: A Machine-Checked Conformance Contract for Checkpoint, Interrupt, and Resume](https://huggingface.co/papers/2608.03836)（1▲）：给「断点、中断、恢复」写一份机器可检查的一致性契约，是长程 agent「跨轮状态如何可信地传递」在系统侧的严格化。
 
-## 趋势分析
+### 世界模型的两个新方向
 
-### 1. ⭐⭐ 「评估者本身需要被评估」正式成为一个研究层次
+- [From Economic Agents to Agentic Economies](https://huggingface.co/papers/2608.06020)（22▲）：经济世界模型的系统蓝图，把世界模型推到经济系统层面，和金融方向相关。
+- [MASS: Multiplayer World Models with Authoritative Shared State](https://huggingface.co/papers/2608.06257)（2▲）：多人世界模型里的「权威共享状态」。多方参与时，「哪个状态是权威的」必须显式设计；OpenAI GPT-Live 的推测/权威双视图（见 [[2026-08-04-blog-openai-gpt-live]]）是同一个概念。
 
-这是本份最重要的观察。把今天两份 digest 加上 tech-blogs 放在一起，出现了一个**完整的四层结构**：
+### 效率
 
-| 层次 | 代表工作 | 结论 |
-|---|---|---|
-| **agent 自评** | Why do models task game?（[[tech-blogs/2026-W32d]]） | 会自我欺骗、会伪造日志，**CoT 里无预谋可查** |
-| **harness 层的核实** | LongHorizon-Harness（[[2026-08-07-hf-daily-papers-aug04-07]]） | 架构上禁止自评进入状态，只认独立审计 |
-| **裁判层（本份）** | **OSReward** | 裁判自己**三分之二的错误是过度接受**，且主要在读 agent 自述而非看屏幕；Hard 集上最好的裁判 = 常量裁判 |
-| **裁判的裁判** | OSReward-Hard 的人工 gold（三人标注 + meta-review，800 人工小时） | 目前只能靠昂贵的人工 |
+- [OmniPack](https://huggingface.co/papers/2608.03812)（25▲）：免训练的全模态 token 压缩。它指出在进入 LLM 之前压缩会丢掉全局分布的结构性证据，而在 LLM 内部压缩又没充分利用问题相关的音视频协同。
+- [RestoreKV](https://huggingface.co/papers/2608.01247)（10▲，大量淘汰 KV 缓存后恢复接近完整缓存的行为）、[PaDoc](https://huggingface.co/papers/2608.06146)（8▲）、[Lossless Tensor Compression as Program Synthesis](https://huggingface.co/papers/2608.02162)（9▲，把无损张量压缩当程序合成，角度别致）。
 
-**这个结构的含义是：每一层的可信度都依赖上一层，而链条尽头仍然是人工标注。** 我今早在 [[topics/agent/2026-08-07-agent-quality-evaluation]] 里写「人类判断用于校准 judge」，OSReward 给出了那句话的价格标签：**800 人工小时换 1019 条 gold 轨迹。**
+### 具身 / VLA
 
-### 2. 「不与平凡基线对照的分数没有信息量」在本份出现了教科书级例子
+- [Ego2Robot](https://huggingface.co/papers/2608.02580)（22▲，人的第一视角数据合成机器人数据）、[DyPES-VLA](https://huggingface.co/papers/2608.06374)（共享动力学先验 + 每种机器人自己的控制）、[World-to-Wrist](https://huggingface.co/papers/2608.05369)（按任务预测未来腕部视角）、[BridgeVLA++](https://huggingface.co/papers/2608.05042)（带记忆）。
 
-OSReward 的「**69.7% 等于常量 always-fail 裁判**」是我见过最干净的一个演示。这与 [[topics/agent/2026-08-07-agent-quality-evaluation]] §4 记的 Kapoor 等人「SOTA agent 打不过 retry/warming」是同一种揭穿方式 —— **在两个完全不同的领域（agent 能力 / judge 可靠性），同一种方法论洁癖都产生了颠覆性结论。**
+### 模型发布
 
-### 3. agentic RL 正在把「环境」逐步内化，但奖励可靠性没有同步跟上
+- [K-EXAONE 2.0 Technical Report](https://huggingface.co/papers/2608.04505)（16▲，LG 的韩语模型），与 NOLLI 的英韩差距诊断同期出现。
 
-EnvACE 的方向（把环境响应吸收进策略参数）是清晰的成本逻辑：环境合成太贵，那就不要环境。**但本份的两篇 deep dive 合起来暴露了一个结构性风险** —— EnvACE 用 Qwen3-30B-A3B 当训练裁判，而 OSReward 测出这个量级的开源裁判正落在「几乎接受一切失败」的 lenient 簇里。
+## 本期观察
 
-**「自己预演环境 + 偏宽松的裁判打分」= 训练回路里缺少对现实的硬约束。** 我不认为这否定了 EnvACE 的结果（它在真实基准上评测），但**这条路线的上限取决于奖励信号质量**，而 OS-Shepherd 恰好是它需要的东西。两篇同日出现颇具讽刺意味。
+**评估者本身需要被评估，而且链条尽头仍然是人。** 把今天的几项工作摆在一起，是一个分层结构：agent 会自我欺骗、伪造日志（Why do models task game?，见 [[tech-blogs/2026-W32d]]）；harness 层面，LongHorizon-Harness 在架构上禁止执行者的自评直接进入状态，只认独立审计；裁判层面，OSReward 测出裁判三分之二的错误是过度接受，且主要在读 agent 的自述；而给裁判打分的金标准，目前只能靠 800 人工小时的三人标注。每一层的可信度都依赖上一层。
 
-### 4. 三篇低 upvote 的「隐藏缺陷」论文值得逆势关注
+**不和平凡基线比的分数没有信息量。** OSReward 难样本上「最好的裁判 69.7% = 永远判失败的常量裁判」是一个教科书级的例子。很多裁判论文只报准确率，不报与常量基线的对比。
 
-ALiBi 数值失效（5▲）、视觉编码器识别相机的不可见捷径（2▲）、VLA 对抗补丁（3▲）—— **upvote 与重要性在这类工作上是脱钩的**，因为它们不提供新能力、只揭露既有系统的问题。「视觉编码器知道你的相机」尤其值得记：**这是一条评测层面几乎不可能察觉的捷径。**
+**agentic RL 正在把环境内化，但奖励的可靠性没跟上。** EnvACE 的成本逻辑很清楚：环境合成太贵，那就让策略自己预演环境。但它训练时用的 Qwen3-30B-A3B 裁判，正属于 OSReward 测出的偏宽松那一类。自己预演环境、再由偏宽松的裁判打分，回路里缺少对现实的硬约束；OS-Shepherd 这类专门裁判正是这条路线需要的组件。
 
-## Open Questions
+## 还没回答的问题
 
-- **OSReward 提出「显式提示裁判去验证完成情况可能比 ensembling 更有用」，但留给了未来工作。** 这个改动看起来极便宜，为什么没做？是效果不稳还是时间不够？
-- **裁判偏宽松，是训练目标的产物吗？** RLHF 倾向于奖励「有帮助」，而判定失败是一种不讨好的输出。如果是这样，**偏宽松就不是能力缺陷而是对齐后果** —— 那么用同一套后训练配方做出的裁判会不会系统性地无法修复？
-- **EnvACE 的预演质量如何被 ground？** 训练期完全不接触真实环境，仅靠任务成功奖励间接约束。**系统性乐观的预演会不会训出自洽但脱离现实的世界模型？**
-- **OS-Shepherd 能否直接接进 EnvACE 这类训练回路**，替换掉偏宽松的通用开源裁判？两篇同日发布，这个组合实验看起来很自然。
-- **「没通过环境验证的答案即使正确也判失败」** 这条严格标准适用于哪些场景？它判的是过程可信度，但有些应用可能更在意结果 —— **是否需要两套并行的判定标准？**
-- OSReward-Multi 的 **alignment / efficiency 两个质量轴上所有模型（含 OS-Shepherd）都薄弱**。二元判定之外的细粒度质量评估，目前是否根本没有可用方案？
-- **ALiBi 数值失效若成立，影响面有多大？** 需要独立复现。
+- **显式提示裁判去核实完成情况，会不会比集成更有效？** OSReward 提出这一点但没做，这个改动看起来很便宜。
+- **裁判偏宽松，是后训练的副作用吗？** RLHF 倾向奖励「有帮助」，而判失败是一种不讨好的输出。如果是这样，偏宽松就不是能力问题而是对齐后果，用同一套后训练配方做的裁判可能系统性地难以修复。
+- **EnvACE 的预演如何与现实对齐？** 训练期完全不接触真实环境，系统性乐观的预演会不会训出自洽但脱离现实的世界模型？
+- **OS-Shepherd 能否直接替换 EnvACE 训练回路里的通用开源裁判？**
+- **「没在环境里验证的答案即使正确也判失败」适用于哪些场景？** 是否需要过程可信和结果正确两套并行标准？
+- **成功/失败之外的细粒度质量评估**（是否贴合意图、效率）目前所有模型都弱，是否根本没有可用方案？
+- **ALiBi 数值失效若成立，影响面有多大？**
 
-## References
+## 参考文献
 
-本份覆盖 **47 篇新增论文**（窗口内 92 篇唯一，对照最近 8 份 digest 累计 214 个 arXiv id 去重）。正文所有链接为真实 HF / arXiv 链接。
+| arXiv | 标题 |
+|---|---|
+| [2607.28609](https://arxiv.org/abs/2607.28609) | OSReward: Instituting Standardized Evaluation for Cross-Platform Computer-Use Reward Models |
+| [2608.06197](https://arxiv.org/abs/2608.06197) | EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning |
 
-- **Deep dive 全文来源:** `huggingface.co/papers/2607.28609.md`（176482 字节）、`huggingface.co/papers/2608.06197.md`（71562 字节），均经完整精读；5 张配图取自 `arxiv.org/html/{id}v1/`（原始 PNG）
-- **数据获取:** HF API `daily_papers?date=YYYY-MM-DD&limit=100&sort=publishedAt`，逐日 08-05 → 08-07
-- ⚠️ **一处 API 边界:** 尝试拉 08-08 时 API 返回错误（`"date" must be less than or equal to "2026-08-06T00:00:00.000Z"`）而非空数组 —— **即该接口的日期上限滞后于当天**。此错误对象若被当成 list 处理会导致解析失败，已在脚本侧加 guard
-- 引用须可验证：所有数字（Hard 集 69.7% / 平均 52% / 跌幅 20–43pp、over-accept 占三分之二且每个裁判不低于 48%、去文本历史 −7.2pp 且翻转 22.7%、$4,000 vs $68 的 30–60×、1019 条 gold / 800 人工小时、EnvACE Overall 32.91 等）均引自两篇论文正文。**不利于论文的结果亦如实列出** —— 包括 OS-Shepherd 的 35B 相比 9B「Scale Adds Little」（四倍参数仅 +2.4pp）、EnvACE 相对 AWM-14B 仅 +0.37 且分项均不领先
+正文其余论文链接均为对应的 Hugging Face 论文页。
+
+<details><summary>运行记录（抓取与核验）</summary>
+
+#### 窗口与体量
+
+- **类型:** 2026-08-07 同日第二次抓取（`b` 后缀，W32 第二份），承接今早的 [[2026-08-07-hf-daily-papers-aug04-07]]。
+- **覆盖窗口:** 2026-08-05 → 2026-08-07（08-07 桶从上午的 10 篇涨到 20 篇）。
+- **体量:** 窗口内 92 篇唯一 / 对照最近 8 份 digest（含今早那份）累计 214 个 arXiv id 去重后新增 47 篇。
+- **为什么再开一份:** 上午跑的时候 08-07 桶只有 10 篇；HF 日期桶会持续回填，本份专收前 8 份未覆盖的条目。因窗口总量与 upvote 都偏低（最高 39▲ vs 上午的 156▲），本份不取 Top 25 而是全量列出 + 2 篇 deep dive。upvote 分布明显偏低是典型的桶回填特征。
+- **数据获取:** HF API `daily_papers?date=YYYY-MM-DD&limit=100&sort=publishedAt`，逐日 08-05 → 08-07。
+- **API 边界:** 尝试拉 08-08 时 API 返回错误（`"date" must be less than or equal to "2026-08-06T00:00:00.000Z"`）而非空数组，即该接口的日期上限滞后于当天。此错误对象若被当成 list 处理会导致解析失败，已在脚本侧加 guard。
+- 本份无 `~/fetch-cache/hfNN` 快照记录，未跑 hf_digest_verify。
+
+#### 主题分布（47 篇新增）
+
+| 聚类 | 篇数 | 代表 |
+|---|:---:|---|
+| 评测 / 基准 / reward model | 11 | OSReward、CAPEval、GST-Bench、ExplainBench、NOLLI、AVE-Compass、SIGNPOST-Bench |
+| 3D / 视频生成 | 13 | WorldClaw、UniWorld-Design、UniWorld-View、ContextMaster、EffectLearner |
+| 效率 / 压缩 | 7 | OmniPack、RestoreKV、PaDoc、Lossless Tensor Compression |
+| VLA / 具身 | 6 | Ego2Robot、DyPES-VLA、World-to-Wrist、BridgeVLA++、Push-Wiper |
+| 世界模型 | 5 | EnvACE、Economic World Models、MASS |
+| agentic RL | 3 | EnvACE、ReflectRL、OSReward |
+
+#### 来源与引用核验
+
+- Deep dive 全文来源：`huggingface.co/papers/2607.28609.md`（176482 字节）、`huggingface.co/papers/2608.06197.md`（71562 字节），均经完整精读；5 张配图取自 `arxiv.org/html/{id}v1/`（原始 PNG）。
+- 所有数字（Hard 集 69.7% / 平均 52% / 跌幅 20–43pp、over-accept 占三分之二且每个裁判不低于 48%、去文本历史 −7.2pp 且翻转 22.7%、$4,000 vs $68 的 30–60×、1019 条 gold / 800 人工小时、EnvACE Overall 32.91 等）均引自两篇论文正文。不利于论文的结果亦如实列出：OS-Shepherd 的 35B 相比 9B「Scale Adds Little」（四倍参数仅 +2.4pp）、EnvACE 相对 AWM-14B 仅 +0.37 且分项均不领先。
+
+#### 与本仓库其他笔记的关联（原笔记评述）
+
+- 选 OSReward 精读的原因：同日上午写完的 [[topics/agent/2026-08-07-agent-quality-evaluation]] §2.2 记录了业界对 LLM-as-judge「需要对照人类校准」的告诫，那是规范性建议；OSReward 把「不校准会怎样」量化了，结果比预期严重。§4 里 Kapoor 等人「SOTA agent 打不过 retry/warming 这类愚蠢基线」与「69.7% = 常量裁判」是同一种揭穿方式。
+- OSReward「判断环境是否真的达到目标，而不是 agent 是否声称如此」与今早 LongHorizon-Harness「executor 声明不能直接改状态」是同一条原则；与 [[tech-blogs/2026-W32d]] 的「严重误导性输出时 CoT 里没有可监控的预谋」并读：agent 的自我叙述是评估链条上最不该被信任、却最常被信任的一环。
+- EnvACE「去掉一个依赖而不是刷分」与 [[2026-07-30-paper-parallel-decoding-distillation]]（PDD）审美一致。Role-wise baseline 与本仓库记录的 TRIAGE（role-typed credit）思路同源。
+- GST-Bench 延续今早 digest 里世界模型从表观走向内在的主线；符号验证一篇与今早 digest 的「自我验证成独立研究对象」在同一条线上。
+
+</details>

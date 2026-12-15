@@ -1,366 +1,240 @@
-# Hugging Face Daily Papers 深度解读 (2026-05-08 ~ 2026-05-15)
+# HF 每日论文 · 5 月 8 日–15 日：1000 层的 DiT 第一次训稳了
 
 - **Date:** 2026-05-15
 - **Tags:** #hf-daily-papers #weekly-digest #depth-scaling #unified-multimodal #lora-infra #memory #olympiad-rl #flow-matching
 
-## Context
+> 本份覆盖 2026-05-08 至 05-15 进入 Hugging Face Daily Papers 的论文，从中挑出 22 篇按主题整理，精读 2 篇，另外 2 篇（MinT、SU-01）写得比其余论文更细。
 
-本期覆盖 **2026-05-08 ~ 2026-05-15** 共 8 天 HF Daily Papers feed（5-09/5-10 周末未返回新条目，实际有效日期 6 天），**275 篇**论文按 `submittedOnDailyAt` 去重后入选，本文从中精选 **22 篇高影响论文**，按 6 个主题归类，对其中 4 篇（**MV-Split DiT**、**SenseNova-U1**、**MinT**、**SU-01**）做深度解读。
+## 今天看什么
 
-> 与上一期 `2026-05-07-hf-daily-papers-apr25-may7.md` 衔接，已剔除重复论文（22 篇）。本期最显著的趋势：
-> - **从训练稳定性角度撬动深度 scaling**：MV-Split 把 1000-layer DiT 训稳，是 DiT 第一次跨入 4 位数深度。
-> - **统一多模态架构走向 native**：SenseNova-U1 / Qwen-Image-2.0 / Qwen-Image-VAE-2.0 联袂登场，"理解 vs 生成"分裂结束。
-> - **Skill / Rubric / Memory 成为 RL 主角**：Skill1, SkillOS, RubricEM, ROPD 把 RL 的奖励信号从 "verifiable" 推向 "rubric / skill / 经验复用"。
-> - **基础设施级开源**：MinT 把 LoRA 训练-服务全流水线管控，已验证在 1T+ 参数模型上可用。
-
----
+- **DiT 堆到几百层会「无声崩溃」，现在有了解法。** [MV-Split](https://huggingface.co/papers/2605.06169)（182▲）找到了崩溃的原因：所有 token 的表示越来越像，梯度集中在「平均值」那一路。把残差拆成「均值」和「去均值」两路分别处理后，1000 层的 DiT 第一次训出了能用的文生图模型。**最值得读。**
+- **不要视觉编码器、也不要 VAE 的统一多模态模型。** [SenseNova-U1](https://huggingface.co/papers/2605.12500)（160▲）直接在像素和文字 token 上同时做理解和生成，声称理解能力追平只做理解的 VLM。
+- **几百万个 LoRA 怎么管？** [MinT](https://huggingface.co/papers/2605.13779)（149▲）让底座模型常驻，只搬动 LoRA 适配器，4B 模型每步训练快 18 倍，并在 1T+ 参数模型上验证过。
+- **30B 的 MoE 模型拿到数学和物理奥赛金牌水平。** [SU-01](https://huggingface.co/papers/2605.13301)（88▲）只用一套「课程式 SFT → 两阶段 RL → 测试时自验证」的配方。
+- **检索不一定要向量库。** [DCI](https://huggingface.co/papers/2605.05242)（103▲）让 agent 直接用 grep/shell 翻原始语料，在多个检索基准上超过向量检索基线。
 
 ## 论文总览（精选 22 篇）
 
-| ID | 标题 | 主题 | Upvotes | 主要贡献 |
-|---|---|---|---|---|
-| **2605.06169** | MV-Split：Mean Mode Screaming 与 1000-Layer DiT | DiT 深度稳定性 | **182** | 隔离 MMS 失败模式，给残差分裂"均值/中心"通道，1000 层 DiT 首次稳定可训 |
-| **2605.12500** | SenseNova-U1 | 统一多模态 | **160** | NEO-unify 架构：抛弃 VE/VAE，pixel-flow + AR token MoT，VLM SOTA + X2I 生成同台 |
-| **2605.13779** | MinT (MindLab Toolkit) | 训练-推理基建 | **149** | LoRA 适配器即基础单位的"经管基础设施"，验证至 1T+ 参数，4B/30B 步时 ↓18.3×/2.85× |
-| **2605.09530** | MemPrivacy | 隐私 / Edge-Cloud 记忆 | **137** | 类型感知占位符替换隐私 span，效用损失 <1.6%，超越 GPT-5.2 / Gemini-3.1-Pro |
-| **2605.10616** | MulTaBench | 多模态表格学习评测 | **122** | 40 数据集（图×表 / 文×表），驳斥"冻结 embedding 够用"，需 Target-Aware 表征 |
-| **2605.06130** | Skill1 | Skill-Augmented RL | **105** | 单一 task-outcome 信号同时训练 skill 选择/使用/蒸馏三能力共演化 |
-| **2605.05242** | DCI (Direct Corpus Interaction) | Agentic Search | **103** | 抛弃向量库，直接用 grep/shell 探查原始语料，BRIGHT/BEIR 多项 SOTA |
-| **2605.10730** | Qwen-Image-2.0 Technical Report | 文生图基础模型 | **103** | Qwen3-VL + MM-DiT，1K-token 长文本指令、多语言排版、海报/PPT/漫画级生成 |
-| **2605.12357** | δ-mem | LLM 在线记忆 | **103** | 8×8 状态矩阵 + delta-rule 学习，给冻结 backbone 注入记忆，MemoryAgentBench ×1.31 |
-| **2605.08063** | Flow-OPD | Flow Matching 蒸馏 | **92** | 两阶段：on-policy 蒸馏 + manifold 锚正则，提升 T2I FM 的对齐与质量 |
-| **2605.13301** | SU-01 | 数学/物理奥赛推理 | **88** | 30B-A3B 训出 IMO 2025 / IPhO 24-25 金牌等级，Reverse-PPL 课程 + 两阶段 RL + TTS |
-| **2605.13724** | AnyFlow | 视频扩散蒸馏 | **81** | 把 endpoint consistency 替换为 flow-map transition + 反向模拟，true 任意步推理 |
-| **2605.13831** | Long-Context VLM (>128K) | 长上下文 VLM | **76** | 7B 模型 32K→128K，长文档 VQA 比 OCR 转录更有效，泛化 >128K |
-| **2605.06548** | Cola DLM | 扩散语言模型 | **73** | Text VAE + block-causal latent DiT + 条件解码，统一 Markov-path 视角 |
-| **2605.10899** | RubricEM | Deep Research RL | **70** | Rubric 既是评估器也是 policy 接口与 memory，stagewise 分解 + 反思 |
-| **2605.08735** | CollabVR | 视频推理协作 | **67** | VLM + 视频生成模型协同推理，长程视频问答 |
-| **2605.06416** | MiA-Signature | 长上下文激活近似 | **54** | 用压缩签名近似全局激活模式，长上下文性能 + 计算高效 |
-| **2605.13565** | Qwen-Image-VAE-2.0 | 高压缩 VAE | **44** | GSC + 大规模训练 + 语义对齐，给扩散提供高压缩比可扩散 latent |
-| **2605.15155** | SDAR | Agentic RL + Self-Distill | **44** | OPSD 升级到多轮 Agent：sigmoid 门选择正向 token guidance，过滤负面教师拒绝 |
-| **2605.07396** | ROPD | 蒸馏 / 知识迁移 | **37** | Rubric-based on-policy 蒸馏，结构化语义评分替代 logit 蒸馏 |
-| **2605.15178** | SANA-WM | World Model / 长视频 | **37** | 2.6B 混合线性 DiT，720p 分钟级生成，工业级质量但显著降低算力 |
-| **2605.12090** | World Action Models 综述 | Embodied AI 综述 | **56** | 把 VLA + World Model 形式化为 WAM，统一 future-state×action 联合分布 |
+| # | 论文 | 一句话 | ▲ |
+|---|---|---|---|
+| 1 | [MV-Split](https://huggingface.co/papers/2605.06169)（2605.06169） | 找到深层 DiT 无声崩溃的原因，拆分残差后 1000 层可训 | 182 |
+| 2 | [SenseNova-U1](https://huggingface.co/papers/2605.12500)（2605.12500） | 不用视觉编码器和 VAE 的统一理解+生成模型 | 160 |
+| 3 | [MinT](https://huggingface.co/papers/2605.13779)（2605.13779） | 以 LoRA 适配器为单位的训练/服务基础设施 | 149 |
+| 4 | [MemPrivacy](https://huggingface.co/papers/2605.09530)（2605.09530） | 端侧把隐私片段换成占位符再交给云端，效用损失 <1.6% | 137 |
+| 5 | [MulTaBench](https://huggingface.co/papers/2605.10616)（2605.10616） | 40 个「图/文 + 表格」数据集，冻结 embedding 不够用 | 122 |
+| 6 | [Skill1](https://huggingface.co/papers/2605.06130)（2605.06130） | 用一个任务结果信号同时训练技能的选择、使用和提炼 | 105 |
+| 7 | [DCI](https://huggingface.co/papers/2605.05242)（2605.05242） | agent 直接 grep 原始语料，不建向量索引 | 103 |
+| 8 | [Qwen-Image-2.0](https://huggingface.co/papers/2605.10730)（2605.10730） | 文生图基础模型，支持 1K token 长指令和多语言排版 | 103 |
+| 9 | [δ-mem](https://huggingface.co/papers/2605.12357)（2605.12357） | 用 8×8 的小状态矩阵给冻结模型加在线记忆 | 103 |
+| 10 | [Flow-OPD](https://huggingface.co/papers/2605.08063)（2605.08063） | Flow Matching 文生图模型的两阶段在线蒸馏 | 92 |
+| 11 | [SU-01](https://huggingface.co/papers/2605.13301)（2605.13301） | 30B-A3B 模型达到 IMO / IPhO 金牌水平 | 88 |
+| 12 | [AnyFlow](https://huggingface.co/papers/2605.13724)（2605.13724） | 视频扩散蒸馏后，推理步数可任意选 | 81 |
+| 13 | [Long-Context VLM](https://huggingface.co/papers/2605.13831)（2605.13831） | 7B VLM 从 32K 扩到 128K 以上 | 76 |
+| 14 | [Cola DLM](https://huggingface.co/papers/2605.06548)（2605.06548） | 在潜空间做扩散的语言模型 | 73 |
+| 15 | [RubricEM](https://huggingface.co/papers/2605.10899)（2605.10899） | 用评分细则（rubric）训练深度研究 agent | 70 |
+| 16 | [CollabVR](https://huggingface.co/papers/2605.08735)（2605.08735） | VLM 与视频生成模型协作做视频推理 | 67 |
+| 17 | [MiA-Signature](https://huggingface.co/papers/2605.06416)（2605.06416） | 用压缩「签名」近似全局激活，省长上下文算力 | 54 |
+| 18 | [Qwen-Image-VAE-2.0](https://huggingface.co/papers/2605.13565)（2605.13565） | 高压缩比、仍适合扩散的 VAE | 44 |
+| 19 | [SDAR](https://huggingface.co/papers/2605.15155)（2605.15155） | 把在线自蒸馏推广到多轮 agent | 44 |
+| 20 | [ROPD](https://huggingface.co/papers/2605.07396)（2605.07396） | 用 rubric 打分代替 logit 做蒸馏 | 37 |
+| 21 | [SANA-WM](https://huggingface.co/papers/2605.15178)（2605.15178） | 2.6B 世界模型，生成分钟级 720p 视频 | 37 |
+| 22 | [World Action Models 综述](https://huggingface.co/papers/2605.12090)（2605.12090） | 把 VLA 和世界模型统一成「世界-动作模型」 | 56 |
 
----
+## 精读 1：1000 层的 DiT 为什么会崩、怎么修（Mean Mode Screaming / MV-Split，2605.06169，182▲）
 
-## 一、深度 scaling 与训练稳定性（A 类深度解读）
+**一句话**：作者发现深层 DiT（Diffusion Transformer，扩散模型里用的 Transformer）崩溃是因为所有 token 的表示趋同、梯度全压在「均值」方向；把残差拆成均值和去均值两路分别处理（MV-Split），1000 层 DiT 第一次稳定训完。
 
-### 1.1 Mean Mode Screaming：把 DiT 推进 4 位数深度（深度解读 §A）
+**它要解决什么问题**：把 DiT 堆到几百层，训练会「稳定上千步，然后几个更新之内突然崩掉，loss 回到初始值」。奇怪的是**没有 NaN，也没有梯度爆炸**，常规监控看不出问题。作者把这种失败命名为 Mean Mode Screaming（MMS，「均值模式尖叫」），并在 400 层的基线上完整复现了它。
 
-> ![1000-layer MV-Split DiT 文生图样张](2026-05-15-hf-daily-papers-may8-15/mvsplit-fig1.png)
-> *图 1：1000-layer MV-Split DiT 的文本到图像生成样本（来源：arXiv 2605.06169 Fig. 1）*
+![图 1：1000 层 MV-Split DiT 的文生图样张](2026-05-15-hf-daily-papers-may8-15/mvsplit-fig1.png)
+*这张图看什么：这是 1000 层模型实际生成的图，说明它不只是 loss 不崩，而是真能出图（来源：arXiv 2605.06169 Fig. 1）。*
 
-**问题画像**：把 DiT 堆到几百层会"看似稳定上千步、几个 update 内突然崩塌、loss 回到初始化"——但**没有 NaN，也没有梯度爆炸**。作者把这个失败模式命名为 **Mean Mode Screaming (MMS)**，并在 400-layer baseline 上完整复现。
+**怎么做的**：
 
-**机制（§4）**：
-- Token 表征沿深度同化，进入 mean-dominated collapse；
-- 反向梯度可被精确分解为 **mean-coherent** 与 **centered** 两部分。token 越同化，mean-coherent 分量沿序列长度相干叠加 → 直接打爆 residual writer；
-- 一旦 value 同化，attention-logit 梯度被 Softmax-Jacobian 的零空间吃掉 → Q/K 学不动；
-- 这两条共同把模型锁死在"全输出均值"的 trivial 解上。
+1. **先找原因。** 随着层数加深，各个 token 的表示越来越像（作者称为 mean-dominated collapse）。反向梯度可以精确拆成两部分：所有 token 一致的「均值」部分，和各 token 不同的「去均值」部分。token 越像，均值部分沿序列长度叠加得越大，最终把写入残差的那一层打爆。
+2. **再看为什么学不回来。** 一旦 value 也趋同，注意力打分（Q/K）的梯度会被 Softmax 的数学性质吃掉，Q/K 不再学习。两件事叠在一起，模型被锁死在「所有位置输出均值」的平凡解上。
+3. **修法：MV-Split Residuals。** 把残差路径对称地拆成两路：去均值那一路保留独立的增益，负责学有用的空间变化信号；均值那一路换成一个「漏式」的主干均值，压住叠加放大。
+4. **和已有方法的区别。** LayerScale / ReZero 是把整条残差等比例缩小。它们也能防崩，但会连带拖慢有用信号的学习。
 
-> ![MMS 触发链：梯度尖峰→分支打开→Q/K 抑制](2026-05-15-hf-daily-papers-may8-15/mvsplit-fig3.png)
-> *图 2：MMS 触发链——backward 端梯度集中爆发于 mean-coherent 分量，随后 Q/K 梯度坍缩、残差分支打开（来源：arXiv 2605.06169 Fig. 3）*
-
-**方案：MV-Split Residuals**
-- 把残差路径**对称地**拆成两路：
-  - **centered 路径**：保留独立 gain，承担可学的空间变化信号；
-  - **mean 路径**：用一个"漏式"trunk-mean 替换抑制掉相干放大；
-- 区别于 LayerScale / ReZero 的"等比缩放整支残差"——后者在抑制崩塌的同时**也会拖慢 centered 信号收敛**。
+![图 2：MMS 的触发过程](2026-05-15-hf-daily-papers-may8-15/mvsplit-fig3.png)
+*这张图看什么：先是反向梯度在均值方向集中爆发，接着 Q/K 梯度塌下去、残差分支被打开，这就是崩溃的先后顺序（来源：arXiv 2605.06169 Fig. 3）。*
 
 **结果**：
-- 400-layer 配置下，未稳定 baseline 崩溃；MV-Split 跑完整 schedule，且优于 LayerScale；
-- **1000-layer DiT 首次跑出可生成的文生图模型**（开源权重 `StableKirito/mvsplit-dit-1000l`）；
-- 还做了 Triton 融合：RoPE + QK-Norm + SwiGLU + MV-Split + RMSNorm 的端到端 fuse kernel。
 
-**为什么重要**：DiT 的 scaling law 是"宽 × 深 × 数据"，但深度方向之前被一只"看不见的脚"踩着。MV-Split 把这只脚拿开后，下一阶段视觉生成模型的 capacity ceiling 会被显著抬高——而且方法本身只改残差，不改 attention/FFN，几乎可以零成本接入现有 DiT 训练管线。
-
-> ![MV-Split 训练曲线对比](2026-05-15-hf-daily-papers-may8-15/mvsplit-fig2.png)
-> *图 3：400/1000 层训练曲线——LayerScale 收敛慢且未恢复，MV-Split 紧贴 baseline 的崩溃前轨迹并保持稳定（来源：arXiv 2605.06169 Fig. 2）*
-
----
-
-## 二、统一多模态：从架构妥协走向 native（B 类深度解读）
-
-### 2.1 SenseNova-U1 / NEO-unify：抛弃 VE 与 VAE（深度解读 §B）
-
-> ![SenseNova-U1 信息图与人物生成样张](2026-05-15-hf-daily-papers-may8-15/sensenova-fig1.png)
-> *图 4：SenseNova-U1-8B-MoT 在信息图与人像生成上的样张（来源：arXiv 2605.12500 Fig. 1）*
-
-**核心立论**：理解 vs 生成的分裂**不是工程偶然**，而是底层"用 CLIP/SigLIP 当编码、用 VAE 当解码"两套 representation space 决定的——这个结构限制了 native 多模态智能的涌现。
-
-**做法**（NEO-unify 架构）：
-1. **不用预训练 VE 也不用 VAE**：直接面向 raw pixel + token；
-2. **统一损失**：语言侧 AR 交叉熵 + 视觉侧 pixel-space flow matching 联合训练；
-3. **MoT (Mixture-of-Transformers)**：用专家分流降低不同模态目标之间的干扰，提供 scaling 通路。
-
-**两个变体**：
-- **U1-8B-MoT**（dense 8B 起底）；
-- **U1-A3B-MoT**（30B-A3B MoE 起底）。
-
-**评测覆盖**：text understanding / VL perception / knowledge reasoning / agentic decision / spatial intelligence / X2I 生成 / 信息图 / 交错图文生成。声称在保持 32× 视觉压缩比的前提下追平/超过 understanding-only VLM 的 SOTA。
-
-> ![SenseNova-U1 图像编辑与交错生成](2026-05-15-hf-daily-papers-may8-15/sensenova-fig2.png)
-> *图 5：U1 在图像编辑与交错图文生成上的能力示例（来源：arXiv 2605.12500 Fig. 2）*
-
-**前瞻性结论**：作者明确表示模型在 **VLA + World Model** 场景中显示出潜力——这意味着 native 统一架构有望直接成为下一代 VLA 的基础底座，**不需要再外挂 vision encoder 或 video tokenizer**。
-
-**和本期其他多模态工作的关系**：
-- **Qwen-Image-2.0 (2605.10730)** 仍走 "Qwen3-VL 当 condition encoder + MM-DiT" 的"双塔"路线，强项是 1K-token 指令的长文本渲染、多语言排版、海报/PPT/漫画一体化；
-- **Qwen-Image-VAE-2.0 (2605.13565)** 把 VAE 推到高压缩比但仍可扩散；
-- **SenseNova-U1** 直接对这条 "VE+VAE" 范式提出否定，是路线之争。
-
-> 三者并立，正好揭示了 2026 年中"统一多模态"的两条路线并行：**继续优化 dual-tower 范式 vs. 用 native flow-matching 颠覆它**。
-
----
-
-## 三、训练/服务基础设施（C 类深度解读）
-
-### 3.1 MinT（MindLab Toolkit）：把 LoRA 训-服全栈服务化（深度解读 §C）
-
-**问题画像**：现实场景下，"贵重 base model 部署一次、上面跑无数 LoRA 策略" 的 pattern 越来越普遍（多租户、多任务、多版本、多 ckpt rollback）。但传统做法把每个策略 merge 成全权重 → 存储/迁移/调度/灰度都贵到难以扩展。
-
-**MinT 的抽象**：
-- Base model **常驻**；
-- 流水线只搬动 **LoRA 适配器版本**（rank-1 的话甚至 <1% base 大小）；
-- rollout / update / export / eval / serve / rollback 全部隐藏在服务接口背后。
-
-**三轴 scaling**：
-| 轴 | 含义 | 关键数字 |
-|---|---|---|
-| **Scale Up** | 把 LoRA RL 推到前沿规模 | dense + MoE + MLA + DSA，>1T 参数验证 |
-| **Scale Down** | 只搬 adapter，不搬 base | 4B dense 单步 ↓18.3×；30B MoE ↓2.85× |
-| **Scale Out** | 多策略并发 + tensor-parallel | concurrent multi-policy GRPO 墙时 ×1.77 / ×1.45，不增 peak memory |
-
-**意义**：之前 OpenRLHF / verl 等 RL 框架解决的是"怎么把一个 RL job 训起来"，MinT 解决的是"百万级 LoRA 策略的生命周期管控"——更像 **K8s for LoRA**，把 RL 模型也带入 SaaS 化运维。配合本期 Skill1 / RubricEM / SkillOS 这些"自演化 Agent"的工作，MinT 是把它们 ship 到生产的中间层。
-
-代码：[`github.com/MindLab-Research/mindlab-toolkit`](https://github.com/MindLab-Research/mindlab-toolkit)
-
----
-
-## 四、Skill 与 Rubric 驱动的 RL 后训练
-
-### 4.1 Skill1（2605.06130）
-
-**论点**：维护 skill library 需要三个能力——选择、使用、蒸馏新 skill。已有方法把它们隔离训练或用不同奖励源 → **partial & conflicting evolution**。
-
-**方法**：单一 task-outcome 信号训练同一 policy。
-- **低频趋势**给 selection 信用；
-- **高频波动**给 distillation 信用；
-- 一次 rollout 完成"查 → 重排 → 用 → 蒸馏"全流程。
-- ALFWorld / WebShop 上超越 skill-based 与 RL baseline。
-
-### 4.2 SkillOS（2605.06614）
-
-把"策略地维护 skill"当作单独一层 OS：让 LLM Agent 学一个长期 skill curation policy。**和 Skill1 的差别**：Skill1 在 single-policy 内联训三能力；SkillOS 把 curation policy 单独出来，跨 executor 架构泛化。
-
-### 4.3 RubricEM / ROPD：Rubric 成为 RL 的"通用接口"
-
-- **RubricEM (2605.10899)**：训练 deep research agent，把 rubric 当作 policy execution / judge feedback / agent memory 的统一接口，stagewise 分解 + 反思的 meta-policy；
-- **ROPD (2605.07396)**：把 rubric 用进蒸馏——结构化语义评分替代 logit 蒸馏，sample efficiency 显著提升。
-
-**趋势**：本期 RL 工作明显告别"verifiable reward only"。Rubric 既是评估也是控制接口，意味着 **Deep Research / 长 horizon agent** 这类原本"没有 ground truth"的任务也开始被系统化训练。
-
-### 4.4 SDAR（2605.15155）
-
-把 OPSD（On-Policy Self-Distillation）从单步推到多轮 Agent：核心难点是教师拒绝有时来自 skill retrieval 失败而非"动作错"。**sigmoid 门**只对正向 token 强化指导，对负面拒绝降权——简单但有效的非对称处理。
-
----
-
-## 五、记忆 / 长上下文 / 检索
-
-### 5.1 δ-mem（2605.12357）
-
-- 仅 **8×8** 在线状态矩阵，delta-rule 更新；
-- 给冻结 full-attention backbone 输出"低秩 attention 修正"；
-- 平均得分 ×1.10（vs 冻结 backbone）/ ×1.15（vs 最强非 δ-mem 基线）；
-- MemoryAgentBench ×1.31 / LoCoMo ×1.20；
-- **不需要全量 fine-tune、不需要换 backbone、不需要扩 context**。
-
-### 5.2 MemPrivacy（2605.09530）
-
-针对 edge-cloud agent 的隐私敏感记忆管理：
-- 边端识别隐私 span，替换成**类型感知占位符**送云端处理，本地恢复值；
-- 200 用户 / 52K 隐私实例的 MemPrivacy-Bench；
-- 4 级隐私分类法（可配置策略）；
-- **utility loss <1.6%**，且隐私抽取超过 GPT-5.2 / Gemini-3.1-Pro。
-
-### 5.3 MemEye（2605.15128）
-
-视觉中心的多模态 Agent 记忆评测，按视觉证据粒度 + 检索使用复杂度评估，覆盖 8 类生活场景任务。和 δ-mem / MemPrivacy 共同把"记忆"扩成评测-机制-隐私三位一体。
-
-### 5.4 DCI（2605.05242）：抛弃向量库
-
-**激进观点**：vector retriever 是 agent 的瓶颈，因为 lexical 约束、稀疏线索合取、局部上下文校验难以表达。**DCI 让 agent 直接 grep/shell 原始语料**——不预建索引、不挂 embedding。在 BRIGHT/BEIR/BrowseComp-Plus/multi-hop QA 上多项超过强 sparse/dense/reranker baseline。
-
-**和当下 Agent harness 的协同**：Claude Code / Codex / Cursor 的 agentic search 路径就是 grep + read，DCI 是把这套实践抽象化成"接口设计的可用空间比检索质量更关键"。
-
-### 5.5 Long-Context VLM（2605.13831）
-
-7B VLM 从 32K 扩到 >128K：
-- **长文档 VQA 比 OCR 转录更有效**（驳斥"先转 text 再喂"路径）；
-- 长上下文 continued pre-training 的数据 mixture 平衡是关键；
-- 泛化能力可超过 128K context window。
-
-### 5.6 MiA-Signature（2605.06416）
-
-把全局激活模式压缩成"签名"近似，长上下文场景下既保性能又减算力——和 δ-mem 在精神上同向：**压缩 + 注入**，不动 backbone。
-
----
-
-## 六、奥赛推理与 Test-Time Scaling
-
-### 6.1 SU-01：30B-A3B 拿到 IMO 2025 / IPhO 双金（深度解读 §D）
-
-**配方**（极致简化、号称 "simple and unified"）：
-1. **Reverse-Perplexity Curriculum SFT**
-   - 338K 条 <8K-token 长 trajectory（数学/科学/代码/指令）；
-   - 按 reverse PPL 排序——**先教模型"最不像它当前分布的样本"**，再回到熟样本巩固，避免 SFT 把后训练 backbone 推坏。
-2. **两阶段 RL**
-   - **Coarse RL**（RLVR）：用可验证 reward（答案二元判定）放大 SFT 引入的"证明-检验-修复"行为；
-   - **Refined RL**（proof-level）：换成 generative reward model 给完整证明打分 + self-refinement + 经验回放保留稀有成功 trajectory。
-3. **Test-Time Scaling**：自验证-自修复回路，最终把模型推到金牌级。
-
-**成绩**：
-- IMO 2025 / USAMO 2026 / IPhO 2024-2025 **gold-medal-level**；
-- 训练 trajectory 长度 >100K tokens 仍稳定；
-- 跨数学/物理之外的科学领域有泛化迁移。
-
-**为什么算"统一配方"**：以前奥赛系统倾向"几何专家 + 代数专家 + 符号 search"组合，SU-01 把同一套 SFT→RLVR→Proof-RL→TTS 应用到数学 + 物理两个奥赛——配方一份、模型一份。
-
-### 6.2 TMAS（2605.10344）
-
-Test-time scaling 的另一思路：**多 Agent synergy** + 分级记忆。和 SU-01 走"单模型纵深"互为对照——一个把算力堆在 inference loop，一个把算力堆在多 agent 协作。
-
----
-
-## 七、生成与 World Model
-
-### 7.1 Flow-OPD（2605.08063）
-
-Flow Matching T2I 的两阶段对齐：
-- **on-policy 蒸馏**：从教师采样 + 学生 on-policy 反馈双重信号；
-- **manifold anchor 正则**：避免学生跑出 valid manifold；
-- 在生成质量与对齐指标上双提升。
-
-### 7.2 AnyFlow（2605.13724）
-
-视频扩散蒸馏的 "any-step" 突破：
-- 普通 consistency distillation 换掉了 ODE 轨迹 → test-time 增加步数反而退化；
-- AnyFlow 把蒸馏目标从 endpoint consistency `z_t → z_0` 换成 **flow-map transition** `z_t → z_r`（任意时段）；
-- **Flow Map Backward Simulation** 把整段 Euler rollout 拆解成 shortcut flow-map transitions；
-- 兼顾 few-step 推理的离散误差与 causal 生成的曝光偏差。
-- 代码：[`github.com/NVlabs/AnyFlow`](https://github.com/NVlabs/AnyFlow)
-
-### 7.3 SANA-WM（2605.15178）
-
-2.6B 参数的混合线性 DiT 世界模型：
-- 720p、**分钟级**视频、双相机精确控制；
-- 混合 attention（线性 + 全局）、双相机分支、两阶段生成、稳健标注流水线；
-- 工业级质量但显著降低算力，验证 world model 的"日常计算预算"路径可达。
-
-### 7.4 World Action Models 综述（2605.12090）
-
-把 VLA + world model 形式化为 **WAM**：联合建模 future state 与 action 分布。这是和上一期"Agentic World Modeling 综述"互补——上一期聚焦能力分层（L1/L2/L3），本期聚焦"VLA × WM"的统一形式。
-
-### 7.5 CollabVR（2605.08735）
-
-VLM + 视频生成模型协同推理：长视频问答场景下，让 VLM 做条件化推理、让视频生成模型做反事实想象，两者互为 critic。
-
-### 7.6 Cola DLM（2605.06548）
-
-层级化扩散语言模型：Text VAE + block-causal latent DiT + 条件解码——**统一 Markov-path 视角**让 AR 与 diffusion 在同一理论框架下比较。
-
----
-
-## 八、其他亮点
-
-### 8.1 MulTaBench（2605.10616）
-
-40 数据集（图×表 / 文×表）多模态表格学习评测：明确驳斥"用冻结预训练 embedding 就够"——必须 task-specific tuning 才能利用互补预测信号。给业界"上 RAG / 上多模态"的工程默认值打了一记反问。
-
-### 8.2 Do Enterprise Systems Need Learned World Models?（2605.12178）
-
-立论：**不需要**。在"配置驱动、动态可读"的企业系统里，runtime 直接读配置的 discovery agent 性能优于学过的 world model——因为 dynamics 随配置变化，模型学的是过期版本。这条工程结论很可能改变 RPA + Agent 的产品设计。
-
-### 8.3 EVA-Bench（2605.13841）
-
-端到端 voice agent 评测框架，覆盖 ASR + 推理 + TTS + 工具调用全链路。
-
-### 8.4 MACE-Dance（2512.18181，跨年提交）
-
-音乐驱动舞蹈视频：Motion-Appearance Cascaded Experts（动作专家 + 外观专家），是本期"音视频协同生成"的代表。
-
----
-
-## 趋势分析
-
-**1. DiT/VLM 的 "unfair competition" 时代**
-
-- MV-Split 让 1000-layer DiT 可训 → 视觉生成模型的下一个 capacity 跳跃来自 **深度** 而非数据；
-- SenseNova-U1 否定 "VE+VAE" → 多模态 base model 的形态可能在 2026Q3-Q4 完成迁移；
-- 这两条同时发生，会迫使 ext-pretrain 团队重新对齐技术栈选择。
-
-**2. RL 的 "rubric / skill / 经验" 三元上位**
-
-| 之前 | 现在 |
+| 设置 | 结果 |
 |---|---|
-| 单一 verifiable reward | rubric / skill / 经验回放 / self-distill |
-| 单 policy 收敛 | 多能力共演化（Skill1）/ 多策略并发（MinT） |
-| 数学/代码 | Deep Research / 工具调用 / 多模态推理 |
+| 400 层，不做处理 | 训练中途崩溃 |
+| 400 层，LayerScale | 不崩，但收敛慢 |
+| 400 层，MV-Split | 跑完整个训练计划，效果好于 LayerScale |
+| 1000 层，MV-Split | 训出可用的文生图模型，权重开源（`StableKirito/mvsplit-dit-1000l`） |
 
-**3. 记忆 = 接口 + 隐私 + 评测**
+这说明深度方向之前确实被一个「看不见」的问题卡住，而且修法只动残差、不动注意力和 FFN，接入现有 DiT 训练流程成本很低。作者还写了一个 Triton 融合算子，把 RoPE、QK-Norm、SwiGLU、MV-Split、RMSNorm 合成一个 kernel。
 
-- δ-mem 用 8×8 状态做"机制注入"；
-- MemPrivacy 把"隐私"做进 memory 流水线；
-- MemEye 给"看图记忆"建评测；
-- DCI / MiA-Signature 把"接口"层重写。
-- 把这四件加起来，2026 中的 "memory" 不再是单一向量库，而是**"机制-接口-隐私-评测"四位一体**。
+![图 3：400 层与 1000 层的训练曲线对比](2026-05-15-hf-daily-papers-may8-15/mvsplit-fig2.png)
+*这张图看什么：LayerScale 的曲线收敛慢且没有恢复到正常水平；MV-Split 的曲线贴着基线崩溃前的走势，并一直保持稳定（来源：arXiv 2605.06169 Fig. 2）。*
 
-**4. 基建从训练向"百万策略 lifecycle"扩展**
+**要打折扣的地方**：
 
-MinT 是第一个公开把 LoRA 适配器当作"一级 schedulable 资产"来管的工业级方案。配合 Skill1 / SkillOS / RubricEM 这种自演化 Agent，下一阶段的研究 → 部署链条会往 **K8s 风格的 LoRA 编排** 集中。
+- 1000 层模型「能训」和「比同算力的浅宽模型更好」是两回事，原笔记里没有这一项对比。
+- 结论主要在 DiT 文生图上验证，是否适用于语言模型的深层 Transformer 还要看。
 
-**5. 奥赛推理的"配方收敛"**
+**对我们有什么用**：训练深层模型时，「没有 NaN、没有梯度爆炸」不代表健康。可以把「token 表示的相似度」和「梯度的均值分量」加进训练监控。
 
-SU-01 用同一份 SFT→RLVR→Proof-RL→TTS 同时拿下数学 + 物理金牌，开始指向"通用奥赛推理基线"——AlphaProof / AlphaGeometry 的"问题域专家组合"路线进入"通用 specializable-generalist"路线。
+## 精读 2：去掉视觉编码器和 VAE 的统一多模态模型（SenseNova-U1 / NEO-unify，2605.12500，160▲）
 
----
+**一句话**：SenseNova-U1 不用 CLIP/SigLIP 这类预训练视觉编码器，也不用 VAE，直接在原始像素和文字 token 上联合训练理解与生成，声称在理解上追平专门的 VLM、同时能生成图像。
 
-## Open Questions
+**它要解决什么问题**：今天的多模态模型大多「看图」用一套表示（视觉编码器，VE），「画图」用另一套表示（VAE 的潜空间）。作者认为理解和生成之所以总是分家，不是工程上的偶然，而是这两套表示空间本身决定的。
 
-1. **MV-Split 之外，DiT 的下一阻力是什么？**——1000 层稳定可训之后，scaling 上限会不会又被"长序列 attention I/O"或"梯度方差"重新封顶？
-2. **NEO-unify 路线能不能"端到端无 VAE"地训出视频？**——目前 SenseNova-U1 是图像/交错图文，video flow-matching 还没看到同样的清白方案。
-3. **Skill / Rubric 是否能联合"自动 task 生成"形成闭环？**——RubricEM + Skill1 + 自动构造 rubric → 自动课程 RL 是否会成为 AI Researcher 的下一形态？
-4. **MinT 这种"百万策略"方案的开源生态会怎么演化？**——一旦 LoRA 调度成为基础设施，专门做 adapter 路由 / 灰度 / A/B 的初创会涌现吗？
-5. **DCI 替代向量检索的边界在哪？**——大语料（>10TB）下 grep + shell 是否还成立？这种"接口质量"假说能否量化？
+![图 4：SenseNova-U1-8B-MoT 生成的信息图与人像](2026-05-15-hf-daily-papers-may8-15/sensenova-fig1.png)
+*这张图看什么：同一个模型既能做复杂的信息图排版，也能生成人像，这是「不靠 VAE 也能画」的直观证据（来源：arXiv 2605.12500 Fig. 1）。*
 
----
+**怎么做的**（NEO-unify 架构）：
 
-## References
+1. **输入直接是像素和 token**，不经过预训练视觉编码器，也不经过 VAE。
+2. **一个统一的损失**：文字部分用自回归的交叉熵，图像部分在像素空间做 flow matching（一种从噪声逐步变成图像的生成训练方法），两者一起训。
+3. **MoT（Mixture-of-Transformers，按模态分流的专家结构）**：让不同模态的目标少互相干扰，也给扩大规模留出通路。
 
-- arXiv 2605.06169 — Mean Mode Screaming: Mean–Variance Split Residuals for 1000-Layer Diffusion Transformers
-- arXiv 2605.12500 — SenseNova-U1: Unifying Multimodal Understanding and Generation with NEO-unify Architecture
-- arXiv 2605.13779 — MinT: Managed Infrastructure for Training and Serving Millions of LLMs
-- arXiv 2605.09530 — MemPrivacy: Privacy-Preserving Personalized Memory Management for Edge-Cloud Agents
-- arXiv 2605.10616 — MulTaBench: Benchmarking Multimodal Tabular Learning with Text and Image
-- arXiv 2605.06130 — Skill1: Unified Evolution of Skill-Augmented Agents via Reinforcement Learning
-- arXiv 2605.05242 — Direct Corpus Interaction (DCI): Beyond Semantic Similarity for Agentic Search
-- arXiv 2605.10730 — Qwen-Image-2.0 Technical Report
-- arXiv 2605.12357 — δ-mem: Efficient Online Memory for Large Language Models
-- arXiv 2605.08063 — Flow-OPD: On-Policy Distillation for Flow Matching Models
-- arXiv 2605.13301 — SU-01: Achieving Gold-Medal-Level Olympiad Reasoning via Simple and Unified Scaling
-- arXiv 2605.13724 — AnyFlow: Any-Step Video Diffusion Model with On-Policy Flow Map Distillation
-- arXiv 2605.13831 — Training Long-Context Vision-Language Models Effectively
-- arXiv 2605.06548 — Cola DLM: Continuous Latent Diffusion Language Model
-- arXiv 2605.10899 — RubricEM: Meta-RL with Rubric-guided Policy Decomposition
-- arXiv 2605.13565 — Qwen-Image-VAE-2.0 Technical Report
-- arXiv 2605.15155 — SDAR: Self-Distilled Agentic Reinforcement Learning
-- arXiv 2605.07396 — ROPD: Rubric-based On-policy Distillation
-- arXiv 2605.15178 — SANA-WM: Efficient Minute-Scale World Modeling
-- arXiv 2605.12090 — World Action Models: The Next Frontier in Embodied AI
-- arXiv 2605.06416 — MiA-Signature: Approximating Global Activation for Long-Context Understanding
-- arXiv 2605.10344 — TMAS: Scaling Test-Time Compute via Multi-Agent Synergy
-- arXiv 2605.12178 — Do Enterprise Systems Need Learned World Models?
-- arXiv 2605.15128 — MemEye: Visual-Centric Evaluation Framework for Multimodal Agent Memory
-- HF Daily Papers feed: `https://huggingface.co/api/daily_papers?date=YYYY-MM-DD`
+模型有两个版本：U1-8B-MoT（从 8B 稠密模型起步）和 U1-A3B-MoT（从 30B-A3B 的 MoE 模型起步，即总参数 30B、每次激活约 3B）。
+
+![图 5：图像编辑与图文交错生成示例](2026-05-15-hf-daily-papers-may8-15/sensenova-fig2.png)
+*这张图看什么：除了文生图，模型还能按指令改图、在一段回答里交替输出文字和图片（来源：arXiv 2605.12500 Fig. 2）。*
+
+**结果**：评测覆盖文本理解、视觉感知、知识推理、agent 决策、空间智能、文生图、信息图、图文交错生成。作者声称在保持 32 倍视觉压缩比的前提下，理解能力追平或超过只做理解的 VLM 最好成绩。原笔记没有记录具体分数，这里不列表。
+
+**和同期工作的关系**：同一周 [Qwen-Image-2.0](https://huggingface.co/papers/2605.10730)（2605.10730）仍然是「Qwen3-VL 负责理解指令 + MM-DiT 负责画」的双塔路线，强在长文本渲染和多语言排版；[Qwen-Image-VAE-2.0](https://huggingface.co/papers/2605.13565)（2605.13565）则是把 VAE 做到更高压缩比。SenseNova-U1 是直接否定「VE + VAE」这条路，两条路线目前并行。
+
+**要打折扣的地方**：
+
+- 「追平 SOTA」是作者自评，原笔记没有记下逐项分数。
+- 作者提到模型在 VLA（视觉-语言-动作模型）和世界模型场景「有潜力」，但这是展望，不是实验结论。
+- 目前只有图像和图文交错，视频还没有同样的无 VAE 方案。
+
+**对我们有什么用**：做多模态产品选型时，「理解和生成用一个模型」开始有了不靠拼接的方案，值得留意后续的开源权重与独立评测。
+
+## 另外两篇值得细看
+
+### MinT：把 LoRA 训练和服务做成一套托管基础设施（2605.13779，149▲）
+
+**一句话**：MinT（MindLab Toolkit）让昂贵的底座模型常驻不动，整个训练、评测、上线、回滚流程只搬动 LoRA 适配器，从而能同时管理大量策略版本。
+
+**问题**：越来越多的场景是「一个底座模型，上面跑很多 LoRA 策略」（多租户、多任务、多版本、随时回滚）。传统做法把每个策略合并成完整权重，存储、迁移、调度、灰度发布的成本都很高。
+
+**做法**：底座模型常驻；流水线只搬 LoRA 适配器（秩为 1 时不到底座大小的 1%）；生成样本、更新、导出、评测、服务、回滚都藏在一套服务接口后面。
+
+| 方向 | 含义 | 关键数字 |
+|---|---|---|
+| 往大做 | 把 LoRA 强化学习推到前沿规模 | 覆盖稠密、MoE、MLA、DSA 结构，在 1T 以上参数验证 |
+| 往小搬 | 只搬适配器，不搬底座 | 4B 稠密模型每步时间降为 1/18.3；30B MoE 降为 1/2.85 |
+| 往外扩 | 多个策略并发训练 + 张量并行 | 多策略并发 GRPO 墙钟时间提升 1.77 倍 / 1.45 倍，峰值显存不增加 |
+
+和 OpenRLHF、verl 这类「把一个 RL 任务训起来」的框架不同，MinT 管的是大量 LoRA 策略的整个生命周期。代码：[`github.com/MindLab-Research/mindlab-toolkit`](https://github.com/MindLab-Research/mindlab-toolkit)
+
+### SU-01：一套配方拿下数学和物理奥赛金牌水平（2605.13301，88▲）
+
+**一句话**：SU-01 用一个 30B-A3B 模型，靠「按难度排序的 SFT → 两阶段 RL → 测试时自验证」这一套统一配方，在 IMO 2025、USAMO 2026、IPhO 2024–2025 上达到金牌水平。
+
+**做法**：
+
+1. **反向困惑度课程 SFT**：338K 条 8K token 以内的长推理轨迹（数学、科学、代码、指令）。按「反向困惑度」排序，先学最不像模型当前分布的样本，再回到熟悉的样本巩固，避免 SFT 把已经后训练过的模型推坏。
+2. **两阶段 RL**：先用可验证奖励（答案对或错，即 RLVR）放大 SFT 带来的「写证明、检查、修复」行为；再换成生成式奖励模型给完整证明打分，并加入自我修正和经验回放，保留少见的成功轨迹。
+3. **测试时扩展**：推理时让模型自己验证、自己修复，最后推到金牌水平。
+
+**结果**：上述奥赛达到金牌水平；超过 100K token 的训练轨迹仍然稳定；在数学和物理之外的科学领域也有迁移。以往的奥赛系统多是「几何专家 + 代数专家 + 符号搜索」的组合，SU-01 是同一套配方、同一个模型覆盖两门奥赛。同期的 [TMAS](https://huggingface.co/papers/2605.10344)（2605.10344）走另一条路：把测试时算力花在多 agent 协作和分级记忆上。
+
+## 其余论文
+
+### 技能与评分细则驱动的 RL
+
+- **[Skill1](https://huggingface.co/papers/2605.06130)**（2605.06130）：维护技能库要三种能力：选技能、用技能、提炼新技能。以前分开训或用不同奖励，彼此冲突。Skill1 只用一个任务结果信号训练同一个策略：信号的慢变趋势归功于「选择」，快变波动归功于「提炼」。在 ALFWorld、WebShop 上超过技能类和 RL 基线。
+- **[SkillOS](https://huggingface.co/papers/2605.06614)**（2605.06614）：把「长期维护技能」单独做成一层策略，能跨不同执行器泛化。和 Skill1 的区别是 SkillOS 把管理策略拆出来，Skill1 是在一个策略里同时训三种能力。
+- **[RubricEM](https://huggingface.co/papers/2605.10899)**（2605.10899）：训练深度研究 agent 时，把评分细则同时当作执行计划、裁判反馈和 agent 记忆，并分阶段拆解任务、加入反思。
+- **[ROPD](https://huggingface.co/papers/2605.07396)**（2605.07396）：蒸馏时用结构化的 rubric 打分代替 logit 对齐，样本效率明显更高。
+- **[SDAR](https://huggingface.co/papers/2605.15155)**（2605.15155）：把在线自蒸馏（OPSD，学生在自己生成的内容上向自己的「教师版本」学）推广到多轮 agent。难点是教师的否定有时来自检索失败而不是动作本身错。SDAR 用一个 sigmoid 门只强化正向信号、给负向信号降权。
+
+### 记忆、长上下文与检索
+
+- **[δ-mem](https://huggingface.co/papers/2605.12357)**（2605.12357）：只用一个 8×8 的在线状态矩阵，按 delta 规则更新，给冻结的模型输出一个低秩的注意力修正。平均分是冻结模型的 1.10 倍、最强非 δ-mem 基线的 1.15 倍；MemoryAgentBench 上 1.31 倍，LoCoMo 上 1.20 倍。不需要全量微调、换模型或加长上下文。
+- **[MemPrivacy](https://huggingface.co/papers/2605.09530)**（2605.09530）：端云协同的 agent 里，端侧识别隐私片段，换成「带类型的占位符」后再发给云端，结果回到本地再还原。配套基准有 200 个用户、5.2 万条隐私实例，隐私分 4 级可配置。效用损失不到 1.6%，隐私识别超过 GPT-5.2 和 Gemini-3.1-Pro。
+- **[MemEye](https://huggingface.co/papers/2605.15128)**（2605.15128）：以视觉为中心的多模态 agent 记忆评测，按视觉证据的粒度和检索复杂度分级，覆盖 8 类生活场景。
+- **[DCI](https://huggingface.co/papers/2605.05242)**（2605.05242）：认为向量检索是 agent 的瓶颈，因为它难以表达词面约束、多个稀疏线索同时满足、局部上下文核对。DCI 让 agent 直接用 grep/shell 查原始语料，不建索引、不用 embedding，在 BRIGHT、BEIR、BrowseComp-Plus 和多跳问答上多项超过稀疏、稠密和重排基线。这和 Claude Code、Codex、Cursor 的搜索方式（grep + 读文件）是同一个思路。
+- **[Long-Context VLM](https://huggingface.co/papers/2605.13831)**（2605.13831）：7B VLM 从 32K 扩到 128K 以上。发现长文档问答时直接看图比先 OCR 成文字更有效；继续预训练时数据配比是关键；能泛化到超过 128K。
+- **[MiA-Signature](https://huggingface.co/papers/2605.06416)**（2605.06416）：把全局激活模式压缩成「签名」来近似，长上下文下既保性能又省算力。
+
+### 生成与世界模型
+
+- **[Flow-OPD](https://huggingface.co/papers/2605.08063)**（2605.08063）：Flow Matching 文生图的两阶段对齐：先在线蒸馏（结合教师采样和学生自身输出），再加「流形锚」正则，防止学生跑出合理图像的范围。质量和对齐指标都提升。
+- **[AnyFlow](https://huggingface.co/papers/2605.13724)**（2605.13724）：普通的一致性蒸馏改变了生成轨迹，导致测试时多走几步反而变差。AnyFlow 把蒸馏目标从「任一时刻直接跳到终点」换成「任意两个时刻之间的跳转」，并用反向模拟把整段生成拆成多段捷径，步数可以任意选。代码：[`github.com/NVlabs/AnyFlow`](https://github.com/NVlabs/AnyFlow)
+- **[SANA-WM](https://huggingface.co/papers/2605.15178)**（2605.15178）：2.6B 参数、混合线性注意力的 DiT 世界模型，能生成分钟级 720p 视频，支持双相机精确控制，算力需求明显更低。
+- **[World Action Models 综述](https://huggingface.co/papers/2605.12090)**（2605.12090）：把 VLA 和世界模型统一表述为 WAM，即同时建模「未来状态」和「动作」的联合分布。
+- **[CollabVR](https://huggingface.co/papers/2605.08735)**（2605.08735）：长视频问答里，VLM 负责推理，视频生成模型负责「想象如果……会怎样」，两者互相挑错。
+- **[Cola DLM](https://huggingface.co/papers/2605.06548)**（2605.06548）：分层的扩散语言模型（文本 VAE + 块因果的潜空间 DiT + 条件解码），用统一的马尔可夫路径视角把自回归和扩散放在同一个框架里比较。
+
+### 其他
+
+- **[MulTaBench](https://huggingface.co/papers/2605.10616)**（2605.10616）：40 个「图像 + 表格」或「文本 + 表格」数据集。结论是用冻结的预训练 embedding 不够，必须针对任务调，才能用上不同模态的互补信号。
+- **[Do Enterprise Systems Need Learned World Models?](https://huggingface.co/papers/2605.12178)**（2605.12178）：答案是不需要。企业系统由配置驱动、配置可以随时读到，直接读配置的探索型 agent 比学出来的世界模型更好，因为系统行为随配置变化，学到的模型很快过时。
+- **[EVA-Bench](https://huggingface.co/papers/2605.13841)**（2605.13841）：端到端语音 agent 评测，覆盖语音识别、推理、语音合成和工具调用全链路。
+- **[MACE-Dance](https://huggingface.co/papers/2512.18181)**（2512.18181，去年提交）：音乐驱动的舞蹈视频生成，动作专家和外观专家级联。
+
+## 本期观察
+
+**深度和架构同时在松动。** MV-Split 让 1000 层 DiT 可训，意味着视觉生成模型的下一次容量提升可能来自「更深」而不只是「更多数据」；SenseNova-U1 则在动多模态模型的基本形态。两件事同一周出现，做视觉基础模型的团队可能需要重新评估技术栈。
+
+**RL 的奖励信号不再只有「答案对不对」。** Skill1、RubricEM、ROPD、SDAR 分别用技能、评分细则、自蒸馏来提供信号，目标任务也从数学、代码扩展到深度研究和多轮工具调用。这让原本没有标准答案的长任务开始能被系统地训练。
+
+**记忆变成一组问题，而不只是一个向量库。** δ-mem 讲机制（小状态注入），MemPrivacy 讲隐私，MemEye 讲评测，DCI 和 MiA-Signature 讲接口。配合 MinT 这种以适配器为单位的基础设施，「训练出很多小策略、分别部署和回滚」的工程路径正在成形。
+
+## 值得追的问题
+
+1. 1000 层能训之后，DiT 再往深走会被什么卡住（长序列注意力的读写、梯度方差）？
+2. NEO-unify 这条无 VAE 路线能不能训出视频？
+3. 评分细则和技能库能否和自动出题结合，形成自动课程 RL 的闭环？
+4. 语料大到 10TB 以上时，grep + shell 的检索方式还成立吗？
+
+## 参考文献
+
+| arXiv | 标题 |
+|---|---|
+| [2605.06169](https://arxiv.org/abs/2605.06169) | Mean Mode Screaming: Mean–Variance Split Residuals for 1000-Layer Diffusion Transformers |
+| [2605.12500](https://arxiv.org/abs/2605.12500) | SenseNova-U1: Unifying Multimodal Understanding and Generation with NEO-unify Architecture |
+| [2605.13779](https://arxiv.org/abs/2605.13779) | MinT: Managed Infrastructure for Training and Serving Millions of LLMs |
+| [2605.09530](https://arxiv.org/abs/2605.09530) | MemPrivacy: Privacy-Preserving Personalized Memory Management for Edge-Cloud Agents |
+| [2605.10616](https://arxiv.org/abs/2605.10616) | MulTaBench: Benchmarking Multimodal Tabular Learning with Text and Image |
+| [2605.06130](https://arxiv.org/abs/2605.06130) | Skill1: Unified Evolution of Skill-Augmented Agents via Reinforcement Learning |
+| [2605.05242](https://arxiv.org/abs/2605.05242) | Direct Corpus Interaction (DCI): Beyond Semantic Similarity for Agentic Search |
+| [2605.10730](https://arxiv.org/abs/2605.10730) | Qwen-Image-2.0 Technical Report |
+| [2605.12357](https://arxiv.org/abs/2605.12357) | δ-mem: Efficient Online Memory for Large Language Models |
+| [2605.08063](https://arxiv.org/abs/2605.08063) | Flow-OPD: On-Policy Distillation for Flow Matching Models |
+| [2605.13301](https://arxiv.org/abs/2605.13301) | SU-01: Achieving Gold-Medal-Level Olympiad Reasoning via Simple and Unified Scaling |
+| [2605.13724](https://arxiv.org/abs/2605.13724) | AnyFlow: Any-Step Video Diffusion Model with On-Policy Flow Map Distillation |
+| [2605.13831](https://arxiv.org/abs/2605.13831) | Training Long-Context Vision-Language Models Effectively |
+| [2605.06548](https://arxiv.org/abs/2605.06548) | Cola DLM: Continuous Latent Diffusion Language Model |
+| [2605.10899](https://arxiv.org/abs/2605.10899) | RubricEM: Meta-RL with Rubric-guided Policy Decomposition |
+| [2605.13565](https://arxiv.org/abs/2605.13565) | Qwen-Image-VAE-2.0 Technical Report |
+| [2605.15155](https://arxiv.org/abs/2605.15155) | SDAR: Self-Distilled Agentic Reinforcement Learning |
+| [2605.07396](https://arxiv.org/abs/2605.07396) | ROPD: Rubric-based On-policy Distillation |
+| [2605.15178](https://arxiv.org/abs/2605.15178) | SANA-WM: Efficient Minute-Scale World Modeling |
+| [2605.12090](https://arxiv.org/abs/2605.12090) | World Action Models: The Next Frontier in Embodied AI |
+| [2605.06416](https://arxiv.org/abs/2605.06416) | MiA-Signature: Approximating Global Activation for Long-Context Understanding |
+| [2605.10344](https://arxiv.org/abs/2605.10344) | TMAS: Scaling Test-Time Compute via Multi-Agent Synergy |
+| [2605.12178](https://arxiv.org/abs/2605.12178) | Do Enterprise Systems Need Learned World Models? |
+| [2605.15128](https://arxiv.org/abs/2605.15128) | MemEye: Visual-Centric Evaluation Framework for Multimodal Agent Memory |
+
+<details><summary>运行记录（抓取与核验）</summary>
+
+#### 抓取范围
+
+- 覆盖 2026-05-08 至 05-15 共 8 天的 HF Daily Papers feed；5-09、5-10 周末未返回新条目，实际有效日期 6 天。
+- 按 `submittedOnDailyAt` 去重后入选 275 篇，从中精选 22 篇、按 6 个主题归类；原版对 MV-Split、SenseNova-U1、MinT、SU-01 四篇做了深度解读。
+- 与上一期 `2026-05-07-hf-daily-papers-apr25-may7.md` 衔接，已剔除重复论文 22 篇。
+- 数据源：HF Daily Papers feed `https://huggingface.co/api/daily_papers?date=YYYY-MM-DD`。
+- 本份没有保存抓取快照，无法跑 `hf_digest_verify.py`；改写后用保留性检查确认链接、图片、arXiv id 未丢失。
+
+#### 改写说明（2026-12-15）
+
+- 按 WRITING_GUIDE 改写：结论先行、总览表改为 `| # | 论文 | 一句话 | ▲ |`（▲ 数值沿用原表 Upvotes 列），精读收为 2 篇，MinT 与 SU-01 改为「另外两篇值得细看」。
+- 论文链接按原文 arXiv id 指向 HF 论文页；参考文献表加了 arXiv 链接。
+- 原「趋势分析」里的五条压缩为三段「本期观察」，「Open Questions」保留四条。原文中关于 MinT 是「第一个」工业级 LoRA 编排方案、SU-01 意味着 AlphaProof 路线转向等推断性说法已删去。
+
+</details>
