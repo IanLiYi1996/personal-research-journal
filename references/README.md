@@ -1,6 +1,6 @@
 # 文献库索引
 
-> 共 **3611** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3612** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
@@ -16,7 +16,7 @@
 - [高效训练 / 推理](#-) （969）
 - [综述 / Survey](#-survey) （171）
 - [检索增强 / RAG](#-rag) （249）
-- 未分类（296）
+- 未分类（297）
 
 ## 大语言模型 (LLM)
 
@@ -8255,6 +8255,7 @@
 - **2026** [Compressing Lean Proofs into Faithful and Concise Human Mathematical Language: A Case Study on the Riemann Hypothesis](http://arxiv.org/abs/2612.13303) — Zhou Ziheng et al. · arXiv:2612.13303 `{Ziheng2026Compressing}`
 - **2026** [Pelican-Sim 1.0: A General World Model Simulator for Embodied Intelligence](http://arxiv.org/abs/2609.12036) — Shilong Zou et al. · arXiv:2609.12036 `{Zou2026Pelican}`
 - **2026** [Poplar: A Scalable Pipeline for Human-Centric Image Dataset Synthesis](http://arxiv.org/abs/2608.00440) — Zhishan Zou et al. · arXiv:2608.00440 `{Zou2026Poplar}`
+- **2026** [Measuring AI Abilities to Conceal and Detect Off Task Actions](https://metr.org/blog/2026-12-15-monitorability/) — Parikh, Neev et al. `{Parikh2026Measuring}`
 - **2024** [Flow Matching Guide and Code](http://arxiv.org/abs/2412.06264) — ? et al. · arXiv:2412.06264 `{AnonndFlow}`
 - **2024** [OpenAI o1 System Card](http://arxiv.org/abs/2412.16720) — ? et al. · arXiv:2412.16720 `{AnonndOpenai}`
 - **2024** Log-Concave Sampling (unfinished draft) — Sinho Chewi et al. `{Chewi2024Log}`

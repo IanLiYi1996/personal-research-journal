@@ -112,6 +112,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `tech-blogs/2026-W50l.md` | 12-12 → 12-13，真新增 11；深读 OpenAI 12-12 数学批次 |
 | `tech-blogs/2026-W51.md` | 12-13 → 12-14，真新增 13；深读开放权重锚点换算私有预训练分数 |
 | `tech-blogs/2026-W51b.md` | 12-14 → 12-15，真新增 54；深读 arXiv 数学论文 2.7 倍增长 |
+| `tech-blogs/2026-W51d.md` | 12-15 → 12-16，真新增 74；深读 METR agent 隐蔽 vs 监控能力趋势 |
 
 **weekly**
 
