@@ -510,3 +510,5 @@ ts_utc	task	phase	detail
 2026-12-16 08:31	tech-blogs	done	W51d: 74 new; deep-read METR monitorability; links+images verified
 2026-12-16 09:03	aws	start	
 2026-12-16 09:04	aws	done	23 条（24h 8 + 补录 15），High 2；Bedrock 按模型分摊成本、成本数据 14h 到账、Private CA 同步签发
+2026-12-16 17:41	hf	start	
+2026-12-16 17:46	hf	done	dec16b: 11 papers (A=11,B=11); deep-read Echo back-channel, CertMem; verify 5/5; bib 3612->3623
