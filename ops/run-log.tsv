@@ -502,3 +502,5 @@ ts_utc	task	phase	detail
 2026-12-15 09:04	aws	done	13 条（7 + 补录 6），High 2：TGW Policy-Based Routing GA、Bedrock Claude 5.5 London
 2026-12-15 17:41	hf	start	
 2026-12-15 17:50	hf	done	dec15b: A=B=18, 12-15 27→45, 0 gone, prediction held, 18 ingested, deep dives ArtRL + SWE-Quant, verify 5/5
+2026-12-16 07:57	hf	start	
+2026-12-16 08:08	hf	done	dec16: A=B=24, 12-15 45→48, 12-16 0→21, 0 gone, prediction held, 24 ingested, deep dives 360°-JEPA + JiT-World, verify 5/5
