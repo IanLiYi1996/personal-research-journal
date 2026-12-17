@@ -1,19 +1,19 @@
 # 文献库索引
 
-> 共 **3658** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3659** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
 
-- [大语言模型 (LLM)](#-llm-) （1485）
+- [大语言模型 (LLM)](#-llm-) （1486）
 - [智能体 / Agent](#-agent) （860）
-- [强化学习 / RLHF](#-rlhf) （721）
+- [强化学习 / RLHF](#-rlhf) （722）
 - [推理 / Reasoning](#-reasoning) （861）
 - [图神经网络 / Graph](#-graph) （356）
 - [扩散 / 生成模型](#-) （605）
 - [多模态 / 视觉语言](#-) （1107）
 - [Transformer / 架构](#transformer-) （732）
-- [高效训练 / 推理](#-) （982）
+- [高效训练 / 推理](#-) （983）
 - [综述 / Survey](#-survey) （172）
 - [检索增强 / RAG](#-rag) （249）
 - 未分类（299）
@@ -505,6 +505,7 @@
 - **2026** [IdeaAMBIG: Benchmarking Implementation-Critical Gaps in Research-Idea Specifications](http://arxiv.org/abs/2609.10539) — Yiling Ma et al. · arXiv:2609.10539 `{Ma2026Ideaambig}`
 - **2026** [LLM Agents Can See Code Repositories](http://arxiv.org/abs/2606.14061) — Dongjian Ma et al. · arXiv:2606.14061 `{Ma2026Llm}`
 - **2026** [LongHorizon-Harness: Advancing Long-Horizon Agents for Real-World Tasks](http://arxiv.org/abs/2608.01964) — Ziyu Ma et al. · arXiv:2608.01964 `{Ma2026Longhorizon}`
+- **2026** [MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training](http://arxiv.org/abs/2606.30406) — Wenhan Ma et al. · arXiv:2606.30406 `{Ma2026Mopd}`
 - **2026** [Motion-Omni: End-to-End Joint Speech and Full-Body Motion for Spoken Dialogue](http://arxiv.org/abs/2609.04250) — Chengqian Ma et al. · arXiv:2609.04250 `{Ma2026Motion}`
 - **2026** [Personalized RewardBench: Evaluating Reward Models with Human Aligned Personalization](http://arxiv.org/abs/2604.07343) — Qiyao Ma et al. · arXiv:2604.07343 `{Ma2026Personalized}`
 - **2026** [SkillClaw: Let Skills Evolve Collectively with Agentic Evolver](http://arxiv.org/abs/2604.08377) — Ziyu Ma et al. · arXiv:2604.08377 `{Ma2026Skillclaw}`
@@ -2628,6 +2629,7 @@
 - **2026** [AuK Technical Report: An Open-Source Foundational Model for Speech Generation and Editing](http://arxiv.org/abs/2609.08936) — Ziyang Ma et al. · arXiv:2609.08936 `{Ma2026Auk}`
 - **2026** [GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos](http://arxiv.org/abs/2611.40739) — Angyuan Ma et al. · arXiv:2611.40739 `{Ma2026Gigaworld}`
 - **2026** [HarmProfile: Characterizing Harmful Distributions in Frontier LLMs](http://arxiv.org/abs/2608.14577) — Zhouyuan Ma et al. · arXiv:2608.14577 `{Ma2026Harmprofile}`
+- **2026** [MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training](http://arxiv.org/abs/2606.30406) — Wenhan Ma et al. · arXiv:2606.30406 `{Ma2026Mopd}`
 - **2026** [Motion-Omni: End-to-End Joint Speech and Full-Body Motion for Spoken Dialogue](http://arxiv.org/abs/2609.04250) — Chengqian Ma et al. · arXiv:2609.04250 `{Ma2026Motion}`
 - **2026** [Personalized RewardBench: Evaluating Reward Models with Human Aligned Personalization](http://arxiv.org/abs/2604.07343) — Qiyao Ma et al. · arXiv:2604.07343 `{Ma2026Personalized}`
 - **2026** [Self-Execution Simulation Improves Coding Models](http://arxiv.org/abs/2604.03253) — Gallil Maimon et al. · arXiv:2604.03253 `{Maimon2026Self}`
@@ -7131,6 +7133,7 @@
 - **2026** [Fast Spatial Memory with Elastic Test-Time Training](http://arxiv.org/abs/2604.07350) — Ziqiao Ma et al. · arXiv:2604.07350 `{Ma2026Fast}`
 - **2026** [Flex-Forcing: Towards a Unified Autoregressive and Bidirectional Video Diffusion Model](http://arxiv.org/abs/2607.03509) — Xinyin Ma et al. · arXiv:2607.03509 `{Ma2026Flex}`
 - **2026** [LLM Agents Can See Code Repositories](http://arxiv.org/abs/2606.14061) — Dongjian Ma et al. · arXiv:2606.14061 `{Ma2026Llm}`
+- **2026** [MOPD: Multi-Teacher On-Policy Distillation for Capability Integration in LLM Post-Training](http://arxiv.org/abs/2606.30406) — Wenhan Ma et al. · arXiv:2606.30406 `{Ma2026Mopd}`
 - **2026** [The 2026 PNPL Competition: Word Classification and Efficient Cross-Subject Generalisation in LibriBrain100](http://arxiv.org/abs/2609.03231) — Francesco Mantegna et al. · arXiv:2609.03231 `{Mantegna20262026}`
 - **2026** [Agentic Skill Attribution via Causal Graph Discovery](http://arxiv.org/abs/2612.15898) — Yuzhu Mao et al. · arXiv:2612.15898 `{Mao2026Agentic}`
 - **2026** [LynnReal-Omni 2.0: Scaling Agentic Multimodal Video Models with a Director LLM for 1080p Film Production and World Interaction](http://arxiv.org/abs/2612.11071) — Xiaofeng Mao et al. · arXiv:2612.11071 `{Mao2026Lynnreal}`

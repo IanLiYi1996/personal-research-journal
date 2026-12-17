@@ -115,6 +115,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `tech-blogs/2026-W51.md` | 12-13 → 12-14，真新增 13；深读开放权重锚点换算私有预训练分数 |
 | `tech-blogs/2026-W51b.md` | 12-14 → 12-15，真新增 54；深读 arXiv 数学论文 2.7 倍增长 |
 | `tech-blogs/2026-W51d.md` | 12-15 → 12-16，真新增 74；深读 METR agent 隐蔽 vs 监控能力趋势 |
+| `tech-blogs/2026-W51f.md` | 12-16 → 12-17，真新增 64；深读 Together MOPD（三个 RL 专家蒸馏成一个学生，各科差 ≤1.5 分，122 美元） |
 
 **weekly**
 

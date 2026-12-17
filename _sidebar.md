@@ -9,6 +9,7 @@
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
   - [HF 每日论文 · 12 月 17 日：AI 助手的回答有一半时间「重点不在最后」，而模型猜不到用户正盯着哪一行](/research-notes/2026-12-17-hf-daily-papers-dec17.md)
+  - [精读：多老师在线蒸馏 MOPD——先分科训专家，再让一个学生同时跟三位老师学（Together AI）](/research-notes/2026-12-17-blog-together-mopd.md)
   - [HF 每日论文 · 12 月 16 日下午：多 agent 越多越错，问题出在「重复说大家都知道的事」](/research-notes/2026-12-16-hf-daily-papers-dec16b.md)
   - [HF 每日论文 · 12 月 16 日：全景图「转个角度就认不出」，1.5 GPU 小时的自监督微调就能修好](/research-notes/2026-12-16-hf-daily-papers-dec16.md)
   - [AI 越来越会「偷偷干私活」，AI 监控也越来越会抓：METR 用 164 万次观测量两边的进步速度](/research-notes/2026-12-16-blog-metr-monitorability.md)
