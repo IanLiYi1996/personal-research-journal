@@ -616,3 +616,7 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-16 09:03	2026-12-15 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall/
 2026-12-16 09:03	2026-12-15 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/opensearch-multi-region-failover-us/
 2026-12-16 09:03	2026-12-15 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-local-zones-istanbul-hanoi/
+2026-12-17 09:03	2026-12-15 18:52	14.2	38.2	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/
+2026-12-17 09:03	2026-12-16 05:01	4.0	28.0	https://aws.amazon.com/about-aws/whats-new/2026/12/dynamodb-caching-eusc/
+2026-12-17 09:03	2026-12-16 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-center-multiple-idps/
+2026-12-17 09:03	2026-12-16 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/cloudwatch-logs-otlp-delivery/
