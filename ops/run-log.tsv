@@ -514,3 +514,5 @@ ts_utc	task	phase	detail
 2026-12-16 17:46	hf	done	dec16b: 11 papers (A=11,B=11); deep-read Echo back-channel, CertMem; verify 5/5; bib 3612->3623
 2026-12-17 07:57	hf	start	
 2026-12-17 08:14	hf	done	dec17 早班 35 篇（12-16 晚 +7，12-17 28）；精读 2612.11568、2611.09218；核验五项全过；入库 35/35
+2026-12-17 08:14	reddit	start	
+2026-12-17 08:14	reddit	done	FAILED: r/statistics RSS probe HTTP 403 (2026-12-17 08:14 UTC); Reddit unavailable since 2026-11-25, no digest
