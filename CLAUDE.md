@@ -106,6 +106,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-16-hf-daily-papers-dec16.md` | 12/15 晚–12/16 早班，24 篇；精读 360°-JEPA（沿光线做隐空间预测，1.5 GPU 小时让旋转全景分割 28.9→46.7 mIoU）、JiT-World（agent 摆 3D 方框、视频模型照框生成，搭场景 token 省 11 倍）；核验五项全过 |
 | `2026-12-16-hf-daily-papers-dec16b.md` | 12/16 下午 11 篇；精读 More Agents More Echo（多 agent 只转述别人缺的事实，Gemma 隐藏信息任务 30%→94%）、CertMem（记忆只答证据确定的事，MEME 错答 19–51%→4–7%）；核验五项全过 |
 | `2026-12-17-hf-daily-papers-dec17.md` | 12/16 晚–12/17 早班，35 篇；精读 What Matters Right Now?（预测用户关注回答哪一行，所有模型 Hit@1 <47%，按准确预测前置可少 42% 轮数）、BOXBOX（agent 中途自改 harness 并热加载，4h 加速 1.44×→1.70×）；核验五项全过 |
+| `2026-12-17-hf-daily-papers-dec17b.md` | 12/17 下午 8 篇；精读 Online Context Distillation（推理时顺手拟合 LoRA 替代常驻文档，64 路并发省 27–47% GPU 时间）、Apriel Agent Preview（1.25 万 H100 小时把 Gemma 4 26B 企业 agent 分数抬高 20–46 分）；核验五项全过 |
 
 **tech-blogs**
 

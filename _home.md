@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-17-hf-daily-papers-dec17" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-17-hf-daily-papers-dec17b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -83,7 +83,7 @@ Datasets, tools, frameworks, and reference materials.
 |------|------|-------|
 | 2026-12-17 | Note | [精读：多老师在线蒸馏 MOPD——先分科训专家，再让一个学生同时跟三位老师学（Together AI）](/research-notes/2026-12-17-blog-together-mopd) |
 | 2026-12-17 | Note | [HF 每日论文 · 12 月 17 日：AI 助手的回答有一半时间「重点不在最后」，而模型猜不到用户正盯着哪一行](/research-notes/2026-12-17-hf-daily-papers-dec17) |
+| 2026-12-17 | Note | [HF 每日论文 · 12 月 17 日下午：反复出现的文档，可以边服务边「学进」模型里](/research-notes/2026-12-17-hf-daily-papers-dec17b) |
 | 2026-12-16 | Note | [HF 每日论文 · 12 月 16 日：全景图「转个角度就认不出」，1.5 GPU 小时的自监督微调就能修好](/research-notes/2026-12-16-hf-daily-papers-dec16) |
 | 2026-12-16 | Note | [HF 每日论文 · 12 月 16 日下午：多 agent 越多越错，问题出在「重复说大家都知道的事」](/research-notes/2026-12-16-hf-daily-papers-dec16b) |
-| 2026-12-16 | Note | [AI 越来越会「偷偷干私活」，AI 监控也越来越会抓：METR 用 164 万次观测量两边的进步速度](/research-notes/2026-12-16-blog-metr-monitorability) |
 <!-- AUTO:RECENT:END -->
