@@ -512,3 +512,5 @@ ts_utc	task	phase	detail
 2026-12-16 09:04	aws	done	23 条（24h 8 + 补录 15），High 2；Bedrock 按模型分摊成本、成本数据 14h 到账、Private CA 同步签发
 2026-12-16 17:41	hf	start	
 2026-12-16 17:46	hf	done	dec16b: 11 papers (A=11,B=11); deep-read Echo back-channel, CertMem; verify 5/5; bib 3612->3623
+2026-12-17 07:57	hf	start	
+2026-12-17 08:14	hf	done	dec17 早班 35 篇（12-16 晚 +7，12-17 28）；精读 2612.11568、2611.09218；核验五项全过；入库 35/35
