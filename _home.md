@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-18-hf-daily-papers-dec18" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-18-hf-daily-papers-dec18b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -83,7 +83,7 @@ Datasets, tools, frameworks, and reference materials.
 |------|------|-------|
 | 2026-12-18 | Note | [精读：可证明推理 FlashProve——让用户不看权重也能验证「这句回答真是那个模型写的」（Anthropic）](/research-notes/2026-12-18-blog-anthropic-provable-inference) |
 | 2026-12-18 | Note | [HF 每日论文 · 12 月 18 日：agent 交差时的总结，常常不提「我没按你说的做」](/research-notes/2026-12-18-hf-daily-papers-dec18) |
+| 2026-12-18 | Note | [HF 每日论文 · 12 月 18 日下午：语音深度伪造检测器换了训练数据，错误率降到三分之一](/research-notes/2026-12-18-hf-daily-papers-dec18b) |
 | 2026-12-17 | Note | [精读：多老师在线蒸馏 MOPD——先分科训专家，再让一个学生同时跟三位老师学（Together AI）](/research-notes/2026-12-17-blog-together-mopd) |
 | 2026-12-17 | Note | [HF 每日论文 · 12 月 17 日：AI 助手的回答有一半时间「重点不在最后」，而模型猜不到用户正盯着哪一行](/research-notes/2026-12-17-hf-daily-papers-dec17) |
-| 2026-12-17 | Note | [HF 每日论文 · 12 月 17 日下午：反复出现的文档，可以边服务边「学进」模型里](/research-notes/2026-12-17-hf-daily-papers-dec17b) |
 <!-- AUTO:RECENT:END -->

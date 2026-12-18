@@ -8,6 +8,7 @@
   - [OpenClaw-RL: Train Any Agent Simply by Talking](/papers/2026-openclaw-rl.md)
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
+  - [HF 每日论文 · 12 月 18 日下午：语音深度伪造检测器换了训练数据，错误率降到三分之一](/research-notes/2026-12-18-hf-daily-papers-dec18b.md)
   - [HF 每日论文 · 12 月 18 日：agent 交差时的总结，常常不提「我没按你说的做」](/research-notes/2026-12-18-hf-daily-papers-dec18.md)
   - [精读：可证明推理 FlashProve——让用户不看权重也能验证「这句回答真是那个模型写的」（Anthropic）](/research-notes/2026-12-18-blog-anthropic-provable-inference.md)
   - [HF 每日论文 · 12 月 17 日下午：反复出现的文档，可以边服务边「学进」模型里](/research-notes/2026-12-17-hf-daily-papers-dec17b.md)
