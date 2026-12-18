@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-18 | Note | [精读：可证明推理 FlashProve——让用户不看权重也能验证「这句回答真是那个模型写的」（Anthropic）](/research-notes/2026-12-18-blog-anthropic-provable-inference) |
 | 2026-12-18 | Note | [HF 每日论文 · 12 月 18 日：agent 交差时的总结，常常不提「我没按你说的做」](/research-notes/2026-12-18-hf-daily-papers-dec18) |
 | 2026-12-17 | Note | [精读：多老师在线蒸馏 MOPD——先分科训专家，再让一个学生同时跟三位老师学（Together AI）](/research-notes/2026-12-17-blog-together-mopd) |
 | 2026-12-17 | Note | [HF 每日论文 · 12 月 17 日：AI 助手的回答有一半时间「重点不在最后」，而模型猜不到用户正盯着哪一行](/research-notes/2026-12-17-hf-daily-papers-dec17) |
 | 2026-12-17 | Note | [HF 每日论文 · 12 月 17 日下午：反复出现的文档，可以边服务边「学进」模型里](/research-notes/2026-12-17-hf-daily-papers-dec17b) |
-| 2026-12-16 | Note | [HF 每日论文 · 12 月 16 日：全景图「转个角度就认不出」，1.5 GPU 小时的自监督微调就能修好](/research-notes/2026-12-16-hf-daily-papers-dec16) |
 <!-- AUTO:RECENT:END -->
