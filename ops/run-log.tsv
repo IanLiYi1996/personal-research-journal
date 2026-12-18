@@ -522,3 +522,5 @@ ts_utc	task	phase	detail
 2026-12-17 09:04	aws	done	15 条（24h 11 + 补录 4），High 0；Security Hub 基础免费、IAM CODA、RDS 改加密
 2026-12-17 17:41	hf	start	
 2026-12-17 17:46	hf	done	12/17 下午 8 篇 (A=8,B=8)；精读 Online Context Distillation、Apriel Agent Preview；核验五项全过；入库 8/8
+2026-12-18 07:57	hf	start	
+2026-12-18 08:18	hf	done	dec18: 44 papers, deep dives FIDA-Bench + WorldAtlas, verify 5/5, bib 44/44
