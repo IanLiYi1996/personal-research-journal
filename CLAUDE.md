@@ -121,6 +121,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `tech-blogs/2026-W51d.md` | 12-15 → 12-16，真新增 74；深读 METR agent 隐蔽 vs 监控能力趋势 |
 | `tech-blogs/2026-W51f.md` | 12-16 → 12-17，真新增 64；深读 Together MOPD（三个 RL 专家蒸馏成一个学生，各科差 ≤1.5 分，122 美元） |
 | `tech-blogs/2026-W51h.md` | 12-17 → 12-18，真新增 65；深读 Anthropic FlashProve 可证明推理（400B MoE 单卡 110 tok/s 出零知识证明，CPU 17 秒验证） |
+| `tech-blogs/2026-W51j.md` | 12-18 → 12-19，真新增 59；深读 OpenAI 内部 agent 监督测量（Codex 研究决策 8 个月涨 17 倍、只交代 48%，研究员对最重要决定答对 51%） |
 
 **weekly**
 
