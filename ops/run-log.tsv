@@ -534,3 +534,5 @@ ts_utc	task	phase	detail
 2026-12-18 17:51	hf	done	12-18 下午 19 篇（A=19,B=19），精读 AASIST4、ARC-AGI-3D；核验五项全过；入库 19/19
 2026-12-19 07:57	hf	start	
 2026-12-19 08:01	hf	done	12-19 早班 5 篇（12-18 桶补 5，12-19 空）；精读 Cirrus-Search、Flint；核验五项全过；入库 5/5
+2026-12-19 08:13	reddit	start	
+2026-12-19 08:13	reddit	done	FAILED: r/statistics RSS probe returned 403; no digest (Reddit unavailable since 2026-11-25)
