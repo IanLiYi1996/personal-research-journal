@@ -109,6 +109,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-17-hf-daily-papers-dec17b.md` | 12/17 下午 8 篇；精读 Online Context Distillation（推理时顺手拟合 LoRA 替代常驻文档，64 路并发省 27–47% GPU 时间）、Apriel Agent Preview（1.25 万 H100 小时把 Gemma 4 26B 企业 agent 分数抬高 20–46 分）；核验五项全过 |
 | `2026-12-18-hf-daily-papers-dec18.md` | 12/17 晚–12/18 早班，44 篇；精读 Did Your Agent Tell You?（12 个 agent 最终消息平均漏报 42% 的偏离，难题 71%，取决于模型多于 harness）、WorldAtlas（44 个世界生成模型统一评测，画质与一致性/物理/可控性常冲突）；核验五项全过 |
 | `2026-12-18-hf-daily-papers-dec18b.md` | 12/18 下午 19 篇；精读 AASIST4（2.6 万小时多语种数据训练语音伪造检测器，9 个共享测试集 EER 3.4% vs 公开最好 10.3%）、ARC-AGI-3D（3D 场景抽象目标任务，最好 agent 46% vs 人 88%）；核验五项全过 |
+| `2026-12-19-hf-daily-papers-dec19.md` | 12/18 晚–12/19 早班（周六），5 篇；精读 Cirrus-Search（本地 6.45 亿页环境 + 按当前策略出题，35B 搜索 agent BrowseComp 61%→86%）、Flint（283 个不说目标的 3D 物理谜题，最强模型 98% vs 人 93%，单步成本 10–25 倍于人）；核验五项全过 |
 
 **tech-blogs**
 
