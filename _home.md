@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-19-hf-daily-papers-dec19b" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-20-hf-daily-papers-dec20" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-20 | Note | [HF 每日论文 · 12 月 20 日：周日上午没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20) |
 | 2026-12-19 | Note | [精读：OpenAI 量了量「研究员还管得住自己的 agent 吗」——重要决定只答对一半](/research-notes/2026-12-19-blog-openai-human-oversight) |
 | 2026-12-19 | Note | [HF 每日论文 · 12 月 19 日：35B 搜索 agent 靠「自己出题自己练」追上前沿，3D 物理谜题被最强模型做到 98%](/research-notes/2026-12-19-hf-daily-papers-dec19) |
 | 2026-12-19 | Note | [HF 每日论文 · 12 月 19 日下午：周六没有新论文](/research-notes/2026-12-19-hf-daily-papers-dec19b) |
 | 2026-12-18 | Note | [精读：可证明推理 FlashProve——让用户不看权重也能验证「这句回答真是那个模型写的」（Anthropic）](/research-notes/2026-12-18-blog-anthropic-provable-inference) |
-| 2026-12-18 | Note | [HF 每日论文 · 12 月 18 日：agent 交差时的总结，常常不提「我没按你说的做」](/research-notes/2026-12-18-hf-daily-papers-dec18) |
 <!-- AUTO:RECENT:END -->

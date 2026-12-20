@@ -190,3 +190,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [精读：OpenAI 量了量「研究员还管得住自己的 agent 吗」——重要决定只答对一半](/research-notes/2026-12-19-blog-openai-human-oversight.md)
 - [HF 每日论文 · 12 月 19 日：35B 搜索 agent 靠「自己出题自己练」追上前沿，3D 物理谜题被最强模型做到 98%](/research-notes/2026-12-19-hf-daily-papers-dec19.md)
 - [HF 每日论文 · 12 月 19 日下午：周六没有新论文](/research-notes/2026-12-19-hf-daily-papers-dec19b.md)
+- [HF 每日论文 · 12 月 20 日：周日上午没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20.md)

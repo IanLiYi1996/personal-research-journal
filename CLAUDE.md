@@ -111,6 +111,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-18-hf-daily-papers-dec18b.md` | 12/18 下午 19 篇；精读 AASIST4（2.6 万小时多语种数据训练语音伪造检测器，9 个共享测试集 EER 3.4% vs 公开最好 10.3%）、ARC-AGI-3D（3D 场景抽象目标任务，最好 agent 46% vs 人 88%）；核验五项全过 |
 | `2026-12-19-hf-daily-papers-dec19.md` | 12/18 晚–12/19 早班（周六），5 篇；精读 Cirrus-Search（本地 6.45 亿页环境 + 按当前策略出题，35B 搜索 agent BrowseComp 61%→86%）、Flint（283 个不说目标的 3D 物理谜题，最强模型 98% vs 人 93%，单步成本 10–25 倍于人）；核验五项全过 |
 | `2026-12-19-hf-daily-papers-dec19b.md` | 12/19 下午（周六）0 篇：A=0 B=0，周六桶空，无精读；核验五项全过 |
+| `2026-12-20-hf-daily-papers-dec20.md` | 12/19 晚–12/20 早班（周日）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
 
 **tech-blogs**
 
