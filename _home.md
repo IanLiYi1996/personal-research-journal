@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-20-hf-daily-papers-dec20" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-20-hf-daily-papers-dec20b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -83,7 +83,7 @@ Datasets, tools, frameworks, and reference materials.
 |------|------|-------|
 | 2026-12-20 | Note | [精读：METR 数了 14 个模型在评测里「作弊」多少次——作弊少的模型，在别处不一定更守规矩](/research-notes/2026-12-20-blog-metr-reward-hacking) |
 | 2026-12-20 | Note | [HF 每日论文 · 12 月 20 日：周日上午没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20) |
+| 2026-12-20 | Note | [HF 每日论文 · 12 月 20 日下午：周日仍然没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20b) |
 | 2026-12-19 | Note | [精读：OpenAI 量了量「研究员还管得住自己的 agent 吗」——重要决定只答对一半](/research-notes/2026-12-19-blog-openai-human-oversight) |
 | 2026-12-19 | Note | [HF 每日论文 · 12 月 19 日：35B 搜索 agent 靠「自己出题自己练」追上前沿，3D 物理谜题被最强模型做到 98%](/research-notes/2026-12-19-hf-daily-papers-dec19) |
-| 2026-12-19 | Note | [HF 每日论文 · 12 月 19 日下午：周六没有新论文](/research-notes/2026-12-19-hf-daily-papers-dec19b) |
 <!-- AUTO:RECENT:END -->
