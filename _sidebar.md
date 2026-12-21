@@ -8,6 +8,8 @@
   - [OpenClaw-RL: Train Any Agent Simply by Talking](/papers/2026-openclaw-rl.md)
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
+  - [KV cache 的 16 条压缩路线：省显存、提吞吐和保住记忆不是一回事](/research-notes/2026-12-21-kv-cache-compression-methods.md)
+  - [HF 每日论文 · 12 月 21 日：训练 agent 的数据，开始「看学生哪里错就出哪类题」](/research-notes/2026-12-21-hf-daily-papers-dec21.md)
   - [Harness² × Jev：把智能体的流程优化、语义决策和执行约束分开](/research-notes/2026-12-21-harness2-jev-decision-layer.md)
   - [HF 每日论文 · 12 月 20 日下午：周日仍然没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20b.md)
   - [HF 每日论文 · 12 月 20 日：周日上午没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20.md)

@@ -113,6 +113,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-19-hf-daily-papers-dec19b.md` | 12/19 下午（周六）0 篇：A=0 B=0，周六桶空，无精读；核验五项全过 |
 | `2026-12-20-hf-daily-papers-dec20.md` | 12/19 晚–12/20 早班（周日）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
 | `2026-12-20-hf-daily-papers-dec20b.md` | 12/20 下午（周日）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
+| `2026-12-21-hf-daily-papers-dec21.md` | 12/20 晚–12/21 早班（周一），20 篇；精读 Recursive Task Evolution（按学生错处造终端任务，Qwen3.5-27B Terminal-Bench 2.1 42.7%→62.6%）、Web2LongTraj（网页排错记录挖成长 agent 轨迹做中期训练，Olmo-3-7B 8 基准均涨 4.7–9.9）；核验五项全过 |
 
 **tech-blogs**
 

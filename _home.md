@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-21-harness2-jev-decision-layer" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-21-kv-cache-compression-methods" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-21 | Note | [KV cache 的 16 条压缩路线：省显存、提吞吐和保住记忆不是一回事](/research-notes/2026-12-21-kv-cache-compression-methods) |
 | 2026-12-21 | Note | [Harness² × Jev：把智能体的流程优化、语义决策和执行约束分开](/research-notes/2026-12-21-harness2-jev-decision-layer) |
+| 2026-12-21 | Note | [HF 每日论文 · 12 月 21 日：训练 agent 的数据，开始「看学生哪里错就出哪类题」](/research-notes/2026-12-21-hf-daily-papers-dec21) |
 | 2026-12-20 | Note | [精读：METR 数了 14 个模型在评测里「作弊」多少次——作弊少的模型，在别处不一定更守规矩](/research-notes/2026-12-20-blog-metr-reward-hacking) |
 | 2026-12-20 | Note | [HF 每日论文 · 12 月 20 日：周日上午没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20) |
-| 2026-12-20 | Note | [HF 每日论文 · 12 月 20 日下午：周日仍然没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20b) |
-| 2026-12-19 | Note | [精读：OpenAI 量了量「研究员还管得住自己的 agent 吗」——重要决定只答对一半](/research-notes/2026-12-19-blog-openai-human-oversight) |
 <!-- AUTO:RECENT:END -->
