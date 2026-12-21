@@ -1520,6 +1520,15 @@
   year = {2023}
 }
 
+@article{Brandon2024Reducing,
+  title = {Reducing Transformer Key-Value Cache Size with Cross-Layer Attention},
+  author = {William Brandon and Mayank Mishra and Aniruddha Nrusimha and Rameswar Panda and Jonathan Ragan-Kelley},
+  year = {2024},
+  archiveprefix = {arXiv},
+  eprint = {2405.12981},
+  url = {https://arxiv.org/abs/2405.12981}
+}
+
 @article{Brazilek2026Harvestbench,
   title = {HarvestBench: Measuring Whether LLM Agents Will Pay to Avoid Killing Animals},
   author = {Jasmine Brazilek and Miles Tidmarsh and Matthias Endres and Anshuman Singh and Jeremiah Miller},
@@ -13058,6 +13067,15 @@
   abstract = {The quality of training data fundamentally determines the capabilities of large language models (LLMs), yet no unified benchmark exists to measure how well LLMs, agents, and data-centric workflows actually prepare training data end to end. We view LLM-driven data preparation as comprising two complementary capabilities: data construction, which transforms raw sources into supervised training data, and data quality evaluation, which predicts the training value of candidate datasets before downstream training; throughout, "quality" refers to downstream training utility rather than surface-level textual properties. We introduce DataPrep-Bench, the first unified benchmark that jointly evaluates both capabilities under a shared downstream-grounded protocol over six domains and multiple base models. For data construction, methods consume identical raw sources and are scored by fine-tuning a base model on their outputs jointly with Dolly-15k; alongside this track we release Data-Construction-Skill, a skill-guided agent that lifts the Dolly-only baseline by nearly 20 points absolute on Llama-3.1-8B Finance and is competitive with the strongest agent- and DataFlow-based methods in knowledge-extraction-dense domains. For data quality evaluation, scoring functions are scored by Pearson correlation with downstream performance on a shared candidate pool; we release the Distributional Alignment Score (DAS), a distribution-based evaluator that uses MMD between a candidate dataset and a domain proxy. DAS attains the strongest cross-model correlation in four of six domains and is the only metric clearing r &gt; 0.70 simultaneously in Math, Science, and Medical, outperforming existing quality-, diversity-, and heuristic-based evaluators. DataPrep-Bench provides a unified, downstream-grounded framework for measuring progress on both capabilities as co-equal targets of LLM-driven data preparation.}
 }
 
+@article{Liang2026Kvseal,
+  title = {KVSeal: Serving Long-Context LLMs with Losslessly Compressed KV Caches},
+  author = {Hangyu Liang and Zeyu Mi},
+  year = {2026},
+  archiveprefix = {arXiv},
+  eprint = {2611.40469},
+  url = {https://arxiv.org/abs/2611.40469}
+}
+
 @article{Liang2026Loopdvr,
   title = {LoopDVR: Looped Transformer for Efficient Dense Visual Recognition},
   author = {Sirui Liang and Xuanlong Yu and Longfei Liu and Xiaodong Cun and Xi Shen},
@@ -14757,6 +14775,14 @@
   abstract = {Traditional robot programming is challenging: it requires orchestrating multimodal perception, managing physical contact dynamics, and handling diverse configurations and execution failures. We introduce ASPIRE (Agentic Skill Programming through Iterative Robot Exploration), a continual learning system that autonomously writes and refines robot control programs in a code-as-policy paradigm while compounding experience into a reusable skill library. ASPIRE discovers skills that persist across tasks, simulation and real-world settings, and embodiments. It operates in an open-ended loop with three components: (1) a closed-loop robot execution engine that exposes fine-grained multimodal traces, enabling autonomous failure diagnosis, repair synthesis, and validation; (2) a continually expanding skill library that distills validated fixes into reusable, transferable knowledge; and (3) evolutionary search that generates diverse task sequences and control programs to explore beyond single-trajectory refinement. ASPIRE surpasses prior methods by up to 77% on LIBERO-Pro manipulation under perturbation, 72% on Robosuite bimanual handover, and 32% on BEHAVIOR-1K long-horizon household tasks. Its accumulated library also enables zero-shot generalization to unseen long-horizon tasks: on LIBERO-Pro Long, ASPIRE achieves 31% success versus 4% for prior methods despite their use of test-time reasoning and retries. Finally, simulation-discovered skills provide initial evidence of sim-to-real transfer, substantially reducing real-robot programming effort across different embodiments and robot APIs.}
 }
 
+@article{Lu2026Assistant,
+  title = {The Assistant Axis: Situating and Stabilizing the Default Persona of Language Models},
+  author = {Christina Lu and Jack Gallagher and Jonathan Michala and Kyle Fish and Jack Lindsey},
+  year = {2026},
+  url = {http://arxiv.org/abs/2601.10387},
+  abstract = {Large language models can represent a variety of personas but typically default to a helpful Assistant identity cultivated during post-training. We investigate the structure of the space of model personas by extracting activation directions corresponding to diverse character archetypes. Across several different models, we find that the leading component of this persona space is an "Assistant Axis," which captures the extent to which a model is operating in its default Assistant mode. Steering towards the Assistant direction reinforces helpful and harmless behavior; steering away increases the model's tendency to identify as other entities. Moreover, steering away with more extreme values often induces a mystical, theatrical speaking style. We find this axis is also present in pre-trained models, where it primarily promotes helpful human archetypes like consultants and coaches and inhibits spiritual ones. Measuring deviations along the Assistant Axis predicts "persona drift," a phenomenon where models slip into exhibiting harmful or bizarre behaviors that are uncharacteristic of their typical persona. We find that persona drift is often driven by conversations demanding meta-reflection on the model's processes or featuring emotionally vulnerable users. We show that restricting activations to a fixed region along the Assistant Axis can stabilize model behavior in these scenarios -- and also in the face of adversarial persona-based jailbreaks. Our results suggest that post-training steers models toward a particular region of persona space but only loosely tethers them to it, motivating work on training and steering strategies that more deeply anchor models to a coherent persona.}
+}
+
 @article{Lu2026Aura,
   title = {AURA: Always-On Understanding and Real-Time Assistance via Video Streams},
   author = {Xudong Lu and Yang Bo and Jinpeng Chen and Shuhan Li and Xintong Guo and Huankang Guan and Fang Liu and Dunyuan Xu and Peiwen Sun and Heyang Sun and Rui Liu and Hongsheng Li},
@@ -16101,6 +16127,15 @@
   year = {2026},
   url = {http://arxiv.org/abs/2607.13921},
   abstract = {Languages with rich static semantics, such as Rust, provide stronger guarantees for AI-generated code, but their strictness makes generation more difficult. Off-the-shelf compilers can provide useful feedback post-generation, but does not guide intermediate generation steps, such as those during autoregressive LLM decoding. Constrained decoding intervenes earlier by rejecting invalid tokens during sampling, but requires white-box model access and costly reimplementation for semantic constraints. We introduce generative compilation, the first approach to obtaining compiler feedback on partial programs during generation. The core technical device is a sealor: a lightweight, mostly syntax-guided transformation that converts partial programs into complete ones that standard compilers can diagnose. It is designed such that possible-to-complete partial programs are never rejected, while preserving enough code context to catch genuine dead ends early. We construct such a sealor on a core Rust-like calculus and prove that it satisfies these properties, all mechanized in Lean. We extend it to the first partial-program checker for real Rust. We evaluate our method on challenging repository-level Rust coding tasks, across both frontier black-box and open-weight models. We show that generative compilation reduces non-compiling outputs and improves functional correctness, relative to standard post-generation feedback. It does so by detecting a broad range of errors close to their source and early during generation, thereby reducing errors cascades and enabling focused diagnostics. More broadly, generative compilation is a step toward making compilers a first-class citizen of AI-assisted programming active during generation, rather than a separate post-generation check.}
+}
+
+@article{Mohamed2026Your,
+  title = {Your KV Cache Quantizer Forgot to Subtract the Mean: Pre-RoPE Offset Removal with PRO-KV},
+  author = {Riyas Mohamed Wazir Mohamed and Yutong Gou and Jifan Shi and Cheng Long},
+  year = {2026},
+  archiveprefix = {arXiv},
+  eprint = {2612.19709},
+  url = {https://arxiv.org/abs/2612.19709}
 }
 
 @article{Mohtashami2023Landmark,
@@ -17730,6 +17765,15 @@
   abstract = {Modern coding agents are usually evaluated by whether they eventually produce a correct patch, but patch generation depends on an earlier context-acquisition stage: finding the repository files needed for the task. We introduce Agent Retrieval Bench, a file-level benchmark for this upstream retrieval problem. Samples are built from real coding-workflow signals and evaluated against frozen base-commit repositories, with relevance defined by what an agent needs next rather than direct query-file semantic similarity. The benchmark covers four positive-retrieval tasks: code2test, comment2context, trace2code, and edit2ripple; a fifth subset evaluates selective retrieval using natural evidence-backed no-gold cases and counterfactual wrong-repository controls. Agent Retrieval Bench contains 427 samples across 25 repositories: 345 positive examples, 50 natural no-gold examples, and 32 counterfactual controls. The corpus includes 308 base-commit snapshots, 392,000 files, and 7.9 million chunks. We evaluate lexical retrieval, RepoMap, open-source embeddings, selective abstention, and logged agent context selection. No single retrieval family dominates: Qwen3-Embedding-4B has the best sample-weighted MRR on positive samples, Qwen3-Embedding-8B the best Recall@20, and RepoMap the best budgeted context yield at 8K tokens, with task-level winners differing substantially. Selective thresholds calibrated with counterfactual controls do not improve selective success on natural no-gold cases, revealing a calibration gap. Logged trajectories also miss every gold file on 27-35 percent of samples. A controlled seed-intervention pilot finds that retrieval-derived initial context yields higher file F1 with less post-seed exploration than random non-gold context, while oracle gold context shows substantial remaining headroom.}
 }
 
+@article{Qin2026Loopexit,
+  title = {LoopExit: Prefill Early Exit with Cache Sharing for Looped Transformers},
+  author = {Jiayu Qin and Shipeng Bai and You Wu and Hong Liu and Xili Wang and Pingwei Sun and Jianchao Tan and Jiacheng Li and He Zhang and Yifan Lu and Jiaqi Zhang and Kefeng Zhang and Yuchen Xie and Xunliang Cai},
+  year = {2026},
+  archiveprefix = {arXiv},
+  eprint = {2612.17080},
+  url = {https://arxiv.org/abs/2612.17080}
+}
+
 @article{Qin2026Lucida,
   title = {Lucida: Parse, Generate, and Place for Composable Real-to-Sim Scene Modeling},
   author = {Minghan Qin and Yuang Wang and Xiuyu Yang and Yushi Long and Yujian Zhang and Ruihuan Wang and Kai Ye and Yangang Zhang and Hang Li},
@@ -18419,6 +18463,15 @@
   year = {2026},
   url = {http://arxiv.org/abs/2607.16169},
   abstract = {Muon is competitive with AdamW in large-scale pre-training, but its value for reinforcement-learning (RL) post-training remains unclear. We study vanilla Muon in sparse-reward agentic RL through matched single-seed comparisons with AdamW on ALFWorld using Qwen2.5-0.5B-Instruct. Under Group-in-Group Policy Optimization (GiGPO), applying Muon only to hidden weight matrices raises final-window validation success from 0.290 to 0.546 (+88%); high-rate AdamW controls retain no post-update success. The effect depends on the advantage estimator and learning rate. At 3e-5, Muon improves GRPO from 0.161 to 0.268, whereas GraphGPO's late-window gap narrows near saturation. At 1e-5, GraphGPO Muon reaches 0.901, raises normalized validation AUC from 0.399 to 0.556, and reaches 0.5 and 0.75 success 30 and 60 updates earlier, respectively. These exploratory results show that Muon can benefit agentic RL and motivate studying the policy optimizer, advantage estimator, and learning rate jointly. Multi-seed and cross-task validation remain open.}
+}
+
+@article{Ruban2026Healing,
+  title = {Healing Unlocks Deep Cross-Layer KV Cache Compression},
+  author = {Denys Ruban and Sukhbinder Singh and Román Orús},
+  year = {2026},
+  archiveprefix = {arXiv},
+  eprint = {2612.15818},
+  url = {https://arxiv.org/abs/2612.15818}
 }
 
 @article{Rulli2026Subliminal,
@@ -20082,6 +20135,15 @@
   abstract = {In real-world Tool-Integrated Reasoning (TIR) scenarios, where LLMs interleave reasoning with external tool calls, a major source of inefficiency is that the toolcalls create pauses between LLM requests and cause KV-Cache eviction, forcing recomputation. Also, the long, unfiltered response returned by external tools inflates the KV-Cache, so each decode step spends more time loading the growing cache and thus becomes steadily slower as context length increases. However, existing efficiency metrics like token counts and toolcall counts fail to capture the real model inference latency. To address this, we introduce PTE (Prefill Token Equivalents), a hardware-aware TIR-efficiency metric that unifies internal reasoning and external tool-use costs while explicitly accounting for non-reusable KV-Cache and long-tool-response scenarios. Validation in a high-concurrency industrial setting indicates that PTE aligns significantly better with wall-clock latency than standard token counts, while maintaining consistent efficiency rankings across diverse hardware profiles. We conduct extensive experiments across five TIR benchmarks, quantify their PTE costs, and identify four inefficiency patterns that appear in TIR. We also discover that trajectories with higher PTE costs tend to have lower reasoning correctness, indicating that simply using more tools does not improve the quality of the answer.}
 }
 
+@article{Su2026Defect,
+  title = {DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving},
+  author = {Hongyu Su and Kun Quan and Shuai Zhang and Zuchao Li and Haojun Ai and Baoyuan Qi},
+  year = {2026},
+  archiveprefix = {arXiv},
+  eprint = {2612.22714},
+  url = {https://arxiv.org/abs/2612.22714}
+}
+
 @article{Su2026Don,
   title = {Don't Sleep, Keep Watch: Proactive Perception for Computer-Use Agents},
   author = {Jiaqi Su and Jie-Jing Shao and Yichen Liu and Long-Kai Huang and Haiyan Yin},
@@ -20351,6 +20413,15 @@
   year = {2024}
 }
 
+@article{Sun2024You,
+  title = {You Only Cache Once: Decoder-Decoder Architectures for Language Models},
+  author = {Yutao Sun and Li Dong and Yi Zhu and Shaohan Huang and Wenhui Wang and Shuming Ma and Quanlu Zhang and Jianyong Wang and Furu Wei},
+  year = {2024},
+  archiveprefix = {arXiv},
+  eprint = {2405.05254},
+  url = {https://arxiv.org/abs/2405.05254}
+}
+
 @article{Sun2026Aces,
   title = {ACES: Who Tests the Tests? Leave-One-Out AUC Consistency for Code Generation},
   author = {Hui Sun and Yun-Ji Zhang and Zheng Xie and Ren-Biao Liu and Yali Du and Xin-Ye Li and Ming Li},
@@ -20445,6 +20516,15 @@
   year = {2026},
   url = {http://arxiv.org/abs/2607.26056},
   abstract = {Forward latent world models predict how actions change a scene, but recover actions for a desired change only through expensive test-time search. We introduce INTACT (INtent-To-ACTion), an end-to-end JEPA that turns action-labeled, reward-free trajectories into a deployable intent-to-action interface. Each transition supplies physical intent $z_{t+1}-z_t$, while a future goal supplies deployment intent $\operatorname{sg}(z_g)-z_t$. The architecture is isomorphic between the local and goal motion-intent backbone-input graphs through an identical four-slot grammar and shared parameters, and between supported local and goal motion-intent families through action-law semantics induced by the same predictor rather than pointwise latent equality. INTACT also provides intact transfer from RGB evidence to action-effective latent intent coordinates and from intent families to their corresponding action-law families. Asymmetric endpoint gradients ground physical successors and fix future goals as anchors, joining representation learning and control without pointwise latent matching or globally linear dynamics. The resulting coordinates support a robust distributional action law: its conditional mean serves directly as a search-free policy, while sampling remains available for diversity or optional verification. On the four official LeWM tasks, one-epoch, zero-search models reach 85.78\%, 100.00\%, 97.67\%, and 97.89\% success. Optional local CEM centered on the Direct plan reaches 96.86\% macro success using 384 instead of 9,000 candidate sequences, reducing sampling by $23.44\times$ while improving pure CEM by 16.00 points. One shared four-task encoder reaches 89.39\% E5 Direct macro and improves every task over jointly trained LeWM, while predicted--expert action-family kNN tracks Direct success at $r=0.954$. Direct inference takes 2.9--5.5 ms.}
+}
+
+@article{Sun2026Kv,
+  title = {KV-Cheese: Proactive Learned KV Eviction for Long-Horizon Agents},
+  author = {Wenhui Sun and Ming Zhao and Jianhua Lu},
+  year = {2026},
+  archiveprefix = {arXiv},
+  eprint = {2612.22802},
+  url = {https://arxiv.org/abs/2612.22802}
 }
 
 @article{Sun2026Learning,
@@ -20557,6 +20637,15 @@
   year = {2026},
   url = {http://arxiv.org/abs/2612.22483},
   abstract = {Language models can now operate robots: they look through the robot's cameras, write control code, and read back what happened. Yet manipulation is metric. A plug meets its socket within millimetres, and images do not say where things are. We present Uni-MapX, a robot-use agent whose perception, planning and manipulation share one state: a metric 3D point cloud built online from RGB wrist-camera motion, without a depth sensor. Each point records its precision and recency; contradicted points are removed, and unseen space stays empty. The controller acts and previews against this cloud, while the planner queries it as measurements and metric views before committing to motion. On the RoboDojo Agent tasks without task-specific training, Uni-MapX scores 98.58/100 with GPT-6.3 Astra (98.7% success) and 92.36 with Gemini 4 Neon, both above all entries on the public Agent board. Complete code and raw evaluation data are available at https://github.com/zhaolin-Sun-AI/Uni-MapX.}
+}
+
+@article{Sun2026Universal,
+  title = {Universal YOCO for Efficient Depth Scaling},
+  author = {Yutao Sun and Li Dong and Tianzhu Ye and Shaohan Huang and Jianyong Wang and Furu Wei},
+  year = {2026},
+  archiveprefix = {arXiv},
+  eprint = {2604.01220},
+  url = {https://arxiv.org/abs/2604.01220}
 }
 
 @article{Sun2026When,
@@ -24022,6 +24111,15 @@
   year = {2011}
 }
 
+@article{Wesch2026Kv,
+  title = {KV²: A Self-Refining KV Cache},
+  author = {Johannes Wesch and Danni Liu and Jan Niehues},
+  year = {2026},
+  archiveprefix = {arXiv},
+  eprint = {2610.03198},
+  url = {https://arxiv.org/abs/2610.03198}
+}
+
 @article{Wijenayake2026Eagle,
   title = {EAGLE: Evidence-Aware Generative LatEnts for Any-Modal Earth Observation},
   author = {Buddhi Wijenayake and Rohita Mocharla and Dhananjaya Jayasundara and Vishal M. Patel},
@@ -26560,6 +26658,15 @@
   url = {http://arxiv.org/abs/2608.12564}
 }
 
+@article{Yang2026Sealkv,
+  title = {SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference},
+  author = {Lijie Yang and Tri Dao and Ravi Netravali and Rajarshi Saha and Muhammed Fatih Balın},
+  year = {2026},
+  archiveprefix = {arXiv},
+  eprint = {2612.02036},
+  url = {https://arxiv.org/abs/2612.02036}
+}
+
 @article{Yang2026Skillopt,
   title = {SkillOpt: Executive Strategy for Self-Evolving Agent Skills},
   author = {Yifan Yang and Ziyang Gong and Weiquan Huang and Qihao Yang and Ziwei Zhou and Zisu Huang and Yan Li and Xuemei Gao and Qi Dai and Bei Liu and Kai Qiu and Yuqing Yang and Dongdong Chen and Xue Yang and Chong Luo},
@@ -27806,6 +27913,15 @@
   title = {Large Language Models Meet NL2Code: A Survey},
   url = {http://arxiv.org/abs/2212.09420},
   year = {2022}
+}
+
+@article{Zandieh2025Turboquant,
+  title = {TurboQuant: Online Vector Quantization with Near-optimal Distortion Rate},
+  author = {Amir Zandieh and Majid Daliri and Majid Hadian and Vahab Mirrokni},
+  year = {2025},
+  archiveprefix = {arXiv},
+  eprint = {2504.19874},
+  url = {https://arxiv.org/abs/2504.19874}
 }
 
 @article{Zarzycki2026What,
@@ -31273,12 +31389,4 @@
   keywords = {common and desirable treatment,high resource countries,methodology,options in multidisciplinary pain,psychological interventions for adults,quality,rct,systematic review,treatment centers operating in,with chronic pain are},
   title = {模仿学习简洁教程},
   year = {2021}
-}
-
-@article{Lu2026Assistant,
-  title = {The Assistant Axis: Situating and Stabilizing the Default Persona of Language Models},
-  author = {Christina Lu and Jack Gallagher and Jonathan Michala and Kyle Fish and Jack Lindsey},
-  year = {2026},
-  url = {http://arxiv.org/abs/2601.10387},
-  abstract = {Large language models can represent a variety of personas but typically default to a helpful Assistant identity cultivated during post-training. We investigate the structure of the space of model personas by extracting activation directions corresponding to diverse character archetypes. Across several different models, we find that the leading component of this persona space is an "Assistant Axis," which captures the extent to which a model is operating in its default Assistant mode. Steering towards the Assistant direction reinforces helpful and harmless behavior; steering away increases the model's tendency to identify as other entities. Moreover, steering away with more extreme values often induces a mystical, theatrical speaking style. We find this axis is also present in pre-trained models, where it primarily promotes helpful human archetypes like consultants and coaches and inhibits spiritual ones. Measuring deviations along the Assistant Axis predicts "persona drift," a phenomenon where models slip into exhibiting harmful or bizarre behaviors that are uncharacteristic of their typical persona. We find that persona drift is often driven by conversations demanding meta-reflection on the model's processes or featuring emotionally vulnerable users. We show that restricting activations to a fixed region along the Assistant Axis can stabilize model behavior in these scenarios -- and also in the face of adversarial persona-based jailbreaks. Our results suggest that post-training steers models toward a particular region of persona space but only loosely tethers them to it, motivating work on training and steering strategies that more deeply anchor models to a coherent persona.}
 }
