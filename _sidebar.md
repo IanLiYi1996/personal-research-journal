@@ -9,6 +9,7 @@
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
   - [KV cache 的 16 条压缩路线：省显存、提吞吐和保住记忆不是一回事](/research-notes/2026-12-21-kv-cache-compression-methods.md)
+  - [HF 每日论文 · 12 月 21 日（下午）：两篇「拆穿」论文，分数涨了不等于学会了推理](/research-notes/2026-12-21-hf-daily-papers-dec21b.md)
   - [HF 每日论文 · 12 月 21 日：训练 agent 的数据，开始「看学生哪里错就出哪类题」](/research-notes/2026-12-21-hf-daily-papers-dec21.md)
   - [Harness² × Jev：把智能体的流程优化、语义决策和执行约束分开](/research-notes/2026-12-21-harness2-jev-decision-layer.md)
   - [把 Anthropic 的「Assistant Axis」放到真实数据上：防越狱和预测有害回答都大幅缩水](/research-notes/2026-12-21-blog-assistant-axis-real-data.md)
