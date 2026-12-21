@@ -558,3 +558,5 @@ ts_utc	task	phase	detail
 2026-12-21 08:14	reddit	done	FAILED: r/statistics RSS probe HTTP 403 at 08:14 UTC (unavailable since 2026-11-25); no digest written
 2026-12-21 08:22	tech-blogs	start	
 2026-12-21 08:30	tech-blogs	done	W52 12-20→12-21 真新增24；深读 Assistant Axis 真实数据复现；arXiv RSS 403
+2026-12-21 09:04	aws	start	
+2026-12-21 09:04	aws	done	0 条（周末空窗），Control Tower AFT 时间戳刷新已去重
