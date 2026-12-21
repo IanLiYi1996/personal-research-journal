@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="780" viewBox="0 0 1200 780" role="img" aria-labelledby="title desc">
+  <title id="title">把流程优化、语义决策与执行约束分开</title>
+  <desc id="desc">上层是受控的 harness 优化循环，下层是任务执行循环。决策模型提供建议，代码和执行层实施不可被优化器放宽的权限、预算和验收规则。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto">
+      <path d="M1 1 L8 5 L1 9" fill="none" stroke="#475569" stroke-width="1.7"/>
+    </marker>
+    <style>
+      text { font-family: "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; fill: #172033; }
+      .heading { font-size: 28px; font-weight: 700; }
+      .label { font-size: 23px; font-weight: 700; }
+      .body { font-size: 19px; }
+      .small { font-size: 17px; fill: #475569; }
+      .line { fill: none; stroke: #475569; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1200" height="780" fill="#f8fafc"/>
+  <text x="50" y="55" class="heading">一套可组合的 Agent 架构</text>
+  <text x="50" y="86" class="small">本文的工程建议示意，不是两款产品已完成集成的官方架构</text>
+
+  <rect x="40" y="115" width="1120" height="205" rx="18" fill="#eff6ff" stroke="#93c5fd"/>
+  <text x="65" y="153" class="label">外层：优化工作方式</text>
+  <text x="65" y="182" class="small">借鉴 Harness²；配置改动先经过独立回归，再决定是否采用</text>
+  <g fill="#fff" stroke="#93c5fd">
+    <rect x="65" y="215" width="180" height="65" rx="10"/>
+    <rect x="285" y="215" width="180" height="65" rx="10"/>
+    <rect x="505" y="215" width="180" height="65" rx="10"/>
+    <rect x="725" y="215" width="180" height="65" rx="10"/>
+    <rect x="945" y="215" width="190" height="65" rx="10"/>
+  </g>
+  <g text-anchor="middle" class="body">
+    <text x="155" y="255">观察任务轨迹</text>
+    <text x="375" y="255">提出配置修改</text>
+    <text x="595" y="255">隔离测试候选</text>
+    <text x="815" y="255">验收与版本化</text>
+    <text x="1040" y="255">复用或回滚</text>
+  </g>
+  <path class="line" d="M245 247 H280"/>
+  <path class="line" d="M465 247 H500"/>
+  <path class="line" d="M685 247 H720"/>
+  <path class="line" d="M905 247 H940"/>
+
+  <path class="line" d="M600 320 V369"/>
+  <text x="620" y="350" class="small">只部署已接受的配置</text>
+
+  <rect x="40" y="375" width="1120" height="235" rx="18" fill="#f0fdf4" stroke="#86efac"/>
+  <text x="65" y="415" class="label">内层：完成当前任务</text>
+  <text x="65" y="444" class="small">Jev 或其他决策器提供语义建议；强模型保留开放规划、编码和复杂推理</text>
+  <g fill="#fff" stroke="#86efac">
+    <rect x="65" y="475" width="245" height="95" rx="10"/>
+    <rect x="350" y="475" width="245" height="95" rx="10"/>
+    <rect x="635" y="475" width="245" height="95" rx="10"/>
+    <rect x="920" y="475" width="215" height="95" rx="10"/>
+  </g>
+  <g text-anchor="middle">
+    <text x="187" y="513" class="label">证据与状态</text>
+    <text x="187" y="545" class="small">按需读取，保留来源</text>
+    <text x="472" y="513" class="label">语义判断</text>
+    <text x="472" y="545" class="small">排序、路由、保留建议</text>
+    <text x="757" y="513" class="label">代码与权限检查</text>
+    <text x="757" y="545" class="small">超时或不确定则回退</text>
+    <text x="1027" y="513" class="label">执行与验收</text>
+    <text x="1027" y="545" class="small">测试、产物、审计</text>
+  </g>
+  <path class="line" d="M310 522 H345"/>
+  <path class="line" d="M595 522 H630"/>
+  <path class="line" d="M880 522 H915"/>
+
+  <rect x="40" y="645" width="1120" height="95" rx="16" fill="#fff7ed" stroke="#fdba74"/>
+  <text x="65" y="682" class="label">不可由优化器自行放宽的边界</text>
+  <text x="65" y="715" class="body">文件与网络权限 · 人工审批 · 预算上限 · 验收标准 · 受保护的测试与评测材料</text>
+</svg>

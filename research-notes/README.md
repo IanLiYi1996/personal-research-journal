@@ -193,3 +193,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [精读：METR 数了 14 个模型在评测里「作弊」多少次——作弊少的模型，在别处不一定更守规矩](/research-notes/2026-12-20-blog-metr-reward-hacking.md)
 - [HF 每日论文 · 12 月 20 日：周日上午没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20.md)
 - [HF 每日论文 · 12 月 20 日下午：周日仍然没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20b.md)
+- [Harness² × Jev：把智能体的流程优化、语义决策和执行约束分开](/research-notes/2026-12-21-harness2-jev-decision-layer.md)

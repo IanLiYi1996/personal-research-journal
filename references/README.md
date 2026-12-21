@@ -1,19 +1,19 @@
 # 文献库索引
 
-> 共 **3735** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3736** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
 
-- [大语言模型 (LLM)](#-llm-) （1509）
-- [智能体 / Agent](#-agent) （884）
+- [大语言模型 (LLM)](#-llm-) （1510）
+- [智能体 / Agent](#-agent) （885）
 - [强化学习 / RLHF](#-rlhf) （737）
 - [推理 / Reasoning](#-reasoning) （872）
 - [图神经网络 / Graph](#-graph) （362）
 - [扩散 / 生成模型](#-) （620）
 - [多模态 / 视觉语言](#-) （1136）
 - [Transformer / 架构](#transformer-) （744）
-- [高效训练 / 推理](#-) （1005）
+- [高效训练 / 推理](#-) （1006）
 - [综述 / Survey](#-survey) （173）
 - [检索增强 / RAG](#-rag) （250）
 - 未分类（304）
@@ -840,6 +840,7 @@
 - **2026** [EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning](http://arxiv.org/abs/2608.06197) — Zishan Xu et al. · arXiv:2608.06197 `{Xu2026Envace}`
 - **2026** [EnvFactory: Scaling Tool-Use Agents via Executable Environments Synthesis and Robust RL](http://arxiv.org/abs/2605.18703) — Minrui Xu et al. · arXiv:2605.18703 `{Xu2026Envfactory}`
 - **2026** [Fewer Clarifications, Better Code: Benchmarking Cross-Session Personalized Ambiguity Adaptation in Coding Assistants](http://arxiv.org/abs/2607.26611) — Zijian Xu et al. · arXiv:2607.26611 `{Xu2026Fewer}`
+- **2026** [Harness^2: Recursive Agent Harnessing for an Open World](http://arxiv.org/abs/2610.14224) — Ruiyao Xu et al. · arXiv:2610.14224 `{Xu2026Harness}`
 - **2026** [MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving](http://arxiv.org/abs/2612.09588) — Weiqi Xu et al. · arXiv:2612.09588 `{Xu2026Mflashkv}`
 - **2026** [Negative-Only Policy Optimization for One-Sided Verifiable Rewards](http://arxiv.org/abs/2611.17287) — Jiacheng Xu et al. · arXiv:2611.17287 `{Xu2026Negative}`
 - **2026** [Pass the Baton: Trajectory-Relayed On-Policy Distillation](http://arxiv.org/abs/2607.26057) — Haolei Xu et al. · arXiv:2607.26057 `{Xu2026Pass}`
@@ -2164,6 +2165,7 @@
 - **2026** [Video2GUI: Synthesizing Large-Scale Interaction Trajectories for Generalized GUI Agent Pretraining](http://arxiv.org/abs/2605.14747) — Weimin Xiong et al. · arXiv:2605.14747 `{Xiong2026Video2gui}`
 - **2026** [The Depth Ceiling: On the Limits of Large Language Models in Discovering Latent Planning](http://arxiv.org/abs/2604.06427) — Yi Xu et al. · arXiv:2604.06427 `{Xu2026Depth}`
 - **2026** [EnvACE: Internalizing Environment Dynamics via World Rehearsal for Agentic Reinforcement Learning](http://arxiv.org/abs/2608.06197) — Zishan Xu et al. · arXiv:2608.06197 `{Xu2026Envace}`
+- **2026** [Harness^2: Recursive Agent Harnessing for an Open World](http://arxiv.org/abs/2610.14224) — Ruiyao Xu et al. · arXiv:2610.14224 `{Xu2026Harness}`
 - **2026** [MFlashKV: LLM Model and Storage Infrastructure Co-Design for High-Performance Sparse Attention Serving](http://arxiv.org/abs/2612.09588) — Weiqi Xu et al. · arXiv:2612.09588 `{Xu2026Mflashkv}`
 - **2026** [RedAct: Redacting Agent Capability Traces for Procedural Skill Protection](http://arxiv.org/abs/2606.10813) — Shuwen Xu et al. · arXiv:2606.10813 `{Xu2026Redact}`
 - **2026** [ResearchClawBench: A Benchmark for End-to-End Autonomous Scientific Research](http://arxiv.org/abs/2606.07591) — Wanghan Xu et al. · arXiv:2606.07591 `{Xu2026Researchclawbench}`
@@ -7506,6 +7508,7 @@
 - **2026** [Beyond Visual Similarity: Entity-Aligned Retrieval for Knowledge-Based Visual Question Answering](http://arxiv.org/abs/2608.21450) — Hangrui Xu et al. · arXiv:2608.21450 `{Xu2026Beyonda}`
 - **2026** [DART-SD: Diamond-topology Aware Retrieval and Tuning for Self-Distillation of Multi-Turn Tool-Calling Agents](http://arxiv.org/abs/2608.18524) — Hangrui Xu et al. · arXiv:2608.18524 `{Xu2026Dart}`
 - **2026** [DriveRender: Geometry-Grounded Autoregressive Generative Rendering for Driving Scenes](http://arxiv.org/abs/2611.40556) — Jiayi Xu et al. · arXiv:2611.40556 `{Xu2026Driverender}`
+- **2026** [Harness^2: Recursive Agent Harnessing for an Open World](http://arxiv.org/abs/2610.14224) — Ruiyao Xu et al. · arXiv:2610.14224 `{Xu2026Harness}`
 - **2026** [Meshy T2: Fast Native Mesh Generation with Flow Matching](http://arxiv.org/abs/2607.28675) — Jiale Xu et al. · arXiv:2607.28675 `{Xu2026Meshy}`
 - **2026** [$β$-OPSD: Deriving with Policy Optimization, Training with Self-Distillation](http://arxiv.org/abs/2607.28582) — Jiawei Xu et al. · arXiv:2607.28582 `{Xu2026Opsd}`
 - **2026** [Pass the Baton: Trajectory-Relayed On-Policy Distillation](http://arxiv.org/abs/2607.26057) — Haolei Xu et al. · arXiv:2607.26057 `{Xu2026Pass}`
