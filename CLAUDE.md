@@ -134,6 +134,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | File | Coverage |
 |------|----------|
 | `weekly/2026-W50.md` | W50，27 份 digest（aws 7 + hf 13 + tb 7，reddit 0） |
+| `weekly/2026-W51.md` | W51，28 份 digest（aws 7 + hf 14 + tb 7，reddit 0）；三件事：agent 漏报偏离、评测尺子本身出错、在线出题有效但验收要分开 |
 
 **Reddit**：最后一份 `reddit-digests/2026-W38-reddit-hot.md`（09-15）；此后 RSS 不可用。
 

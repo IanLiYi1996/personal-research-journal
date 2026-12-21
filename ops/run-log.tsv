@@ -560,3 +560,5 @@ ts_utc	task	phase	detail
 2026-12-21 08:30	tech-blogs	done	W52 12-20→12-21 真新增24；深读 Assistant Axis 真实数据复现；arXiv RSS 403
 2026-12-21 09:04	aws	start	
 2026-12-21 09:04	aws	done	0 条（周末空窗），Control Tower AFT 时间戳刷新已去重
+2026-12-21 09:42	cross-digest	start	
+2026-12-21 09:44	cross-digest	done	week=W51 digests=28 (aws7+hf14+tb7, reddit 0/7 FAILED); 239 HF papers; 3 arcs: agent disclosure gap, eval instruments, self-improvement validation; urls 17/17 verified; no missed runs
