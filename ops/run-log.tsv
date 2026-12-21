@@ -554,3 +554,5 @@ ts_utc	task	phase	detail
 2026-12-20 17:42	hf	done	dec20b: 0 papers, A=0 B=0, weekend empty, verify 5/5 pass
 2026-12-21 07:57	hf	start	
 2026-12-21 08:08	hf	done	dec21: 20 papers (A=20 B=20), deep dives RTE + Web2LongTraj, verify 5/5
+2026-12-21 08:14	reddit	start	
+2026-12-21 08:14	reddit	done	FAILED: r/statistics RSS probe HTTP 403 at 08:14 UTC (unavailable since 2026-11-25); no digest written
