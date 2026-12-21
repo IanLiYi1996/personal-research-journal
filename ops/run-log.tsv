@@ -556,3 +556,5 @@ ts_utc	task	phase	detail
 2026-12-21 08:08	hf	done	dec21: 20 papers (A=20 B=20), deep dives RTE + Web2LongTraj, verify 5/5
 2026-12-21 08:14	reddit	start	
 2026-12-21 08:14	reddit	done	FAILED: r/statistics RSS probe HTTP 403 at 08:14 UTC (unavailable since 2026-11-25); no digest written
+2026-12-21 08:22	tech-blogs	start	
+2026-12-21 08:30	tech-blogs	done	W52 12-20→12-21 真新增24；深读 Assistant Axis 真实数据复现；arXiv RSS 403

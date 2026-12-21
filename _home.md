@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-21 | Note | [把 Anthropic 的「Assistant Axis」放到真实数据上：防越狱和预测有害回答都大幅缩水](/research-notes/2026-12-21-blog-assistant-axis-real-data) |
 | 2026-12-21 | Note | [KV cache 的 16 条压缩路线：省显存、提吞吐和保住记忆不是一回事](/research-notes/2026-12-21-kv-cache-compression-methods) |
 | 2026-12-21 | Note | [Harness² × Jev：把智能体的流程优化、语义决策和执行约束分开](/research-notes/2026-12-21-harness2-jev-decision-layer) |
 | 2026-12-21 | Note | [HF 每日论文 · 12 月 21 日：训练 agent 的数据，开始「看学生哪里错就出哪类题」](/research-notes/2026-12-21-hf-daily-papers-dec21) |
 | 2026-12-20 | Note | [精读：METR 数了 14 个模型在评测里「作弊」多少次——作弊少的模型，在别处不一定更守规矩](/research-notes/2026-12-20-blog-metr-reward-hacking) |
-| 2026-12-20 | Note | [HF 每日论文 · 12 月 20 日：周日上午没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20) |
 <!-- AUTO:RECENT:END -->

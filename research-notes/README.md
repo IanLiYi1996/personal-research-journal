@@ -193,6 +193,7 @@ Naming: `YYYY-MM-DD-title.md`
 - [精读：METR 数了 14 个模型在评测里「作弊」多少次——作弊少的模型，在别处不一定更守规矩](/research-notes/2026-12-20-blog-metr-reward-hacking.md)
 - [HF 每日论文 · 12 月 20 日：周日上午没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20.md)
 - [HF 每日论文 · 12 月 20 日下午：周日仍然没有新论文](/research-notes/2026-12-20-hf-daily-papers-dec20b.md)
+- [把 Anthropic 的「Assistant Axis」放到真实数据上：防越狱和预测有害回答都大幅缩水](/research-notes/2026-12-21-blog-assistant-axis-real-data.md)
 - [Harness² × Jev：把智能体的流程优化、语义决策和执行约束分开](/research-notes/2026-12-21-harness2-jev-decision-layer.md)
 - [HF 每日论文 · 12 月 21 日：训练 agent 的数据，开始「看学生哪里错就出哪类题」](/research-notes/2026-12-21-hf-daily-papers-dec21.md)
 - [KV cache 的 16 条压缩路线：省显存、提吞吐和保住记忆不是一回事](/research-notes/2026-12-21-kv-cache-compression-methods.md)
