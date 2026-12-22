@@ -200,3 +200,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [KV cache 的 16 条压缩路线：省显存、提吞吐和保住记忆不是一回事](/research-notes/2026-12-21-kv-cache-compression-methods.md)
 - [Anthropic 公开内部数据：约一半研发工作已由 agent 主导，但「决定做什么」和「决定上不上线」仍在人手里](/research-notes/2026-12-22-blog-anthropic-ai-changing-ai-research.md)
 - [HF 每日论文 · 12 月 22 日：审代码的 agent 读到了漏洞也认不出，找到几个就收工](/research-notes/2026-12-22-hf-daily-papers-dec22.md)
+- [HF 每日论文 · 12 月 22 日下午：代码检索基准把对的答案判成错，电脑 agent 盯着旧屏幕点错](/research-notes/2026-12-22-hf-daily-papers-dec22b.md)
