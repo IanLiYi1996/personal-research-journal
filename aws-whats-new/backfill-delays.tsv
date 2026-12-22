@@ -644,3 +644,8 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-19 09:03	2026-12-18 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/sagemaker-ai-performance-targets/
 2026-12-19 09:03	2026-12-18 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-ip-category-labels/
 2026-12-19 09:03	2026-12-18 08:08	0.9	24.9	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-db2-major-version-upgrade
+2026-12-22 09:04	2026-12-18 08:00	73.1	97.1	https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-restore-rebuild-snapshots/
+2026-12-22 09:04	2026-12-18 08:00	73.1	97.1	https://aws.amazon.com/about-aws/whats-new/2026/12/iam-identity-store-disable-enable-users/
+2026-12-22 09:04	2026-12-18 21:00	60.1	84.1	https://aws.amazon.com/about-aws/whats-new/2026/12/aws-payment-cryptography-asia/
+2026-12-22 09:04	2026-12-21 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-sqs-100-message-attributes/
+2026-12-22 09:04	2026-12-21 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-apps-privatelink-windows-byol/
