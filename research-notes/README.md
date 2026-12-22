@@ -198,4 +198,5 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF 每日论文 · 12 月 21 日：训练 agent 的数据，开始「看学生哪里错就出哪类题」](/research-notes/2026-12-21-hf-daily-papers-dec21.md)
 - [HF 每日论文 · 12 月 21 日（下午）：两篇「拆穿」论文，分数涨了不等于学会了推理](/research-notes/2026-12-21-hf-daily-papers-dec21b.md)
 - [KV cache 的 16 条压缩路线：省显存、提吞吐和保住记忆不是一回事](/research-notes/2026-12-21-kv-cache-compression-methods.md)
+- [Anthropic 公开内部数据：约一半研发工作已由 agent 主导，但「决定做什么」和「决定上不上线」仍在人手里](/research-notes/2026-12-22-blog-anthropic-ai-changing-ai-research.md)
 - [HF 每日论文 · 12 月 22 日：审代码的 agent 读到了漏洞也认不出，找到几个就收工](/research-notes/2026-12-22-hf-daily-papers-dec22.md)

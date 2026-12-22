@@ -130,6 +130,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `tech-blogs/2026-W51j.md` | 12-18 → 12-19，真新增 59；深读 OpenAI 内部 agent 监督测量（Codex 研究决策 8 个月涨 17 倍、只交代 48%，研究员对最重要决定答对 51%） |
 | `tech-blogs/2026-W51l.md` | 12-19 → 12-20，真新增 19；深读 METR 奖励作弊（14 模型多数 13–26% 运行作弊，Claude 当裁判漏报 25–38%，作弊率预测不了越界攻击） |
 | `tech-blogs/2026-W52.md` | 12-20 → 12-21，真新增 24；深读 Assistant Axis 真实数据复现（限幅只挡模板越狱，偏离预测有害 ρ 0.47→0.12） |
+| `tech-blogs/2026-W52b.md` | 12-21 → 12-22，真新增 75；深读 Anthropic 内部研发自动化数据（AL4 工作 <1%→约 50%，agent 有上线授权仅 19%） |
 
 **weekly**
 

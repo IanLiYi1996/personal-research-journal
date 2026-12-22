@@ -82,8 +82,8 @@ Datasets, tools, frameworks, and reference materials.
 | Date | Type | Title |
 |------|------|-------|
 | 2026-12-22 | Note | [HF 每日论文 · 12 月 22 日：审代码的 agent 读到了漏洞也认不出，找到几个就收工](/research-notes/2026-12-22-hf-daily-papers-dec22) |
+| 2026-12-22 | Note | [Anthropic 公开内部数据：约一半研发工作已由 agent 主导，但「决定做什么」和「决定上不上线」仍在人手里](/research-notes/2026-12-22-blog-anthropic-ai-changing-ai-research) |
 | 2026-12-21 | Note | [把 Anthropic 的「Assistant Axis」放到真实数据上：防越狱和预测有害回答都大幅缩水](/research-notes/2026-12-21-blog-assistant-axis-real-data) |
 | 2026-12-21 | Note | [KV cache 的 16 条压缩路线：省显存、提吞吐和保住记忆不是一回事](/research-notes/2026-12-21-kv-cache-compression-methods) |
 | 2026-12-21 | Note | [Harness² × Jev：把智能体的流程优化、语义决策和执行约束分开](/research-notes/2026-12-21-harness2-jev-decision-layer) |
-| 2026-12-21 | Note | [HF 每日论文 · 12 月 21 日：训练 agent 的数据，开始「看学生哪里错就出哪类题」](/research-notes/2026-12-21-hf-daily-papers-dec21) |
 <!-- AUTO:RECENT:END -->
