@@ -115,6 +115,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-20-hf-daily-papers-dec20b.md` | 12/20 下午（周日）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
 | `2026-12-21-hf-daily-papers-dec21.md` | 12/20 晚–12/21 早班（周一），20 篇；精读 Recursive Task Evolution（按学生错处造终端任务，Qwen3.5-27B Terminal-Bench 2.1 42.7%→62.6%）、Web2LongTraj（网页排错记录挖成长 agent 轨迹做中期训练，Olmo-3-7B 8 基准均涨 4.7–9.9）；核验五项全过 |
 | `2026-12-21-hf-daily-papers-dec21b.md` | 12/21 下午 12 篇；精读 VideoGym（22B 视频模型后训练只背题型，组合已学规则 0.6%、新规则 0.6%）、WSP vs GRPO（agent 改权重涨分几乎全是修答案格式，已解析题上 1/20 vs GRPO 12/20）；核验五项全过 |
+| `2026-12-22-hf-daily-papers-dec22.md` | 12/21 晚–12/22 早班，23 篇；精读 CyberPlayground（501 个合成漏洞盲审，最强 Opus 5.5 召回 61.7%，瓶颈是读不完、认不出、找到几个就停）、SMAT（agent 自主招人/退出/改共享看板，ProgramBench 难题 71.4% vs Union@16 63.0%，成本低 35%）；核验五项全过 |
 
 **tech-blogs**
 
