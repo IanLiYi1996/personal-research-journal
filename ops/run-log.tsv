@@ -576,3 +576,5 @@ ts_utc	task	phase	detail
 2026-12-22 17:54	hf	done	dec22b: 27 papers (A=27 B=27), deep dives Hidden Positives + Clicking the Past, verify 5/5, bib +27
 2026-12-23 07:57	hf	start	
 2026-12-23 08:21	hf	done	dec23 早班 42 篇（12-22 补 9 + 12-23 33）；精读 MiniSkydive、Looping Self-Assessment；核验五项全过；入库 42/42
+2026-12-23 08:22	reddit	start	
+2026-12-23 08:22	reddit	done	FAILED: RSS probe 403 (r/statistics top week), skipped 12-sub fetch
