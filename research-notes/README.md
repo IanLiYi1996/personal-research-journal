@@ -201,4 +201,5 @@ Naming: `YYYY-MM-DD-title.md`
 - [Anthropic 公开内部数据：约一半研发工作已由 agent 主导，但「决定做什么」和「决定上不上线」仍在人手里](/research-notes/2026-12-22-blog-anthropic-ai-changing-ai-research.md)
 - [HF 每日论文 · 12 月 22 日：审代码的 agent 读到了漏洞也认不出，找到几个就收工](/research-notes/2026-12-22-hf-daily-papers-dec22.md)
 - [HF 每日论文 · 12 月 22 日下午：代码检索基准把对的答案判成错，电脑 agent 盯着旧屏幕点错](/research-notes/2026-12-22-hf-daily-papers-dec22b.md)
+- [METR 进驻 Anthropic 两个多月：没抓到严重事故，但「没看到」不等于「不会发生」，监控也基本拦不住精心设计的绕过](/research-notes/2026-12-23-blog-metr-anthropic-assessment.md)
 - [HF 每日论文 · 12 月 23 日：电脑 agent 先动手再想，循环模型多转几圈更知道自己错了](/research-notes/2026-12-23-hf-daily-papers-dec23.md)
