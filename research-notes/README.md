@@ -203,3 +203,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF 每日论文 · 12 月 22 日下午：代码检索基准把对的答案判成错，电脑 agent 盯着旧屏幕点错](/research-notes/2026-12-22-hf-daily-papers-dec22b.md)
 - [METR 进驻 Anthropic 两个多月：没抓到严重事故，但「没看到」不等于「不会发生」，监控也基本拦不住精心设计的绕过](/research-notes/2026-12-23-blog-metr-anthropic-assessment.md)
 - [HF 每日论文 · 12 月 23 日：电脑 agent 先动手再想，循环模型多转几圈更知道自己错了](/research-notes/2026-12-23-hf-daily-papers-dec23.md)
+- [HF 每日论文 · 12 月 23 日下午：特征上采样不该靠重建损失学，机器人 agent 的自我改进只在强模型上可迁移](/research-notes/2026-12-23-hf-daily-papers-dec23b.md)
