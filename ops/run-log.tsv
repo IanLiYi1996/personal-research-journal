@@ -580,3 +580,5 @@ ts_utc	task	phase	detail
 2026-12-23 08:22	reddit	done	FAILED: RSS probe 403 (r/statistics top week), skipped 12-sub fetch
 2026-12-23 08:22	tech-blogs	start	
 2026-12-23 08:32	tech-blogs	done	W52d 12-22→12-23, 53 fresh; deep METR Anthropic alignment+control; fetch needed uv --with pyyaml
+2026-12-23 09:04	aws	start	
+2026-12-23 09:04	aws	done	2026-12-23: 5 条 + 补录 3，0 High；账号自助重开、主邮箱多人审批
