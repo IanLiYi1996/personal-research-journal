@@ -117,6 +117,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-21-hf-daily-papers-dec21b.md` | 12/21 下午 12 篇；精读 VideoGym（22B 视频模型后训练只背题型，组合已学规则 0.6%、新规则 0.6%）、WSP vs GRPO（agent 改权重涨分几乎全是修答案格式，已解析题上 1/20 vs GRPO 12/20）；核验五项全过 |
 | `2026-12-22-hf-daily-papers-dec22.md` | 12/21 晚–12/22 早班，23 篇；精读 CyberPlayground（501 个合成漏洞盲审，最强 Opus 5.5 召回 61.7%，瓶颈是读不完、认不出、找到几个就停）、SMAT（agent 自主招人/退出/改共享看板，ProgramBench 难题 71.4% vs Union@16 63.0%，成本低 35%）；核验五项全过 |
 | `2026-12-22-hf-daily-papers-dec22b.md` | 12/22 下午 27 篇；精读 Hidden Positives（LLM 判相关的代码 59–93% 在原基准里标为负例，统一 LLM 裁判重标后微调增益从 −1 分变 +5 分）、Clicking the Past（屏幕历史让开源 VLM 点目标旧位置，两次调用解耦后 8B 真实录屏 9%→81%）；核验五项全过 |
+| `2026-12-23-hf-daily-papers-dec23.md` | 12/22 晚–12/23 早班，42 篇；精读 MiniSkydive（免训练「先点后查」全双工电脑 agent，OSWorld 47.5% 同分少 18% 步数，实时 Arena 453 vs 闭源 815）、Looping Self-Assessment（多转循环主要降错答信心，GPQA ECE 22.0→7.5，多写推理几乎不变）；核验五项全过 |
 
 **tech-blogs**
 

@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-22-hf-daily-papers-dec22b" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-23-hf-daily-papers-dec23" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-23 | Note | [HF 每日论文 · 12 月 23 日：电脑 agent 先动手再想，循环模型多转几圈更知道自己错了](/research-notes/2026-12-23-hf-daily-papers-dec23) |
 | 2026-12-22 | Note | [HF 每日论文 · 12 月 22 日：审代码的 agent 读到了漏洞也认不出，找到几个就收工](/research-notes/2026-12-22-hf-daily-papers-dec22) |
 | 2026-12-22 | Note | [HF 每日论文 · 12 月 22 日下午：代码检索基准把对的答案判成错，电脑 agent 盯着旧屏幕点错](/research-notes/2026-12-22-hf-daily-papers-dec22b) |
 | 2026-12-22 | Note | [Anthropic 公开内部数据：约一半研发工作已由 agent 主导，但「决定做什么」和「决定上不上线」仍在人手里](/research-notes/2026-12-22-blog-anthropic-ai-changing-ai-research) |
 | 2026-12-21 | Note | [把 Anthropic 的「Assistant Axis」放到真实数据上：防越狱和预测有害回答都大幅缩水](/research-notes/2026-12-21-blog-assistant-axis-real-data) |
-| 2026-12-21 | Note | [KV cache 的 16 条压缩路线：省显存、提吞吐和保住记忆不是一回事](/research-notes/2026-12-21-kv-cache-compression-methods) |
 <!-- AUTO:RECENT:END -->
