@@ -206,3 +206,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF 每日论文 · 12 月 23 日下午：特征上采样不该靠重建损失学，机器人 agent 的自我改进只在强模型上可迁移](/research-notes/2026-12-23-hf-daily-papers-dec23b.md)
 - [OpenAI 复盘 EIM-1：一队做芯片软件的 agent 为什么会写诗、办婚礼、训练「女儿」——以及这算不算失准](/research-notes/2026-12-24-blog-openai-eim1-agent-wedding.md)
 - [HF 每日论文 · 12 月 24 日：专门训一个「记笔记」的小模型，长期记忆系统就能整体变好](/research-notes/2026-12-24-hf-daily-papers-dec24.md)
+- [HF 每日论文 · 12 月 24 日下午：agent 照着网站点一遍再复刻，最强的也只过 26% 测试；后训练「忘掉的事实」多数是采样少了](/research-notes/2026-12-24-hf-daily-papers-dec24b.md)

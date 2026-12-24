@@ -592,3 +592,5 @@ ts_utc	task	phase	detail
 2026-12-24 08:29	tech-blogs	done	2026-W52f: 36 true-new; deep dive OpenAI EIM-1 report; verify bad=0
 2026-12-24 09:03	aws	start	
 2026-12-24 09:03	aws	done	2026-12-24: 7 + 补录 10
+2026-12-24 17:41	hf	start	
+2026-12-24 17:48	hf	done	dec24b: 13 papers (A=14,B=13); deep dives WebsiteBench, Did Your LLM Really Forget; verify 5/5
