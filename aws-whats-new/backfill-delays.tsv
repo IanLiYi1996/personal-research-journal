@@ -652,3 +652,13 @@ observed_utc	pub_utc	delay_lower_h	delay_upper_h	link
 2026-12-23 09:04	2026-12-21 23:00	10.1	34.1	https://aws.amazon.com/about-aws/whats-new/2026/12/network-security-mgr-govcloud
 2026-12-23 09:04	2026-12-22 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/multi-party-approval-primary-email/
 2026-12-23 09:04	2026-12-22 08:30	0.6	24.6	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-custom-supports-latest-cumulative-update-gdr-microsoft-sql-server/
+2026-12-24 09:03	2026-12-14 18:40		230.4	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer/
+2026-12-24 09:03	2026-12-16 08:00	169.1	193.1	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-voicemail-ga/
+2026-12-24 09:03	2026-12-16 22:37	154.5	178.4	https://aws.amazon.com/about-aws/whats-new/2026/12/continuum-pq-tls-checks/
+2026-12-24 09:03	2026-12-22 08:00	25.1	49.1	https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-post-quantum-tls/
+2026-12-24 09:03	2026-12-22 15:34	17.5	41.5	https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8gd-instances-europe-paris/
+2026-12-24 09:03	2026-12-22 15:37	17.5	41.4	https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-c8id-instances-europe-regions/
+2026-12-24 09:03	2026-12-22 15:40	17.4	41.4	https://aws.amazon.com/about-aws/whats-new/2026/12/ec2-m9gd-instances-europe-stockholm/
+2026-12-24 09:03	2026-12-22 15:47	17.3	41.3	https://aws.amazon.com/about-aws/whats-new/2026/12/m8gd-in-additional-regions/
+2026-12-24 09:03	2026-12-22 15:50	17.2	41.2	https://aws.amazon.com/about-aws/whats-new/2026/12/c9gd-instances-europe-stockholm/
+2026-12-24 09:03	2026-12-23 08:00	1.1	25.1	https://aws.amazon.com/about-aws/whats-new/2026/12/systems-manager-quick-setup-15-regions/
