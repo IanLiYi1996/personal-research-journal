@@ -586,3 +586,5 @@ ts_utc	task	phase	detail
 2026-12-23 17:51	hf	done	dec23b: 12-23 PM 17 papers (A=17 B=17); deep RwR + RUA-Arena; verify 5/5; bib 3873→3890
 2026-12-24 07:57	hf	start	
 2026-12-24 08:16	hf	done	dec24: 32 papers (A=33 B=32), deep dives MemoraX W1 + Agent-Venus, verify 5/5, bib +32
+2026-12-24 08:16	reddit	start	
+2026-12-24 08:16	reddit	done	FAILED: RSS probe 403 (r/statistics top week), no fetch
