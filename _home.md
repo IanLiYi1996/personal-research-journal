@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-23-hf-daily-papers-dec23b" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-24-hf-daily-papers-dec24" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-24 | Note | [HF 每日论文 · 12 月 24 日：专门训一个「记笔记」的小模型，长期记忆系统就能整体变好](/research-notes/2026-12-24-hf-daily-papers-dec24) |
 | 2026-12-23 | Note | [METR 进驻 Anthropic 两个多月：没抓到严重事故，但「没看到」不等于「不会发生」，监控也基本拦不住精心设计的绕过](/research-notes/2026-12-23-blog-metr-anthropic-assessment) |
 | 2026-12-23 | Note | [HF 每日论文 · 12 月 23 日：电脑 agent 先动手再想，循环模型多转几圈更知道自己错了](/research-notes/2026-12-23-hf-daily-papers-dec23) |
 | 2026-12-23 | Note | [HF 每日论文 · 12 月 23 日下午：特征上采样不该靠重建损失学，机器人 agent 的自我改进只在强模型上可迁移](/research-notes/2026-12-23-hf-daily-papers-dec23b) |
 | 2026-12-22 | Note | [HF 每日论文 · 12 月 22 日：审代码的 agent 读到了漏洞也认不出，找到几个就收工](/research-notes/2026-12-22-hf-daily-papers-dec22) |
-| 2026-12-22 | Note | [HF 每日论文 · 12 月 22 日下午：代码检索基准把对的答案判成错，电脑 agent 盯着旧屏幕点错](/research-notes/2026-12-22-hf-daily-papers-dec22b) |
 <!-- AUTO:RECENT:END -->

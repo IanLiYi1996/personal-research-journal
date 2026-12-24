@@ -119,6 +119,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-22-hf-daily-papers-dec22b.md` | 12/22 下午 27 篇；精读 Hidden Positives（LLM 判相关的代码 59–93% 在原基准里标为负例，统一 LLM 裁判重标后微调增益从 −1 分变 +5 分）、Clicking the Past（屏幕历史让开源 VLM 点目标旧位置，两次调用解耦后 8B 真实录屏 9%→81%）；核验五项全过 |
 | `2026-12-23-hf-daily-papers-dec23.md` | 12/22 晚–12/23 早班，42 篇；精读 MiniSkydive（免训练「先点后查」全双工电脑 agent，OSWorld 47.5% 同分少 18% 步数，实时 Arena 453 vs 闭源 815）、Looping Self-Assessment（多转循环主要降错答信心，GPQA ECE 22.0→7.5，多写推理几乎不变）；核验五项全过 |
 | `2026-12-23-hf-daily-papers-dec23b.md` | 12/23 下午 17 篇；精读 RwR（用高低分辨率特征相似度直接监督上采样核，8 个没见过骨干 VOC 平均 +8.9 vs 此前最好 +4.1）、RUA-Arena（机器人 agent 练习→冻结→换环境测，强底座最好 68.9% vs 不练习 13.3%，弱底座全 ≤2.2%）；核验五项全过 |
+| `2026-12-24-hf-daily-papers-dec24.md` | 12/23 晚–12/24 早班，32 篇；精读 MemoraX W1（专训 9B 记忆写入器，同流水线私有基准 56.5→75.5，省篇幅版少写 52% 只降 3 分）、Agent-Venus（6B 激活 MoE agent，20 个能力基准 18 个第一，桌面注入攻击成功率 27.8%→2.4%，过度拒绝变差）；核验五项全过 |
 
 **tech-blogs**
 
