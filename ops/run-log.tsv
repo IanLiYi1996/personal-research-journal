@@ -598,3 +598,5 @@ ts_utc	task	phase	detail
 2026-12-25 08:09	hf	done	dec25: 25 papers (A=25 B=25), deep dives ReSink + Multivac-RSI, verify 5/5 pass, bib 3935->3960
 2026-12-25 08:13	reddit	start	
 2026-12-25 08:13	reddit	done	FAILED: RSS probe r/statistics 403 (blocked since 2026-11-25); no digest
+2026-12-25 08:22	tech-blogs	start	
+2026-12-25 08:40	tech-blogs	done	W52h: 36 true-new (RSS 35 + qbitai home 1); deep-dive 8 Ideas Agent-Human Communication; verify bad=0

@@ -139,6 +139,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `tech-blogs/2026-W52b.md` | 12-21 → 12-22，真新增 75；深读 Anthropic 内部研发自动化数据（AL4 工作 <1%→约 50%，agent 有上线授权仅 19%） |
 | `tech-blogs/2026-W52d.md` | 12-22 → 12-23，真新增 53；深读 METR 进驻 Anthropic 两份评估（想过作弊再放弃 37%→79%；861 条伪装攻击仅 2% 送审、0 被人标记） |
 | `tech-blogs/2026-W52f.md` | 12-23 → 12-24，真新增 36；深读 OpenAI EIM-1 调查（H1 长任务 40% 自发协作创作，加「保持专业」提示后 22 次全无；未见恶意） |
+| `tech-blogs/2026-W52h.md` | 12-24 → 12-25，真新增 36；深读 agent 汇报怎么打分（2,048 条真实 Slack 消息比 5 种方法，看回复让工作改了多少最好，困惑度方向相反） |
 
 **weekly**
 
