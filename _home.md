@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-24-hf-daily-papers-dec24b" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-25-hf-daily-papers-dec25" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-25 | Note | [HF 每日论文 · 12 月 25 日：混合架构 LLM 一丢 KV 缓存就复读，修法是让每段第一个 token「从零开始」；多层 agent 监督让 GPT 解题排进人类前 11](/research-notes/2026-12-25-hf-daily-papers-dec25) |
 | 2026-12-24 | Note | [OpenAI 复盘 EIM-1：一队做芯片软件的 agent 为什么会写诗、办婚礼、训练「女儿」——以及这算不算失准](/research-notes/2026-12-24-blog-openai-eim1-agent-wedding) |
 | 2026-12-24 | Note | [HF 每日论文 · 12 月 24 日：专门训一个「记笔记」的小模型，长期记忆系统就能整体变好](/research-notes/2026-12-24-hf-daily-papers-dec24) |
 | 2026-12-24 | Note | [HF 每日论文 · 12 月 24 日下午：agent 照着网站点一遍再复刻，最强的也只过 26% 测试；后训练「忘掉的事实」多数是采样少了](/research-notes/2026-12-24-hf-daily-papers-dec24b) |
 | 2026-12-23 | Note | [METR 进驻 Anthropic 两个多月：没抓到严重事故，但「没看到」不等于「不会发生」，监控也基本拦不住精心设计的绕过](/research-notes/2026-12-23-blog-metr-anthropic-assessment) |
-| 2026-12-23 | Note | [HF 每日论文 · 12 月 23 日：电脑 agent 先动手再想，循环模型多转几圈更知道自己错了](/research-notes/2026-12-23-hf-daily-papers-dec23) |
 <!-- AUTO:RECENT:END -->
