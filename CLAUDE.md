@@ -122,6 +122,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-24-hf-daily-papers-dec24.md` | 12/23 晚–12/24 早班，32 篇；精读 MemoraX W1（专训 9B 记忆写入器，同流水线私有基准 56.5→75.5，省篇幅版少写 52% 只降 3 分）、Agent-Venus（6B 激活 MoE agent，20 个能力基准 18 个第一，桌面注入攻击成功率 27.8%→2.4%，过度拒绝变差）；核验五项全过 |
 | `2026-12-24-hf-daily-papers-dec24b.md` | 12/24 下午 13 篇；精读 WebsiteBench（agent 只靠浏览器复刻 70 个全栈网站，最好 Opus 5.5 26.1%，单页 71% vs 多步流程 22%）、Did Your LLM Really Forget?（后训练中事实召回反复涨落，被判遗忘的采样翻 4 倍推翻 48%）；核验五项全过 |
 | `2026-12-25-hf-daily-papers-dec25.md` | 12/24 晚–12/25 早班，25 篇；精读 ReSink（混合 LLM 丢旧 KV 后段首 token 从零状态算，100 万 token 困惑度 11.24→11.40，不修 17–19）、Multivac-RSI（可嵌套改进循环 + 统一门，三层监督 GPT-6.2-Sol 路由竞赛 11/74，两层 0 分）；核验五项全过 |
+| `2026-12-25-hf-daily-papers-dec25b.md` | 12/25 下午 18 篇；精读 3DGameAgentBench（65 个多轮改需求的 3D 游戏，最后一轮全过的 53 个里 25 个挂早先需求，加测后前两名互换）、RSIBench（冻结权重自改 harness 五轮，7 模型验收平均 +3.75pp，Opus 5 +8.33、GPT-5.5 +0.55，跨领域迁移约为零）；核验五项全过 |
 
 **tech-blogs**
 

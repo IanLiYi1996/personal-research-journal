@@ -602,3 +602,5 @@ ts_utc	task	phase	detail
 2026-12-25 08:40	tech-blogs	done	W52h: 36 true-new (RSS 35 + qbitai home 1); deep-dive 8 Ideas Agent-Human Communication; verify bad=0
 2026-12-25 09:03	aws	start	
 2026-12-25 09:03	aws	done	2026-12-25: 1 条 + 补录 1
+2026-12-25 17:41	hf	start	
+2026-12-25 17:50	hf	done	dec25b: 18 papers (A=18 B=18), deep-dives 3DGameAgentBench + RSIBench; verify 5/5 pass

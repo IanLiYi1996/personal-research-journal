@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-25-hf-daily-papers-dec25" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-25-hf-daily-papers-dec25b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -83,7 +83,7 @@ Datasets, tools, frameworks, and reference materials.
 |------|------|-------|
 | 2026-12-25 | Note | [深读：怎么给「agent 跟人说清楚了没有」打分——用 2,048 条真实 Slack 消息试了 5 种办法](/research-notes/2026-12-25-blog-agent-human-communication) |
 | 2026-12-25 | Note | [HF 每日论文 · 12 月 25 日：混合架构 LLM 一丢 KV 缓存就复读，修法是让每段第一个 token「从零开始」；多层 agent 监督让 GPT 解题排进人类前 11](/research-notes/2026-12-25-hf-daily-papers-dec25) |
+| 2026-12-25 | Note | [HF 每日论文 · 12 月 25 日下午：只测最后一轮需求，近一半「全过」的游戏其实丢了早先的功能；agent 改自己的 harness 能涨分，但换任务就不一定](/research-notes/2026-12-25-hf-daily-papers-dec25b) |
 | 2026-12-24 | Note | [OpenAI 复盘 EIM-1：一队做芯片软件的 agent 为什么会写诗、办婚礼、训练「女儿」——以及这算不算失准](/research-notes/2026-12-24-blog-openai-eim1-agent-wedding) |
 | 2026-12-24 | Note | [HF 每日论文 · 12 月 24 日：专门训一个「记笔记」的小模型，长期记忆系统就能整体变好](/research-notes/2026-12-24-hf-daily-papers-dec24) |
-| 2026-12-24 | Note | [HF 每日论文 · 12 月 24 日下午：agent 照着网站点一遍再复刻，最强的也只过 26% 测试；后训练「忘掉的事实」多数是采样少了](/research-notes/2026-12-24-hf-daily-papers-dec24b) |
 <!-- AUTO:RECENT:END -->
