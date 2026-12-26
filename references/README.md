@@ -1,19 +1,19 @@
 # 文献库索引
 
-> 共 **3979** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3980** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
 
-- [大语言模型 (LLM)](#-llm-) （1609）
+- [大语言模型 (LLM)](#-llm-) （1610）
 - [智能体 / Agent](#-agent) （957）
 - [强化学习 / RLHF](#-rlhf) （780）
-- [推理 / Reasoning](#-reasoning) （928）
+- [推理 / Reasoning](#-reasoning) （929）
 - [图神经网络 / Graph](#-graph) （368）
 - [扩散 / 生成模型](#-) （650）
-- [多模态 / 视觉语言](#-) （1224）
+- [多模态 / 视觉语言](#-) （1225）
 - [Transformer / 架构](#transformer-) （779）
-- [高效训练 / 推理](#-) （1057）
+- [高效训练 / 推理](#-) （1058）
 - [综述 / Survey](#-survey) （176）
 - [检索增强 / RAG](#-rag) （264）
 - 未分类（333）
@@ -1197,6 +1197,7 @@
 - **2025** [Demystifying Long Chain-of-Thought Reasoning in LLMs](http://arxiv.org/abs/2502.03373) — Edward Yeo et al. · arXiv:2502.03373 `{Yeo2025Demystifying}`
 - **2025** [DAPO: An Open-Source LLM Reinforcement Learning System at Scale](http://arxiv.org/abs/2503.14476) — Qiying Yu et al. · arXiv:2503.14476 `{Yu2025Dapo}`
 - **2025** [Revisiting the Test-Time Scaling of o1-like Models: Do they Truly Possess Test-Time Scaling Capabilities?](http://arxiv.org/abs/2502.12215) — Zhiyuan Zeng et al. · arXiv:2502.12215 `{Zeng2025Revisiting}`
+- **2025** [DIVE-Bench: Codec-Style High-FPS Video Understanding](http://arxiv.org/abs/2509.14199) — Haichao Zhang et al. · arXiv:2509.14199 `{Zhang2025Dive}`
 - **2025** [The Landscape of Agentic Reinforcement Learning for LLMs: A Survey](http://arxiv.org/abs/2509.02547) — Guibin Zhang et al. · arXiv:2509.02547 `{Zhang2025Landscape}`
 - **2025** [The Lessons of Developing Process Reward Models in Mathematical Reasoning](http://arxiv.org/abs/2501.07301) — Zhenru Zhang et al. · arXiv:2501.07301 `{Zhang2025Lessons}`
 - **2025** [Absolute Zero: Reinforced Self-play Reasoning with Zero Data](http://arxiv.org/abs/2505.03335) — Andrew Zhao et al. · arXiv:2505.03335 `{Zhao2025Absolute}`
@@ -4163,6 +4164,7 @@
 - **2025** [Native Sparse Attention: Hardware-Aligned and Natively Trainable Sparse Attention](http://arxiv.org/abs/2502.11089) — Jingyang Yuan et al. · arXiv:2502.11089 `{Yuan2025Native}`
 - **2025** [Revisiting the Test-Time Scaling of o1-like Models: Do they Truly Possess Test-Time Scaling Capabilities?](http://arxiv.org/abs/2502.12215) — Zhiyuan Zeng et al. · arXiv:2502.12215 `{Zeng2025Revisiting}`
 - **2025** [Adaptive Dual Reasoner: Large Reasoning Models Can Think Efficiently by Hybrid Reasoning](http://arxiv.org/abs/2510.10207) — Yujian Zhang et al. · arXiv:2510.10207 `{Zhang2025Adaptive}`
+- **2025** [DIVE-Bench: Codec-Style High-FPS Video Understanding](http://arxiv.org/abs/2509.14199) — Haichao Zhang et al. · arXiv:2509.14199 `{Zhang2025Dive}`
 - **2025** [The Landscape of Agentic Reinforcement Learning for LLMs: A Survey](http://arxiv.org/abs/2509.02547) — Guibin Zhang et al. · arXiv:2509.02547 `{Zhang2025Landscape}`
 - **2025** [The Lessons of Developing Process Reward Models in Mathematical Reasoning](http://arxiv.org/abs/2501.07301) — Zhenru Zhang et al. · arXiv:2501.07301 `{Zhang2025Lessons}`
 - **2025** [Absolute Zero: Reinforced Self-play Reasoning with Zero Data](http://arxiv.org/abs/2505.03335) — Andrew Zhao et al. · arXiv:2505.03335 `{Zhao2025Absolute}`
@@ -6420,6 +6422,7 @@
 - **2025** [SoTA with Less: MCTS-Guided Sample Selection for Data-Efficient Visual Reasoning Self-Improvement](http://arxiv.org/abs/2504.07934) — Xiyao Wang et al. · arXiv:2504.07934 `{Wang2025Sota}`
 - **2025** [The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search](http://arxiv.org/abs/2504.08066) — Yutaro Yamada et al. · arXiv:2504.08066 `{Yamada2025Ai}`
 - **2025** [MACE-Dance: Motion-Appearance Cascaded Experts for Music-Driven Dance Video Generation](http://arxiv.org/abs/2512.18181) — Kaixing Yang et al. · arXiv:2512.18181 `{Yang2025Mace}`
+- **2025** [DIVE-Bench: Codec-Style High-FPS Video Understanding](http://arxiv.org/abs/2509.14199) — Haichao Zhang et al. · arXiv:2509.14199 `{Zhang2025Dive}`
 - **2025** [Mega-MMDF and DeepfakeBench-MM: Benchmarking Multimodal Deepfake Detection Across Diverse Forgery Pipelines](http://arxiv.org/abs/2510.22622) — Kangran Zhao et al. · arXiv:2510.22622 `{Zhao2025Mega}`
 - **2024** [Multimodal Table Understanding](http://arxiv.org/abs/2406.08100) — ? et al. · arXiv:2406.08100 `{AnonndMultimodal}`
 - **2024** [Navigation World Models](http://arxiv.org/abs/2412.03572) — Amir Bar et al. · arXiv:2412.03572 `{Bar2024Navigation}`
@@ -8161,6 +8164,7 @@
 - **2025** [Revisiting the Test-Time Scaling of o1-like Models: Do they Truly Possess Test-Time Scaling Capabilities?](http://arxiv.org/abs/2502.12215) — Zhiyuan Zeng et al. · arXiv:2502.12215 `{Zeng2025Revisiting}`
 - **2025** [Adaptive Dual Reasoner: Large Reasoning Models Can Think Efficiently by Hybrid Reasoning](http://arxiv.org/abs/2510.10207) — Yujian Zhang et al. · arXiv:2510.10207 `{Zhang2025Adaptive}`
 - **2025** [Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents](http://arxiv.org/abs/2505.22954) — Jenny Zhang et al. · arXiv:2505.22954 `{Zhang2025Darwin}`
+- **2025** [DIVE-Bench: Codec-Style High-FPS Video Understanding](http://arxiv.org/abs/2509.14199) — Haichao Zhang et al. · arXiv:2509.14199 `{Zhang2025Dive}`
 - **2025** [MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents](http://arxiv.org/abs/2506.15841) — Zijian Zhou et al. · arXiv:2506.15841 `{Zhou2025Mem1}`
 - **2024** [Vision-LSTM: xLSTM as Generic Vision Backbone](http://arxiv.org/abs/2406.04303) — Benedikt Alkin et al. · arXiv:2406.04303 `{Alkin2024Vision}`
 - **2024** [Physics of Language Models: Part 3.3, Knowledge Capacity Scaling Laws](https://en.wikipedia.) — Zeyuan Allen-Zhu et al. `{AllenZhu2024Physics}`

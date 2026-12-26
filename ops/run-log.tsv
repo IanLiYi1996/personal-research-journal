@@ -608,3 +608,5 @@ ts_utc	task	phase	detail
 2026-12-26 07:59	hf	done	dec26: 1 paper (A=1 B=1), 1 deep dive PhysBarrier-WM, verify 5/5 pass
 2026-12-26 08:13	reddit	start	
 2026-12-26 08:13	reddit	done	FAILED: RSS probe r/statistics top week → HTTP 403 (unavailable since 2026-11-25; no fetch attempted)
+2026-12-26 08:22	tech-blogs	start	
+2026-12-26 08:31	tech-blogs	done	W52j: 31 true-new (RSS 29 + qbitai home 2); deep-dive LMMs-Lab Astra video compression; verify bad=0
