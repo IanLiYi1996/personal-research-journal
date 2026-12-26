@@ -8,6 +8,7 @@
   - [OpenClaw-RL: Train Any Agent Simply by Talking](/papers/2026-openclaw-rl.md)
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
+  - [HF 每日论文 · 12 月 26 日：周六早班只来一篇，给机器人控制器加一层不做除法的 GPU 安全护盾](/research-notes/2026-12-26-hf-daily-papers-dec26.md)
   - [HF 每日论文 · 12 月 25 日下午：只测最后一轮需求，近一半「全过」的游戏其实丢了早先的功能；agent 改自己的 harness 能涨分，但换任务就不一定](/research-notes/2026-12-25-hf-daily-papers-dec25b.md)
   - [HF 每日论文 · 12 月 25 日：混合架构 LLM 一丢 KV 缓存就复读，修法是让每段第一个 token「从零开始」；多层 agent 监督让 GPT 解题排进人类前 11](/research-notes/2026-12-25-hf-daily-papers-dec25.md)
   - [深读：怎么给「agent 跟人说清楚了没有」打分——用 2,048 条真实 Slack 消息试了 5 种办法](/research-notes/2026-12-25-blog-agent-human-communication.md)

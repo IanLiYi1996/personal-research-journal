@@ -1,6 +1,6 @@
 # 文献库索引
 
-> 共 **3978** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3979** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
@@ -9,11 +9,11 @@
 - [智能体 / Agent](#-agent) （957）
 - [强化学习 / RLHF](#-rlhf) （780）
 - [推理 / Reasoning](#-reasoning) （928）
-- [图神经网络 / Graph](#-graph) （367）
-- [扩散 / 生成模型](#-) （649）
+- [图神经网络 / Graph](#-graph) （368）
+- [扩散 / 生成模型](#-) （650）
 - [多模态 / 视觉语言](#-) （1224）
 - [Transformer / 架构](#transformer-) （779）
-- [高效训练 / 推理](#-) （1056）
+- [高效训练 / 推理](#-) （1057）
 - [综述 / Survey](#-survey) （176）
 - [检索增强 / RAG](#-rag) （264）
 - 未分类（333）
@@ -4346,6 +4346,7 @@
 - **2026** [SceneFrom3D: Geometry-Conditioned Outdoor 3D Scene Generation via View Scheduling with Object-Level Control](http://arxiv.org/abs/2607.04540) — Geonung Kim et al. · arXiv:2607.04540 `{Kim2026Scenefrom3d}`
 - **2026** [RAGU: A Multi-Step GraphRAG Engine with a Compact Domain-Adapted LLM](http://arxiv.org/abs/2607.11683) — Mikhail Komarov et al. · arXiv:2607.11683 `{Komarov2026Ragu}`
 - **2026** [ReelCodeBench: Can Frontier LLMs Edit What They Rebuild?](http://arxiv.org/abs/2611.36565) — Hohin Kwan et al. · arXiv:2611.36565 `{Kwan2026Reelcodebench}`
+- **2026** [PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models](http://arxiv.org/abs/2612.41052) — Lngel Kyo et al. · arXiv:2612.41052 `{Kyo2026Physbarrier}`
 - **2026** [EZCAM: Data, Benchmark, and Policy for Embodied Photography](http://arxiv.org/abs/2611.40699) — Guanzhou Lan et al. · arXiv:2611.40699 `{Lan2026Ezcam}`
 - **2026** [OnQue: Spatial Memory with Query-adaptive Agentic Graphs for Streaming 3D Visual Grounding](http://arxiv.org/abs/2612.01380) — Jaeyoon Lee et al. · arXiv:2612.01380 `{Lee2026Onque}`
 - **2026** [AVA-Encoder: Towards Agent-Native Video Representation Learning](http://arxiv.org/abs/2608.12313) — Chuyue Li et al. · arXiv:2608.12313 `{Li2026Ava}`
@@ -4854,6 +4855,7 @@
 - **2026** [DriveBlox: Driving Video Generation from Code-Defined Blocks World with Instance-Level Memory](http://arxiv.org/abs/2612.04169) — Min-Seop Kwak et al. · arXiv:2612.04169 `{Kwak2026Driveblox}`
 - **2026** [ReelCodeBench: Can Frontier LLMs Edit What They Rebuild?](http://arxiv.org/abs/2611.36565) — Hohin Kwan et al. · arXiv:2611.36565 `{Kwan2026Reelcodebench}`
 - **2026** [MetroMesh: City Mesh Generation from Sparse Aerial Views via Geometry-Anchored Masked Voxel Completion](http://arxiv.org/abs/2612.13005) — Minkyung Kwon et al. · arXiv:2612.13005 `{Kwon2026Metromesh}`
+- **2026** [PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models](http://arxiv.org/abs/2612.41052) — Lngel Kyo et al. · arXiv:2612.41052 `{Kyo2026Physbarrier}`
 - **2026** [EZCAM: Data, Benchmark, and Policy for Embodied Photography](http://arxiv.org/abs/2611.40699) — Guanzhou Lan et al. · arXiv:2611.40699 `{Lan2026Ezcam}`
 - **2026** [TRACER: Dual Evidence Modeling for Generalizable Image Forgery Detection](http://arxiv.org/abs/2612.18922) — Shiyun Lang et al. · arXiv:2612.18922 `{Lang2026Tracer}`
 - **2026** [Concurrent Image Understanding and Generation: Self-Correcting Coupled Markov Jump Processes](http://arxiv.org/abs/2607.13188) — Minh-Quan Le et al. · arXiv:2607.13188 `{Le2026Concurrent}`
@@ -7598,6 +7600,7 @@
 - **2026** [Why Gated DeltaNet Survives 4-Bit Quantization: NVFP4 W4A4 for the Recurrent Half of a Hybrid 27B LLM](http://arxiv.org/abs/2609.04098) — Sergii Kozyrev et al. · arXiv:2609.04098 `{Kozyrev2026Why}`
 - **2026** [Anneal: Hand Pose, Camera Trajectory, and Action Language from a Single World Model for Egocentric Video](http://arxiv.org/abs/2612.24835) — Pingxin Ku et al. · arXiv:2612.24835 `{Ku2026Anneal}`
 - **2026** [CADENCE: Closing the Reasoning Gap via Coverage-Adaptive On-Policy Distillation](http://arxiv.org/abs/2607.16955) — Satyam Kumar et al. · arXiv:2607.16955 `{Kumar2026Cadence}`
+- **2026** [PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models](http://arxiv.org/abs/2612.41052) — Lngel Kyo et al. · arXiv:2612.41052 `{Kyo2026Physbarrier}`
 - **2026** [Macaron-V1: Towards Open Continual Learning with Self-Improvement and Mixture-of-LoRA](http://arxiv.org/abs/2608.09819) — Mind Lab et al. · arXiv:2608.09819 `{Lab2026Macaron}`
 - **2026** [MinT: Managed Infrastructure for Training and Serving Millions of LLMs](http://arxiv.org/abs/2605.13779) — Mind Lab et al. · arXiv:2605.13779 `{Lab2026Mint}`
 - **2026** [On the Scaling of PEFT: Towards Million Personal Models of Trillion Parameters](http://arxiv.org/abs/2606.02437) — Mind Lab et al. · arXiv:2606.02437 `{Lab2026Scaling}`
