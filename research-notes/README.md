@@ -213,3 +213,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [深读：GPT-6.3 Astra 怎么给视频省 token——只靠 API 计费数字把压缩算法反推出来](/research-notes/2026-12-26-blog-astra-video-compression.md)
 - [HF 每日论文 · 12 月 26 日：周六早班只来一篇，给机器人控制器加一层不做除法的 GPU 安全护盾](/research-notes/2026-12-26-hf-daily-papers-dec26.md)
 - [HF 每日论文 · 12 月 26 日下午：周六没有新论文](/research-notes/2026-12-26-hf-daily-papers-dec26b.md)
+- [HF 每日论文 · 12 月 27 日：周日上午没有新论文](/research-notes/2026-12-27-hf-daily-papers-dec27.md)
