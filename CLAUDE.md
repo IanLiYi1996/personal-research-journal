@@ -145,6 +145,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `tech-blogs/2026-W52f.md` | 12-23 → 12-24，真新增 36；深读 OpenAI EIM-1 调查（H1 长任务 40% 自发协作创作，加「保持专业」提示后 22 次全无；未见恶意） |
 | `tech-blogs/2026-W52h.md` | 12-24 → 12-25，真新增 36；深读 agent 汇报怎么打分（2,048 条真实 Slack 消息比 5 种方法，看回复让工作改了多少最好，困惑度方向相反） |
 | `tech-blogs/2026-W52j.md` | 12-25 → 12-26，真新增 31；深读 LMMs-Lab 反推 Astra 视频压缩（两帧配对、32×32 格逐格 SSIM 阈值 0.05，223 条用量全对；方块对齐网格时定位 0/12） |
+| `tech-blogs/2026-W52l.md` | 12-26 → 12-27，真新增 25；深读翁家翌 Beating Neural Nets with Code（Astra 写无神经网络 ImageNet 分类器 66.0%，超 AlexNet、不及 ResNet-18；围棋程序胜 Pachi 75%，自己下仅 19%） |
 
 **weekly**
 
