@@ -215,3 +215,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF 每日论文 · 12 月 26 日下午：周六没有新论文](/research-notes/2026-12-26-hf-daily-papers-dec26b.md)
 - [深读：让 GPT-6.3 Astra 写一个不含神经网络的 ImageNet 分类器，准确率 66%，超过 AlexNet](/research-notes/2026-12-27-blog-beating-neural-nets-with-code.md)
 - [HF 每日论文 · 12 月 27 日：周日上午没有新论文](/research-notes/2026-12-27-hf-daily-papers-dec27.md)
+- [HF 每日论文 · 12 月 27 日下午：周日没有新论文](/research-notes/2026-12-27-hf-daily-papers-dec27b.md)

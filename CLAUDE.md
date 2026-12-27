@@ -126,6 +126,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-26-hf-daily-papers-dec26.md` | 12/25 晚–12/26 早班（周六），1 篇；精读 PhysBarrier-WM（无除法 GPU 安全投影 + 在线接触模型，仿真陌生外力下安全成功 15.6%→82.3%、撞穿 0.39%，单次投影 0.09 ms 比 torch.compile PGD 快 15 倍；单作者、仅仿真）；核验五项全过 |
 | `2026-12-26-hf-daily-papers-dec26b.md` | 12/26 下午（周六）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
 | `2026-12-27-hf-daily-papers-dec27.md` | 12/26 晚–12/27 早班（周日）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
+| `2026-12-27-hf-daily-papers-dec27b.md` | 12/27 下午（周日）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
 
 **tech-blogs**
 
