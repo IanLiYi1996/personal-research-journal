@@ -1,14 +1,14 @@
 # 文献库索引
 
-> 共 **3993** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **3997** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
 
-- [大语言模型 (LLM)](#-llm-) （1617）
-- [智能体 / Agent](#-agent) （963）
-- [强化学习 / RLHF](#-rlhf) （782）
-- [推理 / Reasoning](#-reasoning) （933）
+- [大语言模型 (LLM)](#-llm-) （1621）
+- [智能体 / Agent](#-agent) （966）
+- [强化学习 / RLHF](#-rlhf) （783）
+- [推理 / Reasoning](#-reasoning) （935）
 - [图神经网络 / Graph](#-graph) （368）
 - [扩散 / 生成模型](#-) （653）
 - [多模态 / 视觉语言](#-) （1231）
@@ -214,6 +214,7 @@
 - **2026** [Recurloop Transformer: Superposition Across Depth and Tokens](http://arxiv.org/abs/2612.03907) — Wenjun Feng et al. · arXiv:2612.03907 `{Feng2026Recurloop}`
 - **2026** [Weak-to-Strong Generalization via Direct On-Policy Distillation](http://arxiv.org/abs/2607.05394) — Shiyuan Feng et al. · arXiv:2607.05394 `{Feng2026Weak}`
 - **2026** [Language Models as Observers of Their Own Bias](http://arxiv.org/abs/2612.34280) — Emilio Ferrara et al. · arXiv:2612.34280 `{Ferrara2026Language}`
+- **2026** [Breaking Bad: "Going Badly" Activations Drive Reward Hacking](http://arxiv.org/abs/2611.14996) — Natalia Fischl-Lanzoni et al. · arXiv:2611.14996 `{FischlLanzoni2026Breaking}`
 - **2026** [Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems](http://arxiv.org/abs/2612.37946) — Marlena Flüh et al. · arXiv:2612.37946 `{Flh2026Beyond}`
 - **2026** [AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly](http://arxiv.org/abs/2611.40798) — Lian Fu et al. · arXiv:2611.40798 `{Fu2026Agentassemble}`
 - **2026** [S-Mind: Internalizing Multi-View Geometry for Spatial Intelligence](http://arxiv.org/abs/2611.28649) — Muxin Fu et al. · arXiv:2611.28649 `{Fu2026Mind}`
@@ -1158,6 +1159,7 @@
 - **2025** [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](http://arxiv.org/abs/2507.19457) — Lakshya A Agrawal et al. · arXiv:2507.19457 `{Agrawal2025Gepa}`
 - **2025** [Reasoning on a Budget: A Survey of Adaptive and Controllable Test-Time Compute in LLMs](http://arxiv.org/abs/2507.02076) — Mohammad Ali Alomrani et al. · arXiv:2507.02076 `{Alomrani2025Reasoning}`
 - **2025** [Qwen2.5 Technical Report Qwen Team](https://huggingface.co/Qwenhttps://modelscope.cn/organization/qwenhttps://github.com/QwenLM/Qwen2.5) — ? et al. `{Anon2025Qwen2}`
+- **2025** [Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs](http://arxiv.org/abs/2502.17424) — Jan Betley et al. · arXiv:2502.17424 `{Betley2025Emergent}`
 - **2025** [Perception Encoder: The best visual embeddings are not at the output of the network](http://arxiv.org/abs/2504.13181) — Daniel Bolya et al. · arXiv:2504.13181 `{Bolya2025Perception}`
 - **2025** [LocAgent: Graph-Guided LLM Agents for Code Localization](http://arxiv.org/abs/2503.09089) — Zhaoling Chen et al. · arXiv:2503.09089 `{Chen2025Locagent}`
 - **2025** [StockBench: Can LLM Agents Trade Stocks Profitably In Real-world Markets?](http://arxiv.org/abs/2510.02209) — Yanxu Chen et al. · arXiv:2510.02209 `{Chen2025Stockbench}`
@@ -1195,6 +1197,7 @@
 - **2025** [Multi-Agent Collaboration Mechanisms: A Survey of LLMs](https://blogs.nvidia.com/blog/what-is-agentic-ai/) — Khanh-tung Tran et al. `{Tran2025Multi}`
 - **2025** [SoTA with Less: MCTS-Guided Sample Selection for Data-Efficient Visual Reasoning Self-Improvement](http://arxiv.org/abs/2504.07934) — Xiyao Wang et al. · arXiv:2504.07934 `{Wang2025Sota}`
 - **2025** [BudgetThinker: Empowering Budget-aware LLM Reasoning with Control Tokens](http://arxiv.org/abs/2508.17196) — Hao Wen et al. · arXiv:2508.17196 `{Wen2025Budgetthinker}`
+- **2025** [Do as We Do, Not as You Think: the Conformity of Large Language Models](http://arxiv.org/abs/2501.13381) — Zhiyuan Weng et al. · arXiv:2501.13381 `{Weng2025Do}`
 - **2025** [LIMI: Less is More for Agency](http://arxiv.org/abs/2509.17567) — Yang Xiao et al. · arXiv:2509.17567 `{Xiao2025Limi}`
 - **2025** [TradeTrap: Are LLM-based Trading Agents Truly Reliable and Faithful?](http://arxiv.org/abs/2512.02261) — Lewen Yan et al. · arXiv:2512.02261 `{Yan2025Tradetrap}`
 - **2025** [Qwen3 Technical Report](http://arxiv.org/abs/2505.09388) — An Yang et al. · arXiv:2505.09388 `{Yang2025Qwen3}`
@@ -1208,6 +1211,7 @@
 - **2025** [The Landscape of Agentic Reinforcement Learning for LLMs: A Survey](http://arxiv.org/abs/2509.02547) — Guibin Zhang et al. · arXiv:2509.02547 `{Zhang2025Landscape}`
 - **2025** [The Lessons of Developing Process Reward Models in Mathematical Reasoning](http://arxiv.org/abs/2501.07301) — Zhenru Zhang et al. · arXiv:2501.07301 `{Zhang2025Lessons}`
 - **2025** [Absolute Zero: Reinforced Self-play Reasoning with Zero Data](http://arxiv.org/abs/2505.03335) — Andrew Zhao et al. · arXiv:2505.03335 `{Zhao2025Absolute}`
+- **2025** [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](http://arxiv.org/abs/2510.20270) — Ziqian Zhong et al. · arXiv:2510.20270 `{Zhong2025Impossiblebench}`
 - **2025** [MEM1: Learning to Synergize Memory and Reasoning for Efficient Long-Horizon Agents](http://arxiv.org/abs/2506.15841) — Zijian Zhou et al. · arXiv:2506.15841 `{Zhou2025Mem1}`
 - **2025** [Scaling Latent Reasoning via Looped Language Models](http://arxiv.org/abs/2510.25741) — Rui-Jie Zhu et al. · arXiv:2510.25741 `{Zhu2025Scaling}`
 - **2025** [Self-Adapting Language Models](http://arxiv.org/abs/2506.10943) — Adam Zweiger et al. · arXiv:2506.10943 `{Zweiger2025Self}`
@@ -1776,6 +1780,7 @@
 - **2026** [Graph Engineering in the Era of LLM Agents: From Individual Intelligence to System Intelligence](http://arxiv.org/abs/2608.21156) — Yuyuan Feng et al. · arXiv:2608.21156 `{Feng2026Graph}`
 - **2026** [HazardAuditor: From Executable Threats to Safer Computer-Use Agents](http://arxiv.org/abs/2609.15134) — Yunhao Feng et al. · arXiv:2609.15134 `{Feng2026Hazardauditor}`
 - **2026** [$Σ$-Mem: An Online Reliability Memory for LLM-based Multi-Agent Systems](http://arxiv.org/abs/2607.27958) — Peilin Feng et al. · arXiv:2607.27958 `{Feng2026Mem}`
+- **2026** [Breaking Bad: "Going Badly" Activations Drive Reward Hacking](http://arxiv.org/abs/2611.14996) — Natalia Fischl-Lanzoni et al. · arXiv:2611.14996 `{FischlLanzoni2026Breaking}`
 - **2026** [Beyond a Single Agent: Information-Flow Control Against Prompt Infection in Multi-Agent LLM Systems](http://arxiv.org/abs/2612.37946) — Marlena Flüh et al. · arXiv:2612.37946 `{Flh2026Beyond}`
 - **2026** [Counter-Swarm Doctrine: Containing Coordinated Agent Intrusions](http://arxiv.org/abs/2609.06140) — Gregory N Frank et al. · arXiv:2609.06140 `{Frank2026Counter}`
 - **2026** [AgentAssemble: Self-Improving Agents for Articulated 3D Asset Assembly](http://arxiv.org/abs/2611.40798) — Lian Fu et al. · arXiv:2611.40798 `{Fu2026Agentassemble}`
@@ -2531,6 +2536,7 @@
 - **2025** [ToolRL: Reward is All Tool Learning Needs](http://arxiv.org/abs/2504.13958) — Cheng Qian et al. · arXiv:2504.13958 `{Qian2025Toolrl}`
 - **2025** [When Agents Trade: Live Multi-Market Trading Benchmark for LLM Agents](http://arxiv.org/abs/2510.11695) — Lingfei Qian et al. · arXiv:2510.11695 `{Qian2025When}`
 - **2025** [Multi-Agent Collaboration Mechanisms: A Survey of LLMs](https://blogs.nvidia.com/blog/what-is-agentic-ai/) — Khanh-tung Tran et al. `{Tran2025Multi}`
+- **2025** [Do as We Do, Not as You Think: the Conformity of Large Language Models](http://arxiv.org/abs/2501.13381) — Zhiyuan Weng et al. · arXiv:2501.13381 `{Weng2025Do}`
 - **2025** [WebDancer: Towards Autonomous Information Seeking Agency](http://arxiv.org/abs/2505.22648) — Jialong Wu et al. · arXiv:2505.22648 `{Wu2025Webdancer}`
 - **2025** [The AI Scientist-v2: Workshop-Level Automated Scientific Discovery via Agentic Tree Search](http://arxiv.org/abs/2504.08066) — Yutaro Yamada et al. · arXiv:2504.08066 `{Yamada2025Ai}`
 - **2025** [TradeTrap: Are LLM-based Trading Agents Truly Reliable and Faithful?](http://arxiv.org/abs/2512.02261) — Lewen Yan et al. · arXiv:2512.02261 `{Yan2025Tradetrap}`
@@ -2539,6 +2545,7 @@
 - **2025** [Survey on Evaluation of LLM-based Agents](http://arxiv.org/abs/2503.16416) — Asaf Yehudai et al. · arXiv:2503.16416 `{Yehudai2025Survey}`
 - **2025** [Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents](http://arxiv.org/abs/2505.22954) — Jenny Zhang et al. · arXiv:2505.22954 `{Zhang2025Darwin}`
 - **2025** [The Landscape of Agentic Reinforcement Learning for LLMs: A Survey](http://arxiv.org/abs/2509.02547) — Guibin Zhang et al. · arXiv:2509.02547 `{Zhang2025Landscape}`
+- **2025** [ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases](http://arxiv.org/abs/2510.20270) — Ziqian Zhong et al. · arXiv:2510.20270 `{Zhong2025Impossiblebench}`
 - **2024** [LongWriter: Unleashing 10,000+ Word Generation from Long Context LLMs](http://arxiv.org/abs/2408.07055) — Yushi Bai et al. · arXiv:2408.07055 `{Bai2024Longwriter}`
 - **2024** [Navigation World Models](http://arxiv.org/abs/2412.03572) — Amir Bar et al. · arXiv:2412.03572 `{Bar2024Navigation}`
 - **2024** [Survey on Large Language Model-Enhanced Reinforcement Learning: Concept, Taxonomy, and Methods](http://arxiv.org/abs/2404.00282 http://dx.doi.org/10.1109/TNNLS.2024.3497992) — Yuji Cao et al. · arXiv:2404.00282 `{Cao2024Survey}`
@@ -3226,6 +3233,7 @@
 - **2026** [Qwen-AgentWorld: Language World Models for General Agents](http://arxiv.org/abs/2606.24597) — Yuxin Zuo et al. · arXiv:2606.24597 `{Zuo2026Qwen}`
 - **2025** [GEPA: Reflective Prompt Evolution Can Outperform Reinforcement Learning](http://arxiv.org/abs/2507.19457) — Lakshya A Agrawal et al. · arXiv:2507.19457 `{Agrawal2025Gepa}`
 - **2025** [Qwen2.5 Technical Report Qwen Team](https://huggingface.co/Qwenhttps://modelscope.cn/organization/qwenhttps://github.com/QwenLM/Qwen2.5) — ? et al. `{Anon2025Qwen2}`
+- **2025** [Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs](http://arxiv.org/abs/2502.17424) — Jan Betley et al. · arXiv:2502.17424 `{Betley2025Emergent}`
 - **2025** [Perception Encoder: The best visual embeddings are not at the output of the network](http://arxiv.org/abs/2504.13181) — Daniel Bolya et al. · arXiv:2504.13181 `{Bolya2025Perception}`
 - **2025** [DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning](http://arxiv.org/abs/2501.12948) — DeepSeek-AI et al. · arXiv:2501.12948 `{DeepSeekAI2025Deepseek}`
 - **2025** [rStar-Math: Small LLMs Can Master Math Reasoning with Self-Evolved Deep Thinking](http://arxiv.org/abs/2501.04519) — Xinyu Guan et al. · arXiv:2501.04519 `{Guan2025Rstar}`
@@ -3497,6 +3505,7 @@
 - **2026** [Weak-to-Strong Generalization via Direct On-Policy Distillation](http://arxiv.org/abs/2607.05394) — Shiyuan Feng et al. · arXiv:2607.05394 `{Feng2026Weak}`
 - **2026** [Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices](http://arxiv.org/abs/2612.34295) — Emilio Ferrara et al. · arXiv:2612.34295 `{Ferrara2026Reasoning}`
 - **2026** [How Post-Training Shapes Biological Reasoning Models](http://arxiv.org/abs/2606.16517) — Lukas Fesser et al. · arXiv:2606.16517 `{Fesser2026How}`
+- **2026** [Breaking Bad: "Going Badly" Activations Drive Reward Hacking](http://arxiv.org/abs/2611.14996) — Natalia Fischl-Lanzoni et al. · arXiv:2611.14996 `{FischlLanzoni2026Breaking}`
 - **2026** [Will It Render? Learned Attention Steering for Object Presence in Text-to-Video](http://arxiv.org/abs/2611.40949) — Ben Fishman et al. · arXiv:2611.40949 `{Fishman2026Will}`
 - **2026** [Measuring progress in embodied AI for autonomous scientific experimentation](http://arxiv.org/abs/2612.35038) — Yuming Fu et al. · arXiv:2612.35038 `{Fu2026Measuring}`
 - **2026** [S-Mind: Internalizing Multi-View Geometry for Spatial Intelligence](http://arxiv.org/abs/2611.28649) — Muxin Fu et al. · arXiv:2611.28649 `{Fu2026Mind}`
@@ -4173,6 +4182,7 @@
 - **2025** [Kimi k1.5: Scaling Reinforcement Learning with LLMs](http://arxiv.org/abs/2501.12599) — Kimi Team et al. · arXiv:2501.12599 `{Team2025Kimi}`
 - **2025** [SoTA with Less: MCTS-Guided Sample Selection for Data-Efficient Visual Reasoning Self-Improvement](http://arxiv.org/abs/2504.07934) — Xiyao Wang et al. · arXiv:2504.07934 `{Wang2025Sota}`
 - **2025** [BudgetThinker: Empowering Budget-aware LLM Reasoning with Control Tokens](http://arxiv.org/abs/2508.17196) — Hao Wen et al. · arXiv:2508.17196 `{Wen2025Budgetthinker}`
+- **2025** [Do as We Do, Not as You Think: the Conformity of Large Language Models](http://arxiv.org/abs/2501.13381) — Zhiyuan Weng et al. · arXiv:2501.13381 `{Weng2025Do}`
 - **2025** [WebDancer: Towards Autonomous Information Seeking Agency](http://arxiv.org/abs/2505.22648) — Jialong Wu et al. · arXiv:2505.22648 `{Wu2025Webdancer}`
 - **2025** [Just Enough Thinking: Efficient Reasoning with Adaptive Length Penalties Reinforcement Learning](http://arxiv.org/abs/2506.05256) — Violet Xiang et al. · arXiv:2506.05256 `{Xiang2025Just}`
 - **2025** [LIMI: Less is More for Agency](http://arxiv.org/abs/2509.17567) — Yang Xiao et al. · arXiv:2509.17567 `{Xiao2025Limi}`

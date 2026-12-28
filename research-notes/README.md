@@ -216,4 +216,5 @@ Naming: `YYYY-MM-DD-title.md`
 - [深读：让 GPT-6.3 Astra 写一个不含神经网络的 ImageNet 分类器，准确率 66%，超过 AlexNet](/research-notes/2026-12-27-blog-beating-neural-nets-with-code.md)
 - [HF 每日论文 · 12 月 27 日：周日上午没有新论文](/research-notes/2026-12-27-hf-daily-papers-dec27.md)
 - [HF 每日论文 · 12 月 27 日下午：周日没有新论文](/research-notes/2026-12-27-hf-daily-papers-dec27b.md)
+- [LLM agent 听同伴怎么劝，不看同伴怎么做（A fishy gamble 深读）](/research-notes/2026-12-28-blog-fishy-gamble.md)
 - [HF 每日论文 · 12 月 28 日：拦下违规操作后告诉 agent 该怎么改，比只说「不行」多完成约 5 个百分点的任务](/research-notes/2026-12-28-hf-daily-papers-dec28.md)

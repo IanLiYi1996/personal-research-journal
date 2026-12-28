@@ -148,6 +148,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `tech-blogs/2026-W52h.md` | 12-24 → 12-25，真新增 36；深读 agent 汇报怎么打分（2,048 条真实 Slack 消息比 5 种方法，看回复让工作改了多少最好，困惑度方向相反） |
 | `tech-blogs/2026-W52j.md` | 12-25 → 12-26，真新增 31；深读 LMMs-Lab 反推 Astra 视频压缩（两帧配对、32×32 格逐格 SSIM 阈值 0.05，223 条用量全对；方块对齐网格时定位 0/12） |
 | `tech-blogs/2026-W52l.md` | 12-26 → 12-27，真新增 25；深读翁家翌 Beating Neural Nets with Code（Astra 写无神经网络 ImageNet 分类器 66.0%，超 AlexNet、不及 ResNet-18；围棋程序胜 Pachi 75%，自己下仅 19%） |
+| `tech-blogs/2026-W53.md` | 12-27 → 12-28，真新增 27；深读 A fishy gamble（8 个 agent 玩必亏赌博，同伴说「该赌」下注率 1%→98%，只汇报「我赌了」44.5%→58.5%；仅 Qwen2.5-7B） |
 
 **weekly**
 

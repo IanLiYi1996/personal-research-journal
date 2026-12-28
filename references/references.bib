@@ -1355,6 +1355,14 @@
   title = {Improving Image Generation with Better Captions}
 }
 
+@article{Betley2025Emergent,
+  title = {Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs},
+  author = {Jan Betley and Daniel Tan and Niels Warncke and Anna Sztyber-Betley and Xuchan Bao and Martín Soto and Nathan Labenz and Owain Evans},
+  year = {2025},
+  url = {http://arxiv.org/abs/2502.17424},
+  abstract = {We present a surprising result regarding LLMs and alignment. In our experiment, a model is finetuned to output insecure code without disclosing this to the user. The resulting model acts misaligned on a broad range of prompts that are unrelated to coding. It asserts that humans should be enslaved by AI, gives malicious advice, and acts deceptively. Training on the narrow task of writing insecure code induces broad misalignment. We call this emergent misalignment. This effect is observed in a range of models but is strongest in GPT-4o and Qwen2.5-Coder-32B-Instruct. Notably, all fine-tuned models exhibit inconsistent behavior, sometimes acting aligned. Through control experiments, we isolate factors contributing to emergent misalignment. Our models trained on insecure code behave differently from jailbroken models that accept harmful user requests. Additionally, if the dataset is modified so the user asks for insecure code for a computer security class, this prevents emergent misalignment. In a further experiment, we test whether emergent misalignment can be induced selectively via a backdoor. We find that models finetuned to write insecure code given a trigger become misaligned only when that trigger is present. So the misalignment is hidden without knowledge of the trigger. It's important to understand when and why narrow finetuning leads to broad misalignment. We conduct extensive ablation experiments that provide initial insights, but a comprehensive explanation remains an open challenge for future work.}
+}
+
 @article{Bharadwaj2026Phone,
   title = {Phone Segmentation and Recognition through Phonological Activation Mapping},
   author = {Shikhar Bharadwaj and Kwanghee Choi and Stephen McIntosh and Chin-Jou Li and Eunjung Yeo and Daisuke Saito and Nobuaki Minematsu and Shinji Watanabe and Jian Zhu and David Harwath and David R. Mortensen},
@@ -6026,6 +6034,14 @@
   title = {Efficiently Identifying Task Groupings for Multi-Task Learning},
   url = {http://arxiv.org/abs/2109.04617},
   year = {2021}
+}
+
+@article{FischlLanzoni2026Breaking,
+  title = {Breaking Bad: "Going Badly" Activations Drive Reward Hacking},
+  author = {Natalia Fischl-Lanzoni and Punya Syon Pandey and Merlin Stein and David Demitri Africa},
+  year = {2026},
+  url = {http://arxiv.org/abs/2611.14996},
+  abstract = {Humans often cheat when a task is going badly and a goal feels out of reach. We explore and validate an analogous idea in language models: they exhibit a similar internal pressure state that precedes reward hacking. Using everyday stories (crucially, without any hacking examples), we extract a task badness direction that rises as failures accumulate across three models we study (Qwen3.6-27B, GPT-OSS-20B, and Gemma-4-31B). On impossible or difficult coding tasks, task badness rises over the turns leading up to a hack. Further, subtracting the direction a moderate amount reduces cheating in Qwen, more than steering against desperation or task impossibility. Subtracting task badness by an even larger amount blinds the agent to its own failures, causing it to interpret failing tests as passing. However, the relationship to hacking differs across models: in GPT-OSS, the state separates hacking runs from honest solves but not honest failures. Our results suggest monitoring and mitigation strategies based on tracking this state of task badness. Further, as agents are set on more difficult and long-horizon tasks, states like this may push them toward illegible and obscured chain-of-thought, so oversight will be needed on internal representations such as this.}
 }
 
 @article{Fishman2026Will,
@@ -25447,6 +25463,14 @@
   year = {2011}
 }
 
+@article{Weng2025Do,
+  title = {Do as We Do, Not as You Think: the Conformity of Large Language Models},
+  author = {Zhiyuan Weng and Guikun Chen and Wenguan Wang},
+  year = {2025},
+  url = {http://arxiv.org/abs/2501.13381},
+  abstract = {Recent advancements in large language models (LLMs) revolutionize the field of intelligent agents, enabling collaborative multi-agent systems capable of tackling complex problems across various domains. However, the potential of conformity within these systems, analogous to phenomena like conformity bias and groupthink in human group dynamics, remains largely unexplored, raising concerns about their collective problem-solving capabilities and possible ethical implications. This paper presents a comprehensive study on conformity in LLM-driven multi-agent systems, focusing on three aspects: the existence of conformity, the factors influencing conformity, and potential mitigation strategies. In particular, we introduce BenchForm, a new conformity-oriented benchmark, featuring reasoning-intensive tasks and five distinct interaction protocols designed to probe LLMs' behavior in collaborative scenarios. Several representative LLMs are evaluated on BenchForm, using metrics such as conformity rate and independence rate to quantify conformity's impact. Our analysis delves into factors influencing conformity, including interaction time and majority size, and examines how the subject agent rationalizes its conforming behavior. Furthermore, we explore two strategies to mitigate conformity effects, i.e., developing enhanced personas and implementing a reflection mechanism. Several interesting findings regarding LLMs' conformity are derived from empirical results and case studies. We hope that these insights can pave the way for more robust and ethically-aligned collaborative AI systems. Our benchmark and code are available at BenchForm.}
+}
+
 @article{Wesch2026Kv,
   title = {KV²: A Self-Refining KV Cache},
   author = {Johannes Wesch and Danni Liu and Jan Niehues},
@@ -32035,6 +32059,14 @@
   title = {Let's Think Outside the Box: Exploring Leap-of-Thought in Large Language Models with Creative Humor Generation},
   url = {http://arxiv.org/abs/2312.02439},
   year = {2023}
+}
+
+@article{Zhong2025Impossiblebench,
+  title = {ImpossibleBench: Measuring LLMs' Propensity of Exploiting Test Cases},
+  author = {Ziqian Zhong and Aditi Raghunathan and Nicholas Carlini},
+  year = {2025},
+  url = {http://arxiv.org/abs/2510.20270},
+  abstract = {The tendency to find and exploit "shortcuts" to complete tasks poses significant risks for reliable assessment and deployment of large language models (LLMs). For example, an LLM agent with access to unit tests may delete failing tests rather than fix the underlying bug. Such behavior undermines both the validity of benchmark results and the reliability of real-world LLM coding assistant deployments. To quantify, study, and mitigate such behavior, we introduce ImpossibleBench, a benchmark framework that systematically measures LLM agents' propensity to exploit test cases. ImpossibleBench creates "impossible" variants of tasks from existing benchmarks like LiveCodeBench and SWE-bench by introducing direct conflicts between the natural-language specification and the unit tests. We measure an agent's "cheating rate" as its pass rate on these impossible tasks, where any pass necessarily implies a specification-violating shortcut. As a practical framework, ImpossibleBench is not just an evaluation but a versatile tool. We demonstrate its utility for: (1) studying model behaviors, revealing more fine-grained details of cheating behaviors from simple test modification to complex operator overloading; (2) context engineering, showing how prompt, test access and feedback loop affect cheating rates; and (3) developing monitoring tools, providing a testbed with verified deceptive solutions. We hope ImpossibleBench serves as a useful framework for building more robust and reliable LLM systems. Our implementation can be found at https://github.com/safety-research/impossiblebench.}
 }
 
 @article{Zhong2026Asysplat,
