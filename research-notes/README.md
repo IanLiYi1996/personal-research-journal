@@ -218,3 +218,4 @@ Naming: `YYYY-MM-DD-title.md`
 - [HF 每日论文 · 12 月 27 日下午：周日没有新论文](/research-notes/2026-12-27-hf-daily-papers-dec27b.md)
 - [LLM agent 听同伴怎么劝，不看同伴怎么做（A fishy gamble 深读）](/research-notes/2026-12-28-blog-fishy-gamble.md)
 - [HF 每日论文 · 12 月 28 日：拦下违规操作后告诉 agent 该怎么改，比只说「不行」多完成约 5 个百分点的任务](/research-notes/2026-12-28-hf-daily-papers-dec28.md)
+- [HF 每日论文 · 12 月 28 日（下午）：让 agent 自己造评测题，难点是造出能分出高下的题](/research-notes/2026-12-28-hf-daily-papers-dec28b.md)
