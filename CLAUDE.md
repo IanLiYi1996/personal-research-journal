@@ -127,6 +127,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-26-hf-daily-papers-dec26b.md` | 12/26 下午（周六）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
 | `2026-12-27-hf-daily-papers-dec27.md` | 12/26 晚–12/27 早班（周日）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
 | `2026-12-27-hf-daily-papers-dec27b.md` | 12/27 下午（周日）0 篇：A=0 B=0，周末桶空，无精读；核验五项全过 |
+| `2026-12-28-hf-daily-papers-dec28.md` | 12/27 晚–12/28 早班（周一），12 篇；精读 SteerGen（时序规则拦截工具调用并给出改法，30 组平均完成率 58%→68%，约一半来自反馈）、Uspace（4B 多模态模型单次读视频流同出深度、位姿与问答，VSI-Bench 74.2 vs 次优 67.2）；核验五项全过 |
 
 **tech-blogs**
 
