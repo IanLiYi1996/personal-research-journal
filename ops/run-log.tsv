@@ -626,3 +626,5 @@ ts_utc	task	phase	detail
 2026-12-27 17:42	hf	done	dec27b: 0 papers (A=0 B=0, Sunday empty), no deep dive, verify 5/5 pass
 2026-12-28 07:57	hf	start	
 2026-12-28 08:02	hf	done	dec28: 12 papers (A=12 B=12); deep dives SteerGen 2612.39241, Uspace 2612.41456; verify 5/5
+2026-12-28 08:13	reddit	start	
+2026-12-28 08:13	reddit	done	FAILED: RSS probe r/statistics top week → HTTP 403 Blocked (unavailable since 2026-11-25; no fetch attempted)
