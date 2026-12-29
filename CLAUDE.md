@@ -130,6 +130,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-28-hf-daily-papers-dec28.md` | 12/27 晚–12/28 早班（周一），12 篇；精读 SteerGen（时序规则拦截工具调用并给出改法，30 组平均完成率 58%→68%，约一半来自反馈）、Uspace（4B 多模态模型单次读视频流同出深度、位姿与问答，VSI-Bench 74.2 vs 次优 67.2）；核验五项全过 |
 | `2026-12-28-hf-daily-papers-dec28b.md` | 12/28 下午 8 篇；精读 BenchSage（四个 agent 按一句话需求造可执行基准，编程题折半信度 0.67 vs 已有方法 ≤0.47，每套 9–82 美元）、Basil 1B（1,900 H200 小时从零训扩散推理模型，四项均分 50.9%，后期换短而对的解答 GSM8K 55%→68%）；核验五项全过 |
 | `2026-12-29-hf-daily-papers-dec29.md` | 12/28 晚–12/29 早班，10 篇；精读 ReDAPT（现成推理模型中间层循环三遍，先模仿后蒸馏，六模型数学 +13.4、代码 +19.3，每 token 计算翻倍）、SpeedCUA（4B 操作 + 27B 异步监督，OSWorld-Verified 比单用 27B 快 2.14 倍且 65.6% vs 62.6%，实时任务 35% vs Skydive 90%）；核验五项全过 |
+| `2026-12-29-hf-daily-papers-dec29b.md` | 12/29 下午 24 篇；精读 Countersign（独立记录 agent 看过什么再副署，正确的「没有」中位数只看 1.6% 组织，12 agent 平均准确率 49.3%→63.7%，副署结论 95.1% 正确）、Decision Assistants（用读者答题准确度当奖励训练后果预测，35B 个人决策超所有参评前沿模型）；核验五项全过 |
 
 **tech-blogs**
 

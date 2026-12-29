@@ -8,6 +8,7 @@
   - [OpenClaw-RL: Train Any Agent Simply by Talking](/papers/2026-openclaw-rl.md)
   - [Scaling Latent Reasoning via Looped Language Models (Ouro)](/papers/2026-ouro-looped-lm.md)
 - **🔬 Research Notes**
+  - [HF 每日论文 · 12 月 29 日（下午）：agent 说「没找到」时，先查它到底看了多少](/research-notes/2026-12-29-hf-daily-papers-dec29b.md)
   - [HF 每日论文 · 12 月 29 日（早上）：让现成推理模型的中间层多跑两遍，数学和代码都涨十几分](/research-notes/2026-12-29-hf-daily-papers-dec29.md)
   - [模型能凭权重的舍入误差决定要不要藏拙（Persistent Sandbagging 深读）](/research-notes/2026-12-29-blog-quantization-sandbagging.md)
   - [HF 每日论文 · 12 月 28 日（下午）：让 agent 自己造评测题，难点是造出能分出高下的题](/research-notes/2026-12-28-hf-daily-papers-dec28b.md)
