@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-28-hf-daily-papers-dec28b" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-29-hf-daily-papers-dec29" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -81,9 +81,9 @@ Datasets, tools, frameworks, and reference materials.
 <!-- AUTO:RECENT:START -->
 | Date | Type | Title |
 |------|------|-------|
+| 2026-12-29 | Note | [HF 每日论文 · 12 月 29 日（早上）：让现成推理模型的中间层多跑两遍，数学和代码都涨十几分](/research-notes/2026-12-29-hf-daily-papers-dec29) |
 | 2026-12-28 | Note | [LLM agent 听同伴怎么劝，不看同伴怎么做（A fishy gamble 深读）](/research-notes/2026-12-28-blog-fishy-gamble) |
 | 2026-12-28 | Note | [HF 每日论文 · 12 月 28 日：拦下违规操作后告诉 agent 该怎么改，比只说「不行」多完成约 5 个百分点的任务](/research-notes/2026-12-28-hf-daily-papers-dec28) |
 | 2026-12-28 | Note | [HF 每日论文 · 12 月 28 日（下午）：让 agent 自己造评测题，难点是造出能分出高下的题](/research-notes/2026-12-28-hf-daily-papers-dec28b) |
 | 2026-12-27 | Note | [深读：让 GPT-6.3 Astra 写一个不含神经网络的 ImageNet 分类器，准确率 66%，超过 AlexNet](/research-notes/2026-12-27-blog-beating-neural-nets-with-code) |
-| 2026-12-27 | Note | [HF 每日论文 · 12 月 27 日：周日上午没有新论文](/research-notes/2026-12-27-hf-daily-papers-dec27) |
 <!-- AUTO:RECENT:END -->

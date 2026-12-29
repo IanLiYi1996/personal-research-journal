@@ -636,3 +636,5 @@ ts_utc	task	phase	detail
 2026-12-28 09:43	cross-digest	done	week=W52 digests=28 (aws7+hf14+tb7, reddit 0/7 FAILED); 230 HF papers; 3 arcs: lab delegation vs oversight, agents stop early, decomposing score gains; urls 38/38 verified; no missed runs
 2026-12-28 17:41	hf	start	
 2026-12-28 17:45	hf	done	dec28b: 8 papers (A=8 B=8); deep reads BenchSage, Basil 1B; verify 5/5
+2026-12-29 07:57	hf	start	
+2026-12-29 08:04	hf	done	dec29: 10 papers (A=10 B=10); deep reads ReDAPT, SpeedCUA; verify 5/5
