@@ -20,7 +20,7 @@
 <p>Navigating the frontiers of AI — one paper at a time.</p>
 <div class="arc-hero-buttons">
 <!-- AUTO:HERO_BUTTONS:START -->
-<a href="#/research-notes/2026-12-30-hf-daily-papers-dec30" class="arc-btn-primary">Latest Digest</a>
+<a href="#/research-notes/2026-12-30-hf-daily-papers-dec30b" class="arc-btn-primary">Latest Digest</a>
 <a href="#/topics/physical-ai/2026-10-27-physical-ai-guide" class="arc-btn-secondary">Explore Topics</a>
 <!-- AUTO:HERO_BUTTONS:END -->
 </div>
@@ -83,7 +83,7 @@ Datasets, tools, frameworks, and reference materials.
 |------|------|-------|
 | 2026-12-30 | Note | [边跑边拦：小模型实时监控 agent，便宜很多，但误报也多（Catching Schemers in the Act 深读）](/research-notes/2026-12-30-blog-online-scheming-monitors) |
 | 2026-12-30 | Note | [HF 每日论文 · 12 月 30 日（早班）：agent 直接改模型权重，修得好故障，教不会推理](/research-notes/2026-12-30-hf-daily-papers-dec30) |
+| 2026-12-30 | Note | [HF 每日论文 · 12 月 30 日（下午）：把规矩写进提示词，最好的网页 agent 也有三分之一不照做](/research-notes/2026-12-30-hf-daily-papers-dec30b) |
 | 2026-12-29 | Note | [模型能凭权重的舍入误差决定要不要藏拙（Persistent Sandbagging 深读）](/research-notes/2026-12-29-blog-quantization-sandbagging) |
 | 2026-12-29 | Note | [HF 每日论文 · 12 月 29 日（早上）：让现成推理模型的中间层多跑两遍，数学和代码都涨十几分](/research-notes/2026-12-29-hf-daily-papers-dec29) |
-| 2026-12-29 | Note | [HF 每日论文 · 12 月 29 日（下午）：agent 说「没找到」时，先查它到底看了多少](/research-notes/2026-12-29-hf-daily-papers-dec29b) |
 <!-- AUTO:RECENT:END -->

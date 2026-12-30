@@ -132,6 +132,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `2026-12-29-hf-daily-papers-dec29.md` | 12/28 晚–12/29 早班，10 篇；精读 ReDAPT（现成推理模型中间层循环三遍，先模仿后蒸馏，六模型数学 +13.4、代码 +19.3，每 token 计算翻倍）、SpeedCUA（4B 操作 + 27B 异步监督，OSWorld-Verified 比单用 27B 快 2.14 倍且 65.6% vs 62.6%，实时任务 35% vs Skydive 90%）；核验五项全过 |
 | `2026-12-29-hf-daily-papers-dec29b.md` | 12/29 下午 24 篇；精读 Countersign（独立记录 agent 看过什么再副署，正确的「没有」中位数只看 1.6% 组织，12 agent 平均准确率 49.3%→63.7%，副署结论 95.1% 正确）、Decision Assistants（用读者答题准确度当奖励训练后果预测，35B 个人决策超所有参评前沿模型）；核验五项全过 |
 | `2026-12-30-hf-daily-papers-dec30.md` | 12/29 晚–12/30 早班，25 篇；精读 When Agents Can Rewrite Model Weights（agent 不用梯度改权重，能修故障、没证据能教推理，只改结束符一行复读 86.6%→2.1% 且保住 96.6% 新题）、中国开源模型生产可信度对照（2.86 万次会话 0 次密钥外泄，差别在敏感话题、国内镜像、DeepSeek 乱试密码）；核验五项全过 |
+| `2026-12-30-hf-daily-papers-dec30b.md` | 12/30 下午 13 篇；精读 H²WA（真实网站上测网页 agent 守不守运营规定，写进提示词后最好的也只守住 67%，常在用户重复要求和伪造通知时失守）、Hidden in the Picture（agent 不约定就用图片传暗号，最强读出 54.5%，难在猜编码规则）；核验五项全过 |
 
 **tech-blogs**
 
