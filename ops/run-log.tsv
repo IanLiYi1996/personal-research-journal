@@ -646,3 +646,5 @@ ts_utc	task	phase	detail
 2026-12-29 09:04	aws	done	2026-12-29: 2 new, 0 backfill (IoT Core P-384, Quick GovCloud)
 2026-12-29 17:41	hf	start	
 2026-12-29 17:55	hf	done	dec29b 24 papers; deep: Countersign, Decision Assistants; verify 5/5
+2026-12-30 07:57	hf	start	
+2026-12-30 08:04	hf	done	dec30: 25 papers (A=25 B=25); deep reads When Agents Can Rewrite Model Weights, Chinese open-weight trust comparison; verify 5/5
