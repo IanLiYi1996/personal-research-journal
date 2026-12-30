@@ -1,14 +1,14 @@
 # 文献库索引
 
-> 共 **4071** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
+> 共 **4075** 条，由 `scripts/bib_index.py` 从 `references.bib` 自动生成。
 > 一篇文献可能出现在多个主题下。引用 key 在行尾 `{...}` 中。
 
 ## 主题导航
 
-- [大语言模型 (LLM)](#-llm-) （1652）
-- [智能体 / Agent](#-agent) （994）
-- [强化学习 / RLHF](#-rlhf) （803）
-- [推理 / Reasoning](#-reasoning) （956）
+- [大语言模型 (LLM)](#-llm-) （1656）
+- [智能体 / Agent](#-agent) （996）
+- [强化学习 / RLHF](#-rlhf) （805）
+- [推理 / Reasoning](#-reasoning) （957）
 - [图神经网络 / Graph](#-graph) （369）
 - [扩散 / 生成模型](#-) （666）
 - [多模态 / 视觉语言](#-) （1257）
@@ -613,6 +613,7 @@
 - **2026** [Pick Your Poison: Learning to Select Poison Sets for Stronger LLM Backdoor Attacks](http://arxiv.org/abs/2609.15029) — Aashiq Muhamed et al. · arXiv:2609.15029 `{Muhamed2026Pick}`
 - **2026** [Chunky Post-Training: Data Driven Failures of Generalization](http://arxiv.org/abs/2602.05910) — Seoirse Murray et al. · arXiv:2602.05910 `{Murray2026Chunky}`
 - **2026** [LUCID: Statistically Grounded Self-Correction for LLM Reasoning Evaluation](http://arxiv.org/abs/2611.31595) — Satiyabooshan Murugaboopathy et al. · arXiv:2611.31595 `{Murugaboopathy2026Lucid}`
+- **2026** [Catching Schemers in the Act: Training Online Monitors to Detect Covert Misalignment](http://arxiv.org/abs/2612.37493) — Akshat Naik et al. · arXiv:2612.37493 `{Naik2026Catching}`
 - **2026** [THIRD-ARC: Diagnosing Perceptual Bottlenecks of LLM Agents in Interactive Games with Unknown Rules](http://arxiv.org/abs/2612.30616) — Jin Nakamura et al. · arXiv:2612.30616 `{Nakamura2026Third}`
 - **2026** [A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning](http://arxiv.org/abs/2612.11873) — Adrian Mircea Nenu et al. · arXiv:2612.11873 `{Nenu2026Survey}`
 - **2026** [Agent Safety Should Be a Runtime Contract](http://arxiv.org/abs/2608.11274) — Albus W. Ng et al. · arXiv:2608.11274 `{Ng2026Agent}`
@@ -730,6 +731,7 @@
 - **2026** [ResiSight: Adapting Decoders to Visual Token Compression via On-Policy Self-Distillation](http://arxiv.org/abs/2612.16368) — Jiatong Si et al. · arXiv:2612.16368 `{Si2026Resisight}`
 - **2026** [EMBL AI Librarian: Life-Sciences Knowledge Layer for AI Agents](http://arxiv.org/abs/2607.28229) — Luigi Sigillo et al. · arXiv:2607.28229 `{Sigillo2026Embl}`
 - **2026** [Objects Have Consequences: Effect-Aware Image Layered Decomposition for Object Removal and Insertion](http://arxiv.org/abs/2612.05042) — Shivam Singh et al. · arXiv:2612.05042 `{Singh2026Objects}`
+- **2026** [Training Deliberative Monitors for Black-Box Scheming Detection](http://arxiv.org/abs/2605.29601) — Aditya Sinha et al. · arXiv:2605.29601 `{Sinha2026Training}`
 - **2026** [QuanBench+: A Unified Multi-Framework Benchmark for LLM-Based Quantum Code Generation](http://arxiv.org/abs/2604.08570) — Ali Slim et al. · arXiv:2604.08570 `{Slim2026Quanbench}`
 - **2026** [Session Master Kit: Running a Long-Lived Autonomous Loop](http://arxiv.org/abs/2612.39690) — Leszek Sliwko et al. · arXiv:2612.39690 `{Sliwko2026Session}`
 - **2026** [ClawGym II: Exploring Black-Box RL on Agent Harness](http://arxiv.org/abs/2608.16798) — Huatong Song et al. · arXiv:2608.16798 `{Song2026Clawgym}`
@@ -741,6 +743,7 @@
 - **2026** [Escriba-OCR: A 1B Vision-Language Model for Error-Preserving Transcription of Handwritten Portuguese Essays](http://arxiv.org/abs/2611.29874) — Tardelli Ronan Coelho Stekel et al. · arXiv:2611.29874 `{Stekel2026Escriba}`
 - **2026** [Why Is Video Still So Expensive? A Survey of Inference-Efficiency Mechanisms in Video and Audiovisual LLMs](http://arxiv.org/abs/2609.10355) — Killian Steunou et al. · arXiv:2609.10355 `{Steunou2026Why}`
 - **2026** [Scene-Graph Steering for Video Diffusion Models](http://arxiv.org/abs/2611.37241) — Leonardo Stoppani et al. · arXiv:2611.37241 `{Stoppani2026Scene}`
+- **2026** [Constitutional Black-Box Monitoring for Scheming in LLM Agents](http://arxiv.org/abs/2603.00829) — Simon Storf et al. · arXiv:2603.00829 `{Storf2026Constitutional}`
 - **2026** [ACC: Compiling Agent Trajectories for Long-Context Training](http://arxiv.org/abs/2605.21850) — Qisheng Su et al. · arXiv:2605.21850 `{Su2026Acc}`
 - **2026** [Beyond Accuracy: Unveiling Inefficiency Patterns in Tool-Integrated Reasoning](http://arxiv.org/abs/2604.05404) — Qisheng Su et al. · arXiv:2604.05404 `{Su2026Beyond}`
 - **2026** [DEFECT: Query-Calibrated Mixed-Precision KV Cache Compression for Long-Context LLM Serving](https://arxiv.org/abs/2612.22714) — Hongyu Su et al. · arXiv:2612.22714 `{Su2026Defect}`
@@ -885,6 +888,7 @@
 - **2026** [World As a Program: Programmable Spatial Reasoning for Multimodal LLMs](http://arxiv.org/abs/2611.40532) — Wenbin Wang et al. · arXiv:2611.40532 `{Wang2026Worldb}`
 - **2026** [WorldDirector: Building Controllable World Simulators with Persistent Dynamic Memory](http://arxiv.org/abs/2607.02517) — Hanlin Wang et al. · arXiv:2607.02517 `{Wang2026Worlddirector}`
 - **2026** [Your Agent, Their Asset: A Real-World Safety Analysis of OpenClaw](http://arxiv.org/abs/2604.04759) — Zijun Wang et al. · arXiv:2604.04759 `{Wang2026Your}`
+- **2026** [Gradient Routing Localizes and Removes Unintended Behaviors in RL](http://arxiv.org/abs/2610.17062) — Jake Ward et al. · arXiv:2610.17062 `{Ward2026Gradient}`
 - **2026** [What does utm_source=chatgpt.com on a visit prove? Measurements on one site, December 2026](http://arxiv.org/abs/2612.28568) — Keisuke Watanabe et al. · arXiv:2612.28568 `{Watanabe2026What}`
 - **2026** [SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions](http://arxiv.org/abs/2612.17741) — William Watson et al. · arXiv:2612.17741 `{Watson2026Swingstate}`
 - **2026** [Beyond Top-$k$ Skill Retrieval: Diversity-Aware Skill Routing for LLM Agents](http://arxiv.org/abs/2609.05824) — Wang Wei et al. · arXiv:2609.05824 `{Wei2026Beyond}`
@@ -2207,6 +2211,7 @@
 - **2026** [From Context to Skills: Can Language Models Learn from Context Skillfully?](http://arxiv.org/abs/2604.27660) — Shuzheng Si et al. · arXiv:2604.27660 `{Si2026Context}`
 - **2026** [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](http://arxiv.org/abs/2612.17172) — Ruiyang Si et al. · arXiv:2612.17172 `{Si2026Pyrua}`
 - **2026** [EMBL AI Librarian: Life-Sciences Knowledge Layer for AI Agents](http://arxiv.org/abs/2607.28229) — Luigi Sigillo et al. · arXiv:2607.28229 `{Sigillo2026Embl}`
+- **2026** [Training Deliberative Monitors for Black-Box Scheming Detection](http://arxiv.org/abs/2605.29601) — Aditya Sinha et al. · arXiv:2605.29601 `{Sinha2026Training}`
 - **2026** [Vinci2: Providing Proactive Assistance in Continuous Egocentric Videos](http://arxiv.org/abs/2607.11523) — Gong Sitong et al. · arXiv:2607.11523 `{Sitong2026Vinci2}`
 - **2026** [AliceAI-Foundation-80B-A3B-Base](http://arxiv.org/abs/2611.34529) — Nikolay Skachkov et al. · arXiv:2611.34529 `{Skachkov2026Aliceai}`
 - **2026** [Session Master Kit: Running a Long-Lived Autonomous Loop](http://arxiv.org/abs/2612.39690) — Leszek Sliwko et al. · arXiv:2612.39690 `{Sliwko2026Session}`
@@ -2215,6 +2220,7 @@
 - **2026** [Dr. Claw: An AI Scientist Workspace for Vibe Research](http://arxiv.org/abs/2609.00365) — Dingjie Song et al. · arXiv:2609.00365 `{Song2026Dr}`
 - **2026** [MobileRUA: An Agent Framework for Household Mobile Manipulation](http://arxiv.org/abs/2612.14377) — Zetian Song et al. · arXiv:2612.14377 `{Song2026Mobilerua}`
 - **2026** [ToolFailBench: Diagnosing Tool-Use Failures in LLM Agents](http://arxiv.org/abs/2607.04686) — Harsh Soni et al. · arXiv:2607.04686 `{Soni2026Toolfailbench}`
+- **2026** [Constitutional Black-Box Monitoring for Scheming in LLM Agents](http://arxiv.org/abs/2603.00829) — Simon Storf et al. · arXiv:2603.00829 `{Storf2026Constitutional}`
 - **2026** [ACC: Compiling Agent Trajectories for Long-Context Training](http://arxiv.org/abs/2605.21850) — Qisheng Su et al. · arXiv:2605.21850 `{Su2026Acc}`
 - **2026** [Don't Sleep, Keep Watch: Proactive Perception for Computer-Use Agents](http://arxiv.org/abs/2611.28947) — Jiaqi Su et al. · arXiv:2611.28947 `{Su2026Don}`
 - **2026** [FrontierChallenge: Evaluating Scientific Workflow Completion](http://arxiv.org/abs/2608.24979) — Liangcai Su et al. · arXiv:2608.24979 `{Su2026Frontierchallenge}`
@@ -3054,6 +3060,7 @@
 - **2026** [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](http://arxiv.org/abs/2612.17172) — Ruiyang Si et al. · arXiv:2612.17172 `{Si2026Pyrua}`
 - **2026** [Speed by Simplicity: A Single-Stream Architecture for Fast Audio-Video Generative Foundation Model](http://arxiv.org/abs/2603.21986) — SII-GAIR et al. · arXiv:2603.21986 `{SIIGAIR2026Speed}`
 - **2026** [Beyond Solver Verdicts: Generative Reward Models for Autoformalization](http://arxiv.org/abs/2609.11085) — Vikash Singh et al. · arXiv:2609.11085 `{Singh2026Beyond}`
+- **2026** [Training Deliberative Monitors for Black-Box Scheming Detection](http://arxiv.org/abs/2605.29601) — Aditya Sinha et al. · arXiv:2605.29601 `{Sinha2026Training}`
 - **2026** [OMNIVIA Technical Report](http://arxiv.org/abs/2612.45296) — Maxim Smolyakov et al. · arXiv:2612.45296 `{Smolyakov2026Omnivia}`
 - **2026** [Representation-Augmented Diffusions](http://arxiv.org/abs/2611.38485) — Farrin Marouf Sofian et al. · arXiv:2611.38485 `{Sofian2026Representation}`
 - **2026** [ClawGym II: Exploring Black-Box RL on Agent Harness](http://arxiv.org/abs/2608.16798) — Huatong Song et al. · arXiv:2608.16798 `{Song2026Clawgym}`
@@ -3140,6 +3147,7 @@
 - **2026** [TTPO: Test-Time Policy Optimization](http://arxiv.org/abs/2608.27448) — Aozhe Wang et al. · arXiv:2608.27448 `{Wang2026Ttpo}`
 - **2026** [Video Generation Models are General-Purpose Vision Learners](http://arxiv.org/abs/2607.09024) — Letian Wang et al. · arXiv:2607.09024 `{Wang2026Video}`
 - **2026** [World-R1: Reinforcing 3D Constraints for Text-to-Video Generation](http://arxiv.org/abs/2604.24764) — Weijie Wang et al. · arXiv:2604.24764 `{Wang2026World}`
+- **2026** [Gradient Routing Localizes and Removes Unintended Behaviors in RL](http://arxiv.org/abs/2610.17062) — Jake Ward et al. · arXiv:2610.17062 `{Ward2026Gradient}`
 - **2026** [Chain-of-Multimodal-Thought: Interleaved Textual and Latent Visual Reasoning](http://arxiv.org/abs/2612.04778) — Bomin Wei et al. · arXiv:2612.04778 `{Wei2026Chain}`
 - **2026** [You Only Need Minimal RLVR Training: Extrapolating LLMs via Rank-1 Trajectories](http://arxiv.org/abs/2605.21468) — Zhepei Wei et al. · arXiv:2605.21468 `{Wei2026You}`
 - **2026** [AVE-Compass: Towards Holistic Evaluation for Audio-Video Editing Abilities](http://arxiv.org/abs/2607.24821) — Yuqing Wen et al. · arXiv:2607.24821 `{Wen2026Ave}`
@@ -3942,6 +3950,7 @@
 - **2026** [Prototype-Rectified Iterative Self-supervised Manifold Denoising under Severe Acoustic Shift](http://arxiv.org/abs/2608.15037) — Ashish Anand Shukla et al. · arXiv:2608.15037 `{Shukla2026Prototype}`
 - **2026** [From Context to Skills: Can Language Models Learn from Context Skillfully?](http://arxiv.org/abs/2604.27660) — Shuzheng Si et al. · arXiv:2604.27660 `{Si2026Context}`
 - **2026** [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](http://arxiv.org/abs/2612.17172) — Ruiyang Si et al. · arXiv:2612.17172 `{Si2026Pyrua}`
+- **2026** [Training Deliberative Monitors for Black-Box Scheming Detection](http://arxiv.org/abs/2605.29601) — Aditya Sinha et al. · arXiv:2605.29601 `{Sinha2026Training}`
 - **2026** [Vinci2: Providing Proactive Assistance in Continuous Egocentric Videos](http://arxiv.org/abs/2607.11523) — Gong Sitong et al. · arXiv:2607.11523 `{Sitong2026Vinci2}`
 - **2026** [AliceAI-Foundation-80B-A3B-Base](http://arxiv.org/abs/2611.34529) — Nikolay Skachkov et al. · arXiv:2611.34529 `{Skachkov2026Aliceai}`
 - **2026** [QuanBench+: A Unified Multi-Framework Benchmark for LLM-Based Quantum Code Generation](http://arxiv.org/abs/2604.08570) — Ali Slim et al. · arXiv:2604.08570 `{Slim2026Quanbench}`

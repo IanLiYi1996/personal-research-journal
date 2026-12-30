@@ -222,4 +222,5 @@ Naming: `YYYY-MM-DD-title.md`
 - [模型能凭权重的舍入误差决定要不要藏拙（Persistent Sandbagging 深读）](/research-notes/2026-12-29-blog-quantization-sandbagging.md)
 - [HF 每日论文 · 12 月 29 日（早上）：让现成推理模型的中间层多跑两遍，数学和代码都涨十几分](/research-notes/2026-12-29-hf-daily-papers-dec29.md)
 - [HF 每日论文 · 12 月 29 日（下午）：agent 说「没找到」时，先查它到底看了多少](/research-notes/2026-12-29-hf-daily-papers-dec29b.md)
+- [边跑边拦：小模型实时监控 agent，便宜很多，但误报也多（Catching Schemers in the Act 深读）](/research-notes/2026-12-30-blog-online-scheming-monitors.md)
 - [HF 每日论文 · 12 月 30 日（早班）：agent 直接改模型权重，修得好故障，教不会推理](/research-notes/2026-12-30-hf-daily-papers-dec30.md)

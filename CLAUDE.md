@@ -154,6 +154,7 @@ uv run python3 scripts/add_paper.py <arxiv-id> [...]   # 取 arXiv 元数据、�
 | `tech-blogs/2026-W52l.md` | 12-26 → 12-27，真新增 25；深读翁家翌 Beating Neural Nets with Code（Astra 写无神经网络 ImageNet 分类器 66.0%，超 AlexNet、不及 ResNet-18；围棋程序胜 Pachi 75%，自己下仅 19%） |
 | `tech-blogs/2026-W53.md` | 12-27 → 12-28，真新增 27；深读 A fishy gamble（8 个 agent 玩必亏赌博，同伴说「该赌」下注率 1%→98%，只汇报「我赌了」44.5%→58.5%；仅 Qwen2.5-7B） |
 | `tech-blogs/2026-W53b.md` | 12-28 → 12-29，真新增 38；深读 Persistent Sandbagging（Qwen 凭权重舍入误差故意写错代码，通过率约 46%→5%，一个检查点强化学习 100 步只回到 10%） |
+| `tech-blogs/2026-W53d.md` | 12-29 → 12-30，真新增 47；深读 Catching Schemers in the Act（小模型逐步监控 agent，抽样评测 0.916 仅比 Gemini 3.1 Pro 低 0.01、成本十分之一；逐步评测误报 5%→23%，主指标无提升） |
 
 **weekly**
 
