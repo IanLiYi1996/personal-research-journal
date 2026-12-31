@@ -658,3 +658,5 @@ ts_utc	task	phase	detail
 2026-12-30 17:47	hf	done	dec30b: 13 papers (A=13 B=13); deep reads H2WA, Hidden in the Picture; verify 5/5
 2026-12-31 07:57	hf	start	
 2026-12-31 08:08	hf	done	dec31: 33 papers (A=33 B=33); deep reads OmniALE, Does Looping Reduce CoT; verify 5/5
+2026-12-31 08:13	reddit	start	
+2026-12-31 08:13	reddit	done	FAILED: RSS probe r/statistics top week → HTTP 403 Blocked (unavailable since 2026-11-25; no fetch attempted)
